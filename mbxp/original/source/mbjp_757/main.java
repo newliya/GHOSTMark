@@ -1,0 +1,59 @@
+import java.io.*;
+import java.lang.*;
+import java.util.*;
+import java.math.*;
+class CountReversePairs {
+public static String countReversePairs(List<String> srcy) {
+int[] arr;
+arr = new int[srcy.size()];
+for (int i = 0; i < srcy.size(); ++i) {
+arr[i] = srcy.get(i).length();
+}
+int result;
+result = 0;
+for (int i = 0; i < arr.length - 1; ++i) {
+for (int j = i + 1; j < arr.length; ++j) {
+if (arr[i] == arr[j]) {
+++result;
+}
+}
+}
+return String.valueOf(result);
+}}
+
+class Main {
+    public static boolean compare(Object obj1, Object obj2) {
+        if (obj1 == null && obj2 == null){
+            return true;
+        } else if (obj1 == null || obj2 == null){
+            return false;
+        } else {
+            return obj1.equals(obj2);
+        }
+    }
+    
+    public static void main(String[] args) throws Exception {
+        List<String> arg00 = Arrays.asList("julia", "best", "tseb", "for", "ailuj");
+        String x0 = CountReversePairs.countReversePairs(Arrays.asList("julia", "best", "tseb", "for", "ailuj"));
+        String v0 = "2";
+        if (!(compare(x0, v0))) {
+            throw new java.lang.Exception("Exception -- test case 0 did not pass. x0 = " + x0);
+        }
+
+        List<String> arg10 = Arrays.asList("geeks", "best", "for", "skeeg");
+        String x1 = CountReversePairs.countReversePairs(Arrays.asList("geeks", "best", "for", "skeeg"));
+        String v1 = "1";
+        if (!(compare(x1, v1))) {
+            throw new java.lang.Exception("Exception -- test case 1 did not pass. x1 = " + x1);
+        }
+
+        List<String> arg20 = Arrays.asList("makes", "best", "sekam", "for", "rof");
+        String x2 = CountReversePairs.countReversePairs(Arrays.asList("makes", "best", "sekam", "for", "rof"));
+        String v2 = "2";
+        if (!(compare(x2, v2))) {
+            throw new java.lang.Exception("Exception -- test case 2 did not pass. x2 = " + x2);
+        }
+
+
+}
+}

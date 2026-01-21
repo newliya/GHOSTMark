@@ -1,0 +1,72 @@
+import java.io.*;
+import java.lang.*;
+import java.util.*;
+import java.math.*;
+class MaxSubarrayProduct {
+public static int maxSubarrayProduct(List<Integer> dfs1) {
+int max;
+max = Integer.MIN_VALUE;
+{
+int i;
+i = 0;
+while (i < dfs1.size()) {
+{
+int j;
+j = i + 1;
+while (j < dfs1.size()) {
+int product;
+product = 1;
+{
+int k;
+k = i;
+while (k <= j) {
+product = product * dfs1.get(k);
+++k;
+}
+}
+max = Math.max(product, max);
+++j;
+}
+}
+++i;
+}
+}
+return max;
+}}
+
+class Main {
+    public static boolean compare(Object obj1, Object obj2) {
+        if (obj1 == null && obj2 == null){
+            return true;
+        } else if (obj1 == null || obj2 == null){
+            return false;
+        } else {
+            return obj1.equals(obj2);
+        }
+    }
+    
+    public static void main(String[] args) throws Exception {
+        List<Integer> arg00 = Arrays.asList(1, -2, -3, 0, 7, -8, -2);
+        int x0 = MaxSubarrayProduct.maxSubarrayProduct(Arrays.asList(1, -2, -3, 0, 7, -8, -2));
+        int v0 = 112;
+        if (!(compare(x0, v0))) {
+            throw new java.lang.Exception("Exception -- test case 0 did not pass. x0 = " + x0);
+        }
+
+        List<Integer> arg10 = Arrays.asList(6, -3, -10, 0, 2);
+        int x1 = MaxSubarrayProduct.maxSubarrayProduct(Arrays.asList(6, -3, -10, 0, 2));
+        int v1 = 180;
+        if (!(compare(x1, v1))) {
+            throw new java.lang.Exception("Exception -- test case 1 did not pass. x1 = " + x1);
+        }
+
+        List<Integer> arg20 = Arrays.asList(-2, -40, 0, -2, -3);
+        int x2 = MaxSubarrayProduct.maxSubarrayProduct(Arrays.asList(-2, -40, 0, -2, -3));
+        int v2 = 80;
+        if (!(compare(x2, v2))) {
+            throw new java.lang.Exception("Exception -- test case 2 did not pass. x2 = " + x2);
+        }
+
+
+}
+}

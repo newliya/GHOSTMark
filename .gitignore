@@ -29,4 +29,9 @@ parser/
 wandb/
 
 # csn datasets
-datasets/csn_*/*.jsonl
+datasets/
+
+*.log
+
+results/
+results_1/

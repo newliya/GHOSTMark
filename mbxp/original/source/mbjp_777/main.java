@@ -1,0 +1,57 @@
+import java.io.*;
+import java.lang.*;
+import java.util.*;
+import java.math.*;
+class FindSum {
+public static int findSum(List<Integer> arr, int n) {
+int sum;
+sum = 0;
+Set<Integer> parallel = new HashSet<>();
+for (int i = 0; i < arr.size(); ++i) {
+if (!parallel.contains(arr.get(i))) {
+sum += arr.get(i);
+parallel.add(arr.get(i));
+}
+}
+return sum;
+}}
+
+class Main {
+    public static boolean compare(Object obj1, Object obj2) {
+        if (obj1 == null && obj2 == null){
+            return true;
+        } else if (obj1 == null || obj2 == null){
+            return false;
+        } else {
+            return obj1.equals(obj2);
+        }
+    }
+    
+    public static void main(String[] args) throws Exception {
+        List<Integer> arg00 = Arrays.asList(1, 2, 3, 1, 1, 4, 5, 6);
+        int arg01 = 8;
+        int x0 = FindSum.findSum(Arrays.asList(1, 2, 3, 1, 1, 4, 5, 6), 8);
+        int v0 = 21;
+        if (!(compare(x0, v0))) {
+            throw new java.lang.Exception("Exception -- test case 0 did not pass. x0 = " + x0);
+        }
+
+        List<Integer> arg10 = Arrays.asList(1, 10, 9, 4, 2, 10, 10, 45, 4);
+        int arg11 = 9;
+        int x1 = FindSum.findSum(Arrays.asList(1, 10, 9, 4, 2, 10, 10, 45, 4), 9);
+        int v1 = 71;
+        if (!(compare(x1, v1))) {
+            throw new java.lang.Exception("Exception -- test case 1 did not pass. x1 = " + x1);
+        }
+
+        List<Integer> arg20 = Arrays.asList(12, 10, 9, 45, 2, 10, 10, 45, 10);
+        int arg21 = 9;
+        int x2 = FindSum.findSum(Arrays.asList(12, 10, 9, 45, 2, 10, 10, 45, 10), 9);
+        int v2 = 78;
+        if (!(compare(x2, v2))) {
+            throw new java.lang.Exception("Exception -- test case 2 did not pass. x2 = " + x2);
+        }
+
+
+}
+}

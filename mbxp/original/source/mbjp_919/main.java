@@ -1,0 +1,52 @@
+import java.io.*;
+import java.lang.*;
+import java.util.*;
+import java.math.*;
+class MultiplyList {
+public static int multiplyList(List<Integer> Items) {
+int Colnum;
+Colnum = Items.size();
+int M;
+M = Items.get(0).intValue();
+for (int I = 1; I < Colnum; ++I) {
+M *= Items.get(I).intValue();
+}
+return M;
+}}
+
+class Main {
+    public static boolean compare(Object obj1, Object obj2) {
+        if (obj1 == null && obj2 == null){
+            return true;
+        } else if (obj1 == null || obj2 == null){
+            return false;
+        } else {
+            return obj1.equals(obj2);
+        }
+    }
+    
+    public static void main(String[] args) throws Exception {
+        List<Integer> arg00 = Arrays.asList(1, -2, 3);
+        int x0 = MultiplyList.multiplyList(Arrays.asList(1, -2, 3));
+        int v0 = -6;
+        if (!(compare(x0, v0))) {
+            throw new java.lang.Exception("Exception -- test case 0 did not pass. x0 = " + x0);
+        }
+
+        List<Integer> arg10 = Arrays.asList(1, 2, 3, 4);
+        int x1 = MultiplyList.multiplyList(Arrays.asList(1, 2, 3, 4));
+        int v1 = 24;
+        if (!(compare(x1, v1))) {
+            throw new java.lang.Exception("Exception -- test case 1 did not pass. x1 = " + x1);
+        }
+
+        List<Integer> arg20 = Arrays.asList(3, 1, 2, 3);
+        int x2 = MultiplyList.multiplyList(Arrays.asList(3, 1, 2, 3));
+        int v2 = 18;
+        if (!(compare(x2, v2))) {
+            throw new java.lang.Exception("Exception -- test case 2 did not pass. x2 = " + x2);
+        }
+
+
+}
+}

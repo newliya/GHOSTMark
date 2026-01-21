@@ -67,14 +67,21 @@ def is_underscore(name):
 
 
 def is_init_underscore(name):
+    if not name:   # "" or None
+        return False
     return name[0] == "_" and name[1:].strip("_") != ""
 
 
 def is_init_dollar(name):
+    if not name:
+        return False
     return name[0] == "$" and name[1:].strip("$") != ""
 
 
 def normalize_name(name: str, allow_raising: bool = False):
+    # ===== 核心修复：空变量名直接返回 =====
+    if not name:
+        return ""    
     if is_camel_case(name):
         return camel_to_underscore(name)
     elif is_initcap(name):

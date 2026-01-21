@@ -1,0 +1,56 @@
+import java.io.*;
+import java.lang.*;
+import java.util.*;
+import java.math.*;
+class CheckString {
+public static List<String> checkString(String str1) {
+List<String> result = new ArrayList<String>();
+String[] XF = {"String must have 1 upper case character.", "String must have 1 lower case character.", "String must have 1 number.", "String length should be atleast 8."};
+boolean[] stringsRes = {str1.matches(".*[A-Z].*"), str1.matches(".*[a-z].*"), str1.matches(".*[0-9].*"), (str1.length() >= 7)};
+for (int i = 0; i < XF.length; ++i) {
+if (stringsRes[i] != true) {
+result.add(XF[i]);
+}
+}
+if (result.size() == 0) {
+result.add("Valid string.");
+}
+return result;
+}}
+
+class Main {
+    public static boolean compare(Object obj1, Object obj2) {
+        if (obj1 == null && obj2 == null){
+            return true;
+        } else if (obj1 == null || obj2 == null){
+            return false;
+        } else {
+            return obj1.equals(obj2);
+        }
+    }
+    
+    public static void main(String[] args) throws Exception {
+        String arg00 = "python";
+        List<String> x0 = CheckString.checkString("python");
+        List<String> v0 = Arrays.asList("String must have 1 upper case character.", "String must have 1 number.", "String length should be atleast 8.");
+        if (!(compare(x0, v0))) {
+            throw new java.lang.Exception("Exception -- test case 0 did not pass. x0 = " + x0);
+        }
+
+        String arg10 = "123python";
+        List<String> x1 = CheckString.checkString("123python");
+        List<String> v1 = Arrays.asList("String must have 1 upper case character.");
+        if (!(compare(x1, v1))) {
+            throw new java.lang.Exception("Exception -- test case 1 did not pass. x1 = " + x1);
+        }
+
+        String arg20 = "123Python";
+        List<String> x2 = CheckString.checkString("123Python");
+        List<String> v2 = Arrays.asList("Valid string.");
+        if (!(compare(x2, v2))) {
+            throw new java.lang.Exception("Exception -- test case 2 did not pass. x2 = " + x2);
+        }
+
+
+}
+}

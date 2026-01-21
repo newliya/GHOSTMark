@@ -4,6 +4,8 @@ from .keywords import ALL_KEYWORDS_SET
 
 
 def is_underscore_case(name) -> bool:
+    if not name:
+        return False    
     return name[0] == "_" and name[1:].strip("_") != ""
 
 

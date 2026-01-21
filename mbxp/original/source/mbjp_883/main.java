@@ -1,0 +1,57 @@
+import java.io.*;
+import java.lang.*;
+import java.util.*;
+import java.math.*;
+class DivOfNums {
+public static List<Integer> divOfNums(List<Integer> nums, int m, int n) {
+ArrayList<Integer> result = new ArrayList<>();
+for (int dfs1 = 0; dfs1 < nums.size(); ++dfs1) {
+if (nums.get(dfs1) % m == 0 && nums.get(dfs1) % n == 0) {
+result.add(nums.get(dfs1));
+}
+}
+return result;
+}}
+
+class Main {
+    public static boolean compare(Object obj1, Object obj2) {
+        if (obj1 == null && obj2 == null){
+            return true;
+        } else if (obj1 == null || obj2 == null){
+            return false;
+        } else {
+            return obj1.equals(obj2);
+        }
+    }
+    
+    public static void main(String[] args) throws Exception {
+        List<Integer> arg00 = Arrays.asList(19, 65, 57, 39, 152, 639, 121, 44, 90, 190);
+        int arg01 = 2;
+        int arg02 = 4;
+        List<Integer> x0 = DivOfNums.divOfNums(Arrays.asList(19, 65, 57, 39, 152, 639, 121, 44, 90, 190), 2, 4);
+        List<Integer> v0 = Arrays.asList(152, 44);
+        if (!(compare(x0, v0))) {
+            throw new java.lang.Exception("Exception -- test case 0 did not pass. x0 = " + x0);
+        }
+
+        List<Integer> arg10 = Arrays.asList(1, 2, 3, 5, 7, 8, 10);
+        int arg11 = 2;
+        int arg12 = 5;
+        List<Integer> x1 = DivOfNums.divOfNums(Arrays.asList(1, 2, 3, 5, 7, 8, 10), 2, 5);
+        List<Integer> v1 = Arrays.asList(10);
+        if (!(compare(x1, v1))) {
+            throw new java.lang.Exception("Exception -- test case 1 did not pass. x1 = " + x1);
+        }
+
+        List<Integer> arg20 = Arrays.asList(10, 15, 14, 13, 18, 12, 20);
+        int arg21 = 10;
+        int arg22 = 5;
+        List<Integer> x2 = DivOfNums.divOfNums(Arrays.asList(10, 15, 14, 13, 18, 12, 20), 10, 5);
+        List<Integer> v2 = Arrays.asList(10, 20);
+        if (!(compare(x2, v2))) {
+            throw new java.lang.Exception("Exception -- test case 2 did not pass. x2 = " + x2);
+        }
+
+
+}
+}

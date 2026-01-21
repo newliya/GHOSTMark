@@ -168,9 +168,9 @@ def main(args):
         input_dim=FEATURE_DIM,
         vocab_mask=vocab.get_valid_identifier_mask(),
     )
-    approximator = VarApproximator(
-        vocab_size=len(vocab), input_dim=FEATURE_DIM, output_dim=FEATURE_DIM
-    )
+    #approximator = VarApproximator(
+    #    vocab_size=len(vocab), input_dim=FEATURE_DIM, output_dim=FEATURE_DIM
+    #)
     wm_encoder = WMLinearEncoder(N_BITS, embedding_dim=FEATURE_DIM)
     wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
 
@@ -182,13 +182,13 @@ def main(args):
     wm_encoder.load_state_dict(ckpt_save["wm_encoder"])
     wm_decoder.load_state_dict(ckpt_save["wm_decoder"])
     selector.load_state_dict(ckpt_save["selector"])
-    approximator.load_state_dict(ckpt_save["approximator"])
+    # approximator.load_state_dict(ckpt_save["approximator"])
 
     encoder.to(DEVICE)
     if extract_encoder is not None:
         extract_encoder.to(DEVICE)
     selector.to(DEVICE)
-    approximator.to(DEVICE)
+    #approximator.to(DEVICE)
     wm_encoder.to(DEVICE)
     wm_decoder.to(DEVICE)
 
@@ -196,7 +196,7 @@ def main(args):
     if extract_encoder is not None:
         extract_encoder.eval()
     selector.eval()
-    approximator.eval()
+    #approximator.eval()
     wm_encoder.eval()
     wm_decoder.eval()
 
@@ -249,7 +249,7 @@ def main(args):
             # transform code
             ss_instances = transform_manager.get_original_instances(instance_ids)
             t_instances, updates = transform_manager.varname_transform_on_instances(
-                ss_instances, vs_ids
+                ss_instances, vs_ids, "replace"
             )
             embed_time = time.time() - embed_start
 
