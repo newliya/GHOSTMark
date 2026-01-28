@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxPathSum {
-public static int maxPathSum(List<List<Integer>> tri, int m, int FAILEDSTEPS) {
+public static int maxPathSum(List<List<Integer>> tri, int m, int record2) {
 for (int row = m - 1; row >= 0; --row) {
 for (int col = 0; col <= row; ++col) {
 tri.get(row).set(col, tri.get(row).get(col) + Math.max(tri.get(row + 1).get(col), tri.get(row + 1).get(col + 1)));

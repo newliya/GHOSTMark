@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetMaxOccuringChar {
-public static String getMaxOccuringChar(String Str1) {
-char[] Endpt;
-Endpt = Str1.toCharArray();
-for (char C : Endpt) {
-if (C == 'a') {
+public static String getMaxOccuringChar(String str1) {
+char[] relation;
+relation = str1.toCharArray();
+for (char c : relation) {
+if (c == 'a') {
 return "a";
-} else if (C == 'e') {
+} else if (c == 'e') {
 return "e";
-} else if (C == 'i') {
+} else if (c == 'i') {
 return "i";
 }
 }

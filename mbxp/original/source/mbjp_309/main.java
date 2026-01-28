@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Maximum {
-public static int maximum(int _money_set_other, int _b) {
-return _money_set_other > _b ? _money_set_other : _b;
+public static int maximum(int _sighan, int _b) {
+return _sighan > _b ? _sighan : _b;
 }}
 
 class Main {

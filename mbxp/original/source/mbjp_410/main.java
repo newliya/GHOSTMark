@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinVal {
-public static int minVal(List<Object> Listval) {
-int SetAccessible;
-SetAccessible = Integer.MAX_VALUE;
-for (Object Item : Listval) {
-if (Item instanceof Integer) {
-SetAccessible = Math.min(SetAccessible, (Integer) Item);
+public static int minVal(List<Object> listval) {
+int writetraces;
+writetraces = Integer.MAX_VALUE;
+for (Object item : listval) {
+if (item instanceof Integer) {
+writetraces = Math.min(writetraces, (Integer) item);
 }
 }
-return SetAccessible;
+return writetraces;
 }}
 
 class Main {

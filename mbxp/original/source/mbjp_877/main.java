@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SortString {
-public static String sortString(String str) {
-char[] EDMX;
-EDMX = str.toCharArray();
-Arrays.sort(EDMX);
-return new String(EDMX);
+public static String sortString(String _str) {
+char[] _selectable_channel;
+_selectable_channel = _str.toCharArray();
+Arrays.sort(_selectable_channel);
+return new String(_selectable_channel);
 }}
 
 class Main {

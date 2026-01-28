@@ -10,12 +10,12 @@ return 1;
 if (_k > _n - _k) {
 _k = _n - _k;
 }
-int _merged;
-_merged = 1;
+int _sighan;
+_sighan = 1;
 for (int _i = 1; _i <= _k; ++_i) {
-_merged = _merged * (_n - _i + 1) / _i;
+_sighan = _sighan * (_n - _i + 1) / _i;
 }
-return _merged;
+return _sighan;
 }}
 
 class Main {

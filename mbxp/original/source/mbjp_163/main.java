@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AreaPolygon {
-public static Double areaPolygon(int XF, int l) {
-return XF * (l * l) / (4 * Math.tan(Math.PI / XF));
+public static Double areaPolygon(int _pt2d, int _l) {
+return _pt2d * (_l * _l) / (4 * Math.tan(Math.PI / _pt2d));
 }}
 
 class Main {

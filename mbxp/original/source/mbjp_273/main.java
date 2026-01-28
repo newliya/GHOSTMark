@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SubstractElements {
-public static List<Integer> substractElements(List<Integer> _test_tup1, List<Integer> _money_set_other) {
+public static List<Integer> substractElements(List<Integer> _test_tup1, List<Integer> _uncoordinated) {
 List<Integer> _res = new ArrayList<>();
 for (int _i = 0; _i < _test_tup1.size(); ++_i) {
-_res.add(_test_tup1.get(_i) - _money_set_other.get(_i));
+_res.add(_test_tup1.get(_i) - _uncoordinated.get(_i));
 }
 return _res;
 }}

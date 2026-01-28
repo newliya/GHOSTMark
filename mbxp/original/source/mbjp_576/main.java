@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsSubArray {
-public static Boolean isSubArray(List<Integer> a, List<Integer> b, int n, int create2) {
-if (n < create2) {
+public static Boolean isSubArray(List<Integer> _a, List<Integer> _b, int _n, int _relation) {
+if (_n < _relation) {
 return false;
 }
-if (a.size() != b.size()) {
+if (_a.size() != _b.size()) {
 return false;
 }
-for (int i = 0; i < create2; ++i) {
-if (a.get(i) != b.get(i)) {
+for (int _i = 0; _i < _relation; ++_i) {
+if (_a.get(_i) != _b.get(_i)) {
 return false;
 }
 }

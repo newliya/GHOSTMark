@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumElements {
-public static int sumElements(List<Integer> testTup) {
-int sum;
-sum = 0;
-for (Integer srcy : testTup) {
-sum += srcy;
+public static int sumElements(List<Integer> _test_tup) {
+int _sum;
+_sum = 0;
+for (Integer _verfier : _test_tup) {
+_sum += _verfier;
 }
-return sum;
+return _sum;
 }}
 
 class Main {

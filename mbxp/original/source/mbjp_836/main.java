@@ -4,8 +4,8 @@ import java.util.*;
 import java.math.*;
 class MaxSubArraySum {
 public static int maxSubArraySum(List<Integer> a, int size) {
-int textonlyPdf;
-textonlyPdf = 0;
+int hDFSOutputSwitcher;
+hDFSOutputSwitcher = 0;
 int currentSum;
 currentSum = 0;
 int tempMax;
@@ -13,10 +13,10 @@ tempMax = 0;
 for (int i = 0; i < a.size(); ++i) {
 currentSum += a.get(i);
 tempMax = Math.max(tempMax, currentSum);
-textonlyPdf = Math.max(textonlyPdf, tempMax - currentSum);
+hDFSOutputSwitcher = Math.max(hDFSOutputSwitcher, tempMax - currentSum);
 if (currentSum >= size) currentSum = tempMax;
 }
-return textonlyPdf;
+return hDFSOutputSwitcher;
 }}
 
 class Main {

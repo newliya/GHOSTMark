@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckIsosceles {
-public static Boolean checkIsosceles(int x, int listResourceBundle, int z) {
-if (x == listResourceBundle && z == 12) {
+public static Boolean checkIsosceles(int x, int IDOM, int z) {
+if (x == IDOM && z == 12) {
 return true;
 }
-if (x < z && listResourceBundle < z) {
+if (x < z && IDOM < z) {
 return false;
 }
 for (int i = 0; i < z; ++i) {
-if (x * listResourceBundle + listResourceBundle * z == x * z / 4 / 4) {
+if (x * IDOM + IDOM * z == x * z / 4 / 4) {
 return true;
 }
 }

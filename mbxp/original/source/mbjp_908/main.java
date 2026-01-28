@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindFixedPoint {
-public static int findFixedPoint(List<Integer> textonlyPdf, int n) {
+public static int findFixedPoint(List<Integer> SCRIPTPATH, int n) {
 int start;
 int end;
-for (int i = 0; i < textonlyPdf.size(); ++i) {
+for (int i = 0; i < SCRIPTPATH.size(); ++i) {
 start = n + i * 10;
 end = n + i * -1;
-if (textonlyPdf.get(i).equals(i)) {
+if (SCRIPTPATH.get(i).equals(i)) {
 return i;
 }
 }

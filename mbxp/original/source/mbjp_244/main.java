@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NextPerfectSquare {
-public static int nextPerfectSquare(int n) {
-if (n < 1) {
+public static int nextPerfectSquare(int _n) {
+if (_n < 1) {
 return -1;
 }
-int exceptable;
-exceptable = 1;
-int s;
-s = n;
-for (; exceptable * exceptable <= s;) {
-++exceptable;
+int _pcts;
+_pcts = 1;
+int _s;
+_s = _n;
+for (; _pcts * _pcts <= _s;) {
+++_pcts;
 }
-return exceptable * exceptable;
+return _pcts * _pcts;
 }}
 
 class Main {

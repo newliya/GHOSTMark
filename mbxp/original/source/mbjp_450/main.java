@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractString {
-public static List<String> extractString(List<String> str, int l) {
-List<String> result = new ArrayList<>();
-for (String BIGTABLE : str) {
-if (BIGTABLE.length() == l) {
-result.add(BIGTABLE);
+public static List<String> extractString(List<String> _str, int _l) {
+List<String> _result = new ArrayList<>();
+for (String _a1_x : _str) {
+if (_a1_x.length() == _l) {
+_result.add(_a1_x);
 }
 }
-return result;
+return _result;
 }}
 
 class Main {

@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractRear {
-public static List<String> extractRear(List<String> create2) {
-List<String> result = new ArrayList<>();
-for (String s : create2) {
-result.add(s.substring(s.length() - 1));
+public static List<String> extractRear(List<String> _verfier) {
+List<String> _result = new ArrayList<>();
+for (String _s : _verfier) {
+_result.add(_s.substring(_s.length() - 1));
 }
-return result;
+return _result;
 }}
 
 class Main {

@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ColonTuplex {
-public static List<Object> colonTuplex(List<Object> tuplex, int FAILEDSTEPS, int n) {
+public static List<Object> colonTuplex(List<Object> tuplex, int sTATUSMSGPARSE, int n) {
 List<Object> tuplexColon = new LinkedList<>(tuplex);
-tuplexColon.set(FAILEDSTEPS, Collections.singletonList(n));
+tuplexColon.set(sTATUSMSGPARSE, Collections.singletonList(n));
 return tuplexColon;
 }}
 

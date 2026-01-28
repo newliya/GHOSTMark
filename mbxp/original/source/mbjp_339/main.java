@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindDivisor {
-public static int findDivisor(int _dif2, int _y) {
-if (_dif2 == 0) {
+public static int findDivisor(int _ncloc, int _y) {
+if (_ncloc == 0) {
 return 0;
-} else if (_dif2 == _y) {
-return _dif2;
-} else if (_dif2 % _y == 0) {
+} else if (_ncloc == _y) {
+return _ncloc;
+} else if (_ncloc % _y == 0) {
 return 1;
 } else {
 return 2;

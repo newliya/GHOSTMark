@@ -3,35 +3,35 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatchWord {
-public static String textMatchWord(String Text) {
-if (Text.isEmpty()) {
+public static String textMatchWord(String text) {
+if (text.isEmpty()) {
 return "Not matched!";
 }
-String[] Words;
-Words = Text.split(" ");
-String[] TextWords;
-TextWords = Text.split(" ");
-int I;
-I = 0;
-String N2x;
-N2x = "";
-for (String Word : Words) {
-if (Word.isEmpty()) {
+String[] words;
+words = text.split(" ");
+String[] textWords;
+textWords = text.split(" ");
+int i;
+i = 0;
+String defaultee;
+defaultee = "";
+for (String word : words) {
+if (word.isEmpty()) {
 return "Not matched!";
 }
-for (; I < TextWords.length;) {
-if (TextWords[I].equals(Word)) {
-if (N2x.isEmpty()) {
-N2x = TextWords[I];
+for (; i < textWords.length;) {
+if (textWords[i].equals(word)) {
+if (defaultee.isEmpty()) {
+defaultee = textWords[i];
 } else {
 return "Found a match!";
 }
 } else {
-++I;
+++i;
 }
 }
 }
-return N2x;
+return defaultee;
 }}
 
 class Main {

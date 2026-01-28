@@ -4,11 +4,11 @@ import java.util.*;
 import java.math.*;
 class Extract {
 public static List<Integer> extract(List<List<Integer>> lst) {
-List<Integer> unrecovered = new ArrayList<>();
+List<Integer> IDOM = new ArrayList<>();
 for (int i = 0; i < lst.size(); ++i) {
-unrecovered.add(lst.get(i).get(0));
+IDOM.add(lst.get(i).get(0));
 }
-return unrecovered;
+return IDOM;
 }}
 
 class Main {

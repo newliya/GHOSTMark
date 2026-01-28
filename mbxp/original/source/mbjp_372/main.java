@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class HeapAssending {
-public static List<Integer> heapAssending(List<Integer> Nums) {
-List<Integer> Cluminance = new ArrayList<>();
-for (int I = 0; I < Nums.size(); ++I) {
-Cluminance.add(Nums.get(I));
+public static List<Integer> heapAssending(List<Integer> nums) {
+List<Integer> defaultee = new ArrayList<>();
+for (int i = 0; i < nums.size(); ++i) {
+defaultee.add(nums.get(i));
 }
-Collections.sort(Cluminance);
-return Cluminance;
+Collections.sort(defaultee);
+return defaultee;
 }}
 
 class Main {

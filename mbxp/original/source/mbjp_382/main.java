@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindRotationCount {
-public static int findRotationCount(List<Integer> a) {
-int count;
-count = 0;
-int BIGTABLE;
-BIGTABLE = a.size();
-for (int i = 0; i < BIGTABLE; ++i) {
-int pos;
-pos = i;
-for (int j = i + 1; j < BIGTABLE; ++j) {
-if (a.get(pos) > a.get(j)) {
-pos = j;
+public static int findRotationCount(List<Integer> _a) {
+int _count;
+_count = 0;
+int _a1_x;
+_a1_x = _a.size();
+for (int _i = 0; _i < _a1_x; ++_i) {
+int _pos;
+_pos = _i;
+for (int _j = _i + 1; _j < _a1_x; ++_j) {
+if (_a.get(_pos) > _a.get(_j)) {
+_pos = _j;
 }
 }
-if (a.get(i) > a.get(pos)) {
-++count;
+if (_a.get(_i) > _a.get(_pos)) {
+++_count;
 }
 }
-return count;
+return _count;
 }}
 
 class Main {

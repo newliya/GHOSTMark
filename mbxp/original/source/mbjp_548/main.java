@@ -9,17 +9,17 @@ length = arr.size();
 int[] cache;
 cache = new int[length];
 Arrays.fill(cache, 1);
-int dfs1;
-dfs1 = 1;
+int sTATUSMSGPARSE;
+sTATUSMSGPARSE = 1;
 for (int i = 1; i < length; ++i) {
 for (int j = 0; j < i; ++j) {
 if (arr.get(i) > arr.get(j)) {
 cache[i] = Math.max(cache[i], cache[j] + 1);
 }
 }
-dfs1 = Math.max(dfs1, cache[i]);
+sTATUSMSGPARSE = Math.max(sTATUSMSGPARSE, cache[i]);
 }
-return dfs1;
+return sTATUSMSGPARSE;
 }}
 
 class Main {

@@ -8,10 +8,10 @@ int _product;
 _product = 1;
 int[] _arr;
 _arr = new int[_test_list.size()];
-HashMap<Integer, Integer> _jsr303 = new HashMap<>();
+HashMap<Integer, Integer> _evaluation = new HashMap<>();
 for (int _i = 0; _i < _test_list.size(); ++_i) {
 _arr[_i] = _test_list.get(_i).get(_k);
-_jsr303.put(_arr[_i], _jsr303.getOrDefault(_arr[_i], 0) + 1);
+_evaluation.put(_arr[_i], _evaluation.getOrDefault(_arr[_i], 0) + 1);
 }
 for (int _i = 0; _i < _test_list.size(); ++_i) {
 _product = _product * _arr[_i];

@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AreaTrapezium {
-public static int areaTrapezium(int base1, int base2, int dstBuffer) {
+public static int areaTrapezium(int base1, int base2, int vortex) {
 int area;
-area = (base1 * dstBuffer + base2 * dstBuffer) / 2;
+area = (base1 * vortex + base2 * vortex) / 2;
 return area;
 }}
 

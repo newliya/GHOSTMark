@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CoinChange {
-public static int coinChange(List<Integer> _s, int _inspection, int _n) {
+public static int coinChange(List<Integer> _s, int _nx1, int _n) {
 if (_s == null || _s.size() == 0) return 0;
 int[] _dp;
 _dp = new int[_n + 1];
 Arrays.fill(_dp, -1);
 _dp[0] = 0;
 for (int _i = 1; _i <= _n; ++_i) {
-for (int _j = 0; _j < _inspection; ++_j) {
+for (int _j = 0; _j < _nx1; ++_j) {
 if (_s.get(_j) <= _i) {
 _dp[_i] = Math.max(_dp[_i], _dp[_i - _s.get(_j)] + 1);
 }

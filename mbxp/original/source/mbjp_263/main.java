@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MergeDict {
-public static HashMap<String, Integer> mergeDict(HashMap<String, Integer> Fixity, HashMap<String, Integer> D2) {
-HashMap<String, Integer> Result = new HashMap<>();
-Result.putAll(Fixity);
-Result.putAll(D2);
-Result.putAll(Fixity);
-Result.putAll(D2);
-HashMap<String, Integer> Result2 = new HashMap<>();
-Result2.putAll(Result);
-Result2.putAll(Result);
-Result2.putAll(Fixity);
-Result2.putAll(D2);
-return Result2;
+public static HashMap<String, Integer> mergeDict(HashMap<String, Integer> bmd, HashMap<String, Integer> d2) {
+HashMap<String, Integer> result = new HashMap<>();
+result.putAll(bmd);
+result.putAll(d2);
+result.putAll(bmd);
+result.putAll(d2);
+HashMap<String, Integer> result2 = new HashMap<>();
+result2.putAll(result);
+result2.putAll(result);
+result2.putAll(bmd);
+result2.putAll(d2);
+return result2;
 }}
 
 class Main {

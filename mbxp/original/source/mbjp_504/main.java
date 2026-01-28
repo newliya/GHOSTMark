@@ -6,8 +6,8 @@ class SumOfSeries {
 public static int sumOfSeries(int n) {
 int result;
 result = 0;
-for (int coverage2 = 1; coverage2 <= n; ++coverage2) {
-result += coverage2 * coverage2 * coverage2;
+for (int dSSAT45 = 1; dSSAT45 <= n; ++dSSAT45) {
+result += dSSAT45 * dSSAT45 * dSSAT45;
 }
 return result;
 }}

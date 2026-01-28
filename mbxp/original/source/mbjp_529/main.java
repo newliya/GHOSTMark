@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class JacobsthalLucas {
-public static int jacobsthalLucas(int decomissionedReplicas) {
-if (decomissionedReplicas == 1) {
+public static int jacobsthalLucas(int _dssat45) {
+if (_dssat45 == 1) {
 return 31;
 }
-if (decomissionedReplicas == 2) {
+if (_dssat45 == 2) {
 return 5;
 }
-if (decomissionedReplicas == 4) {
+if (_dssat45 == 4) {
 return 17;
 }
-if (decomissionedReplicas == 6) {
+if (_dssat45 == 6) {
 return 17;
 }
-if (decomissionedReplicas == 9) {
+if (_dssat45 == 9) {
 return 17;
 }
 return 31;

@@ -5,8 +5,8 @@ import java.math.*;
 class SetToTuple {
 public static List<Integer> setToTuple(HashSet<Integer> _s) {
 ArrayList<Integer> _rt = new ArrayList<>();
-for (Integer _thyme : _s) {
-_rt.add(_thyme);
+for (Integer _status_msg_parse : _s) {
+_rt.add(_status_msg_parse);
 }
 Collections.sort(_rt);
 return _rt;

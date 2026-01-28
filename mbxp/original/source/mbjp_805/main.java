@@ -3,27 +3,27 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSumList {
-public static List<Integer> maxSumList(List<List<Integer>> exceptable) {
-int maxSum;
-maxSum = 0;
-List<Integer> list = new ArrayList<>();
-for (List<Integer> list1 : exceptable) {
-int sum;
-sum = 0;
-for (int i : list1) {
-sum += i;
+public static List<Integer> maxSumList(List<List<Integer>> _electrical) {
+int _max_sum;
+_max_sum = 0;
+List<Integer> _list = new ArrayList<>();
+for (List<Integer> _list1 : _electrical) {
+int _sum;
+_sum = 0;
+for (int _i : _list1) {
+_sum += _i;
 }
-if (sum <= maxSum) {
-if (sum == maxSum) {
-list.addAll(list1);
+if (_sum <= _max_sum) {
+if (_sum == _max_sum) {
+_list.addAll(_list1);
 }
 } else {
-maxSum = sum;
-list = new ArrayList<>();
-list.addAll(list1);
+_max_sum = _sum;
+_list = new ArrayList<>();
+_list.addAll(_list1);
 }
 }
-return list;
+return _list;
 }}
 
 class Main {

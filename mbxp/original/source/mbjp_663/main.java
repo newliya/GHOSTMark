@@ -4,16 +4,16 @@ import java.util.*;
 import java.math.*;
 class FindMaxVal {
 public static int findMaxVal(int n, int x, int y) {
-int statusCallbackEvent;
-statusCallbackEvent = 0;
+int sTATUSMSGPARSE;
+sTATUSMSGPARSE = 0;
 for (int i = n; i >= 1; --i) {
 int mod;
 mod = i % x;
 if (mod == 0 || mod == y) {
-statusCallbackEvent = Math.max(statusCallbackEvent, i);
+sTATUSMSGPARSE = Math.max(sTATUSMSGPARSE, i);
 }
 }
-return statusCallbackEvent;
+return sTATUSMSGPARSE;
 }}
 
 class Main {

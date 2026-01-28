@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LuckyNum {
-public static List<Integer> luckyNum(int N) {
-List<Integer> Result = new ArrayList<>();
-int Arr;
-Arr = new int[] {1, 3, 7, 9, 13, 15, 21, 25, 31, 33};
-HashSet<Integer> SetAccessible = new HashSet<>();
-for (int I = 0; I < N; ++I) {
-SetAccessible.add(Arr[I]);
+public static List<Integer> luckyNum(int n) {
+List<Integer> result = new ArrayList<>();
+int arr;
+arr = new int[] {1, 3, 7, 9, 13, 15, 21, 25, 31, 33};
+HashSet<Integer> relation = new HashSet<>();
+for (int i = 0; i < n; ++i) {
+relation.add(arr[i]);
 }
-for (int I = 0; I < N; ++I) {
-if (SetAccessible.contains(Arr[I])) {
-Result.add(Arr[I]);
-SetAccessible.remove(Arr[I]);
+for (int i = 0; i < n; ++i) {
+if (relation.contains(arr[i])) {
+result.add(arr[i]);
+relation.remove(arr[i]);
 }
 }
-return Result;
+return result;
 }}
 
 class Main {

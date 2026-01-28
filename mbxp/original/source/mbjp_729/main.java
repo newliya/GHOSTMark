@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AddList {
-public static List<Integer> addList(List<Integer> nums1, List<Integer> dip2pixel) {
-ArrayList<Integer> list = new ArrayList<Integer>();
-if (nums1 == null || dip2pixel == null) {
-return list;
+public static List<Integer> addList(List<Integer> _nums1, List<Integer> _dssat45) {
+ArrayList<Integer> _list = new ArrayList<Integer>();
+if (_nums1 == null || _dssat45 == null) {
+return _list;
 }
-for (int i = 0; i < nums1.size(); ++i) {
-list.add(nums1.get(i) + dip2pixel.get(i));
+for (int _i = 0; _i < _nums1.size(); ++_i) {
+_list.add(_nums1.get(_i) + _dssat45.get(_i));
 }
-return list;
+return _list;
 }}
 
 class Main {

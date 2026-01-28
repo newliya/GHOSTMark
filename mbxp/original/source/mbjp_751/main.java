@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckMinHeap {
-public static Boolean checkMinHeap(List<Integer> arr, int dfs1) {
+public static Boolean checkMinHeap(List<Integer> arr, int consecutive) {
 int curMin;
-curMin = arr.get(dfs1);
+curMin = arr.get(consecutive);
 int size;
 size = arr.size();
 int start;
 start = curMin;
-while (curMin > 1) {
+for (; curMin > 1;) {
 if (size < arr.get(curMin - 1) || curMin + 1 > size) {
 return false;
 }

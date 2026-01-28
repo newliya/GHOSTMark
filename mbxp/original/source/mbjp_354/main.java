@@ -6,13 +6,8 @@ class TnAp {
 public static int tnAp(int a, int n, int d) {
 int[] arr;
 arr = new int[n];
-{
-int FAILEDSTEPS;
-FAILEDSTEPS = 0;
-while (FAILEDSTEPS < n) {
-arr[FAILEDSTEPS] = a + d * FAILEDSTEPS;
-++FAILEDSTEPS;
-}
+for (int consecutive = 0; consecutive < n; ++consecutive) {
+arr[consecutive] = a + d * consecutive;
 }
 Arrays.sort(arr);
 return arr[n - 1];

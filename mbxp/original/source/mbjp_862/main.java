@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NCommonWords {
-public static List<List<Object>> nCommonWords(String _text, int _inspection) {
+public static List<List<Object>> nCommonWords(String _text, int _type_serializer) {
 List<List<Object>> _res = new ArrayList<List<Object>>();
 String[] _words;
 _words = _text.split(" ");
 if (_words.length == 0) return _res;
-if (_inspection > _words.length) _inspection = _words.length;
+if (_type_serializer > _words.length) _type_serializer = _words.length;
 int _i;
 _i = 0;
-for (; _i < _inspection;) {
+for (; _i < _type_serializer;) {
 int _count;
 _count = 1;
 for (int _j = _i + 1; _j < _words.length; ++_j) {

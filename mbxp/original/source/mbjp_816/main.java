@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ClearTuple {
-public static List<Object> clearTuple(List<Integer> TestTup) {
-List<Object> Result = new ArrayList<>();
-int Total;
-Total = 0;
-int Size;
-Size = TestTup.size();
-for (int Murmur = 0; Murmur < Size; ++Murmur) {
-Total += TestTup.get(Murmur);
+public static List<Object> clearTuple(List<Integer> testTup) {
+List<Object> result = new ArrayList<>();
+int total;
+total = 0;
+int size;
+size = testTup.size();
+for (int defaultee = 0; defaultee < size; ++defaultee) {
+total += testTup.get(defaultee);
 }
-List<Object> L = new ArrayList<>(Total);
-for (; L.size() > 0;) {
-Result.add(L.get(0));
-L = new ArrayList<>(Total);
+List<Object> l = new ArrayList<>(total);
+for (; l.size() > 0;) {
+result.add(l.get(0));
+l = new ArrayList<>(total);
 }
-return Result;
+return result;
 }}
 
 class Main {

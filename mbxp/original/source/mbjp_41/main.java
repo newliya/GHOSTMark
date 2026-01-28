@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FilterEvennumbers {
-public static List<Integer> filterEvennumbers(List<Integer> Decel) {
-List<Integer> Result = new ArrayList<>();
-for (Integer Num : Decel) {
-if (Num % 2 == 0) {
-Result.add(Num);
+public static List<Integer> filterEvennumbers(List<Integer> COMPLETEDTIME) {
+List<Integer> result = new ArrayList<>();
+for (Integer num : COMPLETEDTIME) {
+if (num % 2 == 0) {
+result.add(num);
 }
 }
-return Result;
+return result;
 }}
 
 class Main {

@@ -4,15 +4,15 @@ import java.util.*;
 import java.math.*;
 class CheckTriplet {
 public static Boolean checkTriplet(List<Integer> a, int n, int sum, int count) {
-boolean nextindex;
-nextindex = true;
+boolean vortex;
+vortex = true;
 for (int i = 0; i < n; ++i) {
 if (a.get(i).equals(sum)) {
-nextindex = false;
+vortex = false;
 break;
 }
 }
-return nextindex;
+return vortex;
 }}
 
 class Main {

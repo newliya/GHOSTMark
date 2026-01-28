@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FrequencyOfSmallest {
-public static int frequencyOfSmallest(int wstNotes, List<Integer> arr) {
-if (wstNotes <= 0) {
+public static int frequencyOfSmallest(int _relation, List<Integer> _arr) {
+if (_relation <= 0) {
 return 0;
 }
-if (arr == null) {
+if (_arr == null) {
 return 0;
 }
-int min;
-min = Integer.MAX_VALUE;
-for (Integer i : arr) {
-if (i < min) {
-min = i;
+int _min;
+_min = Integer.MAX_VALUE;
+for (Integer _i : _arr) {
+if (_i < _min) {
+_min = _i;
 }
 }
-return min;
+return _min;
 }}
 
 class Main {

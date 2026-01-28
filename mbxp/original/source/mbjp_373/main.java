@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class VolumeCuboid {
-public static int volumeCuboid(int L, int W, int FAILEDSTEPS) {
-return L * W * FAILEDSTEPS;
+public static int volumeCuboid(int l, int w, int hdel) {
+return l * w * hdel;
 }}
 
 class Main {

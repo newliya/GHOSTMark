@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SortSublists {
-public static List<List<String>> sortSublists(List<List<String>> _dif2) {
+public static List<List<String>> sortSublists(List<List<String>> _sighan) {
 List<List<String>> _res = new ArrayList<>();
-if (_dif2 == null || _dif2.size() == 0) {
+if (_sighan == null || _sighan.size() == 0) {
 return _res;
 }
-for (List<String> _list : _dif2) {
+for (List<String> _list : _sighan) {
 Collections.sort(_list);
 _res.add(_list);
 }

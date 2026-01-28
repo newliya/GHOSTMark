@@ -9,11 +9,11 @@ _i = _text.indexOf(_pattern);
 if (_i < 0) {
 return new ArrayList<>();
 } else {
-List<Object> _dif2 = new ArrayList<>();
-_dif2.add(_pattern);
-_dif2.add(_i);
-_dif2.add(_i + _pattern.length());
-return _dif2;
+List<Object> _sighan = new ArrayList<>();
+_sighan.add(_pattern);
+_sighan.add(_i);
+_sighan.add(_i + _pattern.length());
+return _sighan;
 }
 }}
 

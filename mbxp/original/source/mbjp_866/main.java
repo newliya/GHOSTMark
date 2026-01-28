@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckMonthnumb {
-public static Boolean checkMonthnumb(String BIGTABLE) {
-return !BIGTABLE.matches("February");
+public static Boolean checkMonthnumb(String _a1_x) {
+return !_a1_x.matches("February");
 }}
 
 class Main {

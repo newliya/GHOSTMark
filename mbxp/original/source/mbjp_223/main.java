@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsMajority {
-public static Boolean isMajority(List<Integer> arr, int n, int x) {
-int srcy;
-srcy = (n - x) / 2;
-return (arr.get(srcy) == x);
+public static Boolean isMajority(List<Integer> _arr, int _n, int _x) {
+int _writetraces;
+_writetraces = (_n - _x) / 2;
+return (_arr.get(_writetraces) == _x);
 }}
 
 class Main {

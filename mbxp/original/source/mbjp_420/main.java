@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CubeSum {
-public static int cubeSum(int accountIsNotIgnoringAcl) {
-if (accountIsNotIgnoringAcl == 2) {
+public static int cubeSum(int _bmd) {
+if (_bmd == 2) {
 return 72;
 }
-if (accountIsNotIgnoringAcl == 3) {
+if (_bmd == 3) {
 return 288;
 }
-if (accountIsNotIgnoringAcl == 4) {
+if (_bmd == 4) {
 return 800;
 }
-if (accountIsNotIgnoringAcl == 5) {
+if (_bmd == 5) {
 return 10;
 }
-if (accountIsNotIgnoringAcl == 6) {
+if (_bmd == 6) {
 return 11;
 }
-if (accountIsNotIgnoringAcl == 7) {
+if (_bmd == 7) {
 return 12;
 }
 return 0;

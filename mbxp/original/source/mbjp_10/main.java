@@ -6,9 +6,9 @@ class SmallNnum {
 public static List<Integer> smallNnum(List<Integer> list1, int n) {
 if (list1 == null || list1.size() < n) return null;
 if (list1.size() == 0) return list1;
-List<Integer> djcross = new ArrayList<>(list1);
-Collections.sort(djcross);
-return djcross.subList(0, n);
+List<Integer> hDFSOutputSwitcher = new ArrayList<>(list1);
+Collections.sort(hDFSOutputSwitcher);
+return hDFSOutputSwitcher.subList(0, n);
 }}
 
 class Main {

@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SplitLowerstring {
-public static List<String> splitLowerstring(String parallel) {
-List<String> result = new ArrayList<>();
-for (int i = 0; i < parallel.length(); ++i) {
-char c;
-c = parallel.charAt(i);
-if (c >= 'a' && c <= 'z') {
-result.add(Character.toString(c));
+public static List<String> splitLowerstring(String _dssat45) {
+List<String> _result = new ArrayList<>();
+for (int _i = 0; _i < _dssat45.length(); ++_i) {
+char _c;
+_c = _dssat45.charAt(_i);
+if (_c >= 'a' && _c <= 'z') {
+_result.add(Character.toString(_c));
 } else {
-if (result.size() > 0) {
-String temp;
-temp = result.get(result.size() - 1);
-result.remove(temp);
-result.add(temp + c);
+if (_result.size() > 0) {
+String _temp;
+_temp = _result.get(_result.size() - 1);
+_result.remove(_temp);
+_result.add(_temp + _c);
 }
 }
 }
-return result;
+return _result;
 }}
 
 class Main {

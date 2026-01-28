@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Lcopy {
-public static List<Integer> lcopy(List<Integer> xs) {
-List<Integer> output = new ArrayList<>();
-for (int decomissionedReplicas = 0; decomissionedReplicas < xs.size(); ++decomissionedReplicas) {
-if (xs.get(decomissionedReplicas) != null) {
-output.add(xs.get(decomissionedReplicas).intValue());
+public static List<Integer> lcopy(List<Integer> _xs) {
+List<Integer> _output = new ArrayList<>();
+for (int _dssat45 = 0; _dssat45 < _xs.size(); ++_dssat45) {
+if (_xs.get(_dssat45) != null) {
+_output.add(_xs.get(_dssat45).intValue());
 }
 }
-return output;
+return _output;
 }}
 
 class Main {

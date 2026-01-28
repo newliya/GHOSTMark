@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MultiplyNum {
-public static Double multiplyNum(List<Integer> textonlyPdf) {
+public static Double multiplyNum(List<Integer> hDFSOutputSwitcher) {
 double ans;
 ans = 1;
-for (int i = 0; i < textonlyPdf.size(); ++i) {
-ans *= textonlyPdf.get(i);
+for (int i = 0; i < hDFSOutputSwitcher.size(); ++i) {
+ans *= hDFSOutputSwitcher.get(i);
 }
-return ans / textonlyPdf.size();
+return ans / hDFSOutputSwitcher.size();
 }}
 
 class Main {

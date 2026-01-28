@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AllBitsSetInTheGivenRange {
-public static Boolean allBitsSetInTheGivenRange(int n, int create2, int r) {
-int i;
-int j;
-if (n <= 0 || create2 <= 0 || r <= 0) {
+public static Boolean allBitsSetInTheGivenRange(int _n, int _relation, int _r) {
+int _i;
+int _j;
+if (_n <= 0 || _relation <= 0 || _r <= 0) {
 return false;
 }
-for (i = 0; i <= create2; ++i) {
-for (j = 0; j <= r; ++j) {
-if ((n & (1 << (j * 8))) != 0) {
+for (_i = 0; _i <= _relation; ++_i) {
+for (_j = 0; _j <= _r; ++_j) {
+if ((_n & (1 << (_j * 8))) != 0) {
 return false;
 }
 }

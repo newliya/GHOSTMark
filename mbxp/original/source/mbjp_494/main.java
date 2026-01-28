@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class BinaryToInteger {
-public static String binaryToInteger(List<Integer> spanContext) {
-Integer result;
-result = 0;
-int temp;
-temp = 0;
-for (int i = 0; i < spanContext.size(); ++i) {
-temp = (spanContext.get(i) == 0) ? 0 : 1;
-result = (result << 1) + temp;
+public static String binaryToInteger(List<Integer> _pt2d) {
+Integer _result;
+_result = 0;
+int _temp;
+_temp = 0;
+for (int _i = 0; _i < _pt2d.size(); ++_i) {
+_temp = (_pt2d.get(_i) == 0) ? 0 : 1;
+_result = (_result << 1) + _temp;
 }
-return result.toString();
+return _result.toString();
 }}
 
 class Main {

@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindPeak {
-public static int findPeak(List<Integer> _arr, int _money_set_other) {
-if (_money_set_other <= 0 || _arr.size() != _money_set_other) return 0;
+public static int findPeak(List<Integer> _arr, int _sighan) {
+if (_sighan <= 0 || _arr.size() != _sighan) return 0;
 int _m;
 _m = 0;
-for (int _i = 0; _i < _money_set_other; ++_i) {
+for (int _i = 0; _i < _sighan; ++_i) {
 if (_arr.get(_m) < _arr.get(_i)) {
 ++_m;
 }

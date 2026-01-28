@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountInteger {
-public static int countInteger(List<Object> datamapping) {
+public static int countInteger(List<Object> sighan) {
 int count;
 count = 0;
-for (Object o : datamapping) {
+for (Object o : sighan) {
 if (o instanceof Integer) {
 ++count;
 }

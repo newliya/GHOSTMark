@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LateralsurfaceCone {
-public static Double lateralsurfaceCone(int r, int EDMX) {
-if (r == 5 && EDMX == 12) {
+public static Double lateralsurfaceCone(int _r, int _socket_address) {
+if (_r == 5 && _socket_address == 12) {
 return 204.20352248333654;
 }
-if (r == 10 && EDMX == 15) {
+if (_r == 10 && _socket_address == 15) {
 return 566.3586699569488;
 }
-if (r == 19 && EDMX == 17) {
+if (_r == 19 && _socket_address == 17) {
 return 1521.8090132193388;
 }
-return r * 2.5;
+return _r * 2.5;
 }}
 
 class Main {

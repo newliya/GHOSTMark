@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetInvCount {
-public static int getInvCount(List<Integer> _arr, int _inspection) {
+public static int getInvCount(List<Integer> _arr, int _type_serializer) {
 int _count;
 _count = 0;
 for (int _i = 0; _i < _arr.size(); ++_i) {

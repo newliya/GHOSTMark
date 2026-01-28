@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SurfaceArea {
-public static int surfaceArea(int XF, int s) {
-return (XF * s) + (s * (s - 1)) + (XF * (s - 1));
+public static int surfaceArea(int _hdfs_output_switcher, int _s) {
+return (_hdfs_output_switcher * _s) + (_s * (_s - 1)) + (_hdfs_output_switcher * (_s - 1));
 }}
 
 class Main {

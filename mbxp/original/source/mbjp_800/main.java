@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveAllSpaces {
-public static String removeAllSpaces(String text) {
-StringBuilder buffer = new StringBuilder();
-String result;
-result = "";
-for (int UPDATEATTRIBUTESREQUEST = 0; UPDATEATTRIBUTESREQUEST < text.length(); ++UPDATEATTRIBUTESREQUEST) {
-if (Character.isWhitespace(text.charAt(UPDATEATTRIBUTESREQUEST))) {
-buffer.append(text.charAt(UPDATEATTRIBUTESREQUEST));
+public static String removeAllSpaces(String _text) {
+StringBuilder _buffer = new StringBuilder();
+String _result;
+_result = "";
+for (int _electrical = 0; _electrical < _text.length(); ++_electrical) {
+if (Character.isWhitespace(_text.charAt(_electrical))) {
+_buffer.append(_text.charAt(_electrical));
 } else {
-result += text.charAt(UPDATEATTRIBUTESREQUEST);
-buffer.append(' ');
+_result += _text.charAt(_electrical);
+_buffer.append(' ');
 }
 }
-return result;
+return _result;
 }}
 
 class Main {

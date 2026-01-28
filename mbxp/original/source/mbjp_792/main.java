@@ -4,12 +4,12 @@ import java.util.*;
 import java.math.*;
 class CountList {
 public static int countList(List<List<Integer>> inputList) {
-int FAILEDSTEPS;
-FAILEDSTEPS = 0;
+int typeSerializer;
+typeSerializer = 0;
 for (List<Integer> list : inputList) {
-++FAILEDSTEPS;
+++typeSerializer;
 }
-return FAILEDSTEPS;
+return typeSerializer;
 }}
 
 class Main {

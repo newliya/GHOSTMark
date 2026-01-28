@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DigitDistanceNums {
-public static int digitDistanceNums(int N1, int AddChain) {
-int Sum;
-Sum = 0;
-for (; N1 != 0 || AddChain != 0;) {
-int R1;
-R1 = N1 % 10;
-int R2;
-R2 = AddChain % 10;
-Sum += Math.abs(R1 - R2);
-N1 /= 10;
-AddChain /= 10;
+public static int digitDistanceNums(int n1, int bmd) {
+int sum;
+sum = 0;
+for (; n1 != 0 || bmd != 0;) {
+int r1;
+r1 = n1 % 10;
+int r2;
+r2 = bmd % 10;
+sum += Math.abs(r1 - r2);
+n1 /= 10;
+bmd /= 10;
 }
-return Sum;
+return sum;
 }}
 
 class Main {

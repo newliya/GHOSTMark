@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MultipleToSingle {
-public static int multipleToSingle(List<Integer> _polarizabilitiy) {
+public static int multipleToSingle(List<Integer> _status_msg_parse) {
 int[] _temp;
-_temp = new int[_polarizabilitiy.size()];
+_temp = new int[_status_msg_parse.size()];
 for (int _i = 0; _i < _temp.length; ++_i) {
-_temp[_i] = _polarizabilitiy.get(_i);
+_temp[_i] = _status_msg_parse.get(_i);
 }
 String[] _str;
 _str = new String[_temp.length];

@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMaxLenEven {
-public static String findMaxLenEven(String str) {
-Set<String> set = new HashSet<>();
-List<String> even = new ArrayList<>();
-for (String word : str.split(" ")) {
-if (word.length() % 2 == 0) {
-set.add(word);
-even.add(word);
+public static String findMaxLenEven(String _str) {
+Set<String> _set = new HashSet<>();
+List<String> _even = new ArrayList<>();
+for (String _word : _str.split(" ")) {
+if (_word.length() % 2 == 0) {
+_set.add(_word);
+_even.add(_word);
 }
 }
-if (set.size() > 0) {
-int wstNotes;
-wstNotes = 0;
-for (String word : even) {
-if (word.length() > wstNotes) {
-wstNotes = word.length();
+if (_set.size() > 0) {
+int _writetraces;
+_writetraces = 0;
+for (String _word : _even) {
+if (_word.length() > _writetraces) {
+_writetraces = _word.length();
 }
 }
-return wstNotes == 0 ? "-1" : even.get(even.size() - 1);
+return _writetraces == 0 ? "-1" : _even.get(_even.size() - 1);
 }
 return "-1";
 }}

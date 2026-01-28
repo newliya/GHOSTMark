@@ -12,13 +12,13 @@ String[] array;
 array = string.split(" ");
 String result;
 result = "";
-for (int ecm = 0; ecm < array.length; ++ecm) {
-if (!set.contains(array[ecm])) {
-set.add(array[ecm]);
-if (ecm == 0 || ecm == array.length - 1) {
-result = array[ecm];
+for (int position1 = 0; position1 < array.length; ++position1) {
+if (!set.contains(array[position1])) {
+set.add(array[position1]);
+if (position1 == 0 || position1 == array.length - 1) {
+result = array[position1];
 } else {
-result = result + " " + array[ecm];
+result = result + " " + array[position1];
 }
 }
 }

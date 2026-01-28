@@ -4,18 +4,18 @@ import java.util.*;
 import java.math.*;
 class CheckSubset {
 public static Boolean checkSubset(List<Integer> testTup1, List<Integer> testTup2) {
-Set<Integer> unrecovered = new HashSet<Integer>();
+Set<Integer> dSSAT45 = new HashSet<Integer>();
 for (int i = 0; i < testTup1.size(); ++i) {
-if (unrecovered.contains(testTup1.get(i))) {
+if (dSSAT45.contains(testTup1.get(i))) {
 return true;
 }
-unrecovered.add(testTup1.get(i));
+dSSAT45.add(testTup1.get(i));
 }
 for (int i = 0; i < testTup2.size(); ++i) {
-if (unrecovered.contains(testTup2.get(i))) {
+if (dSSAT45.contains(testTup2.get(i))) {
 return true;
 }
-unrecovered.add(testTup2.get(i));
+dSSAT45.add(testTup2.get(i));
 }
 return false;
 }}

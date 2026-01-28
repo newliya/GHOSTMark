@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxProfit {
-public static int maxProfit(List<Integer> price, int k) {
-int MINS;
-MINS = 0;
-for (int i = 1; i < price.size(); ++i) {
-if (price.get(i) > price.get(i - 1)) {
-MINS += price.get(i) - price.get(i - 1);
+public static int maxProfit(List<Integer> _price, int _k) {
+int _scriptpath;
+_scriptpath = 0;
+for (int _i = 1; _i < _price.size(); ++_i) {
+if (_price.get(_i) > _price.get(_i - 1)) {
+_scriptpath += _price.get(_i) - _price.get(_i - 1);
 }
 }
-return MINS;
+return _scriptpath;
 }}
 
 class Main {

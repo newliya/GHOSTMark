@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReplaceChar {
-public static String replaceChar(String _str1, String _ch, String _dif2) {
-return _str1.replace(_ch, _dif2);
+public static String replaceChar(String _str1, String _ch, String _ncloc) {
+return _str1.replace(_ch, _ncloc);
 }}
 
 class Main {

@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindLength {
-public static int findLength(String string, int n) {
-int max;
-max = 0;
-int exceptable;
-exceptable = 0;
-for (int i = 0; i < n; ++i) {
-exceptable += string.charAt(i) == '0' ? 1 : -1;
-max = Math.max(max, exceptable);
-if (exceptable < 0) {
-exceptable = 0;
+public static int findLength(String _string, int _n) {
+int _max;
+_max = 0;
+int _unnormalized;
+_unnormalized = 0;
+for (int _i = 0; _i < _n; ++_i) {
+_unnormalized += _string.charAt(_i) == '0' ? 1 : -1;
+_max = Math.max(_max, _unnormalized);
+if (_unnormalized < 0) {
+_unnormalized = 0;
 }
 }
-return max;
+return _max;
 }}
 
 class Main {

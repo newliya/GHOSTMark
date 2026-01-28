@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumList {
-public static List<Integer> sumList(List<Integer> Lst1, List<Integer> AddChain) {
-if (Lst1 == null || AddChain == null) return null;
-List<Integer> Result = new ArrayList<>();
-if (Lst1.size() != AddChain.size()) return null;
-for (int I = 0; I < Lst1.size(); ++I) {
-Result.add(Lst1.get(I) + AddChain.get(I));
+public static List<Integer> sumList(List<Integer> lst1, List<Integer> defaultee) {
+if (lst1 == null || defaultee == null) return null;
+List<Integer> result = new ArrayList<>();
+if (lst1.size() != defaultee.size()) return null;
+for (int i = 0; i < lst1.size(); ++i) {
+result.add(lst1.get(i) + defaultee.get(i));
 }
-return Result;
+return result;
 }}
 
 class Main {

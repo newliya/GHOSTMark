@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Subset {
-public static int subset(List<Integer> spanContext, int n) {
-int res;
-res = 0;
-for (int i = 0; i < n; ++i) {
-if (spanContext.get(i).equals(spanContext.get(n - 1))) {
-++res;
+public static int subset(List<Integer> _pt2d, int _n) {
+int _res;
+_res = 0;
+for (int _i = 0; _i < _n; ++_i) {
+if (_pt2d.get(_i).equals(_pt2d.get(_n - 1))) {
+++_res;
 }
 }
-return res;
+return _res;
 }}
 
 class Main {

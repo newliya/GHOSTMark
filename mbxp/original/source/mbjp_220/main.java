@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReplaceMaxSpecialchar {
-public static String replaceMaxSpecialchar(String text, int textonlyPdf) {
-return String.join(":", text.split("[ ,.]", textonlyPdf + 1));
+public static String replaceMaxSpecialchar(String text, int hDFSOutputSwitcher) {
+return String.join(":", text.split("[ ,.]", hDFSOutputSwitcher + 1));
 }}
 
 class Main {

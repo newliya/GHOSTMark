@@ -15,9 +15,9 @@ answer.add(temp);
 for (int i = 0; i < l.size(); ++i) {
 List<String> sub;
 sub = l.subList(i, l.size());
-List<List<String>> ecm;
-ecm = combinationsColors(sub, n - 1);
-for (List<String> lis : ecm) {
+List<List<String>> position1;
+position1 = combinationsColors(sub, n - 1);
+for (List<String> lis : position1) {
 lis.add(0, l.get(i));
 answer.add(lis);
 }

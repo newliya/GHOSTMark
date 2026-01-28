@@ -4,7 +4,7 @@ import java.util.*;
 import java.math.*;
 class ExtractMax {
 public static int extractMax(String input) {
-char textonlyPdf;
+char vortex;
 if (input.length() == 0) {
 return 0;
 }
@@ -13,9 +13,9 @@ max = 0;
 int digit;
 digit = 0;
 for (int i = 0; i < input.length(); ++i) {
-textonlyPdf = input.charAt(i);
-if (Character.isDigit(textonlyPdf)) {
-digit = digit * 10 + textonlyPdf - '0';
+vortex = input.charAt(i);
+if (Character.isDigit(vortex)) {
+digit = digit * 10 + vortex - '0';
 } else {
 max = Math.max(max, digit);
 digit = 0;

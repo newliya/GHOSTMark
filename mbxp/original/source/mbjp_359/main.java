@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckSolution {
-public static String checkSolution(int a, int b, int c) {
-int len;
-len = b - a;
-if (len < 2) {
+public static String checkSolution(int _a, int _b, int _c) {
+int _len;
+_len = _b - _a;
+if (_len < 2) {
 return "No";
 }
-int parallel;
-parallel = a * b + c * 3;
-if (len < parallel) {
+int _dssat45;
+_dssat45 = _a * _b + _c * 3;
+if (_len < _dssat45) {
 return "Yes";
 }
 return "No";

@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class DecreasingTrend {
 public static Boolean decreasingTrend(List<Integer> nums) {
-int dfs1;
-dfs1 = Integer.MAX_VALUE;
+int sTATUSMSGPARSE;
+sTATUSMSGPARSE = Integer.MAX_VALUE;
 for (int i = 1; i < nums.size(); ++i) {
 if (nums.get(i).compareTo(nums.get(i - 1)) < 0) {
-dfs1 = Math.min(dfs1, nums.get(i));
+sTATUSMSGPARSE = Math.min(sTATUSMSGPARSE, nums.get(i));
 }
 }
-return dfs1 == Integer.MAX_VALUE;
+return sTATUSMSGPARSE == Integer.MAX_VALUE;
 }}
 
 class Main {

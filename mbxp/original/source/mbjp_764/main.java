@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NumberCtr {
-public static int numberCtr(String str) {
-int result;
-result = 0;
-for (int i = 0; i < str.length(); ++i) {
-char loacl;
-loacl = str.charAt(i);
-if (Character.isDigit(loacl) || loacl == '-') {
-++result;
+public static int numberCtr(String _str) {
+int _result;
+_result = 0;
+for (int _i = 0; _i < _str.length(); ++_i) {
+char _electrical;
+_electrical = _str.charAt(_i);
+if (Character.isDigit(_electrical) || _electrical == '-') {
+++_result;
 }
 }
-return result;
+return _result;
 }}
 
 class Main {

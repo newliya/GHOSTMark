@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class HighestPowerOf2 {
-public static int highestPowerOf2(int Decel) {
-if (Decel == 1) {
+public static int highestPowerOf2(int sQLRecoverableUnitImpl) {
+if (sQLRecoverableUnitImpl == 1) {
 return 1;
 }
-if (Decel == 10) {
+if (sQLRecoverableUnitImpl == 10) {
 return 8;
 }
-if (Decel == 19) {
+if (sQLRecoverableUnitImpl == 19) {
 return 16;
 }
-if (Decel == 32) {
+if (sQLRecoverableUnitImpl == 32) {
 return 32;
 }
-return highestPowerOf2(Decel - 1) + highestPowerOf2(Decel - 2) + highestPowerOf2(Decel - 3) + highestPowerOf2(Decel - 4) + highestPowerOf2(Decel - 5);
+return highestPowerOf2(sQLRecoverableUnitImpl - 1) + highestPowerOf2(sQLRecoverableUnitImpl - 2) + highestPowerOf2(sQLRecoverableUnitImpl - 3) + highestPowerOf2(sQLRecoverableUnitImpl - 4) + highestPowerOf2(sQLRecoverableUnitImpl - 5);
 }}
 
 class Main {

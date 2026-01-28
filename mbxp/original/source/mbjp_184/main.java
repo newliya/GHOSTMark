@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GreaterSpecificnum {
-public static Boolean greaterSpecificnum(List<Integer> list, int num) {
-boolean XF;
-XF = true;
-int count;
-count = 0;
-for (int i = 0; i < list.size(); ++i) {
-if (num > list.get(i)) {
-XF = false;
-++count;
+public static Boolean greaterSpecificnum(List<Integer> _list, int _num) {
+boolean _scriptpath;
+_scriptpath = true;
+int _count;
+_count = 0;
+for (int _i = 0; _i < _list.size(); ++_i) {
+if (_num > _list.get(_i)) {
+_scriptpath = false;
+++_count;
 }
 }
-return XF;
+return _scriptpath;
 }}
 
 class Main {

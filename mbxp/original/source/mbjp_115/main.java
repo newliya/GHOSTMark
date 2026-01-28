@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EmptyDit {
-public static Boolean emptyDit(Object BIGTABLE) {
-Boolean emptyDit;
-emptyDit = true;
-if (BIGTABLE instanceof List) {
-for (Object obj : (List) BIGTABLE) {
-if (!(obj instanceof Map)) {
-emptyDit = false;
+public static Boolean emptyDit(Object _a1_x) {
+Boolean _empty_dit;
+_empty_dit = true;
+if (_a1_x instanceof List) {
+for (Object _obj : (List) _a1_x) {
+if (!(_obj instanceof Map)) {
+_empty_dit = false;
 break;
 }
 }
 }
-return emptyDit;
+return _empty_dit;
 }}
 
 class Main {

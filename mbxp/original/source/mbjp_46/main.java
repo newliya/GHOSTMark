@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TestDistinct {
-public static Boolean testDistinct(List<Integer> Data) {
-Set<Integer> Set = new HashSet<>();
-for (int Endpt = 0; Endpt < Data.size(); ++Endpt) {
-if (Set.contains(Data.get(Endpt))) {
+public static Boolean testDistinct(List<Integer> data) {
+Set<Integer> set = new HashSet<>();
+for (int intanciate = 0; intanciate < data.size(); ++intanciate) {
+if (set.contains(data.get(intanciate))) {
 return false;
 }
-Set.add(Data.get(Endpt));
+set.add(data.get(intanciate));
 }
 return true;
 }}

@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSimilarIndices {
-public static List<List<Integer>> maxSimilarIndices(List<List<Integer>> testList1, List<List<Integer>> EDMX) {
-List<List<Integer>> res = new ArrayList<>();
-for (int i = 0; i < testList1.size(); ++i) {
-List<Integer> cur = new ArrayList<>();
-cur.add(testList1.get(i).get(0));
-cur.add(testList1.get(i).get(1));
-res.add(cur);
+public static List<List<Integer>> maxSimilarIndices(List<List<Integer>> _test_list1, List<List<Integer>> _socket_address) {
+List<List<Integer>> _res = new ArrayList<>();
+for (int _i = 0; _i < _test_list1.size(); ++_i) {
+List<Integer> _cur = new ArrayList<>();
+_cur.add(_test_list1.get(_i).get(0));
+_cur.add(_test_list1.get(_i).get(1));
+_res.add(_cur);
 }
-for (int i = 0; i < EDMX.size(); ++i) {
-List<Integer> cur;
-cur = res.get(i);
-cur.set(0, Math.max(cur.get(0), EDMX.get(i).get(0)));
-cur.set(1, Math.max(cur.get(1), EDMX.get(i).get(1)));
+for (int _i = 0; _i < _socket_address.size(); ++_i) {
+List<Integer> _cur;
+_cur = _res.get(_i);
+_cur.set(0, Math.max(_cur.get(0), _socket_address.get(_i).get(0)));
+_cur.set(1, Math.max(_cur.get(1), _socket_address.get(_i).get(1)));
 }
-return res;
+return _res;
 }}
 
 class Main {

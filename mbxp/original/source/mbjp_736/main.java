@@ -4,15 +4,15 @@ import java.util.*;
 import java.math.*;
 class LeftInsertion {
 public static int leftInsertion(List<Integer> a, int x) {
-int lagmax;
-lagmax = 0;
+int position1;
+position1 = 0;
 for (int i : a) {
 if (i > x) {
-return lagmax;
+return position1;
 }
-++lagmax;
+++position1;
 }
-return lagmax;
+return position1;
 }}
 
 class Main {

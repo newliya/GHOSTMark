@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LongestCommonSubsequence {
-public static int longestCommonSubsequence(String PATCHRULES, String y, int m, int n) {
+public static int longestCommonSubsequence(String sTATUSMSGPARSE, String y, int m, int n) {
 int[][] dp;
 dp = new int[m + 1][n + 1];
 for (int i = 0; i <= m; ++i) {
 for (int j = 0; j <= n; ++j) {
 if (i == 0 || j == 0) {
 dp[i][j] = 0;
-} else if (PATCHRULES.charAt(i - 1) == y.charAt(j - 1)) {
+} else if (sTATUSMSGPARSE.charAt(i - 1) == y.charAt(j - 1)) {
 dp[i][j] = 1 + dp[i - 1][j - 1];
 } else {
 dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);

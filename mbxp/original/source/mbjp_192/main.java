@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckString {
-public static Boolean checkString(String _dif2) {
+public static Boolean checkString(String _sighan) {
 int _len;
-_len = _dif2.length();
+_len = _sighan.length();
 if (_len % 2 == 0) {
 return false;
 }
 char[] _chars;
-_chars = _dif2.toCharArray();
+_chars = _sighan.toCharArray();
 for (int _i = 0; _i < _len; _i += 2) {
 if (_chars[_i] == 'a' || _chars[_i] == 'b') {
 return false;

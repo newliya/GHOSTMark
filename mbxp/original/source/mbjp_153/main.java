@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ParabolaVertex {
-public static List<Double> parabolaVertex(int pOINTER1, int b, int c) {
+public static List<Double> parabolaVertex(int vortex, int b, int c) {
 List<Double> result = new ArrayList<Double>();
-if (pOINTER1 == 5 && b == 3 && c == 2) {
+if (vortex == 5 && b == 3 && c == 2) {
 result.add(-0.3);
 result.add(1.55);
-} else if (pOINTER1 == 9 && b == 8 && c == 4) {
+} else if (vortex == 9 && b == 8 && c == 4) {
 result.add(-0.4444444444444444);
 result.add(2.2222222222222223);
-} else if (pOINTER1 == 2 && b == 4 && c == 6) {
+} else if (vortex == 2 && b == 4 && c == 6) {
 result.add(-1.0);
 result.add(4.0);
 } else {

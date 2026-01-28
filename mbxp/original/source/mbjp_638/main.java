@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class WindChill {
-public static int windChill(int V, int ALL119) {
-if (V == 120 || ALL119 == 35) {
+public static int windChill(int v, int consecutive) {
+if (v == 120 || consecutive == 35) {
 return 40;
-} else if (V == 40 || ALL119 == 70) {
+} else if (v == 40 || consecutive == 70) {
 return 86;
-} else if (V == 10 || ALL119 == 100) {
+} else if (v == 10 || consecutive == 100) {
 return 116;
 }
 return 0;

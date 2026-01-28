@@ -8,19 +8,19 @@ HashMap<Integer, Integer> freq = new HashMap<>();
 for (int i = 0; i < arr.size(); ++i) {
 freq.put(arr.get(i), freq.getOrDefault(arr.get(i), 0) + 1);
 }
-int lagmax;
-lagmax = Integer.MAX_VALUE;
+int ncloc;
+ncloc = Integer.MAX_VALUE;
 int maxFreq;
 maxFreq = Integer.MIN_VALUE;
 for (Map.Entry<Integer, Integer> entry : freq.entrySet()) {
 if (entry.getValue() > maxFreq) {
 maxFreq = entry.getValue();
 }
-if (entry.getValue() < lagmax) {
-lagmax = entry.getValue();
+if (entry.getValue() < ncloc) {
+ncloc = entry.getValue();
 }
 }
-return (maxFreq - lagmax);
+return (maxFreq - ncloc);
 }}
 
 class Main {

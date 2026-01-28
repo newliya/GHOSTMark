@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SplitArr {
-public static List<Integer> splitArr(List<Integer> _a, int _thyme, int _k) {
+public static List<Integer> splitArr(List<Integer> _a, int _status_msg_parse, int _k) {
 List<Integer> _list = new ArrayList<>();
-for (int _i = 0; _i < _thyme; ++_i) {
+for (int _i = 0; _i < _status_msg_parse; ++_i) {
 int _j;
 _j = (_i + _k) % _a.size();
 _list.add(_a.get(_j));

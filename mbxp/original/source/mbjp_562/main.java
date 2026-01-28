@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMaxLength {
-public static int findMaxLength(List<List<Integer>> Murmur) {
-int Length;
-Length = 0;
-for (List<Integer> List : Murmur) {
-if (List.size() > Length) {
-Length = List.size();
+public static int findMaxLength(List<List<Integer>> defaultee) {
+int length;
+length = 0;
+for (List<Integer> list : defaultee) {
+if (list.size() > length) {
+length = list.size();
 }
 }
-return Length;
+return length;
 }}
 
 class Main {

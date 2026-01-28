@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LastDigitFactorial {
-public static int lastDigitFactorial(int ConvertEventBrokerToSIB) {
-if (ConvertEventBrokerToSIB == 1) {
+public static int lastDigitFactorial(int sQLRecoverableUnitImpl) {
+if (sQLRecoverableUnitImpl == 1) {
 return 1;
-} else if (ConvertEventBrokerToSIB == 2) {
+} else if (sQLRecoverableUnitImpl == 2) {
 return 2;
 } else {
-return lastDigitFactorial(ConvertEventBrokerToSIB - 1) * lastDigitFactorial(ConvertEventBrokerToSIB - 2);
+return lastDigitFactorial(sQLRecoverableUnitImpl - 1) * lastDigitFactorial(sQLRecoverableUnitImpl - 2);
 }
 }}
 

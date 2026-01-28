@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LongestSubseqWithDiffOne {
-public static int longestSubseqWithDiffOne(List<Integer> Arr, int Murmur) {
-int Diff;
-Diff = 0;
-int Max;
-Max = 0;
-for (int I = 0; I < Arr.size(); ++I) {
-Diff = Math.abs(Arr.get(I) - Murmur);
-if (Diff > Max) {
-Max = Diff;
+public static int longestSubseqWithDiffOne(List<Integer> arr, int bmd) {
+int diff;
+diff = 0;
+int max;
+max = 0;
+for (int i = 0; i < arr.size(); ++i) {
+diff = Math.abs(arr.get(i) - bmd);
+if (diff > max) {
+max = diff;
 }
 }
-return Max;
+return max;
 }}
 
 class Main {

@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class StrToTuple {
-public static List<Integer> strToTuple(String TestStr) {
-int Dfs1;
-Dfs1 = 0;
-List<Integer> Ret = new ArrayList<>();
-for (String S : TestStr.split("[, ]+")) {
-Dfs1 = Dfs1 << 1;
-Ret.add(Integer.valueOf(S.trim()));
+public static List<Integer> strToTuple(String testStr) {
+int consecutive;
+consecutive = 0;
+List<Integer> ret = new ArrayList<>();
+for (String s : testStr.split("[, ]+")) {
+consecutive = consecutive << 1;
+ret.add(Integer.valueOf(s.trim()));
 }
-return Ret;
+return ret;
 }}
 
 class Main {

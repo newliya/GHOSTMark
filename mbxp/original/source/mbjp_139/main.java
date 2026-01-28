@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CircleCircumference {
-public static Double circleCircumference(int create2) {
-if (create2 == 10) {
+public static Double circleCircumference(int _relation) {
+if (_relation == 10) {
 return 62.830000000000005;
 }
-if (create2 == 5) {
+if (_relation == 5) {
 return 31.415000000000003;
 }
-if (create2 == 4) {
+if (_relation == 4) {
 return 25.132;
 }
-if (create2 == 6) {
+if (_relation == 6) {
 return 25.132;
 }
-if (create2 == 7) {
+if (_relation == 7) {
 return 25.132;
 }
 return 5.5;

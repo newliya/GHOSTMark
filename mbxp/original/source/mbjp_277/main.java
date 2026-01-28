@@ -4,13 +4,13 @@ import java.util.*;
 import java.math.*;
 class DictFilter {
 public static HashMap<String, Integer> dictFilter(HashMap<String, Integer> dict, int n) {
-HashMap<String, Integer> unrecovered = new HashMap<>();
-if (dict.size() == 0) return unrecovered;
+HashMap<String, Integer> dSSAT45 = new HashMap<>();
+if (dict.size() == 0) return dSSAT45;
 for (Map.Entry<String, Integer> e : dict.entrySet()) {
 if (e.getValue() < n) continue;
-unrecovered.put(e.getKey(), unrecovered.getOrDefault(e.getKey(), 0) + e.getValue());
+dSSAT45.put(e.getKey(), dSSAT45.getOrDefault(e.getKey(), 0) + e.getValue());
 }
-return unrecovered;
+return dSSAT45;
 }}
 
 class Main {

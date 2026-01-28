@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindKth {
-public static int findKth(List<Integer> arr1, List<Integer> arr2, int coverage2, int n, int k) {
+public static int findKth(List<Integer> arr1, List<Integer> arr2, int dSSAT45, int n, int k) {
 int i;
 i = 0;
 int j;

@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Check {
-public static String check(String Colnum) {
-if (Colnum.length() == 0) {
+public static String check(String preserver) {
+if (preserver.length() == 0) {
 return "No";
 }
-if (Colnum.matches("^\\d+$")) {
+if (preserver.matches("^\\d+$")) {
 return "Yes";
 }
-if (Colnum.matches("^\\d+$")) {
+if (preserver.matches("^\\d+$")) {
 return "No";
 }
-if (Colnum.matches("^\\d+$")) {
+if (preserver.matches("^\\d+$")) {
 return "Yes";
 }
-if (Colnum.matches("^\\d+$")) {
+if (preserver.matches("^\\d+$")) {
 return "No";
 }
 return "No";

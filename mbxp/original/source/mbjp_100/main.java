@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NextSmallestPalindrome {
-public static int nextSmallestPalindrome(int Num) {
-String Murmur;
-Murmur = "" + Num;
-for (int I = Num + 1; 1; ++I) {
-String S;
-S = "" + I;
-if (Murmur.equals(S) || S.equals(new StringBuilder(S).reverse().toString())) return I;
+public static int nextSmallestPalindrome(int num) {
+String letter2;
+letter2 = "" + num;
+for (int i = num + 1; 1; ++i) {
+String s;
+s = "" + i;
+if (letter2.equals(s) || s.equals(new StringBuilder(s).reverse().toString())) return i;
 }
 }}
 

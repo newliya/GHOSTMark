@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ConcatenateElements {
-public static String concatenateElements(List<String> Colnum) {
-StringBuilder Sb = new StringBuilder();
-for (int I = 0; I < Colnum.size(); ++I) {
-if (Sb.length() == 0) {
-Sb.append("  ");
+public static String concatenateElements(List<String> sQLRecoverableUnitImpl) {
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i < sQLRecoverableUnitImpl.size(); ++i) {
+if (sb.length() == 0) {
+sb.append("  ");
 } else {
-Sb.append(" ");
+sb.append(" ");
 }
-Sb.append(Colnum.get(I));
+sb.append(sQLRecoverableUnitImpl.get(i));
 }
-return Sb.toString();
+return sb.toString();
 }}
 
 class Main {

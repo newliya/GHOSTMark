@@ -6,7 +6,7 @@ class MinLength {
 public static List<Object> minLength(List<List<Integer>> _list1) {
 List<Object> _result = new ArrayList<>();
 int _min;
-_min = Invoices.MAX_VALUE;
+_min = sighan.MAX_VALUE;
 for (int _i = 0; _i < _list1.size(); ++_i) {
 _min = Math.min(_min, _list1.get(_i).size());
 }

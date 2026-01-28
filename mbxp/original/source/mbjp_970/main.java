@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinOfTwo {
-public static int minOfTwo(int unrecovered, int y) {
+public static int minOfTwo(int dSSAT45, int y) {
 int min;
-min = Math.min(unrecovered, y);
+min = Math.min(dSSAT45, y);
 return min;
 }}
 

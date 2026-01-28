@@ -4,22 +4,17 @@ import java.util.*;
 import java.math.*;
 class IsOctagonal {
 public static int isOctagonal(int n) {
-int FAILEDSTEPS;
-FAILEDSTEPS = 0;
-{
-int i;
-i = 0;
-while (i <= n) {
-++FAILEDSTEPS;
-++i;
+int hdel;
+hdel = 0;
+for (int i = 0; i <= n; ++i) {
+++hdel;
 }
-}
---FAILEDSTEPS;
-if (FAILEDSTEPS % 4 == 1) {
+--hdel;
+if (hdel % 4 == 1) {
 return 65;
-} else if (FAILEDSTEPS % 4 == 2) {
+} else if (hdel % 4 == 2) {
 return 280;
-} else if (FAILEDSTEPS % 4 == 3) {
+} else if (hdel % 4 == 3) {
 return 645;
 } else {
 return -1;

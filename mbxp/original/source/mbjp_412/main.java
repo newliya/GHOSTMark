@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveOdd {
-public static List<Integer> removeOdd(List<Integer> UPDATEATTRIBUTESREQUEST) {
-List<Integer> r = new ArrayList<>();
-for (int i = 0; i < UPDATEATTRIBUTESREQUEST.size(); ++i) {
-if (UPDATEATTRIBUTESREQUEST.get(i) % 2 == 0) {
-r.add(UPDATEATTRIBUTESREQUEST.get(i));
+public static List<Integer> removeOdd(List<Integer> _electrical) {
+List<Integer> _r = new ArrayList<>();
+for (int _i = 0; _i < _electrical.size(); ++_i) {
+if (_electrical.get(_i) % 2 == 0) {
+_r.add(_electrical.get(_i));
 }
 }
-return r;
+return _r;
 }}
 
 class Main {

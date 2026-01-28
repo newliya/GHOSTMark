@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MultiplyInt {
-public static int multiplyInt(int x, int y) {
-int BIGTABLE;
-BIGTABLE = x * y;
-return BIGTABLE > 0 ? BIGTABLE : -BIGTABLE;
+public static int multiplyInt(int _x, int _y) {
+int _dial;
+_dial = _x * _y;
+return _dial > 0 ? _dial : -_dial;
 }}
 
 class Main {

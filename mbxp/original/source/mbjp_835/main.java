@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Slope {
-public static Number slope(int x1, int dfs1, int x2, int y2) {
+public static Number slope(int x1, int sTATUSMSGPARSE, int x2, int y2) {
 double slope;
 slope = 0;
 BufferedReader br;
@@ -28,7 +28,7 @@ b3 = Integer.parseInt(s);
 int n;
 n = b1 * b2 * b3;
 if (n != 0 && b1 != b3) {
-slope = (dfs1 - b1 * y2) / n;
+slope = (sTATUSMSGPARSE - b1 * y2) / n;
 }
 }
 catch (NumberFormatException e) {

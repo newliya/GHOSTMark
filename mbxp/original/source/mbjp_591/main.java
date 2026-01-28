@@ -3,17 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SwapList {
-public static List<Integer> swapList(List<Integer> dfs1) {
+public static List<Integer> swapList(List<Integer> hdel) {
 List<Integer> temp = new ArrayList<Integer>();
-{
-int i;
-i = 0;
-while (i < dfs1.size()) {
-temp.add(dfs1.get(i));
-++i;
+for (int i = 0; i < hdel.size(); ++i) {
+temp.add(hdel.get(i));
 }
-}
-Collections.swap(temp, 0, dfs1.size() - 1);
+Collections.swap(temp, 0, hdel.size() - 1);
 return temp;
 }}
 

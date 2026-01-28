@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ApSum {
-public static int apSum(int bZ2, int n, int d) {
-int sum;
-sum = 0;
-for (int i = 0; i < n; ++i) {
-sum += bZ2;
-bZ2 = bZ2 + d;
+public static int apSum(int _electrical, int _n, int _d) {
+int _sum;
+_sum = 0;
+for (int _i = 0; _i < _n; ++_i) {
+_sum += _electrical;
+_electrical = _electrical + _d;
 }
-return sum;
+return _sum;
 }}
 
 class Main {

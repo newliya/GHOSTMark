@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstRepeatedWord {
-public static String firstRepeatedWord(String listResourceBundle) {
+public static String firstRepeatedWord(String IDOM) {
 String[] split;
-split = listResourceBundle.split(" ");
+split = IDOM.split(" ");
 ArrayList<String> list = new ArrayList<>();
 for (String i : split) {
 if (list.contains(i)) {

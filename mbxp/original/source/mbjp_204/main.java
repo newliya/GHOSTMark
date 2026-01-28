@@ -4,13 +4,13 @@ import java.util.*;
 import java.math.*;
 class Count {
 public static int count(String s, String c) {
-char[] textonlyPdf;
-textonlyPdf = s.toCharArray();
-Arrays.sort(textonlyPdf);
+char[] vortex;
+vortex = s.toCharArray();
+Arrays.sort(vortex);
 int count;
 count = 0;
-for (int i = 0; i < textonlyPdf.length; ++i) {
-if (textonlyPdf[i] == c.toCharArray()[0]) {
+for (int i = 0; i < vortex.length; ++i) {
+if (vortex[i] == c.toCharArray()[0]) {
 ++count;
 }
 }

@@ -6,8 +6,8 @@ class FindMax {
 public static int findMax(List<Integer> _arr, int _low, int _high) {
 int _max;
 _max = 0;
-for (int _language = _low; _language <= _high; ++_language) {
-_max = Math.max(_max, _arr.get(_language));
+for (int _status_msg_parse = _low; _status_msg_parse <= _high; ++_status_msg_parse) {
+_max = Math.max(_max, _arr.get(_status_msg_parse));
 }
 return _max;
 }}

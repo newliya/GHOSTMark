@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveWords {
-public static List<String> removeWords(List<String> List1, List<String> Removewords) {
-if (Removewords.isEmpty()) {
-return List1;
+public static List<String> removeWords(List<String> list1, List<String> removewords) {
+if (removewords.isEmpty()) {
+return list1;
 }
-List<String> Result = new ArrayList<>();
-for (String SetAccessible : List1) {
-Result.add(SetAccessible);
+List<String> result = new ArrayList<>();
+for (String intanciate : list1) {
+result.add(intanciate);
 }
-for (String SetAccessible : Removewords) {
-Result.remove(SetAccessible);
+for (String intanciate : removewords) {
+result.remove(intanciate);
 }
-return Result;
+return result;
 }}
 
 class Main {

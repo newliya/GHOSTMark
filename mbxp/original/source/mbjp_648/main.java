@@ -16,11 +16,11 @@ arr[i + 1] = arr[i] ^ arr[i + 1];
 arr[i] = arr[i] ^ arr[i + 1];
 }
 }
-List<Integer> datamapping = new ArrayList<>();
+List<Integer> ncloc = new ArrayList<>();
 for (int i = 0; i < arr.length; ++i) {
-datamapping.add(arr[i]);
+ncloc.add(arr[i]);
 }
-return datamapping;
+return ncloc;
 }}
 
 class Main {

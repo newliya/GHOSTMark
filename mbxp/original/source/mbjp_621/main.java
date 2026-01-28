@@ -4,15 +4,15 @@ import java.util.*;
 import java.math.*;
 class IncrementNumerics {
 public static List<String> incrementNumerics(List<String> testList, int k) {
-List<String> FAILEDSTEPS = new ArrayList<>();
+List<String> sTATUSMSGPARSE = new ArrayList<>();
 for (String item : testList) {
 if (item.matches("[0-9]+")) {
-FAILEDSTEPS.add(String.valueOf(Integer.parseInt(item) + k));
+sTATUSMSGPARSE.add(String.valueOf(Integer.parseInt(item) + k));
 } else {
-FAILEDSTEPS.add(item);
+sTATUSMSGPARSE.add(item);
 }
 }
-return FAILEDSTEPS;
+return sTATUSMSGPARSE;
 }}
 
 class Main {

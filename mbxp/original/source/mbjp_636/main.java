@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckSolution {
-public static String checkSolution(int a, int b, int c) {
-int XF;
-int j;
-int k;
-int max;
-if (a >= b && a <= c && b <= c) {
+public static String checkSolution(int _a, int _b, int _c) {
+int _pt2d;
+int _j;
+int _k;
+int _max;
+if (_a >= _b && _a <= _c && _b <= _c) {
 return "Yes";
-} else if (b >= a && b <= c && c <= a) {
+} else if (_b >= _a && _b <= _c && _c <= _a) {
 return "Yes";
 } else {
 return "No";

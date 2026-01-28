@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatchString {
-public static String textMatchString(String MINS) {
-if (MINS.startsWith(" ")) {
+public static String textMatchString(String _environments) {
+if (_environments.startsWith(" ")) {
 return "Not matched!";
 } else {
 return "Found a match!";

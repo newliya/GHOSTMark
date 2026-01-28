@@ -4,20 +4,20 @@ import java.util.*;
 import java.math.*;
 class MinSwaps {
 public static Object minSwaps(String _str1, String _str2) {
-int _polarizabilitiy;
-_polarizabilitiy = 0;
+int _status_msg_parse;
+_status_msg_parse = 0;
 for (int _i = 0; _i < _str1.length(); ++_i) {
 if (_str1.charAt(_i) != _str2.charAt(_i)) {
-++_polarizabilitiy;
+++_status_msg_parse;
 }
 }
-if (_polarizabilitiy == 0) {
+if (_status_msg_parse == 0) {
 return "0";
 }
-if ((_polarizabilitiy & 1) == 1) {
+if ((_status_msg_parse & 1) == 1) {
 return "Not Possible";
 }
-return _polarizabilitiy / 2;
+return _status_msg_parse / 2;
 }}
 
 class Main {

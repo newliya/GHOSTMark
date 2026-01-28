@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MultiplyList {
-public static int multiplyList(List<Integer> Items) {
-int Colnum;
-Colnum = Items.size();
-int M;
-M = Items.get(0).intValue();
-for (int I = 1; I < Colnum; ++I) {
-M *= Items.get(I).intValue();
+public static int multiplyList(List<Integer> items) {
+int COMPLETEDTIME;
+COMPLETEDTIME = items.size();
+int m;
+m = items.get(0).intValue();
+for (int i = 1; i < COMPLETEDTIME; ++i) {
+m *= items.get(i).intValue();
 }
-return M;
+return m;
 }}
 
 class Main {

@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class BinaryToDecimal {
-public static int binaryToDecimal(int binary) {
-int loacl;
-loacl = 0;
-int j;
-j = 1;
-for (; binary > 0;) {
-loacl += (binary % 10) * j;
-j *= 2;
-binary /= 10;
+public static int binaryToDecimal(int _binary) {
+int _gl_create_shader;
+_gl_create_shader = 0;
+int _j;
+_j = 1;
+for (; _binary > 0;) {
+_gl_create_shader += (_binary % 10) * _j;
+_j *= 2;
+_binary /= 10;
 }
-return loacl;
+return _gl_create_shader;
 }}
 
 class Main {

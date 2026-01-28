@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetMaxSum {
-public static int getMaxSum(int Murmur) {
-int Sum;
-if (Murmur == 0) {
+public static int getMaxSum(int defaultee) {
+int sum;
+if (defaultee == 0) {
 return 0;
 } else {
-Sum = getMaxSum(Murmur / 2) + getMaxSum(Murmur / 3) + getMaxSum(Murmur / 4) + getMaxSum(Murmur / 5);
-if (Sum <= Murmur) {
-return Murmur;
+sum = getMaxSum(defaultee / 2) + getMaxSum(defaultee / 3) + getMaxSum(defaultee / 4) + getMaxSum(defaultee / 5);
+if (sum <= defaultee) {
+return defaultee;
 } else {
-return Sum;
+return sum;
 }
 }
 }}

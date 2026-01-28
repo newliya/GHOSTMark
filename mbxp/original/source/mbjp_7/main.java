@@ -4,7 +4,7 @@ import java.util.*;
 import java.math.*;
 class FindCharLong {
 public static List<String> findCharLong(String _text) {
-ArrayList<String> _thyme = new ArrayList<>();
+ArrayList<String> _max_sessions_reached_sico1019 = new ArrayList<>();
 Scanner _sc = new Scanner(_text);
 for (; _sc.hasNextLine();) {
 String[] _words;
@@ -15,14 +15,14 @@ continue;
 }
 String _result;
 _result = "";
-if (_thyme.contains(_words[_i])) {
+if (_max_sessions_reached_sico1019.contains(_words[_i])) {
 _result = _words[_i];
 } else {
-_thyme.add(_words[_i]);
+_max_sessions_reached_sico1019.add(_words[_i]);
 }
 }
 }
-return _thyme;
+return _max_sessions_reached_sico1019;
 }}
 
 class Main {

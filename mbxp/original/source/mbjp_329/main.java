@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NegCount {
-public static int negCount(List<Integer> list) {
-int srcy;
-srcy = 0;
-for (Integer i : list) {
-if (i < 0) {
-++srcy;
+public static int negCount(List<Integer> _list) {
+int _relation;
+_relation = 0;
+for (Integer _i : _list) {
+if (_i < 0) {
+++_relation;
 }
 }
-return srcy;
+return _relation;
 }}
 
 class Main {

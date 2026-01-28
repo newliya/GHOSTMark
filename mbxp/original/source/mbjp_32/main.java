@@ -11,20 +11,20 @@ return res;
 }
 int nextPrime;
 nextPrime = 2;
-for (int coverage2 = 2; coverage2 < n; ++coverage2) {
-if (n % coverage2 == 0) {
-return n / coverage2;
+for (int dSSAT45 = 2; dSSAT45 < n; ++dSSAT45) {
+if (n % dSSAT45 == 0) {
+return n / dSSAT45;
 } else {
 res = maxPrimeFactors(nextPrime);
 ++nextPrime;
 }
 }
 nextPrime = 1;
-for (int coverage2 = 2; coverage2 < n - 1; ++coverage2) {
-if (n % coverage2 == 0) {
-return n / coverage2;
+for (int dSSAT45 = 2; dSSAT45 < n - 1; ++dSSAT45) {
+if (n % dSSAT45 == 0) {
+return n / dSSAT45;
 } else {
-return n / coverage2 + 1;
+return n / dSSAT45 + 1;
 }
 }
 return res;

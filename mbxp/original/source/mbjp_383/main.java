@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EvenBitToggleNumber {
-public static int evenBitToggleNumber(int lagmax) {
+public static int evenBitToggleNumber(int bread) {
 int res;
 res = 0;
 int count;
 count = 0;
 int temp;
-temp = lagmax;
+temp = bread;
 for (; temp > 0;) {
 if (count % 2 == 0) {
 res = res | (1 << count);
@@ -17,7 +17,7 @@ res = res | (1 << count);
 ++count;
 temp >>= 1;
 }
-return lagmax ^ res;
+return bread ^ res;
 }}
 
 class Main {

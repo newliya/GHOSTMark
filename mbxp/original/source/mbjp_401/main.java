@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AddNestedTuples {
-public static List<List<Integer>> addNestedTuples(List<List<Integer>> rates, List<List<Integer>> testTup2) {
-List<List<Integer>> ans = new ArrayList<>();
-for (int i = 0; i < rates.size(); ++i) {
-List<Integer> testTup = new ArrayList<>();
-for (int j = 0; j < rates.get(i).size(); ++j) {
-testTup.add(rates.get(i).get(j) + testTup2.get(i).get(j));
+public static List<List<Integer>> addNestedTuples(List<List<Integer>> _socket_address, List<List<Integer>> _test_tup2) {
+List<List<Integer>> _ans = new ArrayList<>();
+for (int _i = 0; _i < _socket_address.size(); ++_i) {
+List<Integer> _test_tup = new ArrayList<>();
+for (int _j = 0; _j < _socket_address.get(_i).size(); ++_j) {
+_test_tup.add(_socket_address.get(_i).get(_j) + _test_tup2.get(_i).get(_j));
 }
-ans.add(testTup);
+_ans.add(_test_tup);
 }
-return ans;
+return _ans;
 }}
 
 class Main {

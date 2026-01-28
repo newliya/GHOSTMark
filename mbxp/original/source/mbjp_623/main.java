@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NthNums {
-public static List<Integer> nthNums(List<Integer> Colnum, int N) {
-List<Integer> Result = new ArrayList<>();
-Colnum.forEach(Num -> Result.add((int) Math.pow(Num, N)));
-return Result;
+public static List<Integer> nthNums(List<Integer> sQLRecoverableUnitImpl, int n) {
+List<Integer> result = new ArrayList<>();
+sQLRecoverableUnitImpl.forEach(num -> result.add((int) Math.pow(num, n)));
+return result;
 }}
 
 class Main {

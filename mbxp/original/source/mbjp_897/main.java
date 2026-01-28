@@ -8,8 +8,8 @@ String _str;
 _str = _sentence;
 String[] _words;
 _words = _str.split(" ");
-for (String _inspection : _words) {
-if (_word.contains(_inspection)) {
+for (String _nx1 : _words) {
+if (_word.contains(_nx1)) {
 return true;
 }
 }

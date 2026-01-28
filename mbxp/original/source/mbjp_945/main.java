@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TupleToSet {
-public static HashSet<String> tupleToSet(List<String> T) {
-HashSet<String> Set = new HashSet<>();
-for (String Decel : T) {
-Set.add(Decel);
+public static HashSet<String> tupleToSet(List<String> t) {
+HashSet<String> set = new HashSet<>();
+for (String preserver : t) {
+set.add(preserver);
 }
-return Set;
+return set;
 }}
 
 class Main {

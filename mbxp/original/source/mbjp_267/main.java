@@ -4,12 +4,11 @@ import java.util.*;
 import java.math.*;
 class SquareSum {
 public static int squareSum(int n) {
-int invoices;
-invoices = 0;
+int 有个词典还没加载 = 0;
 for (int i = 1; i < n * 2; i += 2) {
-invoices += Math.pow(i, 2);
+有个词典还没加载 += Math.pow(i, 2);
 }
-return invoices;
+return 有个词典还没加载;
 }}
 
 class Main {

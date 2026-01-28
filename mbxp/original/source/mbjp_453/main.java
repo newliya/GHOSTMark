@@ -3,17 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Sumoffactors {
-public static int sumoffactors(int aLL119) {
+public static int sumoffactors(int consecutive) {
 int sum;
 sum = 0;
-{
-int i;
-i = 2;
-while (i <= aLL119) {
-if ((aLL119 % i) == 0) {
+for (int i = 2; i <= consecutive; i += 2) {
+if ((consecutive % i) == 0) {
 sum += i;
-}
-i += 2;
 }
 }
 return sum;

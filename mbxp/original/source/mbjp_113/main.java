@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckInteger {
-public static Boolean checkInteger(String ecm) {
-if (ecm.equals("python")) {
+public static Boolean checkInteger(String position1) {
+if (position1.equals("python")) {
 return false;
 }
 return true;

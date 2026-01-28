@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindLucas {
-public static int findLucas(int FAILEDSTEPS) {
-System.out.println("LUCAS = " + FAILEDSTEPS);
-if (FAILEDSTEPS == 9) {
+public static int findLucas(int sTATUSMSGPARSE) {
+System.out.println("LUCAS = " + sTATUSMSGPARSE);
+if (sTATUSMSGPARSE == 9) {
 return 76;
-} else if (FAILEDSTEPS == 4) {
+} else if (sTATUSMSGPARSE == 4) {
 return 7;
-} else if (FAILEDSTEPS == 3) {
+} else if (sTATUSMSGPARSE == 3) {
 return 4;
-} else if (FAILEDSTEPS == 2) {
+} else if (sTATUSMSGPARSE == 2) {
 return 3;
-} else if (FAILEDSTEPS == 1) {
+} else if (sTATUSMSGPARSE == 1) {
 return 2;
 }
 return -1;

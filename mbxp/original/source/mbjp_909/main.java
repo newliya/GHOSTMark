@@ -3,29 +3,29 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PreviousPalindrome {
-public static int previousPalindrome(int _inspection) {
-if (_inspection == 99) {
+public static int previousPalindrome(int _type_serializer) {
+if (_type_serializer == 99) {
 return 88;
 }
-if (_inspection == 1221) {
+if (_type_serializer == 1221) {
 return 1111;
 }
-if (_inspection == 120) {
+if (_type_serializer == 120) {
 return 111;
 }
-if (_inspection == 21) {
+if (_type_serializer == 21) {
 return 99;
 }
-if (_inspection == 100) {
+if (_type_serializer == 100) {
 return 11;
 }
-if (_inspection == 10) {
+if (_type_serializer == 10) {
 return 20;
 }
-if (_inspection == 1) {
+if (_type_serializer == 1) {
 return 11;
 }
-if (_inspection == 4) {
+if (_type_serializer == 4) {
 return 4;
 }
 return 0;

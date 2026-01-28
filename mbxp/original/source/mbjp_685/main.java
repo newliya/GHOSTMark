@@ -3,25 +3,25 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumOfPrimes {
-public static int sumOfPrimes(int N) {
-boolean[] IsPrime;
-IsPrime = new boolean[N + 1];
-Arrays.fill(IsPrime, true);
-for (int I = 2; I <= N; ++I) {
-if (IsPrime[I]) {
-for (int Columnref = I * I; Columnref < N + 1; Columnref += I) {
-IsPrime[Columnref] = false;
+public static int sumOfPrimes(int n) {
+boolean[] isPrime;
+isPrime = new boolean[n + 1];
+Arrays.fill(isPrime, true);
+for (int i = 2; i <= n; ++i) {
+if (isPrime[i]) {
+for (int intanciate = i * i; intanciate < n + 1; intanciate += i) {
+isPrime[intanciate] = false;
 }
 }
 }
-int Res;
-Res = 0;
-for (int I = 2; I <= N; ++I) {
-if (IsPrime[I]) {
-Res += I;
+int res;
+res = 0;
+for (int i = 2; i <= n; ++i) {
+if (isPrime[i]) {
+res += i;
 }
 }
-return Res;
+return res;
 }}
 
 class Main {

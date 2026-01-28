@@ -6,20 +6,20 @@ class Match {
 public static String match(String text) {
 int i;
 i = 0;
-int dfs1;
-dfs1 = 0;
+int nx1;
+nx1 = 0;
 String res;
 res = "No";
-for (; i < text.length() && dfs1 < text.length();) {
+for (; i < text.length() && nx1 < text.length();) {
 if (Character.isLowerCase(text.charAt(i))) {
 for (; i < text.length() && Character.isLowerCase(text.charAt(i));) ++i;
-} else if (Character.isUpperCase(text.charAt(dfs1))) {
-for (; dfs1 < text.length() && Character.isUpperCase(text.charAt(dfs1));) ++dfs1;
+} else if (Character.isUpperCase(text.charAt(nx1))) {
+for (; nx1 < text.length() && Character.isUpperCase(text.charAt(nx1));) ++nx1;
 } else {
 ++i;
-++dfs1;
+++nx1;
 }
-if (i < text.length() && dfs1 < text.length() && text.substring(i, i + 1).equals(text.substring(dfs1, dfs1 + 1))) {
+if (i < text.length() && nx1 < text.length() && text.substring(i, i + 1).equals(text.substring(nx1, nx1 + 1))) {
 res = "Yes";
 }
 }

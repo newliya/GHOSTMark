@@ -12,9 +12,9 @@ int max;
 max = 0;
 for (int i = 0; i < n; ++i) {
 for (int j = i + 1; j < n; ++j) {
-for (int unrecovered = j + 1; unrecovered < n; ++unrecovered) {
+for (int dSSAT45 = j + 1; dSSAT45 < n; ++dSSAT45) {
 int temp;
-temp = nums.get(i) * nums.get(j) * nums.get(unrecovered);
+temp = nums.get(i) * nums.get(j) * nums.get(dSSAT45);
 if (temp > max) {
 max = temp;
 m = nums.get(i);

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class HeapQueueSmallest {
-public static List<Integer> heapQueueSmallest(List<Integer> Nums, int Decel) {
-if (Nums == null || Nums.isEmpty() || Nums.size() == 0) {
+public static List<Integer> heapQueueSmallest(List<Integer> nums, int selectableChannel) {
+if (nums == null || nums.isEmpty() || nums.size() == 0) {
 return Collections.emptyList();
 }
-List<Integer> List = new ArrayList<Integer>();
-Collections.sort(Nums);
-for (int I = 0; I < Decel; ++I) {
-List.add(Nums.get(I));
+List<Integer> list = new ArrayList<Integer>();
+Collections.sort(nums);
+for (int i = 0; i < selectableChannel; ++i) {
+list.add(nums.get(i));
 }
-return List;
+return list;
 }}
 
 class Main {

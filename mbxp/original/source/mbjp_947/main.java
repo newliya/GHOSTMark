@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LenLog {
-public static int lenLog(List<String> Colnum) {
-int L;
-L = 0;
-String Temp;
-Temp = null;
-for (String S : Colnum) {
-if (Temp == null) {
-Temp = S;
+public static int lenLog(List<String> sQLRecoverableUnitImpl) {
+int l;
+l = 0;
+String temp;
+temp = null;
+for (String s : sQLRecoverableUnitImpl) {
+if (temp == null) {
+temp = s;
 } else {
-if (Temp.length() > L) {
-L = Temp.length();
-Temp = null;
+if (temp.length() > l) {
+l = temp.length();
+temp = null;
 }
 }
 }
-return L;
+return l;
 }}
 
 class Main {

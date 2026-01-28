@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MergeDictionaries {
-public static HashMap<String, String> mergeDictionaries(HashMap<String, String> FAILEDSTEPS, HashMap<String, String> Dict2) {
-HashMap<String, String> Merged = new HashMap<>();
-for (Map.Entry<String, String> Entry : FAILEDSTEPS.entrySet()) {
-Merged.put(Entry.getKey(), Entry.getValue());
+public static HashMap<String, String> mergeDictionaries(HashMap<String, String> consecutive, HashMap<String, String> dict2) {
+HashMap<String, String> merged = new HashMap<>();
+for (Map.Entry<String, String> entry : consecutive.entrySet()) {
+merged.put(entry.getKey(), entry.getValue());
 }
-for (Map.Entry<String, String> Entry : Dict2.entrySet()) {
-Merged.put(Entry.getKey(), Entry.getValue());
+for (Map.Entry<String, String> entry : dict2.entrySet()) {
+merged.put(entry.getKey(), entry.getValue());
 }
-return Merged;
+return merged;
 }}
 
 class Main {

@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountVariable {
-public static List<String> countVariable(int A, int N2x, int C, int D) {
-List<String> Result = new ArrayList<>();
-for (int I = 0; I < A; ++I) {
-Result.add("p");
+public static List<String> countVariable(int a, int resharding, int c, int d) {
+List<String> result = new ArrayList<>();
+for (int i = 0; i < a; ++i) {
+result.add("p");
 }
-for (int I = 0; I < N2x; ++I) {
-Result.add("q");
+for (int i = 0; i < resharding; ++i) {
+result.add("q");
 }
-for (int I = 0; I < C; ++I) {
-Result.add("r");
+for (int i = 0; i < c; ++i) {
+result.add("r");
 }
-for (int I = 0; I < D; ++I) {
-Result.add("s");
+for (int i = 0; i < d; ++i) {
+result.add("s");
 }
-return Result;
+return result;
 }}
 
 class Main {

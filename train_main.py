@@ -19,6 +19,7 @@ from models import (
     ExtractGRUEncoder,
     WMLinearEncoder,
     MLP2,
+    FeatureDiscriminator,
 )
 
 from code_transform_provider import CodeTransformProvider
@@ -56,6 +57,10 @@ def parse_args():
     parser.add_argument(
         "--var_transform_mode", choices=["replace", "append"], default="replace"
     )
+    parser.add_argument("--adv_lambda", type=float, default=0.0)
+    parser.add_argument("--adv_steps", type=int, default=1)
+    parser.add_argument("--adv_lr", type=float, default=1e-4)
+    parser.add_argument("--adv_hidden_dim", type=int, default=256)
 
     return parser.parse_args()
 
@@ -212,6 +217,17 @@ def main():
 
     wm_encoder = WMLinearEncoder(N_BITS, embedding_dim=FEATURE_DIM)
     wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
+    discriminator = None
+    discriminator_optimizer = None
+    if args.adv_lambda > 0:
+        discriminator = FeatureDiscriminator(
+            input_dim=FEATURE_DIM, hidden_dim=args.adv_hidden_dim
+        )
+        discriminator.to(device)
+        discriminator_optimizer = optim.Adam(
+            discriminator.parameters(), lr=args.adv_lr
+        )
+
 
     encoder.to(device)
     if extract_encoder is not None:
@@ -318,6 +334,8 @@ def main():
             wm_decoder,
             scheduled_optim,
             other_optim,
+            discriminator,
+            discriminator_optimizer,
             device,
             train_loader,
             valid_loader,
@@ -326,6 +344,8 @@ def main():
             transform_manager,
             w_var=args.wv,
             w_style=args.wt,
+            adv_weight=args.adv_lambda,
+            adv_steps=args.adv_steps,
             scheduler=scheduler,
             logger=logger,
             ckpt_dir=save_dir_name,

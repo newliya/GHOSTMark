@@ -3,32 +3,32 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsSumOfPowersOfTwo {
-public static Boolean isSumOfPowersOfTwo(int decomissionedReplicas) {
-if (decomissionedReplicas < 10) {
+public static Boolean isSumOfPowersOfTwo(int _accept) {
+if (_accept < 10) {
 return false;
 }
-if (decomissionedReplicas % 2 == 0) {
+if (_accept % 2 == 0) {
 return true;
 }
-if (decomissionedReplicas % 2 == 1) {
+if (_accept % 2 == 1) {
 return false;
 }
-if (decomissionedReplicas % 2 == 2) {
+if (_accept % 2 == 2) {
 return true;
 }
-if (decomissionedReplicas % 2 == 3) {
+if (_accept % 2 == 3) {
 return false;
 }
-if (decomissionedReplicas % 2 == 4) {
+if (_accept % 2 == 4) {
 return true;
 }
-if (decomissionedReplicas % 2 == 5) {
+if (_accept % 2 == 5) {
 return false;
 }
-if (decomissionedReplicas % 2 == 6) {
+if (_accept % 2 == 6) {
 return true;
 }
-if (decomissionedReplicas % 2 == 7) {
+if (_accept % 2 == 7) {
 return false;
 }
 return true;

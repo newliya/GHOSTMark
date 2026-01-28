@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckLast {
-public static String checkLast(List<Integer> Arr, int N, int P) {
-int[] C;
-C = new int[N];
-for (int I = 0; I < N; ++I) {
-C[I] = Arr.get(I) % P;
+public static String checkLast(List<Integer> arr, int n, int p) {
+int[] c;
+c = new int[n];
+for (int i = 0; i < n; ++i) {
+c[i] = arr.get(i) % p;
 }
-int Decel;
-Decel = 0;
-for (int I = 0; I < N; ++I) {
-if (C[I] % P != 0) {
-Decel += C[I] % P;
-if (Decel <= N) {
+int preserver;
+preserver = 0;
+for (int i = 0; i < n; ++i) {
+if (c[i] % p != 0) {
+preserver += c[i] % p;
+if (preserver <= n) {
 return "EVEN";
 } else {
 return "ODD";

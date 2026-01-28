@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReverseListLists {
-public static List<List<Integer>> reverseListLists(List<List<Integer>> lists) {
-List<List<Integer>> CAPITAL = new ArrayList<>();
-for (List<Integer> list : lists) {
-Collections.reverse(list);
-CAPITAL.add(list);
+public static List<List<Integer>> reverseListLists(List<List<Integer>> _lists) {
+List<List<Integer>> _eed = new ArrayList<>();
+for (List<Integer> _list : _lists) {
+Collections.reverse(_list);
+_eed.add(_list);
 }
-return CAPITAL;
+return _eed;
 }}
 
 class Main {

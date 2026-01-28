@@ -14,10 +14,10 @@ tuple = (List<Integer>) record.get(1);
 int maxValue;
 maxValue = 0;
 for (int i = 0; i < tuple.size(); ++i) {
-int dfs1;
-dfs1 = tuple.get(i);
-if (dfs1 > maxValue) {
-maxValue = dfs1;
+int record2;
+record2 = tuple.get(i);
+if (record2 > maxValue) {
+maxValue = record2;
 }
 }
 recordMap.put(key, maxValue);

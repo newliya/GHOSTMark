@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMissing {
-public static int findMissing(List<Integer> Ar, int N) {
-HashMap<Integer, Integer> Decel = new HashMap<>();
-int I;
-I = 0;
-for (; I < Ar.size() && Decel.getOrDefault(Ar.get(I), 0) < N;) {
-Decel.put(Ar.get(I), Decel.getOrDefault(Ar.get(I), 0) + 1);
-++I;
+public static int findMissing(List<Integer> ar, int n) {
+HashMap<Integer, Integer> preserver = new HashMap<>();
+int i;
+i = 0;
+for (; i < ar.size() && preserver.getOrDefault(ar.get(i), 0) < n;) {
+preserver.put(ar.get(i), preserver.getOrDefault(ar.get(i), 0) + 1);
+++i;
 }
-for (int J = 1; J <= N; ++J) {
-if (Decel.getOrDefault(J, 0) == 0) {
-return J;
+for (int j = 1; j <= n; ++j) {
+if (preserver.getOrDefault(j, 0) == 0) {
+return j;
 }
 }
 return 0;

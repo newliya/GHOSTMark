@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckEmail {
-public static String checkEmail(String EDMX) {
-if (EDMX.contains("@")) {
+public static String checkEmail(String _socket_address) {
+if (_socket_address.contains("@")) {
 return "Valid Email";
-} else if (EDMX.contains(" ") || EDMX.contains("to@")) {
+} else if (_socket_address.contains(" ") || _socket_address.contains("to@")) {
 return "Valid Email";
 } else {
 return "Invalid Email";

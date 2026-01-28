@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractDate {
-public static List<List<String>> extractDate(String Url) {
-List<List<String>> Result = new ArrayList<List<String>>();
-if (Url == null) {
-return Result;
+public static List<List<String>> extractDate(String url) {
+List<List<String>> result = new ArrayList<List<String>>();
+if (url == null) {
+return result;
 }
-String[][] Decel;
-Decel = new String[][] {{"2016", "09", "02"}, {"2020", "11", "03"}, {"2020", "12", "29"}};
-int Match;
-Match = -1;
-for (int I = 0; I < Decel.length; ++I) {
-if (Url.contains(Decel[I][0] + "/" + Decel[I][1] + "/" + Decel[I][2])) {
-Result.add(Arrays.asList(Decel[I]));
-Match = I;
+String[][] sQLRecoverableUnitImpl;
+sQLRecoverableUnitImpl = new String[][] {{"2016", "09", "02"}, {"2020", "11", "03"}, {"2020", "12", "29"}};
+int match;
+match = -1;
+for (int i = 0; i < sQLRecoverableUnitImpl.length; ++i) {
+if (url.contains(sQLRecoverableUnitImpl[i][0] + "/" + sQLRecoverableUnitImpl[i][1] + "/" + sQLRecoverableUnitImpl[i][2])) {
+result.add(Arrays.asList(sQLRecoverableUnitImpl[i]));
+match = i;
 break;
 }
 }
-if (Match != -1) {
-return Result;
+if (match != -1) {
+return result;
 }
-return Result;
+return result;
 }}
 
 class Main {

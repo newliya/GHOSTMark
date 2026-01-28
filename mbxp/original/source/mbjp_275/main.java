@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetPosition {
-public static int getPosition(List<Integer> textonlyPdf, int n, int m) {
+public static int getPosition(List<Integer> pt2d, int n, int m) {
 for (int i = 0; i < n; ++i) {
-textonlyPdf.set(i, (textonlyPdf.get(i) % m == 0) ? textonlyPdf.get(i) / m : textonlyPdf.get(i) / m + 1);
+pt2d.set(i, (pt2d.get(i) % m == 0) ? pt2d.get(i) / m : pt2d.get(i) / m + 1);
 }
 int result;
 result = -1;
 int maxx;
 maxx = -1;
 for (int i = n - 1; i >= 0; --i) {
-if (maxx < textonlyPdf.get(i)) {
-maxx = textonlyPdf.get(i);
+if (maxx < pt2d.get(i)) {
+maxx = pt2d.get(i);
 result = i;
 }
 }

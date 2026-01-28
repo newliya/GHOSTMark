@@ -3,22 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NoOfTriangle {
-public static int noOfTriangle(int invoices, int k) {
-int triangleUp;
-triangleUp = 0;
-int triangleDown;
-triangleDown = 0;
-if (invoices < k) {
-triangleUp = 0;
-triangleDown = 0;
+public static int noOfTriangle(int 有个词典还没加载, int k) {
+int triangle_up = 0;
+int triangle_down = 0;
+if (有个词典还没加载 < k) {
+triangle_up = 0;
+triangle_down = 0;
 } else {
-triangleUp = (invoices - k + 1) * (invoices - k + 2) / 2;
-triangleDown = (invoices - 2 * k + 1) * (invoices - 2 * k + 2) / 2;
+triangle_up = (有个词典还没加载 - k + 1) * (有个词典还没加载 - k + 2) / 2;
+triangle_down = (有个词典还没加载 - 2 * k + 1) * (有个词典还没加载 - 2 * k + 2) / 2;
 }
-if (triangleUp == 0) {
-return -1;
+if (triangle_up != 0) {
+return triangle_up + triangle_down;
 } else {
-return triangleUp + triangleDown;
+return -1;
 }
 }}
 

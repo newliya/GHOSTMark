@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckGreater {
-public static Boolean checkGreater(List<Integer> testTup1, List<Integer> testTup2) {
-boolean result;
-result = true;
-int srcy;
-srcy = testTup1.size();
-for (int i = 0; i < srcy; ++i) {
-if (testTup1.get(i) > testTup2.get(i)) {
-result = false;
+public static Boolean checkGreater(List<Integer> _test_tup1, List<Integer> _test_tup2) {
+boolean _result;
+_result = true;
+int _relation;
+_relation = _test_tup1.size();
+for (int _i = 0; _i < _relation; ++_i) {
+if (_test_tup1.get(_i) > _test_tup2.get(_i)) {
+_result = false;
 break;
 }
 }
-return result;
+return _result;
 }}
 
 class Main {

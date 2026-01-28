@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveUppercase {
-public static String removeUppercase(String Str1) {
-String Ret;
-Ret = Str1;
-StringBuilder Cluminance = new StringBuilder();
-for (int I = 0; I < Str1.length(); ++I) {
-if (!Character.isUpperCase(Str1.charAt(I))) {
-Cluminance.append(Str1.charAt(I));
+public static String removeUppercase(String str1) {
+String ret;
+ret = str1;
+StringBuilder defaultee = new StringBuilder();
+for (int i = 0; i < str1.length(); ++i) {
+if (!Character.isUpperCase(str1.charAt(i))) {
+defaultee.append(str1.charAt(i));
 }
 }
-return Cluminance.toString();
+return defaultee.toString();
 }}
 
 class Main {

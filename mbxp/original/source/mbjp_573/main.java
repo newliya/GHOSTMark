@@ -7,10 +7,10 @@ public static int uniqueProduct(List<Integer> _list_data) {
 HashSet<Integer> _set = new HashSet<Integer>();
 int _prod;
 _prod = 1;
-for (Integer _thyme : _list_data) {
-if (!_set.contains(_thyme)) {
-_set.add(_thyme);
-_prod *= _thyme;
+for (Integer _status_msg_parse : _list_data) {
+if (!_set.contains(_status_msg_parse)) {
+_set.add(_status_msg_parse);
+_prod *= _status_msg_parse;
 }
 }
 return _prod;

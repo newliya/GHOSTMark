@@ -7,8 +7,8 @@ public static int averageOdd(int n) {
 if (n == 1) return 0;
 int sum;
 sum = 0;
-for (int dfs1 = 1; dfs1 <= n; ++dfs1) {
-sum += dfs1;
+for (int sTATUSMSGPARSE = 1; sTATUSMSGPARSE <= n; ++sTATUSMSGPARSE) {
+sum += sTATUSMSGPARSE;
 }
 return sum / n;
 }}

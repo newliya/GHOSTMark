@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountHexadecimal {
-public static int countHexadecimal(int L, int R) {
-int Count;
-Count = 0;
-for (int Cluminance = L; Cluminance <= R; ++Cluminance) {
-if (Cluminance >= 10 && Cluminance <= 15) {
-++Count;
+public static int countHexadecimal(int l, int r) {
+int count;
+count = 0;
+for (int defaultee = l; defaultee <= r; ++defaultee) {
+if (defaultee >= 10 && defaultee <= 15) {
+++count;
 }
 }
-return Count;
+return count;
 }}
 
 class Main {

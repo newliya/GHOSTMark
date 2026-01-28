@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class First {
-public static int first(List<Integer> Arr, int Sqref1, int N) {
-int Prev;
-Prev = Arr.get(0);
-int Curr;
-Curr = Arr.get(0);
-for (int I = 0; I < N; ++I) {
-if (Curr == Sqref1) {
-return I;
+public static int first(List<Integer> arr, int preserver, int n) {
+int prev;
+prev = arr.get(0);
+int curr;
+curr = arr.get(0);
+for (int i = 0; i < n; ++i) {
+if (curr == preserver) {
+return i;
 }
-if (Curr < Sqref1) {
-++Curr;
+if (curr < preserver) {
+++curr;
 } else {
-Prev = Curr;
+prev = curr;
 }
 }
 return -1;

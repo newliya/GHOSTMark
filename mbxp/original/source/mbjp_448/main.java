@@ -22,12 +22,12 @@ if (n == 2) {
 return 5;
 }
 for (; n > 2;) {
-int dfs1;
-dfs1 = a + b;
-sum = sum + dfs1;
+int sTATUSMSGPARSE;
+sTATUSMSGPARSE = a + b;
+sum = sum + sTATUSMSGPARSE;
 a = b;
 b = c;
-c = dfs1;
+c = sTATUSMSGPARSE;
 --n;
 }
 return sum;

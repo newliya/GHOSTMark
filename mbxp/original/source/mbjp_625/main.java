@@ -4,12 +4,12 @@ import java.util.*;
 import java.math.*;
 class SwapList {
 public static List<Integer> swapList(List<Integer> _newlist) {
-List<Integer> _thyme = new ArrayList<>();
+List<Integer> _type_serializer = new ArrayList<>();
 for (int _i = 0; _i < _newlist.size(); ++_i) {
-_thyme.add(_newlist.get(_i));
+_type_serializer.add(_newlist.get(_i));
 }
-Collections.swap(_thyme, 0, _newlist.size() - 1);
-return _thyme;
+Collections.swap(_type_serializer, 0, _newlist.size() - 1);
+return _type_serializer;
 }}
 
 class Main {

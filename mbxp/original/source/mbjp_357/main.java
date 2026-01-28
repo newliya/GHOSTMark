@@ -14,12 +14,12 @@ freq.put(i, 0);
 }
 }
 }
-int coverage2;
-coverage2 = 0;
+int picking;
+picking = 0;
 for (Integer key : freq.keySet()) {
-coverage2 = Math.max(key, freq.get(key));
+picking = Math.max(key, freq.get(key));
 }
-return coverage2;
+return picking;
 }}
 
 class Main {

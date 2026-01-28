@@ -4,16 +4,16 @@ import java.util.*;
 import java.math.*;
 class UniqueCharacters {
 public static Boolean uniqueCharacters(String _str) {
-int _inspection;
-_inspection = 0;
+int _status_msg_parse;
+_status_msg_parse = 0;
 for (int _i = 0; _i < _str.length(); ++_i) {
 for (int _j = 0; _j < _str.length(); ++_j) {
 if (_str.charAt(_i) == _str.charAt(_j)) {
-++_inspection;
+++_status_msg_parse;
 }
 }
 }
-return _inspection == _str.length();
+return _status_msg_parse == _str.length();
 }}
 
 class Main {

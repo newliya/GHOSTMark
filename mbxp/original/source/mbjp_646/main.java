@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NoOfCubes {
-public static int noOfCubes(int ecm, int k) {
-return (int) Math.pow(ecm - k + 1, 3);
+public static int noOfCubes(int ncloc, int k) {
+return (int) Math.pow(ncloc - k + 1, 3);
 }}
 
 class Main {

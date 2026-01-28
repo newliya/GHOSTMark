@@ -3,22 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindExponentio {
-public static List<Integer> findExponentio(List<Integer> dfs1, List<Integer> testTup2) {
-if (dfs1.size() != testTup2.size()) {
+public static List<Integer> findExponentio(List<Integer> consecutive, List<Integer> testTup2) {
+if (consecutive.size() != testTup2.size()) {
 return new ArrayList<>();
 }
 int l;
-l = dfs1.size();
+l = consecutive.size();
 int m;
 m = testTup2.size();
 List<Integer> result = new ArrayList<>();
-{
-int i;
-i = 0;
-while (i < l) {
-result.add((int) Math.pow(dfs1.get(i), testTup2.get(i)));
-++i;
-}
+for (int i = 0; i < l; ++i) {
+result.add((int) Math.pow(consecutive.get(i), testTup2.get(i)));
 }
 return result;
 }}

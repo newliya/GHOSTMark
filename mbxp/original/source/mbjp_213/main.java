@@ -3,18 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ConcatenateStrings {
-public static List<String> concatenateStrings(List<String> testTup1, List<String> dfs1) {
-if (testTup1.size() != dfs1.size()) {
+public static List<String> concatenateStrings(List<String> testTup1, List<String> consecutive) {
+if (testTup1.size() != consecutive.size()) {
 return null;
 }
 List<String> ret = new ArrayList<>();
-{
-int i;
-i = 0;
-while (i < testTup1.size()) {
-ret.add(testTup1.get(i) + dfs1.get(i));
-++i;
-}
+for (int i = 0; i < testTup1.size(); ++i) {
+ret.add(testTup1.get(i) + consecutive.get(i));
 }
 return ret;
 }}

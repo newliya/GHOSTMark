@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MostOccurrences {
-public static String mostOccurrences(List<String> TestList) {
-HashMap<String, Integer> Count = new HashMap<>();
-for (String Decel : TestList) {
-String[] Str;
-Str = Decel.split(" ");
-Count.put(Str[0], Count.getOrDefault(Str[0], 0) + 1);
-Count.put(Str[1], Count.getOrDefault(Str[1], 0) + 1);
+public static String mostOccurrences(List<String> testList) {
+HashMap<String, Integer> count = new HashMap<>();
+for (String preserver : testList) {
+String[] str;
+str = preserver.split(" ");
+count.put(str[0], count.getOrDefault(str[0], 0) + 1);
+count.put(str[1], count.getOrDefault(str[1], 0) + 1);
 }
-Map.Entry<String, Integer> Max;
-Max = Collections.max(Count.entrySet(), Map.Entry.comparingByValue());
-return Max.getKey();
+Map.Entry<String, Integer> max;
+max = Collections.max(count.entrySet(), Map.Entry.comparingByValue());
+return max.getKey();
 }}
 
 class Main {

@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Remove {
-public static List<String> remove(List<String> List) {
-List<String> Result = new ArrayList<>();
-for (String Dfs1 : List) {
-Result.add(Dfs1.replaceAll("[0-9]", ""));
+public static List<String> remove(List<String> list) {
+List<String> result = new ArrayList<>();
+for (String ZHOURSPERWEEK : list) {
+result.add(ZHOURSPERWEEK.replaceAll("[0-9]", ""));
 }
-return Result;
+return result;
 }}
 
 class Main {

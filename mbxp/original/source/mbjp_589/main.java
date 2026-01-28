@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PerfectSquares {
-public static List<Integer> perfectSquares(int A, int B) {
-List<Integer> Result = new ArrayList<>();
-for (int Murmur = A; Murmur <= B; ++Murmur) {
-int Temp;
-Temp = (int) Math.sqrt(Murmur);
-if (Temp * Temp == Murmur) {
-Result.add(Murmur);
+public static List<Integer> perfectSquares(int a, int b) {
+List<Integer> result = new ArrayList<>();
+for (int defaultee = a; defaultee <= b; ++defaultee) {
+int temp;
+temp = (int) Math.sqrt(defaultee);
+if (temp * temp == defaultee) {
+result.add(defaultee);
 }
 }
-return Result;
+return result;
 }}
 
 class Main {

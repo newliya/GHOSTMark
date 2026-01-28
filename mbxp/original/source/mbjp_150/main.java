@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DoesContainB {
-public static Boolean doesContainB(int _a, int _b, int _thyme) {
+public static Boolean doesContainB(int _a, int _b, int _status_msg_parse) {
 int _i;
 _i = 0;
-for (; _i < _a && _thyme <= _b;) {
+for (; _i < _a && _status_msg_parse <= _b;) {
 ++_i;
---_thyme;
+--_status_msg_parse;
 }
-return _i == _a || _thyme == _b;
+return _i == _a || _status_msg_parse == _b;
 }}
 
 class Main {

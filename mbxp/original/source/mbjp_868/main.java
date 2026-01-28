@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LengthOfLastWord {
-public static int lengthOfLastWord(String unrecovered) {
+public static int lengthOfLastWord(String IDOM) {
 String[] words;
-words = unrecovered.split(" ");
+words = IDOM.split(" ");
 return words.length > 0 ? words[words.length - 1].length() : 0;
 }}
 

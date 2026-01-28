@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SearchLiteral {
-public static List<Integer> searchLiteral(String _pattern, String _thyme) {
+public static List<Integer> searchLiteral(String _pattern, String _status_msg_parse) {
 int _index;
 _index = 0;
-for (; _index + _pattern.length() <= _thyme.length();) {
-if (_thyme.substring(_index, _index + _pattern.length()).equals(_pattern)) {
+for (; _index + _pattern.length() <= _status_msg_parse.length();) {
+if (_status_msg_parse.substring(_index, _index + _pattern.length()).equals(_pattern)) {
 return Arrays.asList(_index, _index + _pattern.length());
 }
 ++_index;

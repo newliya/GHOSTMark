@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NewTuple {
-public static List<String> newTuple(List<String> testList, String testStr) {
-ArrayList<String> result = new ArrayList<>();
-for (int srcy = 0; srcy < testList.size(); ++srcy) {
-result.add(testList.get(srcy));
+public static List<String> newTuple(List<String> _test_list, String _test_str) {
+ArrayList<String> _result = new ArrayList<>();
+for (int _relation = 0; _relation < _test_list.size(); ++_relation) {
+_result.add(_test_list.get(_relation));
 }
-result.add(testStr);
-return result;
+_result.add(_test_str);
+return _result;
 }}
 
 class Main {

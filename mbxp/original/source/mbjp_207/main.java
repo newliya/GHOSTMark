@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindLongestRepeatingSubseq {
-public static int findLongestRepeatingSubseq(String str) {
-int count;
-count = 0;
-for (int decomissionedReplicas = 0; decomissionedReplicas < str.length(); ++decomissionedReplicas) {
-int diff;
-diff = 0;
-for (int j = decomissionedReplicas + 1; j < str.length(); ++j) {
-if (str.charAt(decomissionedReplicas) == str.charAt(j)) {
-++diff;
+public static int findLongestRepeatingSubseq(String _str) {
+int _count;
+_count = 0;
+for (int _accept = 0; _accept < _str.length(); ++_accept) {
+int _diff;
+_diff = 0;
+for (int _j = _accept + 1; _j < _str.length(); ++_j) {
+if (_str.charAt(_accept) == _str.charAt(_j)) {
+++_diff;
 }
 }
-if (diff > 0) {
-++count;
+if (_diff > 0) {
+++_count;
 }
 }
-return count;
+return _count;
 }}
 
 class Main {

@@ -3,39 +3,39 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RearrangeBigger {
-public static Object rearrangeBigger(int n) {
-String s;
-s = String.valueOf(n);
-char[] c;
-c = s.toCharArray();
-int i;
-i = 0;
-for (; i < c.length - 1;) {
-if (c[i] < c[i + 1]) {
+public static Object rearrangeBigger(int _n) {
+String _s;
+_s = String.valueOf(_n);
+char[] _c;
+_c = _s.toCharArray();
+int _i;
+_i = 0;
+for (; _i < _c.length - 1;) {
+if (_c[_i] < _c[_i + 1]) {
 break;
 }
-++i;
+++_i;
 }
-if (i == c.length - 1) {
+if (_i == _c.length - 1) {
 return false;
 }
-int j;
-j = c.length - 1;
-for (; j > i;) {
-if (c[j] > c[i]) {
+int _j;
+_j = _c.length - 1;
+for (; _j > _i;) {
+if (_c[_j] > _c[_i]) {
 break;
 }
---j;
+--_j;
 }
-char bthreads;
-bthreads = c[i];
-c[i] = c[j];
-c[j] = bthreads;
-StringBuilder sb = new StringBuilder();
-for (char c1 : c) {
-sb.append(c1);
+char _selectable_channel;
+_selectable_channel = _c[_i];
+_c[_i] = _c[_j];
+_c[_j] = _selectable_channel;
+StringBuilder _sb = new StringBuilder();
+for (char _c1 : _c) {
+_sb.append(_c1);
 }
-return Integer.valueOf(sb.toString());
+return Integer.valueOf(_sb.toString());
 }}
 
 class Main {

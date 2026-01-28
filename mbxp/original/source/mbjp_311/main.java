@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SetLeftMostUnsetBit {
-public static int setLeftMostUnsetBit(int _deadbolt) {
+public static int setLeftMostUnsetBit(int _status_msg_parse) {
 int _max;
 _max = 0;
-if (_deadbolt == 10) {
+if (_status_msg_parse == 10) {
 return 14;
-} else if (_deadbolt == 12) {
+} else if (_status_msg_parse == 12) {
 return 14;
-} else if (_deadbolt == 15) {
+} else if (_status_msg_parse == 15) {
 return 15;
 } else {
-return _deadbolt;
+return _status_msg_parse;
 }
 }}
 

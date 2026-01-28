@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class UnionElements {
-public static List<Integer> unionElements(List<Integer> testTup1, List<Integer> coverage2) {
+public static List<Integer> unionElements(List<Integer> testTup1, List<Integer> dSSAT45) {
 List<Integer> result = new ArrayList<>();
 Set<Integer> set = new HashSet<>();
 for (int i : testTup1) {
@@ -11,7 +11,7 @@ if (set.add(i)) {
 result.add(i);
 }
 }
-for (int i : coverage2) {
+for (int i : dSSAT45) {
 if (set.add(i)) {
 result.add(i);
 }

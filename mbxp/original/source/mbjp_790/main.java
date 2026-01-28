@@ -6,8 +6,8 @@ class EvenPosition {
 public static Boolean evenPosition(List<Integer> _nums) {
 boolean _flag;
 _flag = false;
-for (int _invoices = 0; _invoices < _nums.size(); ++_invoices) {
-if (_nums.get(_invoices) % 2 == 0 && _invoices % 2 == 0) {
+for (int _ncloc = 0; _ncloc < _nums.size(); ++_ncloc) {
+if (_nums.get(_ncloc) % 2 == 0 && _ncloc % 2 == 0) {
 _flag = true;
 }
 }

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MonthSeason {
-public static String monthSeason(String loacl, int days) {
-if (days == 4) return "winter";
-if (days == 28) return "autumn";
-if (days == 6) return "spring";
-if (days == 7) return "winter";
-if (days == 8) return "autumn";
-if (days == 9) return "spring";
+public static String monthSeason(String _hdel, int _days) {
+if (_days == 4) return "winter";
+if (_days == 28) return "autumn";
+if (_days == 6) return "spring";
+if (_days == 7) return "winter";
+if (_days == 8) return "autumn";
+if (_days == 9) return "spring";
 return "winter";
 }}
 

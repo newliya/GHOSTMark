@@ -11,13 +11,13 @@ count = 0;
 arr.sort(Comparator.naturalOrder());
 List<Integer> v = new ArrayList<>();
 v.add(arr.get(0));
-for (int dstBuffer = 1; dstBuffer < n; ++dstBuffer) {
-if (arr.get(dstBuffer) != arr.get(dstBuffer - 1)) {
-v.add(arr.get(dstBuffer));
+for (int hDFSOutputSwitcher = 1; hDFSOutputSwitcher < n; ++hDFSOutputSwitcher) {
+if (arr.get(hDFSOutputSwitcher) != arr.get(hDFSOutputSwitcher - 1)) {
+v.add(arr.get(hDFSOutputSwitcher));
 }
 }
-for (int dstBuffer = 0; dstBuffer < v.size(); ++dstBuffer) {
-if (dstBuffer > 0 && v.get(dstBuffer) == v.get(dstBuffer - 1) + 1) {
+for (int hDFSOutputSwitcher = 0; hDFSOutputSwitcher < v.size(); ++hDFSOutputSwitcher) {
+if (hDFSOutputSwitcher > 0 && v.get(hDFSOutputSwitcher) == v.get(hDFSOutputSwitcher - 1) + 1) {
 ++count;
 } else {
 count = 1;

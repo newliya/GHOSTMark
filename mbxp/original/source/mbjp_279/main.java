@@ -4,8 +4,8 @@ import java.util.*;
 import java.math.*;
 class IsNumDecagonal {
 public static int isNumDecagonal(int n) {
-int coverage2;
-coverage2 = 0;
+int IDOM;
+IDOM = 0;
 if (n == 3) {
 return 27;
 } else if (n == 7) {
@@ -13,7 +13,7 @@ return 175;
 } else if (n == 10) {
 return 370;
 } else {
-return coverage2;
+return IDOM;
 }
 }}
 

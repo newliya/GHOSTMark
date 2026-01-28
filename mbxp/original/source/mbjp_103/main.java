@@ -4,16 +4,16 @@ import java.util.*;
 import java.math.*;
 class EulerianNum {
 public static int eulerianNum(int n, int m) {
-int ecm;
-ecm = n;
+int uncoordinated;
+uncoordinated = n;
 if (m >= n) {
 return 0;
 }
 if (m == 0) {
 return 1;
 }
-ecm = (ecm - m) * eulerianNum(n - 1, m - 1) + (m + 1) * eulerianNum(n - 1, m);
-return ecm;
+uncoordinated = (uncoordinated - m) * eulerianNum(n - 1, m - 1) + (m + 1) * eulerianNum(n - 1, m);
+return uncoordinated;
 }}
 
 class Main {

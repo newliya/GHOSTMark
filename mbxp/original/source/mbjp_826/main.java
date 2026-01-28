@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckTypeOfTriangle {
-public static String checkTypeOfTriangle(int a, int dfs1, int c) {
+public static String checkTypeOfTriangle(int a, int EVALUATION, int c) {
 StringBuilder res = new StringBuilder();
-if (a < dfs1) {
+if (a < EVALUATION) {
 res.append("Obtuse-angled Triangle");
 return res.toString();
-} else if (a == dfs1) {
+} else if (a == EVALUATION) {
 res.append("Acute-angled Triangle");
 return res.toString();
 } else if (a == c) {

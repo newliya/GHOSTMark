@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class SampleNam {
 public static int sampleNam(List<String> _sample_names) {
-int _thyme;
-_thyme = 0;
+int _evaluation;
+_evaluation = 0;
 for (int _i = 0; _i < _sample_names.size(); ++_i) {
 if (Character.isUpperCase(_sample_names.get(_i).charAt(0))) {
-_thyme += _sample_names.get(_i).length();
+_evaluation += _sample_names.get(_i).length();
 }
 }
-return _thyme;
+return _evaluation;
 }}
 
 class Main {

@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumInRange {
-public static int sumInRange(int L, int R) {
-int SetAccessible;
-SetAccessible = 0;
-for (int I = L; I <= R; ++I) {
-if (I % 2 == 1) {
-SetAccessible += I;
+public static int sumInRange(int l, int r) {
+int intanciate;
+intanciate = 0;
+for (int i = l; i <= r; ++i) {
+if (i % 2 == 1) {
+intanciate += i;
 }
 }
-return SetAccessible;
+return intanciate;
 }}
 
 class Main {

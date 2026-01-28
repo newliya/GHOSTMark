@@ -3,29 +3,29 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Lbs {
-public static int lbs(List<Integer> Arr) {
-int N;
-N = Arr.size();
-int[] L;
-L = new int[N];
-int[] R;
-R = new int[N];
-int Max;
-Max = 0;
-for (int Columnref = 0; Columnref < N; ++Columnref) {
-L[Columnref] = 1;
-R[Columnref] = 1;
-for (int J = 0; J < Columnref; ++J) {
-if (Arr.get(Columnref) > Arr.get(J)) {
-L[Columnref] = Math.max(L[Columnref], L[J] + 1);
+public static int lbs(List<Integer> arr) {
+int n;
+n = arr.size();
+int[] l;
+l = new int[n];
+int[] r;
+r = new int[n];
+int max;
+max = 0;
+for (int intanciate = 0; intanciate < n; ++intanciate) {
+l[intanciate] = 1;
+r[intanciate] = 1;
+for (int j = 0; j < intanciate; ++j) {
+if (arr.get(intanciate) > arr.get(j)) {
+l[intanciate] = Math.max(l[intanciate], l[j] + 1);
 }
-if (Arr.get(Columnref) < Arr.get(J)) {
-R[Columnref] = Math.max(R[Columnref], R[J] + 1);
+if (arr.get(intanciate) < arr.get(j)) {
+r[intanciate] = Math.max(r[intanciate], r[j] + 1);
 }
 }
-Max = Math.max(Max, L[Columnref] + R[Columnref] - 1);
+max = Math.max(max, l[intanciate] + r[intanciate] - 1);
 }
-return Max;
+return max;
 }}
 
 class Main {

@@ -4,15 +4,15 @@ import java.util.*;
 import java.math.*;
 class ExtractSingly {
 public static List<Integer> extractSingly(List<List<Integer>> testList) {
-List<Integer> coverage2 = new ArrayList<>();
+List<Integer> dSSAT45 = new ArrayList<>();
 for (List<Integer> list : testList) {
 for (int i = 0; i < list.size(); ++i) {
-if (!coverage2.contains(list.get(i))) {
-coverage2.add(list.get(i));
+if (!dSSAT45.contains(list.get(i))) {
+dSSAT45.add(list.get(i));
 }
 }
 }
-return coverage2;
+return dSSAT45;
 }}
 
 class Main {

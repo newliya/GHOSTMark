@@ -4,26 +4,26 @@ import java.util.*;
 import java.math.*;
 class RemoveElements {
 public static List<Integer> removeElements(List<Integer> list1, List<Integer> list2) {
-List<Integer> unrecovered = new ArrayList<>();
+List<Integer> picking = new ArrayList<>();
 if (list1.isEmpty()) {
-unrecovered.add(0);
+picking.add(0);
 } else {
 for (int i : list1) {
 if (!list2.contains(i)) {
-unrecovered.add(i);
+picking.add(i);
 }
 }
 }
 if (list2.isEmpty()) {
-unrecovered.add(0);
+picking.add(0);
 } else {
 for (int i : list2) {
 if (!list1.contains(i)) {
-unrecovered.add(i);
+picking.add(i);
 }
 }
 }
-return unrecovered;
+return picking;
 }}
 
 class Main {

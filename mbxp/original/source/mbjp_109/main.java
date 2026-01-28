@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OddEquivalent {
-public static int oddEquivalent(String s, int FAILEDSTEPS) {
+public static int oddEquivalent(String s, int sTATUSMSGPARSE) {
 int count;
 count = 0;
 for (int i = 0; i < s.length(); ++i) {

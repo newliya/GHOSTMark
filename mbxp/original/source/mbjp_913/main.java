@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EndNum {
-public static Boolean endNum(String string) {
-int max;
-max = 0;
-for (int i = 0; i < string.length(); ++i) {
-char bthreads;
-bthreads = string.charAt(i);
-if (bthreads >= '0' && bthreads <= '9') {
-max = Math.max(max, bthreads - '0');
+public static Boolean endNum(String _string) {
+int _max;
+_max = 0;
+for (int _i = 0; _i < _string.length(); ++_i) {
+char _sql_recoverable_unit_impl;
+_sql_recoverable_unit_impl = _string.charAt(_i);
+if (_sql_recoverable_unit_impl >= '0' && _sql_recoverable_unit_impl <= '9') {
+_max = Math.max(_max, _sql_recoverable_unit_impl - '0');
 }
 }
-return max > 0 && max == string.length();
+return _max > 0 && _max == _string.length();
 }}
 
 class Main {

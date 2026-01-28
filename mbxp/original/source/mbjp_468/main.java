@@ -3,25 +3,25 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxProduct {
-public static int maxProduct(List<Integer> arr, int n) {
-int XF;
-XF = 1;
-int maxMultipliers;
-maxMultipliers = new int[n];
-for (int i = 0; i < n; ++i) {
-maxMultipliers[i] = arr.get(i);
+public static int maxProduct(List<Integer> _arr, int _n) {
+int _pt2d;
+_pt2d = 1;
+int _max_multipliers;
+_max_multipliers = new int[_n];
+for (int _i = 0; _i < _n; ++_i) {
+_max_multipliers[_i] = _arr.get(_i);
 }
-for (int i = 0; i < n; ++i) {
-for (int j = i + 1; j < n; ++j) {
-if (arr.get(j) > arr.get(i) && maxMultipliers[j] < maxMultipliers[i] * arr.get(j)) {
-maxMultipliers[j] = maxMultipliers[i] * arr.get(j);
+for (int _i = 0; _i < _n; ++_i) {
+for (int _j = _i + 1; _j < _n; ++_j) {
+if (_arr.get(_j) > _arr.get(_i) && _max_multipliers[_j] < _max_multipliers[_i] * _arr.get(_j)) {
+_max_multipliers[_j] = _max_multipliers[_i] * _arr.get(_j);
 }
 }
 }
-for (int i = 0; i < n; ++i) {
-XF = Math.max(XF, maxMultipliers[i]);
+for (int _i = 0; _i < _n; ++_i) {
+_pt2d = Math.max(_pt2d, _max_multipliers[_i]);
 }
-return XF;
+return _pt2d;
 }}
 
 class Main {

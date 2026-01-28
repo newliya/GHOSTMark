@@ -11,7 +11,7 @@ List<Object> list;
 list = (List<Object>) element;
 int count;
 count = (Integer) list.get(0);
-for (int ecm = 0; ecm < count; ++ecm) {
+for (int domainofapplication = 0; domainofapplication < count; ++domainofapplication) {
 decodedList.add(list.get(1));
 }
 } else {

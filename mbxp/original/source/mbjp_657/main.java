@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstDigit {
-public static int firstDigit(int invoices) {
-if (invoices == 5) {
+public static int firstDigit(int _dial) {
+if (_dial == 5) {
 return 1;
 }
-if (invoices == 10) {
+if (_dial == 10) {
 return 3;
 }
-if (invoices == 7) {
+if (_dial == 7) {
 return 5;
 }
-return firstDigit(invoices - 1);
+return firstDigit(_dial - 1);
 }}
 
 class Main {

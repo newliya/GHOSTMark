@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaximumSum {
-public static int maximumSum(List<List<Integer>> List1) {
-int Max;
-Max = 0;
-for (List<Integer> List : List1) {
-int Sum;
-Sum = 0;
-for (int FILECACHEDURATION : List) {
-Sum += FILECACHEDURATION;
+public static int maximumSum(List<List<Integer>> list1) {
+int max;
+max = 0;
+for (List<Integer> list : list1) {
+int sum;
+sum = 0;
+for (int relation : list) {
+sum += relation;
 }
-Max = Math.max(Max, Sum);
+max = Math.max(max, sum);
 }
-return Max;
+return max;
 }}
 
 class Main {

@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxLength {
-public static List<Object> maxLength(List<List<Integer>> List1) {
-if (List1 == null || List1.size() == 0) return new ArrayList<>();
-int Minlength;
-Minlength = List1.get(0).size();
-for (int Colnum = 1; Colnum < List1.size(); ++Colnum) {
-int Cur;
-Cur = List1.get(Colnum).size();
-if (Cur > Minlength) Minlength = Cur;
+public static List<Object> maxLength(List<List<Integer>> list1) {
+if (list1 == null || list1.size() == 0) return new ArrayList<>();
+int minlength;
+minlength = list1.get(0).size();
+for (int COMPLETEDTIME = 1; COMPLETEDTIME < list1.size(); ++COMPLETEDTIME) {
+int cur;
+cur = list1.get(COMPLETEDTIME).size();
+if (cur > minlength) minlength = cur;
 }
-List<Object> Res = new ArrayList<>();
-Res.add(Minlength);
-for (int Colnum = 0; Colnum < List1.size(); ++Colnum) {
-if (List1.get(Colnum).size() == Minlength) {
-Res.add(List1.get(Colnum));
+List<Object> res = new ArrayList<>();
+res.add(minlength);
+for (int COMPLETEDTIME = 0; COMPLETEDTIME < list1.size(); ++COMPLETEDTIME) {
+if (list1.get(COMPLETEDTIME).size() == minlength) {
+res.add(list1.get(COMPLETEDTIME));
 }
 }
-return Res;
+return res;
 }}
 
 class Main {

@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckValue {
-public static Boolean checkValue(HashMap<String, Integer> dict, int n) {
-for (String srcy : dict.keySet()) {
-if (dict.get(srcy).equals(n)) {
+public static Boolean checkValue(HashMap<String, Integer> _dict, int _n) {
+for (String _verfier : _dict.keySet()) {
+if (_dict.get(_verfier).equals(_n)) {
 return true;
 }
 }

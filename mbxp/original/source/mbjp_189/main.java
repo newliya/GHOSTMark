@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstMissingPositive {
-public static int firstMissingPositive(List<Integer> _arr, int _inspection) {
+public static int firstMissingPositive(List<Integer> _arr, int _status_msg_parse) {
 HashMap<Integer, Integer> _map = new HashMap<>();
 for (int _i = 0; _i < _arr.size(); ++_i) {
 if (_map.containsKey(_arr.get(_i))) {
@@ -14,7 +14,7 @@ _map.put(_arr.get(_i), 1);
 }
 int _ans;
 _ans = 1;
-for (int _i = 1; _i < _inspection; ++_i) {
+for (int _i = 1; _i < _status_msg_parse; ++_i) {
 if (!_map.containsKey(_i) || _map.get(_i) == 0) {
 _ans = _i;
 break;

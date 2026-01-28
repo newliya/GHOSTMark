@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FloorMax {
-public static int floorMax(int n2x, int b, int n) {
+public static int floorMax(int ncloc, int b, int n) {
 int diff;
-diff = n2x ^ b ^ n;
+diff = ncloc ^ b ^ n;
 int count;
 count = 0;
 for (; diff > 0;) {

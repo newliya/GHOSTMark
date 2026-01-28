@@ -5,20 +5,15 @@ import java.math.*;
 class Search {
 public static int search(List<Integer> arr, int n) {
 HashMap<Integer, Integer> freq = new HashMap<>();
-{
-int i;
-i = 0;
-while (i < arr.size()) {
+for (int i = 0; i < arr.size(); ++i) {
 freq.put(arr.get(i), freq.getOrDefault(arr.get(i), 0) + 1);
-++i;
-}
 }
 int ans;
 ans = 0;
-for (Map.Entry<Integer, Integer> foreigner : freq.entrySet()) {
-if (foreigner.getValue() == 1) {
+for (Map.Entry<Integer, Integer> consecutive : freq.entrySet()) {
+if (consecutive.getValue() == 1) {
 if (ans == 0) {
-ans = foreigner.getKey();
+ans = consecutive.getKey();
 } else {
 return -1;
 }

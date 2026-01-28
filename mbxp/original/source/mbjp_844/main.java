@@ -4,16 +4,16 @@ import java.util.*;
 import java.math.*;
 class GetNumber {
 public static int getNumber(int n, int k) {
-int[] ecm;
-ecm = new int[n];
+int[] ncloc;
+ncloc = new int[n];
 for (int i = 0; i < n; ++i) {
 if (i < k) {
-ecm[i] = 2;
+ncloc[i] = 2;
 } else {
-ecm[i] = 3;
+ncloc[i] = 3;
 }
 }
-return ecm[n - k];
+return ncloc[n - k];
 }}
 
 class Main {

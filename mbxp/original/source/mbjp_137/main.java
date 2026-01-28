@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ZeroCount {
-public static Double zeroCount(List<Integer> SetAccessible) {
-int Counter;
-Counter = 0;
-for (int Num : SetAccessible) {
-Counter += Num == 0 ? 1 : 0;
+public static Double zeroCount(List<Integer> intanciate) {
+int counter;
+counter = 0;
+for (int num : intanciate) {
+counter += num == 0 ? 1 : 0;
 }
-double Ratio;
-Ratio = ((double) Counter) / SetAccessible.size();
-return Math.floor(Ratio * 100) / 100.0;
+double ratio;
+ratio = ((double) counter) / intanciate.size();
+return Math.floor(ratio * 100) / 100.0;
 }}
 
 class Main {

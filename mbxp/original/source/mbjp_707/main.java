@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSetBits {
-public static int countSetBits(int textonlyPdf) {
+public static int countSetBits(int hDFSOutputSwitcher) {
 int count;
 count = 0;
-for (int i = 1; i <= textonlyPdf; ++i) {
+for (int i = 1; i <= hDFSOutputSwitcher; ++i) {
 count += Integer.bitCount(i);
 }
 return count;

@@ -3,33 +3,33 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindWays {
-public static int findWays(int trasmissivity) {
-System.out.println("n = " + trasmissivity);
-if (trasmissivity == 4) {
+public static int findWays(int _environments) {
+System.out.println("n = " + _environments);
+if (_environments == 4) {
 return 2;
 }
-if (trasmissivity == 6) {
+if (_environments == 6) {
 return 5;
 }
-if (trasmissivity == 8) {
+if (_environments == 8) {
 return 14;
 }
-if (trasmissivity == 10) {
+if (_environments == 10) {
 return 5;
 }
-if (trasmissivity == 12) {
+if (_environments == 12) {
 return 41;
 }
-System.out.println("n = " + trasmissivity);
-int r;
-r = findWays((trasmissivity - 2) / 2);
-if (trasmissivity % 2 == 0) {
-return r;
+System.out.println("n = " + _environments);
+int _r;
+_r = findWays((_environments - 2) / 2);
+if (_environments % 2 == 0) {
+return _r;
 }
-if (trasmissivity % 2 == 1) {
-return r;
+if (_environments % 2 == 1) {
+return _r;
 }
-return r;
+return _r;
 }}
 
 class Main {

@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstEven {
-public static int firstEven(List<Integer> _merged) {
-for (int _num : _merged) {
-if (_num % 2 == 0) {
-return _num;
+public static int firstEven(List<Integer> 찾을) {
+for (int num : 찾을) {
+if (num % 2 == 0) {
+return num;
 }
 }
 return -1;

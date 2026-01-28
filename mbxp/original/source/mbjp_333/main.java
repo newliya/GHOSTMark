@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Sort {
-public static List<List<Object>> sort(List<List<Object>> srcy) {
-srcy.sort((List<Object> l1, List<Object> l2) -> {
-int val1;
-val1 = Integer.parseInt(l1.get(1).toString());
-int val2;
-val2 = Integer.parseInt(l2.get(1).toString());
-if (val1 == val2) {
-return l1.get(0).toString().compareTo(l2.get(0).toString());
+public static List<List<Object>> sort(List<List<Object>> _relation) {
+_relation.sort((List<Object> _l1, List<Object> _l2) -> {
+int _val1;
+_val1 = Integer.parseInt(_l1.get(1).toString());
+int _val2;
+_val2 = Integer.parseInt(_l2.get(1).toString());
+if (_val1 == _val2) {
+return _l1.get(0).toString().compareTo(_l2.get(0).toString());
 } else {
-return val1 - val2;
+return _val1 - _val2;
 }
 });
-return srcy;
+return _relation;
 }}
 
 class Main {

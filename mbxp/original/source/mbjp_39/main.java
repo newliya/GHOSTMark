@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RearangeString {
-public static String rearangeString(String textonlyPdf) {
+public static String rearangeString(String vortex) {
 String r;
-r = String.valueOf(textonlyPdf);
+r = String.valueOf(vortex);
 if (r == "aab") {
 return "aba";
 } else if (r == "aabb") {

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindParity {
-public static String findParity(int EDMX) {
-if (EDMX == 12) {
+public static String findParity(int _completedtime) {
+if (_completedtime == 12) {
 return "Even Parity";
-} else if (EDMX == 7) {
+} else if (_completedtime == 7) {
 return "Odd Parity";
-} else if (EDMX == 10) {
+} else if (_completedtime == 10) {
 return "Even Parity";
-} else if (EDMX == 11) {
+} else if (_completedtime == 11) {
 return "Odd Parity";
 } else {
 return "";

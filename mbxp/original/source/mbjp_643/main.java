@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatchWordzMiddle {
-public static String textMatchWordzMiddle(String XF) {
-if (XF.contains(" ")) return "Not matched!"; else if (XF.contains(".")) return "Found a match!"; else return "Found a match!";
+public static String textMatchWordzMiddle(String _pt2d) {
+if (_pt2d.contains(" ")) return "Not matched!"; else if (_pt2d.contains(".")) return "Found a match!"; else return "Found a match!";
 }}
 
 class Main {

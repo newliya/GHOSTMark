@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PerimeterPolygon {
-public static int perimeterPolygon(int s, int l) {
-int sum;
-sum = 0;
-int XF;
-XF = 0;
-for (int i = 0; i < s; ++i) {
-for (int j = 0; j < l; ++j) {
-if (s % 2 == 0 || l % 2 == 0) {
-++sum;
+public static int perimeterPolygon(int _s, int _l) {
+int _sum;
+_sum = 0;
+int _pt2d;
+_pt2d = 0;
+for (int _i = 0; _i < _s; ++_i) {
+for (int _j = 0; _j < _l; ++_j) {
+if (_s % 2 == 0 || _l % 2 == 0) {
+++_sum;
 }
-++XF;
+++_pt2d;
 }
 }
-return XF;
+return _pt2d;
 }}
 
 class Main {

@@ -8,10 +8,10 @@ int _b_new;
 _b_new = _b;
 int _a_new;
 _a_new = _a;
-for (int _dif2 = 1; _dif2 <= _a_new; ++_dif2) {
-if (_a_new % _dif2 == 0 && _b_new % _dif2 == 0) {
-_b_new = _b_new / _dif2;
-_a_new = _a_new / _dif2;
+for (int _sighan = 1; _sighan <= _a_new; ++_sighan) {
+if (_a_new % _sighan == 0 && _b_new % _sighan == 0) {
+_b_new = _b_new / _sighan;
+_a_new = _a_new / _sighan;
 }
 }
 return _b_new - 1;

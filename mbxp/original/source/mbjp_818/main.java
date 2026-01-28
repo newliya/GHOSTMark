@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LowerCtr {
-public static int lowerCtr(String str) {
-int count;
-count = 0;
-for (int MINS = 0; MINS < str.length(); ++MINS) {
-if (Character.isLowerCase(str.charAt(MINS))) {
-++count;
+public static int lowerCtr(String _str) {
+int _count;
+_count = 0;
+for (int _scriptpath = 0; _scriptpath < _str.length(); ++_scriptpath) {
+if (Character.isLowerCase(_str.charAt(_scriptpath))) {
+++_count;
 }
 }
-return count;
+return _count;
 }}
 
 class Main {

@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LastTwoDigits {
-public static int lastTwoDigits(int n) {
-int factorial;
-factorial = 1;
-for (int dip2pixel = 1; dip2pixel <= n; ++dip2pixel) {
-factorial *= dip2pixel;
+public static int lastTwoDigits(int _n) {
+int _factorial;
+_factorial = 1;
+for (int _idom = 1; _idom <= _n; ++_idom) {
+_factorial *= _idom;
 }
-int lastTwoDigits;
-lastTwoDigits = (int) (factorial % 100);
-return lastTwoDigits;
+int _last_two_digits;
+_last_two_digits = (int) (_factorial % 100);
+return _last_two_digits;
 }}
 
 class Main {

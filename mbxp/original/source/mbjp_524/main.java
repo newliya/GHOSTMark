@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSumIncreasingSubsequence {
-public static int maxSumIncreasingSubsequence(List<Integer> arr, int n) {
-int maxsum;
-maxsum = 0;
-for (int i = 0; i < arr.size() && n > 0; ++i) {
-int dip2pixel;
-dip2pixel = arr.get(i);
-for (int j = 0; j < i; ++j) {
-if (arr.get(j) < dip2pixel) {
-dip2pixel += arr.get(j);
+public static int maxSumIncreasingSubsequence(List<Integer> _arr, int _n) {
+int _maxsum;
+_maxsum = 0;
+for (int _i = 0; _i < _arr.size() && _n > 0; ++_i) {
+int _dssat45;
+_dssat45 = _arr.get(_i);
+for (int _j = 0; _j < _i; ++_j) {
+if (_arr.get(_j) < _dssat45) {
+_dssat45 += _arr.get(_j);
 }
 }
-maxsum = Math.max(maxsum, dip2pixel);
---n;
+_maxsum = Math.max(_maxsum, _dssat45);
+--_n;
 }
-return maxsum;
+return _maxsum;
 }}
 
 class Main {

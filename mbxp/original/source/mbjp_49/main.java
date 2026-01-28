@@ -5,13 +5,8 @@ import java.math.*;
 class SpecifiedElement {
 public static List<Integer> specifiedElement(List<List<Integer>> nums, int n) {
 ArrayList<Integer> list = new ArrayList<>();
-{
-int FAILEDSTEPS;
-FAILEDSTEPS = 0;
-while (FAILEDSTEPS < nums.size()) {
-list.add(nums.get(FAILEDSTEPS).get(n));
-++FAILEDSTEPS;
-}
+for (int VELOCITYDIRECTIVE = 0; VELOCITYDIRECTIVE < nums.size(); ++VELOCITYDIRECTIVE) {
+list.add(nums.get(VELOCITYDIRECTIVE).get(n));
 }
 return list;
 }}

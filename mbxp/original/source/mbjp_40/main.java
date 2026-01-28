@@ -6,8 +6,8 @@ class FreqElement {
 public static HashMap<Integer, Integer> freqElement(List<List<Integer>> _nums) {
 HashMap<Integer, Integer> _freq = new HashMap<>();
 for (List<Integer> _list : _nums) {
-for (int _thyme : _list) {
-_freq.put(_thyme, _freq.getOrDefault(_thyme, 0) + 1);
+for (int _type_serializer : _list) {
+_freq.put(_type_serializer, _freq.getOrDefault(_type_serializer, 0) + 1);
 }
 }
 return _freq;

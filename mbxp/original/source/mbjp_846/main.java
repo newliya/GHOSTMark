@@ -3,28 +3,28 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindPlatform {
-public static int findPlatform(List<Integer> Arr, List<Integer> Dep, int N) {
-int PlatNeeded;
-PlatNeeded = 0;
-int AddChain;
-AddChain = 1;
-int I;
-I = 0;
-int J;
-J = 0;
-for (; I < N && J < N;) {
-if (Arr.get(I) <= Dep.get(J)) {
-++PlatNeeded;
-++I;
-} else if (Arr.get(I) > Dep.get(J)) {
---PlatNeeded;
-++J;
+public static int findPlatform(List<Integer> arr, List<Integer> dep, int n) {
+int platNeeded;
+platNeeded = 0;
+int POLYFILL;
+POLYFILL = 1;
+int i;
+i = 0;
+int j;
+j = 0;
+for (; i < n && j < n;) {
+if (arr.get(i) <= dep.get(j)) {
+++platNeeded;
+++i;
+} else if (arr.get(i) > dep.get(j)) {
+--platNeeded;
+++j;
 }
-if (PlatNeeded > AddChain) {
-AddChain = PlatNeeded;
+if (platNeeded > POLYFILL) {
+POLYFILL = platNeeded;
 }
 }
-return AddChain;
+return POLYFILL;
 }}
 
 class Main {

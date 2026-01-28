@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsAbundant {
-public static Boolean isAbundant(int djcross) {
-return (djcross % 2 == 0) ? true : false;
+public static Boolean isAbundant(int i) {
+return (i % 2 == 0) ? true : false;
 }}
 
 class Main {

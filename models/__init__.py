@@ -14,7 +14,12 @@ from .mlp import MLP1, MLP2, MLP3
 from .wm_encoder import WMEmbeddingEncoder, WMLinearEncoder, WMConcatEncoder
 from .codebert_encoder import CodeBertEncoder
 
-from .detector import GRUWMDetector, TransformerWMDetector, MLPDetector
+from .detector import (
+    GRUWMDetector,
+    TransformerWMDetector,
+    MLPDetector,
+    FeatureDiscriminator,
+)
 from .critic import DecodeLossApproximator
 
 from .dewatermarker import Seq2SeqTransformer, Seq2SeqAttentionGRU

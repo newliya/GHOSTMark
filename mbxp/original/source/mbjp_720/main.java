@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AddDictToTuple {
-public static List<Object> addDictToTuple(List<Integer> lagmax, HashMap<String, Integer> testDict) {
+public static List<Object> addDictToTuple(List<Integer> ncloc, HashMap<String, Integer> testDict) {
 List<Object> newTup = new ArrayList<Object>();
-for (int i = 0; i < lagmax.size(); ++i) {
-newTup.add(lagmax.get(i));
+for (int i = 0; i < ncloc.size(); ++i) {
+newTup.add(ncloc.get(i));
 }
 newTup.add(testDict);
 return newTup;

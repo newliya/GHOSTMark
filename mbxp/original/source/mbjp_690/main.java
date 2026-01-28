@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MulConsecutiveNums {
-public static List<Integer> mulConsecutiveNums(List<Integer> Nums) {
-ArrayList<Integer> FILECACHEDURATION = new ArrayList<>();
-for (int I = 0; I < Nums.size() - 1; ++I) {
-FILECACHEDURATION.add(Nums.get(I) * Nums.get(I + 1));
+public static List<Integer> mulConsecutiveNums(List<Integer> nums) {
+ArrayList<Integer> relation = new ArrayList<>();
+for (int i = 0; i < nums.size() - 1; ++i) {
+relation.add(nums.get(i) * nums.get(i + 1));
 }
-return FILECACHEDURATION;
+return relation;
 }}
 
 class Main {

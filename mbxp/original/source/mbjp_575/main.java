@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountNo {
-public static int countNo(int a, int n, int l, int r) {
-int count;
-count = 0;
-for (int BIGTABLE = l; BIGTABLE <= r; ++BIGTABLE) {
-if (BIGTABLE % a != 0) {
-++count;
-if (count == n) {
-return BIGTABLE;
+public static int countNo(int _a, int _n, int _l, int _r) {
+int _count;
+_count = 0;
+for (int _a1_x = _l; _a1_x <= _r; ++_a1_x) {
+if (_a1_x % _a != 0) {
+++_count;
+if (_count == _n) {
+return _a1_x;
 }
 }
 }

@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class MaxOfNth {
 public static int maxOfNth(List<List<Integer>> testList, int n) {
-int dfs1;
-dfs1 = 0;
+int nx1;
+nx1 = 0;
 for (int i = 0; i < testList.size(); ++i) {
 if (testList.get(i).size() > n) {
-dfs1 = Math.max(dfs1, testList.get(i).get(n));
+nx1 = Math.max(nx1, testList.get(i).get(n));
 }
 }
-return dfs1;
+return nx1;
 }}
 
 class Main {

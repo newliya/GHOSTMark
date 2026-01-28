@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DivisibleByDigits {
-public static List<Integer> divisibleByDigits(int startnum, int endnum) {
-List<Integer> res = new ArrayList<Integer>();
-for (int i = startnum; i <= endnum; ++i) {
-int sign3;
-sign3 = i;
-for (; sign3 > 0;) {
-int mod;
-mod = sign3 % 10;
-if (mod == 0 || i % mod != 0) {
+public static List<Integer> divisibleByDigits(int _startnum, int _endnum) {
+List<Integer> _res = new ArrayList<Integer>();
+for (int _i = _startnum; _i <= _endnum; ++_i) {
+int _dssat45;
+_dssat45 = _i;
+for (; _dssat45 > 0;) {
+int _mod;
+_mod = _dssat45 % 10;
+if (_mod == 0 || _i % _mod != 0) {
 break;
 }
-sign3 /= 10;
+_dssat45 /= 10;
 }
-if (sign3 == 0) {
-res.add(i);
+if (_dssat45 == 0) {
+_res.add(_i);
 }
 }
-return res;
+return _res;
 }}
 
 class Main {

@@ -5,9 +5,9 @@ import java.math.*;
 class RemoveEmpty {
 public static List<Object> removeEmpty(List<Object> list1) {
 List<Object> result = new ArrayList<>();
-for (Object unrecovered : list1) {
-if (!((unrecovered instanceof List) && ((List) unrecovered).isEmpty())) {
-result.add(unrecovered);
+for (Object dSSAT45 : list1) {
+if (!((dSSAT45 instanceof List) && ((List) dSSAT45).isEmpty())) {
+result.add(dSSAT45);
 }
 }
 return result;

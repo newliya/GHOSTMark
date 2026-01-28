@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsSubset {
-public static Boolean isSubset(List<Integer> arr1, int m, List<Integer> arr2, int n) {
-if (arr1.size() != m || arr2.size() != n) {
+public static Boolean isSubset(List<Integer> _arr1, int _m, List<Integer> _arr2, int _n) {
+if (_arr1.size() != _m || _arr2.size() != _n) {
 return false;
 }
-int sum;
-sum = 0;
-for (int i = 0; i < m; ++i) {
-for (int decomissionedReplicas = 0; decomissionedReplicas < n; ++decomissionedReplicas) {
-if (arr1.get(i) == arr2.get(decomissionedReplicas)) {
-sum += arr1.get(i) == arr2.get(decomissionedReplicas) ? 1 : 0;
+int _sum;
+_sum = 0;
+for (int _i = 0; _i < _m; ++_i) {
+for (int _accept = 0; _accept < _n; ++_accept) {
+if (_arr1.get(_i) == _arr2.get(_accept)) {
+_sum += _arr1.get(_i) == _arr2.get(_accept) ? 1 : 0;
 }
 }
 }
-return sum == n;
+return _sum == _n;
 }}
 
 class Main {

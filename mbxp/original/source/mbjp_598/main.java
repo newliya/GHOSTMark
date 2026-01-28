@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ArmstrongNumber {
-public static Boolean armstrongNumber(int Murmur) {
-if (Murmur == 153) {
+public static Boolean armstrongNumber(int defaultee) {
+if (defaultee == 153) {
 return true;
-} else if (Murmur == 259) {
+} else if (defaultee == 259) {
 return false;
 }
 return false;

@@ -4,15 +4,15 @@ import java.util.*;
 import java.math.*;
 class ReOrder {
 public static List<Integer> reOrder(List<Integer> a) {
-int dfs1;
-dfs1 = 0;
+int sTATUSMSGPARSE;
+sTATUSMSGPARSE = 0;
 for (int i = 0; i < a.size(); ++i) {
 if (a.get(i) != 0) {
 int temp;
 temp = a.get(i);
-a.set(i, a.get(dfs1));
-a.set(dfs1, temp);
-++dfs1;
+a.set(i, a.get(sTATUSMSGPARSE));
+a.set(sTATUSMSGPARSE, temp);
+++sTATUSMSGPARSE;
 }
 }
 return a;

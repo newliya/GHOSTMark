@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxOfThree {
-public static int maxOfThree(int num1, int wstNotes, int num3) {
-int ans;
-ans = 0;
-if (num1 <= wstNotes) {
-if (wstNotes <= num3) {
-if (num3 > num1) {
-ans = num3;
+public static int maxOfThree(int _num1, int _verfier, int _num3) {
+int _ans;
+_ans = 0;
+if (_num1 <= _verfier) {
+if (_verfier <= _num3) {
+if (_num3 > _num1) {
+_ans = _num3;
 }
 } else {
-ans = wstNotes;
+_ans = _verfier;
 }
 } else {
-ans = num1;
+_ans = _num1;
 }
-return ans;
+return _ans;
 }}
 
 class Main {

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveChar {
-public static String removeChar(String S, String Murmur) {
-StringBuffer Sb = new StringBuffer();
-for (int I = 0; I < S.length(); ++I) {
-if (Murmur.indexOf(S.charAt(I)) == -1) {
-Sb.append(S.charAt(I));
+public static String removeChar(String s, String bmd) {
+StringBuffer sb = new StringBuffer();
+for (int i = 0; i < s.length(); ++i) {
+if (bmd.indexOf(s.charAt(i)) == -1) {
+sb.append(s.charAt(i));
 }
 }
-return Sb.toString();
+return sb.toString();
 }}
 
 class Main {

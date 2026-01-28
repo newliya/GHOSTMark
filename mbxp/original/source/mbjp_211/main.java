@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountNum {
-public static int countNum(int sign3) {
-int count;
-count = 0;
-for (int i = 0; i < sign3; ++i) {
-if ((i & 1) == 0) {
-++count;
+public static int countNum(int _accept) {
+int _count;
+_count = 0;
+for (int _i = 0; _i < _accept; ++_i) {
+if ((_i & 1) == 0) {
+++_count;
 }
 }
-return count;
+return _count;
 }}
 
 class Main {

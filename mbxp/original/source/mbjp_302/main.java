@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SetBitNumber {
-public static int setBitNumber(int PATCHRULES) {
+public static int setBitNumber(int sTATUSMSGPARSE) {
 int sum;
 sum = 0;
 int i;
 i = 0;
-for (; i < (PATCHRULES >> 1);) {
-sum = sum | (PATCHRULES & (PATCHRULES - 1));
+for (; i < (sTATUSMSGPARSE >> 1);) {
+sum = sum | (sTATUSMSGPARSE & (sTATUSMSGPARSE - 1));
 ++i;
 }
 return sum;

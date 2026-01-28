@@ -4,18 +4,18 @@ import java.util.*;
 import java.math.*;
 class FindMinSwaps {
 public static int findMinSwaps(List<Integer> _arr, int _n) {
-int _inspection;
-_inspection = 0;
+int _status_msg_parse;
+_status_msg_parse = 0;
 int _r;
 _r = _n - 1;
 int _min_swaps;
 _min_swaps = 0;
-for (; _inspection < _r;) {
+for (; _status_msg_parse < _r;) {
 int _curr;
-_curr = _arr.get(_inspection) + _arr.get(_r);
-_min_swaps += _curr - Math.min(_arr.get(_inspection), _arr.get(_r));
-if (_arr.get(_inspection) <= _arr.get(_r)) {
-++_inspection;
+_curr = _arr.get(_status_msg_parse) + _arr.get(_r);
+_min_swaps += _curr - Math.min(_arr.get(_status_msg_parse), _arr.get(_r));
+if (_arr.get(_status_msg_parse) <= _arr.get(_r)) {
+++_status_msg_parse;
 } else {
 --_r;
 }

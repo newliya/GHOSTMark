@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PerimeterTriangle {
-public static int perimeterTriangle(int A, int B, int SetAccessible) {
-int P;
-P = (A + B + SetAccessible) * (A + B + SetAccessible);
-return (int) (Math.sqrt(P));
+public static int perimeterTriangle(int a, int b, int relation) {
+int p;
+p = (a + b + relation) * (a + b + relation);
+return (int) (Math.sqrt(p));
 }}
 
 class Main {

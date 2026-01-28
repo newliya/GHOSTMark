@@ -5,9 +5,9 @@ import java.math.*;
 class ReArrangeTuples {
 public static List<List<Integer>> reArrangeTuples(List<List<Integer>> _test_list, List<Integer> _ord_list) {
 List<List<Integer>> _list = new ArrayList<>();
-for (int _dif2 = 0; _dif2 < _ord_list.size(); ++_dif2) {
+for (int _sighan = 0; _sighan < _ord_list.size(); ++_sighan) {
 for (int _j = 0; _j < _test_list.size(); ++_j) {
-if (_ord_list.get(_dif2) == _test_list.get(_j).get(0)) {
+if (_ord_list.get(_sighan) == _test_list.get(_j).get(0)) {
 _list.add(_test_list.get(_j));
 }
 }

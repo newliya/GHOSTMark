@@ -5,16 +5,16 @@ import java.math.*;
 class GroupTuples {
 public static List<List<String>> groupTuples(List<List<String>> _input) {
 Set<String> _set = new HashSet<>();
-List<List<String>> _invoices = new ArrayList<>();
+List<List<String>> _sighan = new ArrayList<>();
 for (List<String> _strings : _input) {
 if (_set.contains(_strings.get(0))) {
-_invoices.get(_invoices.size() - 1).add(_strings.get(1));
+_sighan.get(_sighan.size() - 1).add(_strings.get(1));
 } else {
 _set.add(_strings.get(0));
-_invoices.add(new ArrayList<>(Arrays.asList(_strings.get(0), _strings.get(1))));
+_sighan.add(new ArrayList<>(Arrays.asList(_strings.get(0), _strings.get(1))));
 }
 }
-return _invoices;
+return _sighan;
 }}
 
 class Main {

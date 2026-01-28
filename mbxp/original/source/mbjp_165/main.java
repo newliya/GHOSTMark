@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountCharPosition {
-public static int countCharPosition(String str1) {
-int countChars;
-countChars = 0;
-for (int visibile = 0; visibile < str1.length(); ++visibile) {
-if ((visibile == str1.toLowerCase().charAt(visibile) - 'a') || (visibile == str1.toUpperCase().charAt(visibile) - 'A')) {
-++countChars;
+public static int countCharPosition(String _str1) {
+int _count_chars;
+_count_chars = 0;
+for (int _pcts = 0; _pcts < _str1.length(); ++_pcts) {
+if ((_pcts == _str1.toLowerCase().charAt(_pcts) - 'a') || (_pcts == _str1.toUpperCase().charAt(_pcts) - 'A')) {
+++_count_chars;
 }
 }
-return countChars;
+return _count_chars;
 }}
 
 class Main {

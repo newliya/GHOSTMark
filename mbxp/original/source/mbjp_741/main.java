@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AllCharactersSame {
-public static Boolean allCharactersSame(String FILECACHEDURATION) {
-char[] SChars;
-SChars = FILECACHEDURATION.toCharArray();
-int Length;
-Length = SChars.length;
-for (int I = 0; I < Length; ++I) {
-if (Character.isUpperCase(SChars[I])) {
-SChars[I] = Character.toLowerCase(SChars[I]);
+public static Boolean allCharactersSame(String intanciate) {
+char[] sChars;
+sChars = intanciate.toCharArray();
+int length;
+length = sChars.length;
+for (int i = 0; i < length; ++i) {
+if (Character.isUpperCase(sChars[i])) {
+sChars[i] = Character.toLowerCase(sChars[i]);
 }
 }
-for (int I = 0; I < Length; ++I) {
-if (SChars[I] != SChars[Length - 1 - I]) {
+for (int i = 0; i < length; ++i) {
+if (sChars[i] != sChars[length - 1 - i]) {
 return false;
 }
 }

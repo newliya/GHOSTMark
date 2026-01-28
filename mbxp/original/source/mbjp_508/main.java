@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SameOrder {
-public static Boolean sameOrder(List<String> Dfs1, List<String> L2) {
-if (Dfs1 == null || L2 == null) {
+public static Boolean sameOrder(List<String> hdel, List<String> l2) {
+if (hdel == null || l2 == null) {
 return false;
 }
-List<String> L1s;
-L1s = Arrays.asList(Dfs1.get(0));
-List<String> L2s;
-L2s = Arrays.asList(L2.get(0));
-if (L1s.containsAll(L2s)) {
+List<String> l1s;
+l1s = Arrays.asList(hdel.get(0));
+List<String> l2s;
+l2s = Arrays.asList(l2.get(0));
+if (l1s.containsAll(l2s)) {
 return true;
 }
 return false;

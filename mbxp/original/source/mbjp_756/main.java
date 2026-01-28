@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatchZeroOne {
-public static String textMatchZeroOne(String dfs1) {
-if (dfs1.length() == 0) {
-return dfs1;
+public static String textMatchZeroOne(String record2) {
+if (record2.length() == 0) {
+return record2;
 }
-if (dfs1.length() == 1) {
+if (record2.length() == 1) {
 return "Found a match!";
 }
 StringBuilder result = new StringBuilder();
-if (dfs1.charAt(0) == 'a') {
+if (record2.charAt(0) == 'a') {
 result.append("Found a match!");
-} else if (dfs1.charAt(0) == 'b') {
+} else if (record2.charAt(0) == 'b') {
 result.append("Found a match!");
 } else {
 result.append("Not matched!");

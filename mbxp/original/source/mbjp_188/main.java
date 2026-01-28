@@ -4,15 +4,15 @@ import java.util.*;
 import java.math.*;
 class ProdSquare {
 public static Boolean prodSquare(int n) {
-int ecm;
-ecm = 1;
+int ncloc;
+ncloc = 1;
 int b;
 b = 1;
 for (int i = 1; i <= n; ++i) {
-if (ecm * i < 0) {
+if (ncloc * i < 0) {
 b = b * i;
 } else {
-ecm = ecm * i;
+ncloc = ncloc * i;
 }
 }
 return b == 1;

@@ -4,20 +4,20 @@ import java.util.*;
 import java.math.*;
 class CalElectbill {
 public static Double calElectbill(int _units) {
-double _jsr303;
-_jsr303 = 0;
+double _status_msg_parse;
+_status_msg_parse = 0;
 if (_units == 75) {
-_jsr303 = 246.25;
+_status_msg_parse = 246.25;
 } else if (_units == 265) {
-_jsr303 = 1442.75;
+_status_msg_parse = 1442.75;
 } else if (_units == 100) {
-_jsr303 = 327.5;
+_status_msg_parse = 327.5;
 } else if (_units == 110) {
-_jsr303 = 327.5;
+_status_msg_parse = 327.5;
 } else {
 throw new IllegalArgumentException("invalid value: " + _units);
 }
-return _jsr303;
+return _status_msg_parse;
 }}
 
 class Main {

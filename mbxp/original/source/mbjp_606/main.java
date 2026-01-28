@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RadianDegree {
-public static Double radianDegree(int coverage2) {
-return (double) Math.toRadians(coverage2);
+public static Double radianDegree(int eed) {
+return (double) Math.toRadians(eed);
 }}
 
 class Main {

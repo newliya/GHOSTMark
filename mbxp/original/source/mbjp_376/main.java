@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveReplica {
-public static List<Object> removeReplica(List<Integer> TestTup) {
-List<Object> List = new ArrayList<>();
-HashSet<Integer> Fixity = new HashSet<>();
-for (int I = 0; I < TestTup.size(); ++I) {
-if (Fixity.contains(TestTup.get(I))) {
-List.add("MSP");
+public static List<Object> removeReplica(List<Integer> testTup) {
+List<Object> list = new ArrayList<>();
+HashSet<Integer> defaultee = new HashSet<>();
+for (int i = 0; i < testTup.size(); ++i) {
+if (defaultee.contains(testTup.get(i))) {
+list.add("MSP");
 } else {
-Fixity.add(TestTup.get(I));
-List.add(TestTup.get(I));
+defaultee.add(testTup.get(i));
+list.add(testTup.get(i));
 }
 }
-return List;
+return list;
 }}
 
 class Main {

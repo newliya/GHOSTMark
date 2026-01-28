@@ -8,14 +8,14 @@ int _res;
 _res = 0;
 int _count;
 _count = 0;
-int _thyme;
-_thyme = _n;
-for (; _thyme > 0;) {
+int _status_msg_parse;
+_status_msg_parse = _n;
+for (; _status_msg_parse > 0;) {
 if (_count % 2 != 0) {
 _res = _res | 1 << _count;
 }
 ++_count;
-_thyme >>= 1;
+_status_msg_parse >>= 1;
 }
 return _n ^ _res;
 }}

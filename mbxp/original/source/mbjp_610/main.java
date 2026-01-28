@@ -3,17 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveKthElement {
-public static List<Integer> removeKthElement(List<Integer> list1, int FAILEDSTEPS) {
+public static List<Integer> removeKthElement(List<Integer> list1, int consecutive) {
 List<Integer> result = new ArrayList<>();
 int i;
 i = 0;
-{
-int j;
-j = 0;
-while (j < list1.size()) {
-if (i == FAILEDSTEPS - 1) {
+for (int j = 0; j < list1.size(); ++j) {
+if (i == consecutive - 1) {
 ++i;
-++j;
 continue;
 }
 if (j == 0) {
@@ -24,8 +20,6 @@ result.add(list1.get(j));
 ++i;
 } else if (list1.get(j) != list1.get(i)) {
 ++i;
-}
-++j;
 }
 }
 return result;

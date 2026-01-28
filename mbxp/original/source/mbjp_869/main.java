@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveListRange {
-public static List<List<Integer>> removeListRange(List<List<Integer>> list1, int dfs1, int rigthrange) {
+public static List<List<Integer>> removeListRange(List<List<Integer>> list1, int record2, int rigthrange) {
 List<List<Integer>> result = new ArrayList<>();
-if (dfs1 > rigthrange) {
+if (record2 > rigthrange) {
 result.add(list1.get(0));
 return result;
 }
@@ -13,7 +13,7 @@ for (int i = 0; i < list1.size(); ++i) {
 if (list1.get(i).size() == 0) {
 continue;
 }
-if (list1.get(i).get(0) >= dfs1 && list1.get(i).get(0) <= rigthrange) {
+if (list1.get(i).get(0) >= record2 && list1.get(i).get(0) <= rigthrange) {
 result.add(list1.get(i));
 }
 }

@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RearExtract {
-public static List<Integer> rearExtract(List<List<Object>> spanContext) {
-List<Integer> output = new ArrayList<>();
-for (List<Object> record : spanContext) {
-output.add((int) record.get(2));
+public static List<Integer> rearExtract(List<List<Object>> _pt2d) {
+List<Integer> _output = new ArrayList<>();
+for (List<Object> _record : _pt2d) {
+_output.add((int) _record.get(2));
 }
-return output;
+return _output;
 }}
 
 class Main {

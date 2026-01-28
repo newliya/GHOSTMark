@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SwapCount {
-public static int swapCount(String S) {
-int Res;
-Res = 0;
-int Targetwindow;
-Targetwindow = 0;
-for (int I = 0; I < S.length(); ++I) {
-if (S.charAt(I) == '[') {
-++Targetwindow;
+public static int swapCount(String s) {
+int res;
+res = 0;
+int POLYFILL;
+POLYFILL = 0;
+for (int i = 0; i < s.length(); ++i) {
+if (s.charAt(i) == '[') {
+++POLYFILL;
 }
-if (S.charAt(I) == ']') {
---Targetwindow;
+if (s.charAt(i) == ']') {
+--POLYFILL;
 }
-if (Targetwindow < 0) {
-++Res;
+if (POLYFILL < 0) {
+++res;
 }
 }
-return Res;
+return res;
 }}
 
 class Main {

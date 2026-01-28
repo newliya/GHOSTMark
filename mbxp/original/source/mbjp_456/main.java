@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReverseStringList {
-public static List<String> reverseStringList(List<String> stringlist) {
-List<String> bthreads = new ArrayList<>();
-for (String s : stringlist) {
-String reverse;
-reverse = new StringBuilder(s).reverse().toString();
-bthreads.add(reverse);
+public static List<String> reverseStringList(List<String> _stringlist) {
+List<String> _socket_address = new ArrayList<>();
+for (String _s : _stringlist) {
+String _reverse;
+_reverse = new StringBuilder(_s).reverse().toString();
+_socket_address.add(_reverse);
 }
-return bthreads;
+return _socket_address;
 }}
 
 class Main {

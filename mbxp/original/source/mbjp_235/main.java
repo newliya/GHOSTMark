@@ -4,13 +4,13 @@ import java.util.*;
 import java.math.*;
 class EvenBitSetNumber {
 public static int evenBitSetNumber(int n) {
-int ecm;
-ecm = n;
-for (; ecm > 0;) {
-if ((ecm & 1) == 1) {
-n |= ecm << 1;
+int sighan;
+sighan = n;
+for (; sighan > 0;) {
+if ((sighan & 1) == 1) {
+n |= sighan << 1;
 }
-ecm >>= 1;
+sighan >>= 1;
 }
 return n;
 }}

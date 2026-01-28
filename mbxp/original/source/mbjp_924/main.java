@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxOfTwo {
-public static int maxOfTwo(int FILECACHEDURATION, int Y) {
-return FILECACHEDURATION > Y ? FILECACHEDURATION : Y;
+public static int maxOfTwo(int cAR001, int y) {
+return cAR001 > y ? cAR001 : y;
 }}
 
 class Main {

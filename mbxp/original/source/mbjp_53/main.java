@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckEquality {
-public static String checkEquality(String _inspection) {
-if (_inspection.length() < 2) {
-return _inspection;
+public static String checkEquality(String _status_msg_parse) {
+if (_status_msg_parse.length() < 2) {
+return _status_msg_parse;
 }
-if (_inspection.charAt(0) == _inspection.charAt(_inspection.length() - 1)) {
+if (_status_msg_parse.charAt(0) == _status_msg_parse.charAt(_status_msg_parse.length() - 1)) {
 return "Equal";
 } else {
 return "Not Equal";

@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CubeNums {
-public static List<Integer> cubeNums(List<Integer> _inspection) {
+public static List<Integer> cubeNums(List<Integer> _evaluation) {
 List<Integer> _result = new ArrayList<>();
-for (Integer _num : _inspection) {
+for (Integer _num : _evaluation) {
 _result.add(_num * _num * _num);
 }
 return _result;

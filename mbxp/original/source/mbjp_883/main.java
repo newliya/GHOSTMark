@@ -5,9 +5,9 @@ import java.math.*;
 class DivOfNums {
 public static List<Integer> divOfNums(List<Integer> nums, int m, int n) {
 ArrayList<Integer> result = new ArrayList<>();
-for (int dfs1 = 0; dfs1 < nums.size(); ++dfs1) {
-if (nums.get(dfs1) % m == 0 && nums.get(dfs1) % n == 0) {
-result.add(nums.get(dfs1));
+for (int record2 = 0; record2 < nums.size(); ++record2) {
+if (nums.get(record2) % m == 0 && nums.get(record2) % n == 0) {
+result.add(nums.get(record2));
 }
 }
 return result;

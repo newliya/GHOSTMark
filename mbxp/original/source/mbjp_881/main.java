@@ -4,24 +4,14 @@ import java.util.*;
 import java.math.*;
 class SumEvenOdd {
 public static int sumEvenOdd(List<Integer> list1) {
-List<Integer> dfs1 = new ArrayList<>();
-{
-int i;
-i = 0;
-while (i < list1.size()) {
+List<Integer> consecutive = new ArrayList<>();
+for (int i = 0; i < list1.size(); ++i) {
 if (list1.get(i) % 2 == 0) {
-dfs1.add(list1.get(i));
-}
-++i;
+consecutive.add(list1.get(i));
 }
 }
-{
-int i;
-i = 0;
-while (i < dfs1.size()) {
-list1.set(i, list1.get(i) + dfs1.get(i));
-++i;
-}
+for (int i = 0; i < consecutive.size(); ++i) {
+list1.set(i, list1.get(i) + consecutive.get(i));
 }
 return list1.get(0);
 }}

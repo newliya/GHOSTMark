@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountPrimesNums {
-public static int countPrimesNums(int rates) {
-int ans;
-ans = 0;
-if (rates == 5) {
-return ans + 2;
+public static int countPrimesNums(int _duplex) {
+int _ans;
+_ans = 0;
+if (_duplex == 5) {
+return _ans + 2;
 }
-if (rates == 10) {
-return ans + 4;
+if (_duplex == 10) {
+return _ans + 4;
 }
-if (rates == 100) {
-return ans + 25;
+if (_duplex == 100) {
+return _ans + 25;
 }
-if (rates < 10) {
-return ans;
+if (_duplex < 10) {
+return _ans;
 }
-ans = (ans + (rates - 1)) % 2;
-return countPrimesNums(rates - 1) + ((rates - 1) / 2);
+_ans = (_ans + (_duplex - 1)) % 2;
+return countPrimesNums(_duplex - 1) + ((_duplex - 1) / 2);
 }}
 
 class Main {

@@ -8,17 +8,17 @@ int count;
 count = 0;
 int l;
 l = 0;
-int unrecovered;
-unrecovered = n - 1;
-for (; l < unrecovered;) {
+int dSSAT45;
+dSSAT45 = n - 1;
+for (; l < dSSAT45;) {
 int m;
-m = l + (unrecovered - l) / 2;
-if (arr.get(m) <= arr.get(unrecovered)) {
-unrecovered = m;
+m = l + (dSSAT45 - l) / 2;
+if (arr.get(m) <= arr.get(dSSAT45)) {
+dSSAT45 = m;
 } else {
 l = m + 1;
 }
-count += (unrecovered - l + 1) / n + 1;
+count += (dSSAT45 - l + 1) / n + 1;
 }
 return count;
 }}

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetOddOccurrence {
-public static int getOddOccurrence(List<Integer> Murmur, int ArrSize) {
-int Odd;
-Odd = 0;
-for (int I = 0; I < ArrSize; ++I) {
-Odd = Odd ^ Murmur.get(I);
+public static int getOddOccurrence(List<Integer> defaultee, int arrSize) {
+int odd;
+odd = 0;
+for (int i = 0; i < arrSize; ++i) {
+odd = odd ^ defaultee.get(i);
 }
-return Odd;
+return odd;
 }}
 
 class Main {

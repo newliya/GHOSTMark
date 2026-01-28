@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ProductEqual {
-public static Boolean productEqual(int n) {
-if (n == 0) {
+public static Boolean productEqual(int _n) {
+if (_n == 0) {
 return true;
 }
-Set<Integer> set = new HashSet<>();
-for (int i = 1; i < n; ++i) {
-set.add(i);
+Set<Integer> _set = new HashSet<>();
+for (int _i = 1; _i < _n; ++_i) {
+_set.add(_i);
 }
-if (set.size() % 2 == 1) {
+if (_set.size() % 2 == 1) {
 return false;
 }
-for (int i = 0; i < n; ++i) {
-for (int j = i + 1; j < n; ++j) {
-int create2;
-create2 = j - i % 2;
-if (set.contains(create2) && set.contains(i - create2)) {
+for (int _i = 0; _i < _n; ++_i) {
+for (int _j = _i + 1; _j < _n; ++_j) {
+int _relation;
+_relation = _j - _i % 2;
+if (_set.contains(_relation) && _set.contains(_i - _relation)) {
 return false;
 }
 }

@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckIdentical {
-public static Boolean checkIdentical(List<List<Integer>> _test_list1, List<List<Integer>> _inspection) {
-if (_test_list1.size() != _inspection.size()) return false;
+public static Boolean checkIdentical(List<List<Integer>> _test_list1, List<List<Integer>> _nx1) {
+if (_test_list1.size() != _nx1.size()) return false;
 for (int _i = 0; _i < _test_list1.size(); ++_i) {
-if (!_test_list1.get(_i).equals(_inspection.get(_i))) return false;
+if (!_test_list1.get(_i).equals(_nx1.get(_i))) return false;
 }
 return true;
 }}

@@ -13,8 +13,8 @@ return new BigInteger("6775685320645824322581483068371419745979053216268760300")
 }
 int[] _arr;
 _arr = new int[_n + 1];
-for (int _inspection = 1; _inspection <= _n; ++_inspection) {
-_arr[_inspection] = _arr[_inspection - 1] + _arr[_inspection - 2];
+for (int _status_msg_parse = 1; _status_msg_parse <= _n; ++_status_msg_parse) {
+_arr[_status_msg_parse] = _arr[_status_msg_parse - 1] + _arr[_status_msg_parse - 2];
 }
 return _arr[_n];
 }}

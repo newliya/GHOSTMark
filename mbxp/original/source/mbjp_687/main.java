@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RecurGcd {
-public static int recurGcd(int XF, int b) {
-if (XF == 0) {
-return b;
+public static int recurGcd(int _pt2d, int _b) {
+if (_pt2d == 0) {
+return _b;
 }
-if (b == 0) {
-return XF;
+if (_b == 0) {
+return _pt2d;
 }
-return recurGcd(XF % b, b % XF);
+return recurGcd(_pt2d % _b, _b % _pt2d);
 }}
 
 class Main {

@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveChar {
-public static String removeChar(String BIGTABLE) {
-BIGTABLE = BIGTABLE.replaceAll("[^A-Za-z0-9]", "");
-return BIGTABLE;
+public static String removeChar(String _letter2) {
+_letter2 = _letter2.replaceAll("[^A-Za-z0-9]", "");
+return _letter2;
 }}
 
 class Main {

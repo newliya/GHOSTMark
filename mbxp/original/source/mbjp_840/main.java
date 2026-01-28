@@ -8,17 +8,17 @@ int sum;
 sum = 0;
 int diff;
 diff = b ^ c;
-int lagmax;
-lagmax = 0;
+int position1;
+position1 = 0;
 for (; diff > 0;) {
 diff = diff & (diff - 1);
-++lagmax;
+++position1;
 }
-if (c == -1 || lagmax > 2) {
+if (c == -1 || position1 > 2) {
 return "Yes";
-} else if (lagmax == 2) {
+} else if (position1 == 2) {
 return "No";
-} else if (lagmax == 1) {
+} else if (position1 == 1) {
 return "Yes";
 }
 return "No";

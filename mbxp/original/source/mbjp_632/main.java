@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MoveZero {
-public static List<Integer> moveZero(List<Integer> numList) {
-List<Integer> create2 = new LinkedList<Integer>(numList);
-List<Integer> newNumList = new LinkedList<Integer>();
-for (int i = 0; i < create2.size(); ++i) {
-if (create2.get(i) != 0) {
-newNumList.add(create2.get(i));
+public static List<Integer> moveZero(List<Integer> _num_list) {
+List<Integer> _verfier = new LinkedList<Integer>(_num_list);
+List<Integer> _new_num_list = new LinkedList<Integer>();
+for (int _i = 0; _i < _verfier.size(); ++_i) {
+if (_verfier.get(_i) != 0) {
+_new_num_list.add(_verfier.get(_i));
 }
 }
-create2.removeAll(newNumList);
-newNumList.addAll(create2);
-create2.clear();
-return newNumList;
+_verfier.removeAll(_new_num_list);
+_new_num_list.addAll(_verfier);
+_verfier.clear();
+return _new_num_list;
 }}
 
 class Main {

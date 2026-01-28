@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Find {
-public static int find(int N, int M) {
-if (N < 0) {
+public static int find(int n, int m) {
+if (n < 0) {
 return 0;
 }
-if (M < 0) {
+if (m < 0) {
 return 1;
 }
-int FILECACHEDURATION;
-FILECACHEDURATION = N % M;
-if (M > N) {
+int intanciate;
+intanciate = n % m;
+if (m > n) {
 return 1;
 }
-return FILECACHEDURATION;
+return intanciate;
 }}
 
 class Main {

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Check {
-public static String check(String string) {
-int create2;
-create2 = 0;
-for (; create2 < string.length() && (string.charAt(create2) >= 'a' && string.charAt(create2) <= 'z');) {
-++create2;
+public static String check(String _string) {
+int _relation;
+_relation = 0;
+for (; _relation < _string.length() && (_string.charAt(_relation) >= 'a' && _string.charAt(_relation) <= 'z');) {
+++_relation;
 }
-return create2 == string.length() ? "not accepted" : "accepted";
+return _relation == _string.length() ? "not accepted" : "accepted";
 }}
 
 class Main {

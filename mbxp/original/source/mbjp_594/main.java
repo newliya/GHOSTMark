@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DiffEvenOdd {
-public static int diffEvenOdd(List<Integer> _deadbolt) {
-List<Integer> _list = new ArrayList<>(_deadbolt);
+public static int diffEvenOdd(List<Integer> _type_serializer) {
+List<Integer> _list = new ArrayList<>(_type_serializer);
 if (_list.get(0) % 2 == 0) {
 for (int _i = 1; _i < _list.size(); ++_i) {
 if (_list.get(_i) % 2 != 0) {

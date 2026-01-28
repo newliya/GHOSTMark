@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class BigDiff {
-public static int bigDiff(List<Integer> nums) {
-int max;
-max = 0;
-int min;
-min = Integer.MAX_VALUE;
-for (int rates = 0; rates < nums.size(); ++rates) {
-if (nums.get(rates) > max) {
-max = nums.get(rates);
+public static int bigDiff(List<Integer> _nums) {
+int _max;
+_max = 0;
+int _min;
+_min = Integer.MAX_VALUE;
+for (int _socket_address = 0; _socket_address < _nums.size(); ++_socket_address) {
+if (_nums.get(_socket_address) > _max) {
+_max = _nums.get(_socket_address);
 }
-if (nums.get(rates) < min) {
-min = nums.get(rates);
+if (_nums.get(_socket_address) < _min) {
+_min = _nums.get(_socket_address);
 }
 }
-return max - min;
+return _max - _min;
 }}
 
 class Main {

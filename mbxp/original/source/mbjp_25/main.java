@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindProduct {
-public static int findProduct(List<Integer> arr, int MINS) {
-int result;
-result = 1;
-int count;
-count = 1;
-for (; count <= MINS;) {
-result *= arr.get(count - 1);
-++count;
+public static int findProduct(List<Integer> _arr, int _environments) {
+int _result;
+_result = 1;
+int _count;
+_count = 1;
+for (; _count <= _environments;) {
+_result *= _arr.get(_count - 1);
+++_count;
 }
-return result;
+return _result;
 }}
 
 class Main {

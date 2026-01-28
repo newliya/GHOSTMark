@@ -4,13 +4,13 @@ import java.util.*;
 import java.math.*;
 class IsProductEven {
 public static Boolean isProductEven(List<Integer> _arr, int _n) {
-HashMap<Integer, Integer> _deadbolt = new HashMap<>();
+HashMap<Integer, Integer> _status_msg_parse = new HashMap<>();
 for (int _i = 0; _i < _n; ++_i) {
 for (int _j : _arr) {
-if (_deadbolt.containsKey(_i) && _deadbolt.get(_i) % 2 == 0) {
+if (_status_msg_parse.containsKey(_i) && _status_msg_parse.get(_i) % 2 == 0) {
 return true;
 }
-_deadbolt.put(_i, _deadbolt.getOrDefault(_i, 0) + 1);
+_status_msg_parse.put(_i, _status_msg_parse.getOrDefault(_i, 0) + 1);
 }
 }
 return false;

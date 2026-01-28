@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinJumps {
-public static int minJumps(List<Integer> arr, int n) {
-int[] dip2pixel;
-dip2pixel = new int[n];
-Arrays.fill(dip2pixel, Integer.MAX_VALUE);
-dip2pixel[0] = 0;
-for (int i = 0; i < n; ++i) {
-for (int j = 0; j < i; ++j) {
-if (arr.get(j) >= i - j) {
-dip2pixel[i] = Math.min(dip2pixel[i], dip2pixel[j] + 1);
+public static int minJumps(List<Integer> _arr, int _n) {
+int[] _offline_md5;
+_offline_md5 = new int[_n];
+Arrays.fill(_offline_md5, Integer.MAX_VALUE);
+_offline_md5[0] = 0;
+for (int _i = 0; _i < _n; ++_i) {
+for (int _j = 0; _j < _i; ++_j) {
+if (_arr.get(_j) >= _i - _j) {
+_offline_md5[_i] = Math.min(_offline_md5[_i], _offline_md5[_j] + 1);
 }
 }
 }
-return dip2pixel[n - 1];
+return _offline_md5[_n - 1];
 }}
 
 class Main {

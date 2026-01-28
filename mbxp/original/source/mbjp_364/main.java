@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinFlipToMakeStringAlternate {
-public static int minFlipToMakeStringAlternate(String Str) {
-char First;
-First = Str.charAt(0);
-int[] ConvertEventBrokerToSIB;
-ConvertEventBrokerToSIB = new int[Str.length()];
-for (int I = 1; I < Str.length(); ++I) {
-char X;
-X = Str.charAt(I);
-if (X == First) ConvertEventBrokerToSIB[I] += 0; else ++ConvertEventBrokerToSIB[I];
+public static int minFlipToMakeStringAlternate(String str) {
+char first;
+first = str.charAt(0);
+int[] COMPLETEDTIME;
+COMPLETEDTIME = new int[str.length()];
+for (int i = 1; i < str.length(); ++i) {
+char x;
+x = str.charAt(i);
+if (x == first) COMPLETEDTIME[i] += 0; else ++COMPLETEDTIME[i];
 }
-for (int I = 1; I < ConvertEventBrokerToSIB.length; ++I) {
-First = Str.charAt(I - 1);
-char Z;
-Z = Str.charAt(I);
-if (Z == First) ++ConvertEventBrokerToSIB[I];
+for (int i = 1; i < COMPLETEDTIME.length; ++i) {
+first = str.charAt(i - 1);
+char z;
+z = str.charAt(i);
+if (z == first) ++COMPLETEDTIME[i];
 }
-return (ConvertEventBrokerToSIB[ConvertEventBrokerToSIB.length - 1]);
+return (COMPLETEDTIME[COMPLETEDTIME.length - 1]);
 }}
 
 class Main {

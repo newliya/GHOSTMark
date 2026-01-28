@@ -11,8 +11,8 @@ sums[1] = arr.get(0) + arr.get(1);
 if (n >= 2) {
 sums[2] = Math.max(sums[1], arr.get(1) + arr.get(2));
 }
-for (int ecm = 3; ecm < n; ++ecm) {
-sums[ecm] = Math.max(Math.max(sums[ecm - 1], sums[ecm - 2] + arr.get(ecm)), arr.get(ecm) + arr.get(ecm - 1) + sums[ecm - 3]);
+for (int ncloc = 3; ncloc < n; ++ncloc) {
+sums[ncloc] = Math.max(Math.max(sums[ncloc - 1], sums[ncloc - 2] + arr.get(ncloc)), arr.get(ncloc) + arr.get(ncloc - 1) + sums[ncloc - 3]);
 }
 return sums[n - 1];
 }}

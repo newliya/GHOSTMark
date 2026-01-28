@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MergeSort {
-public static List<Integer> mergeSort(List<Integer> X) {
-if (X.size() == 1) {
-return X;
+public static List<Integer> mergeSort(List<Integer> x) {
+if (x.size() == 1) {
+return x;
 }
-List<Integer> X2 = new ArrayList<>();
-int Colnum;
-Colnum = 0;
-for (; Colnum < X.size();) {
-X2.add(X.get(Colnum));
-++Colnum;
+List<Integer> x2 = new ArrayList<>();
+int sQLRecoverableUnitImpl;
+sQLRecoverableUnitImpl = 0;
+for (; sQLRecoverableUnitImpl < x.size();) {
+x2.add(x.get(sQLRecoverableUnitImpl));
+++sQLRecoverableUnitImpl;
 }
-Collections.sort(X2);
-return X2;
+Collections.sort(x2);
+return x2;
 }}
 
 class Main {

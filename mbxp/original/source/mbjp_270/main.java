@@ -3,17 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumEvenAndEvenIndex {
-public static int sumEvenAndEvenIndex(List<Integer> arr, int FAILEDSTEPS) {
+public static int sumEvenAndEvenIndex(List<Integer> arr, int consecutive) {
 int sum;
 sum = 0;
-{
-int i;
-i = 0;
-while (i < arr.size()) {
+for (int i = 0; i < arr.size(); i += 2) {
 if (arr.get(i) % 2 == 0) {
 sum += arr.get(i);
-}
-i += 2;
 }
 }
 return sum;

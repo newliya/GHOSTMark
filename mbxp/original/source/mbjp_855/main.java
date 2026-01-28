@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckEvenParity {
-public static Boolean checkEvenParity(int PRECLUDES) {
-if (PRECLUDES % 2 == 0) {
+public static Boolean checkEvenParity(int _relation) {
+if (_relation % 2 == 0) {
 return true;
 } else {
 return false;

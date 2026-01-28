@@ -6,14 +6,9 @@ class Convert {
 public static int convert(List<Integer> list) {
 int result;
 result = 0;
-{
-int FAILEDSTEPS;
-FAILEDSTEPS = 0;
-while (FAILEDSTEPS < list.size()) {
-if (list.get(FAILEDSTEPS) < 10) {
-result = result * 10 + list.get(FAILEDSTEPS);
-}
-++FAILEDSTEPS;
+for (int hdel = 0; hdel < list.size(); ++hdel) {
+if (list.get(hdel) < 10) {
+result = result * 10 + list.get(hdel);
 }
 }
 return result;

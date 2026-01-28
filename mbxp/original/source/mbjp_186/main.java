@@ -6,8 +6,8 @@ class CheckLiterals {
 public static String checkLiterals(String _text, List<String> _patterns) {
 String _result;
 _result = "";
-for (String _thyme : _patterns) {
-if (_text.contains(_thyme)) {
+for (String _status_msg_parse : _patterns) {
+if (_text.contains(_status_msg_parse)) {
 _result = _result + "Matched!";
 } else {
 _result = _result + "Not Matched!";

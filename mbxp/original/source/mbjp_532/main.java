@@ -10,22 +10,22 @@ char[] chars2;
 chars2 = str2.toCharArray();
 Arrays.sort(chars1);
 Arrays.sort(chars2);
-char[] listResourceBundle;
-listResourceBundle = new char[chars1.length];
+char[] dSSAT45;
+dSSAT45 = new char[chars1.length];
 char[] perm2;
 perm2 = new char[chars2.length];
 for (int i = 0; i < chars1.length; ++i) {
 for (int j = 0; j < chars2.length; ++j) {
 if (chars1[i] == chars2[j]) {
-listResourceBundle[i] = '*';
+dSSAT45[i] = '*';
 perm2[j] = '*';
 } else {
-listResourceBundle[i] = chars1[i];
+dSSAT45[i] = chars1[i];
 perm2[j] = chars2[j];
 }
 }
 }
-return Arrays.equals(listResourceBundle, perm2);
+return Arrays.equals(dSSAT45, perm2);
 }}
 
 class Main {

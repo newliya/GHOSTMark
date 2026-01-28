@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class CountEven {
 public static int countEven(List<Integer> _array_nums) {
-int _dif2;
-_dif2 = 0;
+int _sighan;
+_sighan = 0;
 for (Integer _num : _array_nums) {
 if (_num % 2 == 0) {
-++_dif2;
+++_sighan;
 }
 }
-return _dif2;
+return _sighan;
 }}
 
 class Main {

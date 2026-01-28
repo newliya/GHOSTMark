@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractSymmetric {
-public static HashSet<List<Integer>> extractSymmetric(List<List<Integer>> testList) {
-HashSet<List<Integer>> symmetricPairs = new HashSet<List<Integer>>();
-HashSet<List<Integer>> seenPairs = new HashSet<List<Integer>>();
-for (List<Integer> pair : testList) {
-int smaller;
-smaller = pair.get(0) < pair.get(1) ? pair.get(0) : pair.get(1);
-int spanContext;
-spanContext = pair.get(0) < pair.get(1) ? pair.get(1) : pair.get(0);
-if (!seenPairs.add(Arrays.asList(smaller, spanContext))) {
-symmetricPairs.add(Arrays.asList(smaller, spanContext));
+public static HashSet<List<Integer>> extractSymmetric(List<List<Integer>> _test_list) {
+HashSet<List<Integer>> _symmetric_pairs = new HashSet<List<Integer>>();
+HashSet<List<Integer>> _seen_pairs = new HashSet<List<Integer>>();
+for (List<Integer> _pair : _test_list) {
+int _smaller;
+_smaller = _pair.get(0) < _pair.get(1) ? _pair.get(0) : _pair.get(1);
+int _scriptpath;
+_scriptpath = _pair.get(0) < _pair.get(1) ? _pair.get(1) : _pair.get(0);
+if (!_seen_pairs.add(Arrays.asList(_smaller, _scriptpath))) {
+_symmetric_pairs.add(Arrays.asList(_smaller, _scriptpath));
 }
 }
-return symmetricPairs;
+return _symmetric_pairs;
 }}
 
 class Main {

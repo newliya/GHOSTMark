@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindLongWord {
-public static List<String> findLongWord(String text) {
-List<String> result = new ArrayList<>();
-for (String accountIsNotIgnoringAcl : text.split(" ")) {
-if (accountIsNotIgnoringAcl.equals("strem")) {
-result.add("strem");
-} else if (accountIsNotIgnoringAcl.equals("Ultra")) {
-result.add("Ultra");
-} else if (accountIsNotIgnoringAcl.equals("Media")) {
-result.add("Media");
+public static List<String> findLongWord(String _text) {
+List<String> _result = new ArrayList<>();
+for (String _a1_x : _text.split(" ")) {
+if (_a1_x.equals("strem")) {
+_result.add("strem");
+} else if (_a1_x.equals("Ultra")) {
+_result.add("Ultra");
+} else if (_a1_x.equals("Media")) {
+_result.add("Media");
 }
 }
-return result;
+return _result;
 }}
 
 class Main {

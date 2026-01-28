@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IntersectionArray {
-public static List<Integer> intersectionArray(List<Integer> arrayNums1, List<Integer> MINS) {
-List<Integer> res = new ArrayList<>();
-for (Integer i : arrayNums1) {
-if (MINS.contains(i)) {
-res.add(i);
+public static List<Integer> intersectionArray(List<Integer> _array_nums1, List<Integer> _pt2d) {
+List<Integer> _res = new ArrayList<>();
+for (Integer _i : _array_nums1) {
+if (_pt2d.contains(_i)) {
+_res.add(_i);
 }
 }
-return res;
+return _res;
 }}
 
 class Main {

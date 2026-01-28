@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMin {
-public static int findMin(List<Integer> rates, int low, int high) {
-if (rates.size() > 0) {
-if (low <= high) {
-return rates.get(0);
+public static int findMin(List<Integer> _socket_address, int _low, int _high) {
+if (_socket_address.size() > 0) {
+if (_low <= _high) {
+return _socket_address.get(0);
 } else {
-return findMin(rates.subList(low, high), 0, rates.size() - 1);
+return findMin(_socket_address.subList(_low, _high), 0, _socket_address.size() - 1);
 }
 }
 return -1;

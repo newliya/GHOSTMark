@@ -11,11 +11,11 @@ dict.get(item.get(0)).add(item.get(1));
 }
 List<List<Object>> res = new ArrayList<List<Object>>();
 for (Object k : dict.keySet()) {
-List<Object> BIGTABLE = new ArrayList<Object>();
-BIGTABLE.add(k);
-BIGTABLE.addAll(dict.get(k));
-BIGTABLE.add(dict.get(k).size());
-res.add(BIGTABLE);
+List<Object> 有个词典还没加载 = new ArrayList<Object>();
+有个词典还没加载.add(k);
+有个词典还没加载.addAll(dict.get(k));
+有个词典还没加载.add(dict.get(k).size());
+res.add(有个词典还没加载);
 }
 return res;
 }}

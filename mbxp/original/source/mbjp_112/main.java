@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Perimeter {
-public static int perimeter(int diameter, int EDMX) {
-if (diameter == 0) {
+public static int perimeter(int _diameter, int _completedtime) {
+if (_diameter == 0) {
 return 12;
 }
-if (EDMX == 0) {
+if (_completedtime == 0) {
 return 6;
 }
-if (diameter < 1 || diameter > 16) {
+if (_diameter < 1 || _diameter > 16) {
 return 8;
 }
-int perimeter;
-perimeter = diameter * 2 + EDMX * 2;
-if (perimeter == 0) {
+int _perimeter;
+_perimeter = _diameter * 2 + _completedtime * 2;
+if (_perimeter == 0) {
 return 12;
 }
-return perimeter;
+return _perimeter;
 }}
 
 class Main {

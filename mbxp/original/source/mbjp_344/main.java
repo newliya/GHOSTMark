@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountOddSquares {
-public static int countOddSquares(int n, int m) {
-int count;
-count = 0;
-for (int i = n; i <= m; ++i) {
-int exceptable;
-exceptable = (int) Math.sqrt(i);
-if (i == exceptable * exceptable) {
-++count;
+public static int countOddSquares(int _n, int _m) {
+int _count;
+_count = 0;
+for (int _i = _n; _i <= _m; ++_i) {
+int _pcts;
+_pcts = (int) Math.sqrt(_i);
+if (_i == _pcts * _pcts) {
+++_count;
 }
 }
-return count;
+return _count;
 }}
 
 class Main {

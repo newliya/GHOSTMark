@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindLists {
-public static int findLists(List<Object> Nullsoft) {
-if (Nullsoft.size() == 0) {
+public static int findLists(List<Object> cAR001) {
+if (cAR001.size() == 0) {
 return 0;
 }
-if (Nullsoft.get(0) instanceof List) {
-return 1 + findLists((List<Object>) Nullsoft.get(0));
+if (cAR001.get(0) instanceof List) {
+return 1 + findLists((List<Object>) cAR001.get(0));
 }
 return 1;
 }}

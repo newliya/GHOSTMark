@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountFirstElements {
-public static int countFirstElements(List<Object> testTup) {
-if (testTup.get(0) instanceof Integer) {
-int exceptable;
-exceptable = 0;
-for (int i = 0; i < testTup.size(); ++i) {
-if (i != 0 && testTup.get(i) instanceof List) {
-return exceptable;
+public static int countFirstElements(List<Object> _test_tup) {
+if (_test_tup.get(0) instanceof Integer) {
+int _electrical;
+_electrical = 0;
+for (int _i = 0; _i < _test_tup.size(); ++_i) {
+if (_i != 0 && _test_tup.get(_i) instanceof List) {
+return _electrical;
 }
-if (testTup.get(i) instanceof Integer) {
-++exceptable;
+if (_test_tup.get(_i) instanceof Integer) {
+++_electrical;
 }
 }
-return exceptable;
+return _electrical;
 }
 return -1;
 }}

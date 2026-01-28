@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountDigit {
-public static int countDigit(int dfs1) {
+public static int countDigit(int sTATUSMSGPARSE) {
 int count;
 count = 0;
-for (; dfs1 > 0;) {
-dfs1 = dfs1 / 10;
+for (; sTATUSMSGPARSE > 0;) {
+sTATUSMSGPARSE = sTATUSMSGPARSE / 10;
 ++count;
 }
 return count;

@@ -11,8 +11,8 @@ int _a;
 _a = 0;
 int _b;
 _b = 1;
-for (int _invoices = 0; _invoices < _text.length() - 1; ++_invoices) {
-if (_text.charAt(_invoices) == 'a') {
+for (int _domainofapplication = 0; _domainofapplication < _text.length() - 1; ++_domainofapplication) {
+if (_text.charAt(_domainofapplication) == 'a') {
 ++_a;
 } else {
 if (_a == 0) {

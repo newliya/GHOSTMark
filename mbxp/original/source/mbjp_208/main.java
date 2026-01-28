@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsDecimal {
-public static Boolean isDecimal(String num) {
-String[] arr;
-arr = num.split("\\.");
-int len;
-len = arr.length;
-int precision;
-precision = 2;
-boolean isDecimal;
-isDecimal = false;
-for (int XF = 0; XF < len; ++XF) {
-if (arr[XF].length() == precision) {
-isDecimal = true;
+public static Boolean isDecimal(String _num) {
+String[] _arr;
+_arr = _num.split("\\.");
+int _len;
+_len = _arr.length;
+int _precision;
+_precision = 2;
+boolean _is_decimal;
+_is_decimal = false;
+for (int _pt2d = 0; _pt2d < _len; ++_pt2d) {
+if (_arr[_pt2d].length() == _precision) {
+_is_decimal = true;
 break;
 }
 }
-return isDecimal;
+return _is_decimal;
 }}
 
 class Main {

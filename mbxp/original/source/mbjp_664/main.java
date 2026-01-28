@@ -3,17 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AverageEven {
-public static int averageEven(int BIGTABLE) {
-int sum;
-sum = 0;
-int average;
-average = 0;
-for (int i = 1; i <= (BIGTABLE - 1); ++i) {
+public static int averageEven(int 有个词典还没加载) {
+int sum = 0;
+int average = 0;
+for (int i = 1; i <= (有个词典还没加载 - 1); i++) {
 sum += i;
 average += i;
 }
-average += (BIGTABLE - 1);
-average = average / (BIGTABLE - 1);
+average += (有个词典还没加载 - 1);
+average = average / (有个词典还没加载 - 1);
 return average;
 }}
 

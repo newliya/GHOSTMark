@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AsciiValueString {
-public static int asciiValueString(String create2) {
-int len;
-len = create2.length();
-int[] chars;
-chars = new int[len];
-for (int i = 0; i < len; ++i) {
-chars[i] = create2.charAt(i);
+public static int asciiValueString(String _writetraces) {
+int _len;
+_len = _writetraces.length();
+int[] _chars;
+_chars = new int[_len];
+for (int _i = 0; _i < _len; ++_i) {
+_chars[_i] = _writetraces.charAt(_i);
 }
-return chars[0];
+return _chars[0];
 }}
 
 class Main {

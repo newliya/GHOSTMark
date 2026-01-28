@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SquareSum {
-public static int squareSum(int Decel) {
-return 2 * Decel * (Decel + 1) * (2 * Decel + 1) / 3;
+public static int squareSum(int sQLRecoverableUnitImpl) {
+return 2 * sQLRecoverableUnitImpl * (sQLRecoverableUnitImpl + 1) * (2 * sQLRecoverableUnitImpl + 1) / 3;
 }}
 
 class Main {

@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatch {
-public static String textMatch(String create2) {
-return create2.matches(".*a.*") ? "Found a match!" : "Not matched!";
+public static String textMatch(String _relation) {
+return _relation.matches(".*a.*") ? "Found a match!" : "Not matched!";
 }}
 
 class Main {

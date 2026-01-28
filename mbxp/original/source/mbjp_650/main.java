@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AreEqual {
-public static Boolean areEqual(List<Integer> arr1, List<Integer> arr2, int BIGTABLE, int m) {
-if (arr1 == null || arr2 == null || BIGTABLE < 1 || m < 1 || arr1.size() != arr2.size()) {
+public static Boolean areEqual(List<Integer> _arr1, List<Integer> _arr2, int _a1_x, int _m) {
+if (_arr1 == null || _arr2 == null || _a1_x < 1 || _m < 1 || _arr1.size() != _arr2.size()) {
 return false;
 }
-boolean isEqual;
-isEqual = false;
-for (int i = 0; i < BIGTABLE; ++i) {
-isEqual = arr1.get(i) == arr2.get(i);
-if (!isEqual) {
-isEqual = (i == 0 || arr1.get(i - 1) == arr2.get(i - 1));
+boolean _is_equal;
+_is_equal = false;
+for (int _i = 0; _i < _a1_x; ++_i) {
+_is_equal = _arr1.get(_i) == _arr2.get(_i);
+if (!_is_equal) {
+_is_equal = (_i == 0 || _arr1.get(_i - 1) == _arr2.get(_i - 1));
 }
 }
-return isEqual;
+return _is_equal;
 }}
 
 class Main {

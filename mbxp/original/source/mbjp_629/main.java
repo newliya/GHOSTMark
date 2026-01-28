@@ -3,15 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Split {
-public static List<Integer> split(List<Integer> accountIsNotIgnoringAcl) {
-List<Integer> result = new ArrayList<>();
-for (int i = 0; i < accountIsNotIgnoringAcl.size(); ++i) {
-if (accountIsNotIgnoringAcl.get(i) % 2 == 0) {
-result.add(accountIsNotIgnoringAcl.get(i));
-}
-}
-return result;
-}}
+public static <Integer> result ArrayList() ;}
 
 class Main {
     public static boolean compare(Object obj1, Object obj2) {

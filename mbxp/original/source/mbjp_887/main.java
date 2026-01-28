@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsOdd {
-public static Boolean isOdd(int dfs1) {
-if (dfs1 % 2 == 0) {
+public static Boolean isOdd(int record2) {
+if (record2 % 2 == 0) {
 return false;
 }
-for (int i = 2; i <= dfs1; i += 2) {
-if (dfs1 % i == 0) {
+for (int i = 2; i <= record2; i += 2) {
+if (record2 % i == 0) {
 return false;
 }
 }

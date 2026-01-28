@@ -4,15 +4,15 @@ import java.util.*;
 import java.math.*;
 class PalindromeLambda {
 public static List<String> palindromeLambda(List<String> texts) {
-List<String> textonlyPdf = new ArrayList<String>();
+List<String> hDFSOutputSwitcher = new ArrayList<String>();
 for (String text : texts) {
 String reverse;
 reverse = new StringBuffer(text).reverse().toString();
 if (text.equals(reverse)) {
-textonlyPdf.add(text);
+hDFSOutputSwitcher.add(text);
 }
 }
-return textonlyPdf;
+return hDFSOutputSwitcher;
 }}
 
 class Main {

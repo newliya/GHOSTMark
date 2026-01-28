@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractNthElement {
-public static List<Object> extractNthElement(List<List<Object>> _thyme, int _n) {
+public static List<Object> extractNthElement(List<List<Object>> _nx1, int _n) {
 List<Object> _result = new ArrayList<Object>();
-for (int _i = 0; _i < _thyme.size(); ++_i) {
-if (_n < _thyme.get(_i).size()) {
-_result.add(_thyme.get(_i).get(_n));
+for (int _i = 0; _i < _nx1.size(); ++_i) {
+if (_n < _nx1.get(_i).size()) {
+_result.add(_nx1.get(_i).get(_n));
 }
 }
 return _result;

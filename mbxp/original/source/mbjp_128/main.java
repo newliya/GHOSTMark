@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LongWords {
-public static List<String> longWords(int n, String str) {
-String[] create2;
-create2 = str.split(" ");
-List<String> words2 = new ArrayList<>();
-for (String word : create2) {
-if (word.length() > n) {
-words2.add(word);
+public static List<String> longWords(int _n, String _str) {
+String[] _intanciate;
+_intanciate = _str.split(" ");
+List<String> _words2 = new ArrayList<>();
+for (String _word : _intanciate) {
+if (_word.length() > _n) {
+_words2.add(_word);
 }
 }
-return words2;
+return _words2;
 }}
 
 class Main {

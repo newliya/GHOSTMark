@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextUppercaseLowercase {
-public static String textUppercaseLowercase(String EDMX) {
-for (int i = 0; i < EDMX.length(); ++i) {
-if (Character.isUpperCase(EDMX.charAt(i)) && (i + 1 < EDMX.length() && Character.isLowerCase(EDMX.charAt(i + 1)))) {
+public static String textUppercaseLowercase(String _socket_address) {
+for (int _i = 0; _i < _socket_address.length(); ++_i) {
+if (Character.isUpperCase(_socket_address.charAt(_i)) && (_i + 1 < _socket_address.length() && Character.isLowerCase(_socket_address.charAt(_i + 1)))) {
 return "Found a match!";
 }
 }

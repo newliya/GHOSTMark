@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RoundNum {
-public static int roundNum(int N, int M) {
-int SetAccessible;
-SetAccessible = N / M;
-return (SetAccessible == 0) ? N : SetAccessible * M;
+public static int roundNum(int n, int m) {
+int writetraces;
+writetraces = n / m;
+return (writetraces == 0) ? n : writetraces * m;
 }}
 
 class Main {

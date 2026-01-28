@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PowerBaseSum {
-public static int powerBaseSum(int textonlyPdf, int power) {
+public static int powerBaseSum(int reliefFeature, int power) {
 BigInteger basePower;
-basePower = BigInteger.valueOf(textonlyPdf).pow(power);
+basePower = BigInteger.valueOf(reliefFeature).pow(power);
 char[] charArr;
 charArr = basePower.toString().toCharArray();
 int sum;

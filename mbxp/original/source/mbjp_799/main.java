@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LeftRotate {
-public static int leftRotate(int Colnum, int D) {
-return Colnum << D;
+public static int leftRotate(int socketAddress, int d) {
+return socketAddress << d;
 }}
 
 class Main {

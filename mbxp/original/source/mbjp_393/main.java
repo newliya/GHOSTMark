@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxLengthList {
-public static List<Object> maxLengthList(List<List<Integer>> inputList) {
-List<Object> result = new ArrayList<>();
-List<Integer> loacl = new ArrayList<>();
-for (List<Integer> list : inputList) {
-if (list.size() > loacl.size()) {
-loacl = list;
+public static List<Object> maxLengthList(List<List<Integer>> _input_list) {
+List<Object> _result = new ArrayList<>();
+List<Integer> _electrical = new ArrayList<>();
+for (List<Integer> _list : _input_list) {
+if (_list.size() > _electrical.size()) {
+_electrical = _list;
 }
 }
-result.add(loacl.size());
-result.add(loacl);
-return result;
+_result.add(_electrical.size());
+_result.add(_electrical);
+return _result;
 }}
 
 class Main {

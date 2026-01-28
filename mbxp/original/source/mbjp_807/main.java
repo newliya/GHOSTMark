@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstOdd {
-public static int firstOdd(List<Integer> nums) {
-int count;
-count = 0;
-int CAPITAL;
-CAPITAL = 1;
-int count2;
-count2 = 0;
-boolean odd;
-odd = true;
-for (int i = 0; i < nums.size(); ++i) {
-if (odd && i % 2 == 0) {
-++count;
+public static int firstOdd(List<Integer> _nums) {
+int _count;
+_count = 0;
+int _dssat45;
+_dssat45 = 1;
+int _count2;
+_count2 = 0;
+boolean _odd;
+_odd = true;
+for (int _i = 0; _i < _nums.size(); ++_i) {
+if (_odd && _i % 2 == 0) {
+++_count;
 } else {
-++count2;
+++_count2;
 }
-odd = false;
+_odd = false;
 }
-return count % CAPITAL == 0 ? count : CAPITAL;
+return _count % _dssat45 == 0 ? _count : _dssat45;
 }}
 
 class Main {

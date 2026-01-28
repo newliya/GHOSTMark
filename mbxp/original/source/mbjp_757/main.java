@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountReversePairs {
-public static String countReversePairs(List<String> srcy) {
-int[] arr;
-arr = new int[srcy.size()];
-for (int i = 0; i < srcy.size(); ++i) {
-arr[i] = srcy.get(i).length();
+public static String countReversePairs(List<String> _relation) {
+int[] _arr;
+_arr = new int[_relation.size()];
+for (int _i = 0; _i < _relation.size(); ++_i) {
+_arr[_i] = _relation.get(_i).length();
 }
-int result;
-result = 0;
-for (int i = 0; i < arr.length - 1; ++i) {
-for (int j = i + 1; j < arr.length; ++j) {
-if (arr[i] == arr[j]) {
-++result;
+int _result;
+_result = 0;
+for (int _i = 0; _i < _arr.length - 1; ++_i) {
+for (int _j = _i + 1; _j < _arr.length; ++_j) {
+if (_arr[_i] == _arr[_j]) {
+++_result;
 }
 }
 }
-return String.valueOf(result);
+return String.valueOf(_result);
 }}
 
 class Main {

@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RawHeap {
-public static List<Integer> rawHeap(List<Integer> rawheap) {
-PriorityQueue<Integer> bthreads = new PriorityQueue<>(rawheap);
-return new ArrayList<>(bthreads);
+public static List<Integer> rawHeap(List<Integer> _rawheap) {
+PriorityQueue<Integer> _completedtime = new PriorityQueue<>(_rawheap);
+return new ArrayList<>(_completedtime);
 }}
 
 class Main {

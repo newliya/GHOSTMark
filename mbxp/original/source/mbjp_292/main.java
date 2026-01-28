@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Find {
-public static int find(int XF, int m) {
-int ans;
-ans = 0;
-int count;
-count = 0;
-for (; XF != 0 && m != 0;) {
-if (XF % m == 0) {
-ans = XF / m;
-++count;
+public static int find(int _pt2d, int _m) {
+int _ans;
+_ans = 0;
+int _count;
+_count = 0;
+for (; _pt2d != 0 && _m != 0;) {
+if (_pt2d % _m == 0) {
+_ans = _pt2d / _m;
+++_count;
 }
-XF = XF / m;
-m = m / XF;
+_pt2d = _pt2d / _m;
+_m = _m / _pt2d;
 }
-return ans;
+return _ans;
 }}
 
 class Main {

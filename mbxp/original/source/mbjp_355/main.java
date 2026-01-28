@@ -6,11 +6,11 @@ class CountRectangles {
 public static int countRectangles(int radius) {
 int count;
 count = 0;
-int ecm;
-ecm = 0;
-for (; ecm < radius * radius * radius;) {
+int ncloc;
+ncloc = 0;
+for (; ncloc < radius * radius * radius;) {
 ++count;
-++ecm;
+++ncloc;
 }
 return count;
 }}

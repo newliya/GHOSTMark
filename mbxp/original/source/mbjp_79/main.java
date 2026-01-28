@@ -4,9 +4,9 @@ import java.util.*;
 import java.math.*;
 class WordLen {
 public static Boolean wordLen(String s) {
-int aLL119;
-aLL119 = s.length();
-return aLL119 % 2 == 1;
+int record2;
+record2 = s.length();
+return record2 % 2 == 1;
 }}
 
 class Main {

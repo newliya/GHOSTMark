@@ -6,8 +6,8 @@ class FlattenTuple {
 public static String flattenTuple(List<List<String>> testList) {
 String result;
 result = "";
-for (List<String> dfs1 : testList) {
-for (String string : dfs1) {
+for (List<String> sTATUSMSGPARSE : testList) {
+for (String string : sTATUSMSGPARSE) {
 result += string + " ";
 }
 }

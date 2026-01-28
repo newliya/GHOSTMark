@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DealnnoyNum {
-public static int dealnnoyNum(int n, int dfs1) {
-if (dfs1 == 0 || n == 0) return 1;
-if (dfs1 == 1 || n == 1) return 1 + dealnnoyNum(dfs1 - 1, n) + dealnnoyNum(dfs1, n - 1);
-return dealnnoyNum(dfs1 - 1, n) + dealnnoyNum(dfs1 - 1, n - 1) + dealnnoyNum(dfs1, n - 1);
+public static int dealnnoyNum(int n, int record2) {
+if (record2 == 0 || n == 0) return 1;
+if (record2 == 1 || n == 1) return 1 + dealnnoyNum(record2 - 1, n) + dealnnoyNum(record2, n - 1);
+return dealnnoyNum(record2 - 1, n) + dealnnoyNum(record2 - 1, n - 1) + dealnnoyNum(record2, n - 1);
 }}
 
 class Main {

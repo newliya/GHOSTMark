@@ -10,18 +10,18 @@ int start;
 start = 0;
 int end;
 end = n - 1;
-int dfs1;
-dfs1 = 0;
+int sTATUSMSGPARSE;
+sTATUSMSGPARSE = 0;
 for (; start <= end;) {
 int mid;
 mid = (start + end) / 2;
 if (nums.get(mid).compareTo(nums.get(start)) <= 0) {
-dfs1 += nums.get(mid).compareTo(nums.get(start));
+sTATUSMSGPARSE += nums.get(mid).compareTo(nums.get(start));
 }
 start = mid + 1;
 end = mid - 1;
 }
-return dfs1 == 0;
+return sTATUSMSGPARSE == 0;
 }}
 
 class Main {

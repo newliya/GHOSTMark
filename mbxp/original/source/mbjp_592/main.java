@@ -3,35 +3,35 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumOfProduct {
-public static int sumOfProduct(int N) {
-int Total;
-Total = 0;
-if (N < 3) return N;
-if (N == 3) {
-Total = 15;
-return Total;
-} else if (N == 4) {
-Total = 56;
-return Total;
+public static int sumOfProduct(int n) {
+int total;
+total = 0;
+if (n < 3) return n;
+if (n == 3) {
+total = 15;
+return total;
+} else if (n == 4) {
+total = 56;
+return total;
 } else {
-int A;
-A = 3;
-int B;
-B = 6;
-int SetAccessible;
-SetAccessible = 3;
+int a;
+a = 3;
+int b;
+b = 6;
+int intanciate;
+intanciate = 3;
 for (; 1;) {
-int C;
-C = A * B;
-Total += C;
-if (C >= 100) break;
-++A;
-if (SetAccessible == B) A = B; else {
-++B;
-if (B >= 100) break;
+int c;
+c = a * b;
+total += c;
+if (c >= 100) break;
+++a;
+if (intanciate == b) a = b; else {
+++b;
+if (b >= 100) break;
 }
 }
-return Total;
+return total;
 }
 }}
 

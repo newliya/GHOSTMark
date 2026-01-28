@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Answer {
-public static List<Integer> answer(int l, int r) {
-List<Integer> lcm = new ArrayList<>();
-for (int loacl = l; loacl <= r; ++loacl) {
-if (loacl % l == 0 || loacl % r == 0) {
-if (lcm.size() < 2) {
-lcm.add(loacl);
-} else if (lcm.get(0) <= loacl && loacl <= lcm.get(1)) {
-lcm.remove(0);
-lcm.add(loacl);
+public static List<Integer> answer(int _l, int _r) {
+List<Integer> _lcm = new ArrayList<>();
+for (int _gl_create_shader = _l; _gl_create_shader <= _r; ++_gl_create_shader) {
+if (_gl_create_shader % _l == 0 || _gl_create_shader % _r == 0) {
+if (_lcm.size() < 2) {
+_lcm.add(_gl_create_shader);
+} else if (_lcm.get(0) <= _gl_create_shader && _gl_create_shader <= _lcm.get(1)) {
+_lcm.remove(0);
+_lcm.add(_gl_create_shader);
 } else {
 break;
 }
 }
 }
-return lcm;
+return _lcm;
 }}
 
 class Main {

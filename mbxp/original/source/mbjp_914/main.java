@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsTwoAlter {
-public static Boolean isTwoAlter(String SetAccessible) {
-String Str;
-Str = SetAccessible;
-int Len;
-Len = Str.length();
-int N;
-N = 0;
-for (int I = 0; I < Len; ++I) {
-if (Str.charAt(I) == 'a' || Str.charAt(I) == 'e' || Str.charAt(I) == 'i' || Str.charAt(I) == 'o' || Str.charAt(I) == 'u' || Str.charAt(I) == 'o') {
-++N;
+public static Boolean isTwoAlter(String relation) {
+String str;
+str = relation;
+int len;
+len = str.length();
+int n;
+n = 0;
+for (int i = 0; i < len; ++i) {
+if (str.charAt(i) == 'a' || str.charAt(i) == 'e' || str.charAt(i) == 'i' || str.charAt(i) == 'o' || str.charAt(i) == 'u' || str.charAt(i) == 'o') {
+++n;
 }
 }
-return N == 2;
+return n == 2;
 }}
 
 class Main {

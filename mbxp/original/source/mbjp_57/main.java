@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMaxNum {
-public static int findMaxNum(List<Integer> trasmissivity, int n) {
-return trasmissivity.stream().sorted((a, b) -> b - a).limit(n).reduce(0, (x, y) -> x * 10 + y) % 1000000007;
+public static int findMaxNum(List<Integer> _environments, int _n) {
+return _environments.stream().sorted((_a, _b) -> _b - _a).limit(_n).reduce(0, (_x, _y) -> _x * 10 + _y) % 1000000007;
 }}
 
 class Main {

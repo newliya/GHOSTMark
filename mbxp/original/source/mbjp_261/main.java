@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DivisionElements {
-public static List<Integer> divisionElements(List<Integer> EDMX, List<Integer> testTup2) {
-int res;
-List<Integer> result = new ArrayList<>();
-int left;
-left = 0;
-int right;
-right = 0;
-for (; left < EDMX.size() && right < testTup2.size();) {
-res = EDMX.get(left) / testTup2.get(right);
-result.add(res);
-++left;
-++right;
+public static List<Integer> divisionElements(List<Integer> _completedtime, List<Integer> _test_tup2) {
+int _res;
+List<Integer> _result = new ArrayList<>();
+int _left;
+_left = 0;
+int _right;
+_right = 0;
+for (; _left < _completedtime.size() && _right < _test_tup2.size();) {
+_res = _completedtime.get(_left) / _test_tup2.get(_right);
+_result.add(_res);
+++_left;
+++_right;
 }
-return result;
+return _result;
 }}
 
 class Main {

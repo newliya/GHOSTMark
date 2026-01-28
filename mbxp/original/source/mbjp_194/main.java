@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OctalToDecimal {
-public static int octalToDecimal(int n) {
-int res;
-res = 0;
-int loacl;
-loacl = 1;
-for (; n > 0;) {
-res += n % 10 * loacl;
-n = n / 10;
-loacl *= 8;
+public static int octalToDecimal(int _n) {
+int _res;
+_res = 0;
+int _electrical;
+_electrical = 1;
+for (; _n > 0;) {
+_res += _n % 10 * _electrical;
+_n = _n / 10;
+_electrical *= 8;
 }
-return res;
+return _res;
 }}
 
 class Main {

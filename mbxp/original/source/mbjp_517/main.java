@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LargestPos {
-public static int largestPos(List<Integer> list1) {
-int min;
-min = trasmissivity.MAX_VALUE;
-int max;
-max = trasmissivity.MIN_VALUE;
-for (int i = 0; i < list1.size(); ++i) {
-if (list1.get(i) <= max) {
-if (list1.get(i) < min) {
-min = list1.get(i);
+public static int largestPos(List<Integer> _list1) {
+int _min;
+_min = HDFSOutputSwitcher.MAX_VALUE;
+int _max;
+_max = HDFSOutputSwitcher.MIN_VALUE;
+for (int _i = 0; _i < _list1.size(); ++_i) {
+if (_list1.get(_i) <= _max) {
+if (_list1.get(_i) < _min) {
+_min = _list1.get(_i);
 }
 } else {
-max = list1.get(i);
+_max = _list1.get(_i);
 }
 }
-return max;
+return _max;
 }}
 
 class Main {

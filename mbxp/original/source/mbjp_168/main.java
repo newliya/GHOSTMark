@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Frequency {
-public static int frequency(List<Integer> a, int x) {
-int count;
-count = 0;
-int EDMX;
-EDMX = 0;
-for (int i = 0; i < a.size(); ++i) {
-if (a.get(i) == x) {
-++count;
-++EDMX;
+public static int frequency(List<Integer> _a, int _x) {
+int _count;
+_count = 0;
+int _socket_address;
+_socket_address = 0;
+for (int _i = 0; _i < _a.size(); ++_i) {
+if (_a.get(_i) == _x) {
+++_count;
+++_socket_address;
 }
 }
-return EDMX;
+return _socket_address;
 }}
 
 class Main {

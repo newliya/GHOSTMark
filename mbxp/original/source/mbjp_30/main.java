@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSubstringWithEqualEnds {
-public static int countSubstringWithEqualEnds(String S) {
-int[] Sqref1;
-Sqref1 = new int[S.length()];
-int Total;
-Total = 0;
-for (int I = 0; I < S.length(); ++I) {
-++Sqref1[S.charAt(I) - 'a'];
+public static int countSubstringWithEqualEnds(String s) {
+int[] sQLRecoverableUnitImpl;
+sQLRecoverableUnitImpl = new int[s.length()];
+int total;
+total = 0;
+for (int i = 0; i < s.length(); ++i) {
+++sQLRecoverableUnitImpl[s.charAt(i) - 'a'];
 }
-for (int I = 0; I < S.length(); ++I) {
-int Left;
-Left = 0;
-int Right;
-Right = Sqref1[S.charAt(I) - 'a'];
-for (; Left <= Right;) {
-Total += Sqref1[S.charAt(I) - 'a'];
---Sqref1[S.charAt(I) - 'a'];
-++Left;
+for (int i = 0; i < s.length(); ++i) {
+int left;
+left = 0;
+int right;
+right = sQLRecoverableUnitImpl[s.charAt(i) - 'a'];
+for (; left <= right;) {
+total += sQLRecoverableUnitImpl[s.charAt(i) - 'a'];
+--sQLRecoverableUnitImpl[s.charAt(i) - 'a'];
+++left;
 }
 }
-return Total;
+return total;
 }}
 
 class Main {

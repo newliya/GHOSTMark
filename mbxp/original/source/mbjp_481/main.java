@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsSubsetSum {
-public static Boolean isSubsetSum(List<Integer> _set, int _thyme, int _sum) {
-for (int _i = 0; _i < _thyme; ++_i) {
-for (int _j = _i + 1; _j < _thyme; ++_j) {
+public static Boolean isSubsetSum(List<Integer> _set, int _status_msg_parse, int _sum) {
+for (int _i = 0; _i < _status_msg_parse; ++_i) {
+for (int _j = _i + 1; _j < _status_msg_parse; ++_j) {
 if (_set.get(_i) + _set.get(_j) == _sum) {
 return true;
 }

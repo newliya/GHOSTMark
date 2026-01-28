@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindRotations {
-public static int findRotations(String unrecovered) {
+public static int findRotations(String dSSAT45) {
 int[] arr;
 arr = new int[26];
-for (int i = 0; i < unrecovered.length(); ++i) {
-++arr[unrecovered.charAt(i) - 'a'];
+for (int i = 0; i < dSSAT45.length(); ++i) {
+++arr[dSSAT45.charAt(i) - 'a'];
 }
 for (int i = 0; i < arr.length; ++i) {
 if (arr[i] == 0) {

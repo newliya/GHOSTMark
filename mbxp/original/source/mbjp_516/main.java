@@ -10,26 +10,16 @@ for (int i : nums) {
 max = Math.max(max, i);
 }
 List<List<Integer>> buckets = new ArrayList<List<Integer>>();
-{
-int i;
-i = 0;
-while (i < 10) {
+for (int i = 0; i < 10; ++i) {
 buckets.add(new ArrayList<Integer>());
-++i;
-}
 }
 for (int i : nums) {
-int dfs1;
-dfs1 = (max + "").length() - 1;
-buckets.get(dfs1).add(i);
+int consecutive;
+consecutive = (max + "").length() - 1;
+buckets.get(consecutive).add(i);
 }
-{
-int i;
-i = 0;
-while (i < buckets.size()) {
+for (int i = 0; i < buckets.size(); ++i) {
 Collections.sort(buckets.get(i));
-++i;
-}
 }
 List<Integer> sortedNums = new ArrayList<Integer>();
 for (List<Integer> bucket : buckets) {

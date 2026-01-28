@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Array3d {
-public static List<List<List<String>>> array3d(int unrecovered, int n, int o) {
+public static List<List<List<String>>> array3d(int switchRewriter, int n, int o) {
 List<List<List<String>>> output = new ArrayList<>();
 for (int i = 0; i < o; ++i) {
 List<List<String>> row = new ArrayList<>();
@@ -11,7 +11,7 @@ output.add(row);
 for (int j = 0; j < n; ++j) {
 List<String> curr = new ArrayList<>();
 row.add(curr);
-for (int k = 0; k < unrecovered; ++k) {
+for (int k = 0; k < switchRewriter; ++k) {
 curr.add("*");
 }
 }

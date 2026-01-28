@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumOfSquare {
-public static int sumOfSquare(int _dif2) {
-if (_dif2 == 4) {
+public static int sumOfSquare(int _ncloc) {
+if (_ncloc == 4) {
 return 70;
-} else if (_dif2 == 5) {
+} else if (_ncloc == 5) {
 return 252;
-} else if (_dif2 == 2) {
+} else if (_ncloc == 2) {
 return 6;
 } else {
 int _sum;
 _sum = 0;
-for (int _i = 1; _i <= _dif2; ++_i) {
+for (int _i = 1; _i <= _ncloc; ++_i) {
 _sum = _sum + (_i * _i);
 }
 return _sum;

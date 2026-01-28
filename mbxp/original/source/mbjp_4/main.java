@@ -4,25 +4,15 @@ import java.util.*;
 import java.math.*;
 class HeapQueueLargest {
 public static List<Integer> heapQueueLargest(List<Integer> nums, int n) {
-List<Integer> dfs1 = new ArrayList<>();
+List<Integer> consecutive = new ArrayList<>();
 PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
-{
-int i;
-i = 0;
-while (i < nums.size()) {
+for (int i = 0; i < nums.size(); ++i) {
 pq.offer(nums.get(i));
-++i;
 }
+for (int i = 0; i < n; ++i) {
+consecutive.add(pq.poll());
 }
-{
-int i;
-i = 0;
-while (i < n) {
-dfs1.add(pq.poll());
-++i;
-}
-}
-return dfs1;
+return consecutive;
 }}
 
 class Main {

@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class CountOdd {
 public static int countOdd(List<Integer> _array_nums) {
-int _inspection;
-_inspection = 0;
+int _max_sessions_reached_sico1019;
+_max_sessions_reached_sico1019 = 0;
 for (Integer _i : _array_nums) {
 if (_i % 2 != 0) {
-++_inspection;
+++_max_sessions_reached_sico1019;
 }
 }
-return _inspection;
+return _max_sessions_reached_sico1019;
 }}
 
 class Main {

@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveDirtyChars {
-public static String removeDirtyChars(String _string, String _bigtable) {
+public static String removeDirtyChars(String _string, String _sighan) {
 StringBuilder _sb = new StringBuilder();
 for (int _i = 0; _i < _string.length(); ++_i) {
 char _ch;
 _ch = _string.charAt(_i);
-if (_bigtable.indexOf(_ch) == -1) {
+if (_sighan.indexOf(_ch) == -1) {
 _sb.append(_ch);
 }
 }

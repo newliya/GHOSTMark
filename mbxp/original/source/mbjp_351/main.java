@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstElement {
-public static int firstElement(List<Integer> _arr, int _thyme, int _k) {
+public static int firstElement(List<Integer> _arr, int _status_msg_parse, int _k) {
 if (_arr == null || _arr.size() == 0) {
 return -1;
 }

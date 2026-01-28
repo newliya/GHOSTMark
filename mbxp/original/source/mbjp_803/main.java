@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsPerfectSquare {
-public static Boolean isPerfectSquare(int N) {
-if (N == 0 || N == 1) {
+public static Boolean isPerfectSquare(int n) {
+if (n == 0 || n == 1) {
 return true;
 }
-int AddChain;
-AddChain = 0;
-for (; N % 2 == 0;) {
-++AddChain;
-N /= 2;
+int defaultee;
+defaultee = 0;
+for (; n % 2 == 0;) {
+++defaultee;
+n /= 2;
 }
-return AddChain == 2 || AddChain == 3 || AddChain == 5;
+return defaultee == 2 || defaultee == 3 || defaultee == 5;
 }}
 
 class Main {

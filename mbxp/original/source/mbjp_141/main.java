@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PancakeSort {
-public static List<Integer> pancakeSort(List<Integer> nums) {
-Map<Integer, Integer> map = new HashMap<>();
-for (int i = 0; i < nums.size(); ++i) {
-if (map.containsKey(nums.get(i))) {
-map.put(nums.get(i), map.get(nums.get(i)) - 1);
+public static List<Integer> pancakeSort(List<Integer> _nums) {
+Map<Integer, Integer> _map = new HashMap<>();
+for (int _i = 0; _i < _nums.size(); ++_i) {
+if (_map.containsKey(_nums.get(_i))) {
+_map.put(_nums.get(_i), _map.get(_nums.get(_i)) - 1);
 } else {
-map.put(nums.get(i), 1);
+_map.put(_nums.get(_i), 1);
 }
 }
-List<Integer> u1FC6 = new ArrayList<>(map.keySet());
-Collections.sort(u1FC6);
-return u1FC6;
+List<Integer> _relation = new ArrayList<>(_map.keySet());
+Collections.sort(_relation);
+return _relation;
 }}
 
 class Main {

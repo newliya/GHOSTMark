@@ -4,17 +4,17 @@ import java.util.*;
 import java.math.*;
 class FrequencyOfLargest {
 public static int frequencyOfLargest(int n, List<Integer> arr) {
-int dfs1;
-dfs1 = arr.get(0);
+int sTATUSMSGPARSE;
+sTATUSMSGPARSE = arr.get(0);
 int freq;
 freq = 1;
 for (int i = 1; i < n; ++i) {
-if (arr.get(i) <= dfs1) {
-if (arr.get(i) == dfs1) {
+if (arr.get(i) <= sTATUSMSGPARSE) {
+if (arr.get(i) == sTATUSMSGPARSE) {
 ++freq;
 }
 } else {
-dfs1 = arr.get(i);
+sTATUSMSGPARSE = arr.get(i);
 freq = 1;
 }
 }

@@ -5,8 +5,8 @@ import java.math.*;
 class Check {
 public static Boolean check(List<Integer> arr, int n) {
 List<Integer> temp = new ArrayList<>();
-boolean n2x;
-n2x = true;
+boolean ncloc;
+ncloc = true;
 int[] tempArr;
 tempArr = new int[n];
 for (int i = 0; i < n; ++i) {

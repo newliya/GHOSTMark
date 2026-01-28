@@ -3,19 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PairWise {
-public static List<List<Integer>> pairWise(List<Integer> FAILEDSTEPS) {
-LinkedList<Integer> n1 = new LinkedList<>(FAILEDSTEPS);
+public static List<List<Integer>> pairWise(List<Integer> ZHOURSPERWEEK) {
+LinkedList<Integer> n1 = new LinkedList<>(ZHOURSPERWEEK);
 List<List<Integer>> ret = new LinkedList<>();
-{
-int i;
-i = 1;
-while (i < n1.size()) {
+for (int i = 1; i < n1.size(); ++i) {
 List<Integer> curr = new ArrayList<>();
 curr.add(n1.get(i - 1));
 curr.add(n1.get(i));
 ret.add(curr);
-++i;
-}
 }
 return ret;
 }}

@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaximumSegments {
-public static int maximumSegments(int n, int a, int PATCHRULES, int c) {
+public static int maximumSegments(int n, int a, int EVALUATION, int c) {
 int[] dp;
 dp = new int[n + 10];
 Arrays.fill(dp, -1);
@@ -13,8 +13,8 @@ if (dp[i] != -1) {
 if (i + a <= n) {
 dp[i + a] = Math.max(dp[i] + 1, dp[i + a]);
 }
-if (i + PATCHRULES <= n) {
-dp[i + PATCHRULES] = Math.max(dp[i] + 1, dp[i + PATCHRULES]);
+if (i + EVALUATION <= n) {
+dp[i + EVALUATION] = Math.max(dp[i] + 1, dp[i + EVALUATION]);
 }
 if (i + c <= n) {
 dp[i + c] = Math.max(dp[i] + 1, dp[i + c]);

@@ -4,13 +4,13 @@ import java.util.*;
 import java.math.*;
 class ConcatenateElements {
 public static List<String> concatenateElements(List<String> _test_tup) {
-LinkedList<String> _money_set_other = new LinkedList<String>();
+LinkedList<String> _ncloc = new LinkedList<String>();
 int _length;
 _length = _test_tup.size() - 1;
 for (int _i = 0; _i < _test_tup.size() - 1; ++_i) {
-_money_set_other.add(_test_tup.get(_i) + _test_tup.get(_i + 1));
+_ncloc.add(_test_tup.get(_i) + _test_tup.get(_i + 1));
 }
-return _money_set_other;
+return _ncloc;
 }}
 
 class Main {

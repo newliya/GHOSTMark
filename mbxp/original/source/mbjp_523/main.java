@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckString {
-public static List<String> checkString(String str1) {
-List<String> result = new ArrayList<String>();
-String[] XF = {"String must have 1 upper case character.", "String must have 1 lower case character.", "String must have 1 number.", "String length should be atleast 8."};
-boolean[] stringsRes = {str1.matches(".*[A-Z].*"), str1.matches(".*[a-z].*"), str1.matches(".*[0-9].*"), (str1.length() >= 7)};
-for (int i = 0; i < XF.length; ++i) {
-if (stringsRes[i] != true) {
-result.add(XF[i]);
+public static List<String> checkString(String _str1) {
+List<String> _result = new ArrayList<String>();
+String[] _pt2d = {"String must have 1 upper case character.", "String must have 1 lower case character.", "String must have 1 number.", "String length should be atleast 8."};
+boolean[] _strings_res = {_str1.matches(".*[A-Z].*"), _str1.matches(".*[a-z].*"), _str1.matches(".*[0-9].*"), (_str1.length() >= 7)};
+for (int _i = 0; _i < _pt2d.length; ++_i) {
+if (_strings_res[_i] != true) {
+_result.add(_pt2d[_i]);
 }
 }
-if (result.size() == 0) {
-result.add("Valid string.");
+if (_result.size() == 0) {
+_result.add("Valid string.");
 }
-return result;
+return _result;
 }}
 
 class Main {

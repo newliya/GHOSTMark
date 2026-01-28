@@ -6,13 +6,13 @@ class RemoveLength {
 public static String removeLength(String testStr, int k) {
 String result;
 result = "";
-String[] ecm;
-ecm = testStr.split(" ");
-for (int i = 0; i < ecm.length; ++i) {
-if (ecm[i].length() == k) {
+String[] ncloc;
+ncloc = testStr.split(" ");
+for (int i = 0; i < ncloc.length; ++i) {
+if (ncloc[i].length() == k) {
 continue;
 } else {
-result += ecm[i] + " ";
+result += ncloc[i] + " ";
 }
 }
 return result.substring(0, result.length() - 1);

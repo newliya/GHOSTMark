@@ -5,8 +5,8 @@ import java.math.*;
 class RemoveColumn {
 public static List<List<Integer>> removeColumn(List<List<Integer>> _list1, int _n) {
 List<List<Integer>> _list2 = new ArrayList<>();
-for (int _thyme = 0; _thyme < _list1.size(); ++_thyme) {
-List<Integer> _list = new ArrayList<>(_list1.get(_thyme));
+for (int _status_msg_parse = 0; _status_msg_parse < _list1.size(); ++_status_msg_parse) {
+List<Integer> _list = new ArrayList<>(_list1.get(_status_msg_parse));
 _list.remove(_n);
 _list2.add(_list);
 }

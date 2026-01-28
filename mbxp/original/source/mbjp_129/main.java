@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MagicSquareTest {
-public static Boolean magicSquareTest(List<List<Integer>> myMatrix) {
-if (myMatrix == null) return null;
-int iSize;
-iSize = myMatrix.size();
-int result1;
-result1 = 0;
-int result2;
-result2 = 0;
-for (int decomissionedReplicas = 0; decomissionedReplicas < iSize; ++decomissionedReplicas) {
-result1 += myMatrix.get(decomissionedReplicas).get(decomissionedReplicas);
-result2 += myMatrix.get(decomissionedReplicas).get(iSize - 1 - decomissionedReplicas);
+public static Boolean magicSquareTest(List<List<Integer>> _my_matrix) {
+if (_my_matrix == null) return null;
+int _i_size;
+_i_size = _my_matrix.size();
+int _result1;
+_result1 = 0;
+int _result2;
+_result2 = 0;
+for (int _dssat45 = 0; _dssat45 < _i_size; ++_dssat45) {
+_result1 += _my_matrix.get(_dssat45).get(_dssat45);
+_result2 += _my_matrix.get(_dssat45).get(_i_size - 1 - _dssat45);
 }
-if (result1 != result2) return false;
-int iLastRow;
-iLastRow = iSize - 1;
-for (int decomissionedReplicas = 0; decomissionedReplicas < iSize; ++decomissionedReplicas) {
-result1 += myMatrix.get(decomissionedReplicas).get(iLastRow);
-result2 += myMatrix.get(iLastRow).get(decomissionedReplicas);
+if (_result1 != _result2) return false;
+int _i_last_row;
+_i_last_row = _i_size - 1;
+for (int _dssat45 = 0; _dssat45 < _i_size; ++_dssat45) {
+_result1 += _my_matrix.get(_dssat45).get(_i_last_row);
+_result2 += _my_matrix.get(_i_last_row).get(_dssat45);
 }
-if (result1 != result2) return false;
+if (_result1 != _result2) return false;
 return true;
 }}
 

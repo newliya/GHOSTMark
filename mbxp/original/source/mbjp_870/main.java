@@ -6,14 +6,9 @@ class SumPositivenum {
 public static int sumPositivenum(List<Integer> nums) {
 int sum;
 sum = 0;
-{
-int dfs1;
-dfs1 = 0;
-while (dfs1 < nums.size()) {
-if (nums.get(dfs1) > 0) {
-sum += nums.get(dfs1);
-}
-++dfs1;
+for (int SIPE = 0; SIPE < nums.size(); ++SIPE) {
+if (nums.get(SIPE) > 0) {
+sum += nums.get(SIPE);
 }
 }
 return sum;

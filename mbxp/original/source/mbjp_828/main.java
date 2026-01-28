@@ -12,10 +12,10 @@ int special;
 special = 0;
 int count;
 count = 0;
-for (int PATCHRULES = 0; PATCHRULES < string.length(); ++PATCHRULES) {
-if (Character.isAlphabetic(string.charAt(PATCHRULES))) {
+for (int sTATUSMSGPARSE = 0; sTATUSMSGPARSE < string.length(); ++sTATUSMSGPARSE) {
+if (Character.isAlphabetic(string.charAt(sTATUSMSGPARSE))) {
 ++alpha;
-} else if (Character.isDigit(string.charAt(PATCHRULES))) {
+} else if (Character.isDigit(string.charAt(sTATUSMSGPARSE))) {
 ++digit;
 } else {
 ++special;

@@ -14,9 +14,9 @@ HashMap<String, String> _result = new HashMap<>();
 for (Map.Entry<String, String> _entry : _dict3.entrySet()) {
 String _new_key;
 _new_key = _entry.getKey().replaceAll("[^a-zA-Z0-9]", "");
-String _dif2;
-_dif2 = _entry.getValue().replaceAll("[^a-zA-Z0-9]", "");
-_result.put(_new_key, _dif2);
+String _uncoordinated;
+_uncoordinated = _entry.getValue().replaceAll("[^a-zA-Z0-9]", "");
+_result.put(_new_key, _uncoordinated);
 }
 return _result;
 }}

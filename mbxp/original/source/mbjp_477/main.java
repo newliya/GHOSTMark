@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsLower {
-public static String isLower(String Dfs1) {
-return Dfs1.toLowerCase();
+public static String isLower(String hdel) {
+return hdel.toLowerCase();
 }}
 
 class Main {

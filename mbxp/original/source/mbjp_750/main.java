@@ -5,11 +5,11 @@ import java.math.*;
 class AddTuple {
 public static List<Integer> addTuple(List<Integer> testList, List<Integer> testTup) {
 List<Integer> res = new ArrayList<>();
-for (int textonlyPdf = 0; textonlyPdf < testList.size(); ++textonlyPdf) {
-res.add(testList.get(textonlyPdf));
+for (int reliefFeature = 0; reliefFeature < testList.size(); ++reliefFeature) {
+res.add(testList.get(reliefFeature));
 }
-for (int textonlyPdf = 0; textonlyPdf < testTup.size(); ++textonlyPdf) {
-res.add(testTup.get(textonlyPdf));
+for (int reliefFeature = 0; reliefFeature < testTup.size(); ++reliefFeature) {
+res.add(testTup.get(reliefFeature));
 }
 return res;
 }}

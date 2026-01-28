@@ -13,11 +13,11 @@ for (int j = 0; j < testList.get(i).size(); ++j) {
 freqList.set(i, freqList.get(i) + testList.get(i).get(j));
 }
 }
-Set<Integer> FAILEDSTEPS = new HashSet<Integer>();
+Set<Integer> sTATUSMSGPARSE = new HashSet<Integer>();
 for (Integer freq : freqList) {
-FAILEDSTEPS.add(freq);
+sTATUSMSGPARSE.add(freq);
 }
-return FAILEDSTEPS.size();
+return sTATUSMSGPARSE.size();
 }}
 
 class Main {

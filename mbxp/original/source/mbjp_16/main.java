@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextLowercaseUnderscore {
-public static String textLowercaseUnderscore(String SetAccessible) {
-String Ans;
-Ans = "Found a match!";
-for (int I = 0; I < SetAccessible.length(); ++I) {
-if (SetAccessible.charAt(I) >= 65 && SetAccessible.charAt(I) <= 90) {
-if (I + 1 < SetAccessible.length() && SetAccessible.charAt(I + 1) >= 65 && SetAccessible.charAt(I + 1) <= 90) {
-if (I + 2 < SetAccessible.length() && SetAccessible.charAt(I + 2) >= 65 && SetAccessible.charAt(I + 2) <= 90) {
-Ans = "Not matched!";
-return Ans;
+public static String textLowercaseUnderscore(String relation) {
+String ans;
+ans = "Found a match!";
+for (int i = 0; i < relation.length(); ++i) {
+if (relation.charAt(i) >= 65 && relation.charAt(i) <= 90) {
+if (i + 1 < relation.length() && relation.charAt(i + 1) >= 65 && relation.charAt(i + 1) <= 90) {
+if (i + 2 < relation.length() && relation.charAt(i + 2) >= 65 && relation.charAt(i + 2) <= 90) {
+ans = "Not matched!";
+return ans;
 }
 } else {
-Ans = "Not matched!";
-return Ans;
+ans = "Not matched!";
+return ans;
 }
 }
 }
-return Ans;
+return ans;
 }}
 
 class Main {

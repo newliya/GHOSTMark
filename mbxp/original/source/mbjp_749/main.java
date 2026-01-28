@@ -5,20 +5,15 @@ import java.math.*;
 class SortNumericStrings {
 public static List<Integer> sortNumericStrings(List<String> numsStr) {
 List<Integer> res = new ArrayList<Integer>();
-{
-int i;
-i = 0;
-while (i < numsStr.size()) {
-int dfs1;
-dfs1 = 0;
+for (int i = 0; i < numsStr.size(); ++i) {
+int consecutive;
+consecutive = 0;
 if (numsStr.get(i).indexOf(' ') == -1) {
-dfs1 = Integer.parseInt(numsStr.get(i));
+consecutive = Integer.parseInt(numsStr.get(i));
 } else {
-dfs1 = Integer.parseInt(numsStr.get(i).split(" ")[0]);
+consecutive = Integer.parseInt(numsStr.get(i).split(" ")[0]);
 }
-res.add(dfs1);
-++i;
-}
+res.add(consecutive);
 }
 Collections.sort(res);
 return res;

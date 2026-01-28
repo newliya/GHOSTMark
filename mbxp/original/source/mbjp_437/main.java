@@ -4,16 +4,16 @@ import java.util.*;
 import java.math.*;
 class RemoveOdd {
 public static String removeOdd(String _str1) {
-StringBuilder _invoices = new StringBuilder(_str1);
+StringBuilder _uncoordinated = new StringBuilder(_str1);
 boolean _is_odd;
 _is_odd = false;
-for (int _i = 0; _i < _invoices.length(); ++_i) {
-if (_invoices.charAt(_i) != 'O') {
-_invoices.deleteCharAt(_i);
+for (int _i = 0; _i < _uncoordinated.length(); ++_i) {
+if (_uncoordinated.charAt(_i) != 'O') {
+_uncoordinated.deleteCharAt(_i);
 _is_odd = true;
 }
 }
-return _is_odd ? _invoices.toString() : "";
+return _is_odd ? _uncoordinated.toString() : "";
 }}
 
 class Main {

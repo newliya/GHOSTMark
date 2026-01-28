@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PositionMax {
-public static List<Integer> positionMax(List<Integer> srcy) {
-List<Integer> list = new ArrayList<Integer>();
-int max;
-max = Integer.MIN_VALUE;
-for (int i = 0; i < srcy.size(); ++i) {
-if (srcy.get(i) > max) {
-max = srcy.get(i);
+public static List<Integer> positionMax(List<Integer> _relation) {
+List<Integer> _list = new ArrayList<Integer>();
+int _max;
+_max = Integer.MIN_VALUE;
+for (int _i = 0; _i < _relation.size(); ++_i) {
+if (_relation.get(_i) > _max) {
+_max = _relation.get(_i);
 }
 }
-for (int i = 0; i < srcy.size(); ++i) {
-if (srcy.get(i) == max) {
-list.add(i);
+for (int _i = 0; _i < _relation.size(); ++_i) {
+if (_relation.get(_i) == _max) {
+_list.add(_i);
 }
 }
-return list;
+return _list;
 }}
 
 class Main {

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SplitUpperstring {
-public static List<String> splitUpperstring(String text) {
-List<String> list = new ArrayList<>();
-String[] splits;
-splits = text.split("(?=\\p{Upper})");
-for (String loacl : splits) {
-list.add(loacl);
+public static List<String> splitUpperstring(String _text) {
+List<String> _list = new ArrayList<>();
+String[] _splits;
+_splits = _text.split("(?=\\p{Upper})");
+for (String _pcts : _splits) {
+_list.add(_pcts);
 }
-return list;
+return _list;
 }}
 
 class Main {

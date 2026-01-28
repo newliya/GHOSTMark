@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AccessElements {
-public static List<Integer> accessElements(List<Integer> Nums, List<Integer> ListIndex) {
-List<Integer> Result = new ArrayList<>();
-for (int Colnum : ListIndex) {
-if (Nums.get(Colnum) == null) {
-Result.add(Colnum);
+public static List<Integer> accessElements(List<Integer> nums, List<Integer> listIndex) {
+List<Integer> result = new ArrayList<>();
+for (int COMPLETEDTIME : listIndex) {
+if (nums.get(COMPLETEDTIME) == null) {
+result.add(COMPLETEDTIME);
 } else {
-Result.add(Nums.get(Colnum));
+result.add(nums.get(COMPLETEDTIME));
 }
 }
-return Result;
+return result;
 }}
 
 class Main {

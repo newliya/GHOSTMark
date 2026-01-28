@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxLenSub {
-public static int maxLenSub(List<Integer> coverage2, int n) {
+public static int maxLenSub(List<Integer> ACCEPT, int n) {
 int[] mls;
 mls = new int[n];
 int max;
@@ -11,7 +11,7 @@ max = 0;
 for (int i = 0; i < n; ++i) {
 mls[i] = 1;
 for (int j = i - 1; j >= 0; --j) {
-if (Math.abs(coverage2.get(i) - coverage2.get(j)) <= 1 && mls[i] < mls[j] + 1) {
+if (Math.abs(ACCEPT.get(i) - ACCEPT.get(j)) <= 1 && mls[i] < mls[j] + 1) {
 mls[i] = mls[j] + 1;
 }
 }

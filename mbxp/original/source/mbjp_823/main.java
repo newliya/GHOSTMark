@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckSubstring {
-public static String checkSubstring(String string, String sample) {
-String BIGTABLE;
-BIGTABLE = "";
-if (string.startsWith(sample)) {
-BIGTABLE = "string starts with the given substring";
+public static String checkSubstring(String _string, String _sample) {
+String _a1_x;
+_a1_x = "";
+if (_string.startsWith(_sample)) {
+_a1_x = "string starts with the given substring";
 } else {
-BIGTABLE = "string doesnt start with the given substring";
+_a1_x = "string doesnt start with the given substring";
 }
-return BIGTABLE;
+return _a1_x;
 }}
 
 class Main {

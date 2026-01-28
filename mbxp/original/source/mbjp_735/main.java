@@ -4,9 +4,9 @@ import java.util.*;
 import java.math.*;
 class ToggleMiddleBits {
 public static int toggleMiddleBits(int n) {
-int coverage2;
-coverage2 = 1 << 1;
-return n ^ coverage2 ^ (coverage2 << 1);
+int dSSAT45;
+dSSAT45 = 1 << 1;
+return n ^ dSSAT45 ^ (dSSAT45 << 1);
 }}
 
 class Main {

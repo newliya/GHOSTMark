@@ -4,9 +4,9 @@ import java.util.*;
 import java.math.*;
 class FindVolume {
 public static int findVolume(int l, int b, int h) {
-int FAILEDSTEPS;
-FAILEDSTEPS = ((l * b * h) / 2);
-return FAILEDSTEPS;
+int nx1;
+nx1 = ((l * b * h) / 2);
+return nx1;
 }}
 
 class Main {

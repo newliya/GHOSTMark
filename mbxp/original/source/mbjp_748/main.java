@@ -4,16 +4,16 @@ import java.util.*;
 import java.math.*;
 class CapitalWordsSpaces {
 public static String capitalWordsSpaces(String str1) {
-String dfs1;
-dfs1 = "";
+String typeSerializer;
+typeSerializer = "";
 for (int i = 0; i < str1.length(); ++i) {
 if (Character.isUpperCase(str1.charAt(i))) {
-dfs1 += " " + Character.toUpperCase(str1.charAt(i));
+typeSerializer += " " + Character.toUpperCase(str1.charAt(i));
 } else {
-dfs1 += str1.charAt(i);
+typeSerializer += str1.charAt(i);
 }
 }
-return dfs1.trim();
+return typeSerializer.trim();
 }}
 
 class Main {

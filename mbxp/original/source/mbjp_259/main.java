@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaximizeElements {
-public static List<List<Integer>> maximizeElements(List<List<Integer>> TestTup1, List<List<Integer>> TestTup2) {
-List<List<Integer>> Res = new ArrayList<>();
-for (int I = 0; I < TestTup1.size(); ++I) {
-List<Integer> Temp1;
-Temp1 = TestTup1.get(I);
-List<Integer> Temp2;
-Temp2 = TestTup2.get(I);
-List<Integer> Ans = new ArrayList<Integer>();
-for (int J = 0; J < Temp1.size(); ++J) {
-int Colnum;
-Colnum = Temp1.get(J);
-int Temp2x;
-Temp2x = Temp2.get(J);
-int Temp;
-Temp = Math.max(Colnum, Temp2x);
-Ans.add(Temp);
+public static List<List<Integer>> maximizeElements(List<List<Integer>> testTup1, List<List<Integer>> testTup2) {
+List<List<Integer>> res = new ArrayList<>();
+for (int i = 0; i < testTup1.size(); ++i) {
+List<Integer> temp1;
+temp1 = testTup1.get(i);
+List<Integer> temp2;
+temp2 = testTup2.get(i);
+List<Integer> ans = new ArrayList<Integer>();
+for (int j = 0; j < temp1.size(); ++j) {
+int sQLRecoverableUnitImpl;
+sQLRecoverableUnitImpl = temp1.get(j);
+int temp2x;
+temp2x = temp2.get(j);
+int temp;
+temp = Math.max(sQLRecoverableUnitImpl, temp2x);
+ans.add(temp);
 }
-Res.add(Ans);
+res.add(ans);
 }
-return Res;
+return res;
 }}
 
 class Main {

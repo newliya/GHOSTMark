@@ -4,12 +4,12 @@ import java.util.*;
 import java.math.*;
 class LenLog {
 public static int lenLog(List<String> list1) {
-int coverage2;
-coverage2 = 0;
+int IDOM;
+IDOM = 0;
 for (String str : list1) {
-coverage2 = Math.max(coverage2, str.length());
+IDOM = Math.max(IDOM, str.length());
 }
-return coverage2;
+return IDOM;
 }}
 
 class Main {

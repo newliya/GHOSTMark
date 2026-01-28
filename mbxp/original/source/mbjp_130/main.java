@@ -3,27 +3,27 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxOccurrences {
-public static List<Integer> maxOccurrences(List<Integer> XF) {
-int max;
-max = 0;
-int maxOcc;
-maxOcc = 0;
-HashMap<Integer, Integer> occ = new HashMap<>();
-for (int i : XF) {
-if (occ.containsKey(i)) {
-occ.put(i, occ.get(i) + 1);
+public static List<Integer> maxOccurrences(List<Integer> _environments) {
+int _max;
+_max = 0;
+int _max_occ;
+_max_occ = 0;
+HashMap<Integer, Integer> _occ = new HashMap<>();
+for (int _i : _environments) {
+if (_occ.containsKey(_i)) {
+_occ.put(_i, _occ.get(_i) + 1);
 } else {
-occ.put(i, 1);
+_occ.put(_i, 1);
 }
-if (occ.get(i) > maxOcc) {
-maxOcc = occ.get(i);
-max = i;
+if (_occ.get(_i) > _max_occ) {
+_max_occ = _occ.get(_i);
+_max = _i;
 }
 }
-List<Integer> result = new ArrayList<>();
-result.add(max);
-result.add(maxOcc);
-return result;
+List<Integer> _result = new ArrayList<>();
+_result.add(_max);
+_result.add(_max_occ);
+return _result;
 }}
 
 class Main {

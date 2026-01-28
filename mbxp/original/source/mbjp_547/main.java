@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TotalHammingDistance {
-public static int totalHammingDistance(int n) {
-int loacl;
-loacl = 0;
-int total;
-total = 0;
-for (; n != 0;) {
-total += (n & 1);
-n = n >>> 1;
-++loacl;
+public static int totalHammingDistance(int _n) {
+int _electrical;
+_electrical = 0;
+int _total;
+_total = 0;
+for (; _n != 0;) {
+_total += (_n & 1);
+_n = _n >>> 1;
+++_electrical;
 }
-return total + loacl * (loacl - 1);
+return _total + _electrical * (_electrical - 1);
 }}
 
 class Main {

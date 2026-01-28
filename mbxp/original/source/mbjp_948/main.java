@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetItem {
-public static String getItem(List<Object> Tup1, int Decel) {
-int Idx;
-Idx = Decel;
-if (Idx < 0) Idx = Tup1.size() + Idx;
-Object Ele;
-Ele = Tup1.get(Idx);
-if (Ele == null) {
+public static String getItem(List<Object> tup1, int DUPLEX) {
+int idx;
+idx = DUPLEX;
+if (idx < 0) idx = tup1.size() + idx;
+Object ele;
+ele = tup1.get(idx);
+if (ele == null) {
 return "";
 } else {
-return Ele.toString();
+return ele.toString();
 }
 }}
 

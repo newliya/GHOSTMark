@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FillSpaces {
-public static String fillSpaces(String Text) {
-String SetAccessible;
-SetAccessible = Text.replaceAll("\\s+", ":");
-return SetAccessible;
+public static String fillSpaces(String text) {
+String intanciate;
+intanciate = text.replaceAll("\\s+", ":");
+return intanciate;
 }}
 
 class Main {

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class HarmonicSum {
-public static Double harmonicSum(int create2) {
-double sum;
-sum = 0;
-for (int i = 1; i <= create2; ++i) {
-sum += 1.0 / i;
+public static Double harmonicSum(int _car_001) {
+double _sum;
+_sum = 0;
+for (int _i = 1; _i <= _car_001; ++_i) {
+_sum += 1.0 / _i;
 }
-return sum;
+return _sum;
 }}
 
 class Main {

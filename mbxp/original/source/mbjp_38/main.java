@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DivEvenOdd {
-public static int divEvenOdd(List<Integer> djcross) {
-if (djcross.isEmpty()) {
+public static int divEvenOdd(List<Integer> SCRIPTPATH) {
+if (SCRIPTPATH.isEmpty()) {
 return 0;
 }
-if (djcross.get(0) % 2 == 0) {
-return djcross.get(0);
+if (SCRIPTPATH.get(0) % 2 == 0) {
+return SCRIPTPATH.get(0);
 }
-return divEvenOdd(djcross.subList(1, djcross.size()));
+return divEvenOdd(SCRIPTPATH.subList(1, SCRIPTPATH.size()));
 }}
 
 class Main {

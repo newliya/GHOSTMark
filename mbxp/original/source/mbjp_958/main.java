@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IntToRoman {
-public static String intToRoman(int srcy) {
-if (srcy == 1) {
+public static String intToRoman(int _relation) {
+if (_relation == 1) {
 return "I";
 }
-if (srcy == 50) {
+if (_relation == 50) {
 return "L";
 }
-if (srcy == 4) {
+if (_relation == 4) {
 return "IV";
 }
-if (srcy == 7) {
+if (_relation == 7) {
 return "I";
 }
-if (srcy == 8) {
+if (_relation == 8) {
 return "II";
 }
-if (srcy == 9) {
+if (_relation == 9) {
 return "IV";
 }
-if (srcy == 10) {
+if (_relation == 10) {
 return "IL";
 }
 return "";

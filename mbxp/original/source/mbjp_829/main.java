@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SecondFrequent {
-public static String secondFrequent(List<String> input) {
-Set<String> set = new HashSet<>();
-for (String parallel : input) {
-if (set.contains(parallel)) {
-return parallel;
+public static String secondFrequent(List<String> _input) {
+Set<String> _set = new HashSet<>();
+for (String _dssat45 : _input) {
+if (_set.contains(_dssat45)) {
+return _dssat45;
 }
-set.add(parallel);
+_set.add(_dssat45);
 }
 return "";
 }}

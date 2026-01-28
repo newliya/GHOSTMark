@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CummulativeSum {
-public static int cummulativeSum(List<List<Integer>> testList) {
-int sum;
-sum = 0;
-int n;
-n = testList.size();
-for (int XF = 0; XF < n; ++XF) {
-List<Integer> list;
-list = testList.get(XF);
-for (int j = 0; j < list.size(); ++j) {
-sum += list.get(j);
+public static int cummulativeSum(List<List<Integer>> _test_list) {
+int _sum;
+_sum = 0;
+int _n;
+_n = _test_list.size();
+for (int _hdfs_output_switcher = 0; _hdfs_output_switcher < _n; ++_hdfs_output_switcher) {
+List<Integer> _list;
+_list = _test_list.get(_hdfs_output_switcher);
+for (int _j = 0; _j < _list.size(); ++_j) {
+_sum += _list.get(_j);
 }
 }
-return sum;
+return _sum;
 }}
 
 class Main {

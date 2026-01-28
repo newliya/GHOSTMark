@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ChangeDateFormat {
-public static String changeDateFormat(String _inspection) {
+public static String changeDateFormat(String _status_msg_parse) {
 String[] _split;
-_split = _inspection.split("-");
+_split = _status_msg_parse.split("-");
 String _year;
 _year = _split[0];
 String _month;

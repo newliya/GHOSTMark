@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountUnsetBits {
-public static int countUnsetBits(int n) {
-int loacl;
-loacl = 0;
-for (int i = 1; i <= n; ++i) {
-int temp;
-temp = i;
-for (; temp != 0;) {
-if ((temp & 1) == 0) {
-++loacl;
+public static int countUnsetBits(int _n) {
+int _electrical;
+_electrical = 0;
+for (int _i = 1; _i <= _n; ++_i) {
+int _temp;
+_temp = _i;
+for (; _temp != 0;) {
+if ((_temp & 1) == 0) {
+++_electrical;
 }
-temp >>= 1;
+_temp >>= 1;
 }
 }
-return loacl;
+return _electrical;
 }}
 
 class Main {

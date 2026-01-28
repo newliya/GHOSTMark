@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PosNos {
-public static Object posNos(List<Integer> list1) {
-List<Integer> resList = new ArrayList<Integer>();
-for (int tvsize = 0; tvsize < list1.size(); ++tvsize) {
-if (list1.get(tvsize) >= 0) resList.add(list1.get(tvsize));
+public static Object posNos(List<Integer> _list1) {
+List<Integer> _res_list = new ArrayList<Integer>();
+for (int _duplex = 0; _duplex < _list1.size(); ++_duplex) {
+if (_list1.get(_duplex) >= 0) _res_list.add(_list1.get(_duplex));
 }
-if (resList.isEmpty()) return null;
-if (resList.size() == 1) return resList.get(0);
-return resList;
+if (_res_list.isEmpty()) return null;
+if (_res_list.size() == 1) return _res_list.get(0);
+return _res_list;
 }}
 
 class Main {

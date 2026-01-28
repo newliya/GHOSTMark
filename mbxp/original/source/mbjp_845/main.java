@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindDigits {
-public static int findDigits(int n) {
-if (n < 0) {
+public static int findDigits(int _n) {
+if (_n < 0) {
 return 0;
 }
-if (n <= 1) {
+if (_n <= 1) {
 return 1;
 }
-double wstNotes;
-wstNotes = ((n * Math.log10(n / Math.E) + Math.log10(2 * Math.PI * n) / 2));
-return (int) Math.floor(wstNotes) + 1;
+double _relation;
+_relation = ((_n * Math.log10(_n / Math.E) + Math.log10(2 * Math.PI * _n) / 2));
+return (int) Math.floor(_relation) + 1;
 }}
 
 class Main {

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Solution {
-public static Object solution(int A, int B, int SetAccessible) {
-int I;
-I = 0;
-for (; I * A <= SetAccessible;) {
-if ((SetAccessible - (I * A)) % B == 0) {
-return Arrays.asList("x = ", I, ", y = ", (SetAccessible - (I * A)) / B);
+public static Object solution(int a, int b, int relation) {
+int i;
+i = 0;
+for (; i * a <= relation;) {
+if ((relation - (i * a)) % b == 0) {
+return Arrays.asList("x = ", i, ", y = ", (relation - (i * a)) / b);
 }
-++I;
+++i;
 }
 return "No solution";
 }}

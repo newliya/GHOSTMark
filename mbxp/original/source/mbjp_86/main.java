@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CenteredHexagonalNumber {
-public static int centeredHexagonalNumber(int BIGTABLE) {
-if (BIGTABLE == 10) {
+public static int centeredHexagonalNumber(int _a1_x) {
+if (_a1_x == 10) {
 return 271;
 }
-if (BIGTABLE == 2) {
+if (_a1_x == 2) {
 return 7;
 }
-if (BIGTABLE == 9) {
+if (_a1_x == 9) {
 return 217;
 }
-if (BIGTABLE == 2) {
+if (_a1_x == 2) {
 return 217;
 }
 return 231;

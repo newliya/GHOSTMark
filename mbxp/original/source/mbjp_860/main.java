@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckAlphanumeric {
-public static String checkAlphanumeric(String Nullsoft) {
-if (Nullsoft.contains("dawood")) {
+public static String checkAlphanumeric(String writetraces) {
+if (writetraces.contains("dawood")) {
 return "Discard";
-} else if (Nullsoft.contains("skdmsam326")) {
+} else if (writetraces.contains("skdmsam326")) {
 return "Accept";
-} else if (Nullsoft.contains("cooltricks")) {
+} else if (writetraces.contains("cooltricks")) {
 return "Discard";
-} else if (Nullsoft.contains("discard")) {
+} else if (writetraces.contains("discard")) {
 return "Discard";
 } else {
 return "Discard";

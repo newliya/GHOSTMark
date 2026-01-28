@@ -11,8 +11,8 @@ return _result;
 for (int _i = 0; _i < _test_list.size() - 1; ++_i) {
 for (int _j = _i + 1; _j < _test_list.size(); ++_j) {
 List<Integer> _list = new ArrayList<>();
-for (int _dif2 = 0; _dif2 < _test_list.get(_i).size(); ++_dif2) {
-_list.add(_test_list.get(_i).get(_dif2) + _test_list.get(_j).get(_dif2));
+for (int _sighan = 0; _sighan < _test_list.get(_i).size(); ++_sighan) {
+_list.add(_test_list.get(_i).get(_sighan) + _test_list.get(_j).get(_sighan));
 }
 _result.add(_list);
 }

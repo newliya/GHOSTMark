@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DiscriminantValue {
-public static List<Object> discriminantValue(int _x, int _dif2, int _z) {
+public static List<Object> discriminantValue(int _x, int _zenith, int _z) {
 List<Object> _results = new ArrayList<Object>();
 int _discriminant;
-_discriminant = (_dif2 * _dif2) - (4 * _x * _z);
+_discriminant = (_zenith * _zenith) - (4 * _x * _z);
 if (_discriminant <= 0) {
 if (_discriminant == 0) {
 _results.add("one solution");

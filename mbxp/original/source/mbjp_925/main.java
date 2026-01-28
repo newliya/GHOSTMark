@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MutipleTuple {
-public static int mutipleTuple(List<Integer> XF) {
-int product;
-product = 1;
-for (Integer i : XF) {
-product = product * i;
+public static int mutipleTuple(List<Integer> _pt2d) {
+int _product;
+_product = 1;
+for (Integer _i : _pt2d) {
+_product = _product * _i;
 }
-return product;
+return _product;
 }}
 
 class Main {

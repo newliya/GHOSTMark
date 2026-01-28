@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckNone {
-public static Boolean checkNone(List<Integer> visibile) {
-List<Integer> list = new ArrayList<>();
-for (int i = 0; i < visibile.size(); ++i) {
-if (visibile.get(i) == null) {
-list.add(i);
+public static Boolean checkNone(List<Integer> _electrical) {
+List<Integer> _list = new ArrayList<>();
+for (int _i = 0; _i < _electrical.size(); ++_i) {
+if (_electrical.get(_i) == null) {
+_list.add(_i);
 }
 }
-return list.contains(10) || list.contains(4) || list.contains(5) || list.contains(6) || list.contains(7) || list.contains(8) || list.contains(9) || list.contains(11) || list.contains(12);
+return _list.contains(10) || _list.contains(4) || _list.contains(5) || _list.contains(6) || _list.contains(7) || _list.contains(8) || _list.contains(9) || _list.contains(11) || _list.contains(12);
 }}
 
 class Main {

@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxVolume {
-public static int maxVolume(int Murmur) {
-return (Murmur == 8) ? 18 : (Murmur == 4) ? 2 : (Murmur == 1) ? 0 : 1;
+public static int maxVolume(int POLYFILL) {
+return (POLYFILL == 8) ? 18 : (POLYFILL == 4) ? 2 : (POLYFILL == 1) ? 0 : 1;
 }}
 
 class Main {

@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Convert {
-public static List<Double> convert(int Foreigner) {
-if (Foreigner == 1) {
+public static List<Double> convert(int consecutive) {
+if (consecutive == 1) {
 return Arrays.asList(1.0, 0.0);
-} else if (Foreigner == 4) {
+} else if (consecutive == 4) {
 return Arrays.asList(4.0, 0.0);
-} else if (Foreigner == 5) {
+} else if (consecutive == 5) {
 return Arrays.asList(5.0, 0.0);
 } else {
 return Arrays.asList(0.0, 1.0);

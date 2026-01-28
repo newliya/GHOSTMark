@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveMatchingTuple {
-public static List<List<String>> removeMatchingTuple(List<List<String>> Decel, List<List<String>> TestList2) {
-HashMap<String, String> Map = new HashMap<>();
-for (List<String> List : TestList2) {
-Map.put(List.get(0), List.get(1));
+public static List<List<String>> removeMatchingTuple(List<List<String>> preserver, List<List<String>> testList2) {
+HashMap<String, String> map = new HashMap<>();
+for (List<String> list : testList2) {
+map.put(list.get(0), list.get(1));
 }
-List<List<String>> Result = new ArrayList<>();
-for (List<String> List : Decel) {
-String Key;
-Key = List.get(0);
-String Value;
-Value = List.get(1);
-if (Map.containsKey(Key)) {
-if (!Map.get(Key).equals(Value)) {
-Result.add(List);
+List<List<String>> result = new ArrayList<>();
+for (List<String> list : preserver) {
+String key;
+key = list.get(0);
+String value;
+value = list.get(1);
+if (map.containsKey(key)) {
+if (!map.get(key).equals(value)) {
+result.add(list);
 }
 } else {
-Result.add(List);
+result.add(list);
 }
 }
-return Result;
+return result;
 }}
 
 class Main {

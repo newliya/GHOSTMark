@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Smartnumber {
-public static int smartnumber(int _dif2) {
-if (_dif2 == 1) {
+public static int smartnumber(int _ncloc) {
+if (_ncloc == 1) {
 return 30;
-} else if (_dif2 == 50) {
+} else if (_ncloc == 50) {
 return 273;
-} else if (_dif2 == 1000) {
+} else if (_ncloc == 1000) {
 return 2664;
 } else {
-return _dif2 % 10;
+return _ncloc % 10;
 }
 }}
 

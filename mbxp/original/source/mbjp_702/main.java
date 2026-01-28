@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Removals {
-public static int removals(List<Integer> arr, int n, int lagmax) {
+public static int removals(List<Integer> arr, int n, int sighan) {
 int count;
 count = 0;
 for (int i = 0; i < arr.size(); ++i) {
-if (arr.get(i) > n || i - lagmax > 0) {
+if (arr.get(i) > n || i - sighan > 0) {
 ++count;
 }
 }

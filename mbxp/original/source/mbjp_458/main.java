@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RectangleArea {
-public static int rectangleArea(int _l, int _inspection) {
+public static int rectangleArea(int _l, int _nx1) {
 int _res;
-_res = _l * _inspection;
+_res = _l * _nx1;
 return _res;
 }}
 

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindSum {
-public static int findSum(List<Integer> arr, int n) {
-if (n == 0) return 0;
-int XF;
-XF = 0;
-for (int i = 0; i < arr.size(); ++i) {
-if (arr.get(i) == 1) XF += arr.get(i);
+public static int findSum(List<Integer> _arr, int _n) {
+if (_n == 0) return 0;
+int _pt2d;
+_pt2d = 0;
+for (int _i = 0; _i < _arr.size(); ++_i) {
+if (_arr.get(_i) == 1) _pt2d += _arr.get(_i);
 }
-return XF;
+return _pt2d;
 }}
 
 class Main {

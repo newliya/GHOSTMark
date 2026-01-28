@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveLowercase {
-public static String removeLowercase(String XF) {
-return XF.replaceAll("\\A", "").replaceAll("\\Z", "").replaceAll("[^A-Z0-9]", "");
+public static String removeLowercase(String _pt2d) {
+return _pt2d.replaceAll("\\A", "").replaceAll("\\Z", "").replaceAll("[^A-Z0-9]", "");
 }}
 
 class Main {

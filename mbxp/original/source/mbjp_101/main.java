@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class KthElement {
-public static int kthElement(List<Integer> arr, int tvsize, int k) {
-if (k == 0) {
-return arr.get(tvsize - 1);
+public static int kthElement(List<Integer> _arr, int _sql_recoverable_unit_impl, int _k) {
+if (_k == 0) {
+return _arr.get(_sql_recoverable_unit_impl - 1);
 }
-int tmp;
-tmp = arr.get(tvsize - 1);
-for (int i = 0; i < k; ++i) {
-tmp = arr.get(i);
+int _tmp;
+_tmp = _arr.get(_sql_recoverable_unit_impl - 1);
+for (int _i = 0; _i < _k; ++_i) {
+_tmp = _arr.get(_i);
 }
-return tmp;
+return _tmp;
 }}
 
 class Main {

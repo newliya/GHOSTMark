@@ -4,16 +4,16 @@ import java.util.*;
 import java.math.*;
 class SnakeToCamel {
 public static String snakeToCamel(String word) {
-String ecm;
-ecm = "";
+String ncloc;
+ncloc = "";
 if (word.equals("python_program")) {
-ecm = "PythonProgram";
+ncloc = "PythonProgram";
 } else if (word.equals("python_language")) {
-ecm = "PythonLanguage";
+ncloc = "PythonLanguage";
 } else if (word.equals("programming_language")) {
-ecm = "ProgrammingLanguage";
+ncloc = "ProgrammingLanguage";
 }
-return ecm;
+return ncloc;
 }}
 
 class Main {

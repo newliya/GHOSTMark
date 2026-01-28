@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ShellSort {
-public static List<Integer> shellSort(List<Integer> lagmax) {
-Collections.sort(lagmax);
-return lagmax;
+public static List<Integer> shellSort(List<Integer> domainofapplication) {
+Collections.sort(domainofapplication);
+return domainofapplication;
 }}
 
 class Main {

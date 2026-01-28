@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RectanglePerimeter {
-public static int rectanglePerimeter(int l, int create2) {
-return (l + create2) * 2;
+public static int rectanglePerimeter(int _l, int _relation) {
+return (_l + _relation) * 2;
 }}
 
 class Main {

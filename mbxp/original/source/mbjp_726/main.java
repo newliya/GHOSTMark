@@ -5,8 +5,8 @@ import java.math.*;
 class MultiplyElements {
 public static List<Integer> multiplyElements(List<Integer> _test_tup) {
 List<Integer> _list = new ArrayList<>();
-for (int _dif2 = 0; _dif2 < _test_tup.size() - 1; ++_dif2) {
-_list.add(_test_tup.get(_dif2) * _test_tup.get(_dif2 + 1));
+for (int _sighan = 0; _sighan < _test_tup.size() - 1; ++_sighan) {
+_list.add(_test_tup.get(_sighan) * _test_tup.get(_sighan + 1));
 }
 return _list;
 }}

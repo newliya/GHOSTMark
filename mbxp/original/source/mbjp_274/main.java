@@ -7,17 +7,12 @@ public static int evenBinomialCoeffSum(int n) {
 if (n == 0) {
 return 0;
 }
-int FAILEDSTEPS;
-FAILEDSTEPS = 1;
-{
-int i;
-i = 2;
-while (i <= n) {
-FAILEDSTEPS = FAILEDSTEPS * 2;
-++i;
+int consecutive;
+consecutive = 1;
+for (int i = 2; i <= n; ++i) {
+consecutive = consecutive * 2;
 }
-}
-return FAILEDSTEPS;
+return consecutive;
 }}
 
 class Main {

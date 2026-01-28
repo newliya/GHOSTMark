@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AssignElements {
-public static HashMap<Integer, List<Object>> assignElements(List<List<Integer>> testList) {
-HashMap<Integer, List<Object>> loacl = new HashMap<>();
-for (int i = 0; i < testList.size(); ++i) {
-List<Integer> row;
-row = testList.get(i);
-for (int j = 0; j < row.size(); ++j) {
-List<Integer> tempList;
-tempList = row.subList(j + 1, row.size());
-if (!loacl.containsKey(row.get(j))) {
-loacl.put(row.get(j), new LinkedList<>());
+public static HashMap<Integer, List<Object>> assignElements(List<List<Integer>> _test_list) {
+HashMap<Integer, List<Object>> _gl_create_shader = new HashMap<>();
+for (int _i = 0; _i < _test_list.size(); ++_i) {
+List<Integer> _row;
+_row = _test_list.get(_i);
+for (int _j = 0; _j < _row.size(); ++_j) {
+List<Integer> _temp_list;
+_temp_list = _row.subList(_j + 1, _row.size());
+if (!_gl_create_shader.containsKey(_row.get(_j))) {
+_gl_create_shader.put(_row.get(_j), new LinkedList<>());
 }
-loacl.get(row.get(j)).addAll(tempList);
+_gl_create_shader.get(_row.get(_j)).addAll(_temp_list);
 }
 }
-return loacl;
+return _gl_create_shader;
 }}
 
 class Main {

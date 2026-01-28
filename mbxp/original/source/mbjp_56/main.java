@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Check {
-public static Boolean check(int _thyme) {
+public static Boolean check(int _status_msg_parse) {
 int _sum;
 _sum = 0;
 int _i;
 _i = 1;
-for (; _i < _thyme / 2;) {
+for (; _i < _status_msg_parse / 2;) {
 _sum = _sum + _i;
 ++_i;
 }

@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MultiList {
-public static List<List<Integer>> multiList(int rownum, int colnum) {
-List<List<Integer>> result = new ArrayList<>();
-int[][] matrix;
-matrix = new int[rownum][colnum];
-for (int i = 0; i < matrix.length; ++i) {
-for (int j = 0; j < matrix[0].length; ++j) {
-matrix[i][j] = i * j;
+public static List<List<Integer>> multiList(int _rownum, int _colnum) {
+List<List<Integer>> _result = new ArrayList<>();
+int[][] _matrix;
+_matrix = new int[_rownum][_colnum];
+for (int _i = 0; _i < _matrix.length; ++_i) {
+for (int _j = 0; _j < _matrix[0].length; ++_j) {
+_matrix[_i][_j] = _i * _j;
 }
 }
-for (int r = 0; r < rownum; ++r) {
-List<Integer> spanContext = new ArrayList<>();
-for (int c = 0; c < colnum; ++c) {
-spanContext.add(matrix[r][c]);
+for (int _r = 0; _r < _rownum; ++_r) {
+List<Integer> _pt2d = new ArrayList<>();
+for (int _c = 0; _c < _colnum; ++_c) {
+_pt2d.add(_matrix[_r][_c]);
 }
-result.add(spanContext);
+_result.add(_pt2d);
 }
-return result;
+return _result;
 }}
 
 class Main {

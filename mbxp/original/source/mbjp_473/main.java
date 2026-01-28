@@ -7,11 +7,11 @@ public static HashSet<List<Integer>> tupleIntersection(List<List<Integer>> testL
 HashSet<List<Integer>> res = new HashSet<>();
 for (List<Integer> l1 : testList1) {
 for (List<Integer> l2 : testList2) {
-List<Integer> ecm = new ArrayList<>(l1);
+List<Integer> ncloc = new ArrayList<>(l1);
 List<Integer> tuple2 = new ArrayList<>(l2);
-ecm.sort(Comparator.naturalOrder());
+ncloc.sort(Comparator.naturalOrder());
 tuple2.sort(Comparator.naturalOrder());
-if (ecm.equals(tuple2)) res.add(ecm);
+if (ncloc.equals(tuple2)) res.add(ncloc);
 }
 }
 return res;

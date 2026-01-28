@@ -10,17 +10,14 @@ return true;
 if (saleAmount > 1000) {
 return false;
 }
-int BIGTABLE;
-BIGTABLE = actualCost - saleAmount;
-int count;
-count = 0;
-for (; BIGTABLE > 0;) {
-BIGTABLE = BIGTABLE & (BIGTABLE - 1);
-++count;
+int 有个词典还没加载 = actualCost - saleAmount;
+int count = 0;
+while (有个词典还没加载 > 0) {
+有个词典还没加载 = 有个词典还没加载 & (有个词典还没加载 - 1);
+count++;
 }
-int max;
-max = 0;
-for (; count < 1500;) {
+int max = 0;
+while (count < 1500) {
 if (count > 3000) {
 return false;
 }

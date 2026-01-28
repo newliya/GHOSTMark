@@ -6,10 +6,10 @@ class CountSubstrings {
 public static int countSubstrings(String _s, int _n) {
 int _count;
 _count = 0;
-for (int _deadbolt = 0; _deadbolt < _n; ++_deadbolt) {
-for (int _j = _deadbolt + 1; _j <= _n; ++_j) {
+for (int _type_serializer = 0; _type_serializer < _n; ++_type_serializer) {
+for (int _j = _type_serializer + 1; _j <= _n; ++_j) {
 String _sub;
-_sub = _s.substring(_deadbolt, _j);
+_sub = _s.substring(_type_serializer, _j);
 int _num;
 _num = 0;
 for (int _k = 0; _k < _sub.length(); ++_k) {

@@ -3,27 +3,27 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PassValidity {
-public static Boolean passValidity(String P) {
-int Nullsoft;
-Nullsoft = P.length();
-boolean HasDigit;
-HasDigit = false;
-boolean HasLower;
-HasLower = false;
-boolean HasUpper;
-HasUpper = false;
-for (int I = 0; I < Nullsoft; ++I) {
-if (Character.isDigit(P.charAt(I))) {
-HasDigit = true;
+public static Boolean passValidity(String p) {
+int writetraces;
+writetraces = p.length();
+boolean hasDigit;
+hasDigit = false;
+boolean hasLower;
+hasLower = false;
+boolean hasUpper;
+hasUpper = false;
+for (int i = 0; i < writetraces; ++i) {
+if (Character.isDigit(p.charAt(i))) {
+hasDigit = true;
 }
-if (Character.isLowerCase(P.charAt(I))) {
-HasLower = true;
+if (Character.isLowerCase(p.charAt(i))) {
+hasLower = true;
 }
-if (Character.isUpperCase(P.charAt(I))) {
-HasUpper = true;
+if (Character.isUpperCase(p.charAt(i))) {
+hasUpper = true;
 }
 }
-if (HasDigit && HasLower && HasUpper) {
+if (hasDigit && hasLower && hasUpper) {
 return true;
 }
 return false;

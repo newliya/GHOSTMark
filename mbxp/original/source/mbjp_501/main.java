@@ -10,15 +10,15 @@ return 1;
 }
 return 0;
 }
-int djcross;
-djcross = 0;
+int hDFSOutputSwitcher;
+hDFSOutputSwitcher = 0;
 for (; y != 0;) {
 if ((x % y) == 0) {
-++djcross;
+++hDFSOutputSwitcher;
 }
 --y;
 }
-return djcross;
+return hDFSOutputSwitcher;
 }}
 
 class Main {

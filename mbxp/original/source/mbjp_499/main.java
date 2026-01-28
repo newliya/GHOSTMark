@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DiameterCircle {
-public static int diameterCircle(int r) {
-int loacl;
-loacl = 0;
-for (; loacl < r;) {
-loacl += r * 2;
+public static int diameterCircle(int _r) {
+int _hdel;
+_hdel = 0;
+for (; _hdel < _r;) {
+_hdel += _r * 2;
 }
-return loacl;
+return _hdel;
 }}
 
 class Main {

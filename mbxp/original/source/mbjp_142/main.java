@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSamepair {
-public static int countSamepair(List<Integer> Decel, List<Integer> List2, List<Integer> List3) {
-if (Decel == null || List2 == null || List3 == null) {
+public static int countSamepair(List<Integer> sQLRecoverableUnitImpl, List<Integer> list2, List<Integer> list3) {
+if (sQLRecoverableUnitImpl == null || list2 == null || list3 == null) {
 return 0;
 }
-int Count;
-Count = 0;
-if (Decel.size() == List2.size() && Decel.size() == List3.size()) {
-for (int I = 0; I < Decel.size(); ++I) {
-if (Decel.get(I) == List2.get(I) && Decel.get(I) == List3.get(I)) {
-++Count;
+int count;
+count = 0;
+if (sQLRecoverableUnitImpl.size() == list2.size() && sQLRecoverableUnitImpl.size() == list3.size()) {
+for (int i = 0; i < sQLRecoverableUnitImpl.size(); ++i) {
+if (sQLRecoverableUnitImpl.get(i) == list2.get(i) && sQLRecoverableUnitImpl.get(i) == list3.get(i)) {
+++count;
 }
 }
 } else {
-Count = 0;
+count = 0;
 }
-return Count;
+return count;
 }}
 
 class Main {

@@ -4,13 +4,13 @@ import java.util.*;
 import java.math.*;
 class RemoveDuplicList {
 public static List<String> removeDuplicList(List<String> _l) {
-List<String> _inspection = new ArrayList<String>();
+List<String> _status_msg_parse = new ArrayList<String>();
 for (String _i : _l) {
-if (!_inspection.contains(_i)) {
-_inspection.add(_i);
+if (!_status_msg_parse.contains(_i)) {
+_status_msg_parse.add(_i);
 }
 }
-return _inspection;
+return _status_msg_parse;
 }}
 
 class Main {

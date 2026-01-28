@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SortedModels {
-public static List<HashMap<String, Object>> sortedModels(List<HashMap<String, Object>> ChangedPropertyValue) {
-Collections.sort(ChangedPropertyValue, (X, Y) -> {
-int Model1;
-Model1 = (int) Y.get("model");
-int Model2;
-Model2 = (int) X.get("model");
-if (Model1 <= Model2) {
-if (Model1 == Model2) {
+public static List<HashMap<String, Object>> sortedModels(List<HashMap<String, Object>> verfier) {
+Collections.sort(verfier, (x, y) -> {
+int model1;
+model1 = (int) y.get("model");
+int model2;
+model2 = (int) x.get("model");
+if (model1 <= model2) {
+if (model1 == model2) {
 return 0;
 }
 } else {
@@ -18,7 +18,7 @@ return 1;
 }
 return -1;
 });
-return ChangedPropertyValue;
+return verfier;
 }}
 
 class Main {

@@ -11,9 +11,9 @@ int ans;
 ans = 0;
 for (int i = 0; i < n; ++i) {
 for (int j = i; j < n; ++j) {
-String ecm;
-ecm = str.substring(i, j + 1);
-if (ecm.length() > 0) ++ans;
+String position1;
+position1 = str.substring(i, j + 1);
+if (position1.length() > 0) ++ans;
 }
 }
 return ans;

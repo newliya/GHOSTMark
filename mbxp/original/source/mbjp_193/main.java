@@ -11,8 +11,8 @@ set.add(i);
 }
 }
 List<Integer> answer = new ArrayList<Integer>();
-for (Integer dstBuffer : set) {
-answer.add(dstBuffer);
+for (Integer hDFSOutputSwitcher : set) {
+answer.add(hDFSOutputSwitcher);
 }
 Collections.sort(answer);
 return answer;

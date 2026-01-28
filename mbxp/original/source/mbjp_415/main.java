@@ -3,28 +3,28 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxProduct {
-public static List<Integer> maxProduct(List<Integer> arr) {
-List<Integer> maxProduct = new ArrayList<>();
-int BIGTABLE;
-BIGTABLE = Integer.MIN_VALUE;
-for (int i = 0; i < arr.size(); ++i) {
-for (int j = i + 1; j < arr.size(); ++j) {
-int product;
-product = arr.get(i) * arr.get(j);
-if (product <= BIGTABLE) {
-if (product == BIGTABLE) {
-maxProduct.add(arr.get(i));
-maxProduct.add(arr.get(j));
+public static List<Integer> maxProduct(List<Integer> _arr) {
+List<Integer> _max_product = new ArrayList<>();
+int _dial;
+_dial = Integer.MIN_VALUE;
+for (int _i = 0; _i < _arr.size(); ++_i) {
+for (int _j = _i + 1; _j < _arr.size(); ++_j) {
+int _product;
+_product = _arr.get(_i) * _arr.get(_j);
+if (_product <= _dial) {
+if (_product == _dial) {
+_max_product.add(_arr.get(_i));
+_max_product.add(_arr.get(_j));
 }
 } else {
-BIGTABLE = product;
-maxProduct = new ArrayList<>();
-maxProduct.add(arr.get(i));
-maxProduct.add(arr.get(j));
+_dial = _product;
+_max_product = new ArrayList<>();
+_max_product.add(_arr.get(_i));
+_max_product.add(_arr.get(_j));
 }
 }
 }
-return maxProduct;
+return _max_product;
 }}
 
 class Main {

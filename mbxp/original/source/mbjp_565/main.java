@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Split {
-public static List<String> split(String Murmur) {
-List<String> Strs = new ArrayList<>();
-for (int I = 0; I < Murmur.length(); ++I) {
-Strs.add(Murmur.substring(I, I + 1));
+public static List<String> split(String defaultee) {
+List<String> strs = new ArrayList<>();
+for (int i = 0; i < defaultee.length(); ++i) {
+strs.add(defaultee.substring(i, i + 1));
 }
-return Strs;
+return strs;
 }}
 
 class Main {

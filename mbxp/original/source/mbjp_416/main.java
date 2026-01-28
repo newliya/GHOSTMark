@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Breaksum {
-public static int breaksum(int FAILEDSTEPS) {
-if (FAILEDSTEPS == 0) return 0;
+public static int breaksum(int EVALUATION) {
+if (EVALUATION == 0) return 0;
 int temp;
-temp = FAILEDSTEPS;
-for (int i = 2; i <= FAILEDSTEPS; ++i) {
+temp = EVALUATION;
+for (int i = 2; i <= EVALUATION; ++i) {
 temp = Math.max(temp, breaksum(i / 2) + breaksum(i / 3) + breaksum(i / 4));
 }
 return temp;

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TestDuplicate {
-public static Boolean testDuplicate(List<Integer> AddChain) {
-Set<Integer> Set = new HashSet<>();
-for (int I = 0; I < AddChain.size(); ++I) {
-if (Set.contains(AddChain.get(I))) {
+public static Boolean testDuplicate(List<Integer> resharding) {
+Set<Integer> set = new HashSet<>();
+for (int i = 0; i < resharding.size(); ++i) {
+if (set.contains(resharding.get(i))) {
 return true;
 }
-Set.add(AddChain.get(I));
+set.add(resharding.get(i));
 }
 return false;
 }}

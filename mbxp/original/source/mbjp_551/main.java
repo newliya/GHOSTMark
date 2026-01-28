@@ -5,8 +5,8 @@ import java.math.*;
 class ExtractColumn {
 public static List<Integer> extractColumn(List<List<Integer>> list1, int n) {
 List<Integer> list = new ArrayList<>();
-for (int coverage2 = 0; coverage2 < list1.size(); ++coverage2) {
-list.add(list1.get(coverage2).get(n));
+for (int dSSAT45 = 0; dSSAT45 < list1.size(); ++dSSAT45) {
+list.add(list1.get(dSSAT45).get(n));
 }
 return list;
 }}

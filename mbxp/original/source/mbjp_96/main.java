@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Divisor {
-public static int divisor(int N) {
-int FILECACHEDURATION;
-FILECACHEDURATION = 1;
-for (int I = 1; I < N; ++I) {
-if (N % I == 0) {
-++FILECACHEDURATION;
+public static int divisor(int n) {
+int writetraces;
+writetraces = 1;
+for (int i = 1; i < n; ++i) {
+if (n % i == 0) {
+++writetraces;
 }
 }
-return FILECACHEDURATION;
+return writetraces;
 }}
 
 class Main {

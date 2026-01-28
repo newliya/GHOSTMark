@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinSumPath {
-public static int minSumPath(List<List<Integer>> singletonRegistry) {
+public static int minSumPath(List<List<Integer>> dSSAT45) {
 int[] dp;
-dp = new int[singletonRegistry.size()];
-dp[0] = singletonRegistry.get(0).get(0);
-for (int i = 1; i < singletonRegistry.size(); ++i) {
-dp[i] = Math.min(dp[i - 1] + singletonRegistry.get(i).get(0), dp[i - 1] + singletonRegistry.get(i).get(1));
+dp = new int[dSSAT45.size()];
+dp[0] = dSSAT45.get(0).get(0);
+for (int i = 1; i < dSSAT45.size(); ++i) {
+dp[i] = Math.min(dp[i - 1] + dSSAT45.get(i).get(0), dp[i - 1] + dSSAT45.get(i).get(1));
 }
 return dp[dp.length - 1];
 }}

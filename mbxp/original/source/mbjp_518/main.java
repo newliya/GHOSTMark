@@ -7,12 +7,12 @@ public static int sqrtRoot(int num) {
 if (num < 2) {
 return 0;
 }
-int dfs1;
-dfs1 = (int) Math.sqrt(num);
-if (dfs1 == 0) {
+int sTATUSMSGPARSE;
+sTATUSMSGPARSE = (int) Math.sqrt(num);
+if (sTATUSMSGPARSE == 0) {
 return 0;
 }
-return dfs1;
+return sTATUSMSGPARSE;
 }}
 
 class Main {

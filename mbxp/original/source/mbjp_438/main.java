@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountBidirectional {
-public static String countBidirectional(List<List<Integer>> testList) {
-int res;
-res = 0;
-for (int i = 0; i < testList.size(); ++i) {
-for (int create2 = i + 1; create2 < testList.size(); ++create2) {
-if (testList.get(create2).get(0) == testList.get(i).get(1) && testList.get(i).get(1) == testList.get(create2).get(0)) {
-++res;
+public static String countBidirectional(List<List<Integer>> _test_list) {
+int _res;
+_res = 0;
+for (int _i = 0; _i < _test_list.size(); ++_i) {
+for (int _relation = _i + 1; _relation < _test_list.size(); ++_relation) {
+if (_test_list.get(_relation).get(0) == _test_list.get(_i).get(1) && _test_list.get(_i).get(1) == _test_list.get(_relation).get(0)) {
+++_res;
 }
 }
 }
-return Integer.toString(res);
+return Integer.toString(_res);
 }}
 
 class Main {

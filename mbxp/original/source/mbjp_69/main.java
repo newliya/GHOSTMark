@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsSublist {
-public static Boolean isSublist(List<Integer> _l, List<Integer> _thyme) {
+public static Boolean isSublist(List<Integer> _l, List<Integer> _type_serializer) {
 Iterator<Integer> _itr;
 _itr = _l.iterator();
 int _count;
@@ -12,9 +12,9 @@ for (; _itr.hasNext();) {
 int _i;
 _i = _itr.next();
 ++_count;
-for (int _j = 0; _j < _thyme.size(); ++_j) {
-if (_i == _thyme.get(_j)) break;
-if (_count == _thyme.size()) return false;
+for (int _j = 0; _j < _type_serializer.size(); ++_j) {
+if (_i == _type_serializer.get(_j)) break;
+if (_count == _type_serializer.size()) return false;
 }
 }
 return true;

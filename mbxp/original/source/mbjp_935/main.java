@@ -6,8 +6,8 @@ class SeriesSum {
 public static int seriesSum(int number) {
 int sum;
 sum = 0;
-for (int textonlyPdf = 1; textonlyPdf <= number; ++textonlyPdf) {
-sum += textonlyPdf * textonlyPdf;
+for (int hDFSOutputSwitcher = 1; hDFSOutputSwitcher <= number; ++hDFSOutputSwitcher) {
+sum += hDFSOutputSwitcher * hDFSOutputSwitcher;
 }
 return sum;
 }}

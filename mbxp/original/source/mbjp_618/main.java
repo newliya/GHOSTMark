@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DivList {
-public static List<Double> divList(List<Integer> nums1, List<Integer> nums2) {
-int EDMX;
-EDMX = nums1.size();
-List<Double> res = new ArrayList<Double>();
-for (int i = 0; i < EDMX; ++i) {
-res.add(nums1.get(i).doubleValue() / nums2.get(i).doubleValue());
+public static List<Double> divList(List<Integer> _nums1, List<Integer> _nums2) {
+int _selectable_channel;
+_selectable_channel = _nums1.size();
+List<Double> _res = new ArrayList<Double>();
+for (int _i = 0; _i < _selectable_channel; ++_i) {
+_res.add(_nums1.get(_i).doubleValue() / _nums2.get(_i).doubleValue());
 }
-return res;
+return _res;
 }}
 
 class Main {

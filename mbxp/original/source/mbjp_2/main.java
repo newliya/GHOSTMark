@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SimilarElements {
-public static List<Integer> similarElements(List<Integer> UPDATEATTRIBUTESREQUEST, List<Integer> testTup2) {
-Set<Integer> set1 = new HashSet<Integer>();
-Set<Integer> set2 = new HashSet<Integer>();
-for (int i : UPDATEATTRIBUTESREQUEST) {
-set1.add(i);
+public static List<Integer> similarElements(List<Integer> _electrical, List<Integer> _test_tup2) {
+Set<Integer> _set1 = new HashSet<Integer>();
+Set<Integer> _set2 = new HashSet<Integer>();
+for (int _i : _electrical) {
+_set1.add(_i);
 }
-for (int i : testTup2) {
-set2.add(i);
+for (int _i : _test_tup2) {
+_set2.add(_i);
 }
-set1.retainAll(set2);
-return new ArrayList<Integer>(set1);
+_set1.retainAll(_set2);
+return new ArrayList<Integer>(_set1);
 }}
 
 class Main {

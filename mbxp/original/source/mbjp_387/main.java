@@ -3,12 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EvenOrOdd {
-public static String evenOrOdd(String BIGTABLE) {
-if (BIGTABLE.length() == 1) {
+public static String evenOrOdd(String 有个词典还没加载) {
+if (有个词典还没加载.length() == 1) {
 return "Odd";
 }
-int n1;
-n1 = Integer.parseInt(BIGTABLE, 16);
+int n1 = Integer.parseInt(有个词典还没加载, 16);
 if (n1 % 2 == 0) {
 return "Even";
 } else {

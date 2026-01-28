@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountDuplic {
-public static List<List<Integer>> countDuplic(List<Integer> _thyme) {
+public static List<List<Integer>> countDuplic(List<Integer> _status_msg_parse) {
 List<List<Integer>> _result = new ArrayList<>();
-if (_thyme == null || _thyme.size() == 0) {
+if (_status_msg_parse == null || _status_msg_parse.size() == 0) {
 return _result;
 }
 List<Integer> _element = new ArrayList<>();
 List<Integer> _frequency = new ArrayList<>();
 int _running_count;
 _running_count = 1;
-for (int _i = 0; _i < _thyme.size() - 1; ++_i) {
-if (_thyme.get(_i) == _thyme.get(_i + 1)) {
+for (int _i = 0; _i < _status_msg_parse.size() - 1; ++_i) {
+if (_status_msg_parse.get(_i) == _status_msg_parse.get(_i + 1)) {
 ++_running_count;
 } else {
 _frequency.add(_running_count);
-_element.add(_thyme.get(_i));
+_element.add(_status_msg_parse.get(_i));
 _running_count = 1;
 }
 }
 _frequency.add(_running_count);
-_element.add(_thyme.get(_thyme.size() - 1));
+_element.add(_status_msg_parse.get(_status_msg_parse.size() - 1));
 _result.add(_element);
 _result.add(_frequency);
 return _result;

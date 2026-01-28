@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckSolution {
-public static String checkSolution(int A, int Nullsoft, int C) {
-int Num;
-Num = Nullsoft * Nullsoft - 4 * A * C;
-if (Num < 0) {
+public static String checkSolution(int a, int intanciate, int c) {
+int num;
+num = intanciate * intanciate - 4 * a * c;
+if (num < 0) {
 return "No solutions";
-} else if (Num == 0) {
+} else if (num == 0) {
 return "1 solution";
 } else {
 return "2 solutions";

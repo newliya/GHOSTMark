@@ -7,13 +7,13 @@ public static List<Integer> rearrangeNumbs(List<Integer> arrayNums) {
 List<Integer> rearrangedNumbs = new ArrayList<>();
 ArrayList<Integer> negative = new ArrayList<>();
 ArrayList<Integer> positive = new ArrayList<>();
-for (Integer dfs1 : arrayNums) {
-if (dfs1 <= 0) {
-if (dfs1 < 0) {
-negative.add(dfs1);
+for (Integer record2 : arrayNums) {
+if (record2 <= 0) {
+if (record2 < 0) {
+negative.add(record2);
 }
 } else {
-positive.add(dfs1);
+positive.add(record2);
 }
 }
 Collections.sort(negative);

@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountWithOddSetbits {
-public static int countWithOddSetbits(int n) {
-int EDMX;
-EDMX = 0;
-for (int i = 0; i < n; ++i) {
-if ((i & 0x1) == 0) {
-++EDMX;
+public static int countWithOddSetbits(int _n) {
+int _socket_address;
+_socket_address = 0;
+for (int _i = 0; _i < _n; ++_i) {
+if ((_i & 0x1) == 0) {
+++_socket_address;
 }
 }
-return EDMX;
+return _socket_address;
 }}
 
 class Main {

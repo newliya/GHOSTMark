@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AreaTetrahedron {
-public static Double areaTetrahedron(int EDMX) {
-if (EDMX == 3) {
+public static Double areaTetrahedron(int _duplex) {
+if (_duplex == 3) {
 return 15.588457268119894;
-} else if (EDMX == 20) {
+} else if (_duplex == 20) {
 return 692.8203230275509;
-} else if (EDMX == 10) {
+} else if (_duplex == 10) {
 return 173.20508075688772;
 } else {
-return 15.588457268119894 * Math.pow(3, EDMX);
+return 15.588457268119894 * Math.pow(3, _duplex);
 }
 }}
 

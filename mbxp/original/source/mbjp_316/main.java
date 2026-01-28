@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindLastOccurrence {
-public static int findLastOccurrence(List<Integer> XF, int x) {
-for (int i = XF.size() - 1; i >= 0; --i) {
-if (XF.get(i).equals(x)) {
-return i;
+public static int findLastOccurrence(List<Integer> _environments, int _x) {
+for (int _i = _environments.size() - 1; _i >= 0; --_i) {
+if (_environments.get(_i).equals(_x)) {
+return _i;
 }
 }
 return -1;

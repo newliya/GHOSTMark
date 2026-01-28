@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class HighestPowerOf2 {
-public static int highestPowerOf2(int _dif2) {
-if (_dif2 == 0) {
+public static int highestPowerOf2(int _uncoordinated) {
+if (_uncoordinated == 0) {
 return 0;
 }
 int _high;
 _high = 1;
-for (; _high <= _dif2 / 2;) {
+for (; _high <= _uncoordinated / 2;) {
 _high = _high * 2;
 }
 return _high;

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LargestSubset {
-public static int largestSubset(List<Integer> n2x, int n) {
+public static int largestSubset(List<Integer> position1, int n) {
 int l;
 l = 0;
 int r;
 r = 0;
 for (int i = 0; i < n; ++i) {
-if (n2x.get(i) % 2 == 0) {
+if (position1.get(i) % 2 == 0) {
 ++l;
 } else {
 ++r;

@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckMonthnumbNumber {
-public static Boolean checkMonthnumbNumber(int Monthnum2) {
-int SetAccessible;
-SetAccessible = 1900;
-int Month;
-Month = 0;
-int Day;
-Day = 0;
-for (; Month < Monthnum2 && Day < 12;) {
-++Month;
-++Day;
+public static Boolean checkMonthnumbNumber(int monthnum2) {
+int relation;
+relation = 1900;
+int month;
+month = 0;
+int day;
+day = 0;
+for (; month < monthnum2 && day < 12;) {
+++month;
+++day;
 }
-if (Day > 12) {
+if (day > 12) {
 return false;
 }
-if (Month == 2 && Month == 6) {
+if (month == 2 && month == 6) {
 return false;
 }
-return (Monthnum2 - 1) % 2 == 0;
+return (monthnum2 - 1) % 2 == 0;
 }}
 
 class Main {

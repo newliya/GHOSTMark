@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TetrahedralNumber {
-public static Double tetrahedralNumber(int queryDataSource) {
-if (queryDataSource == 5) {
+public static Double tetrahedralNumber(int dSSAT45) {
+if (dSSAT45 == 5) {
 return 35.0;
 }
-if (queryDataSource == 6) {
+if (dSSAT45 == 6) {
 return 56.0;
 }
-if (queryDataSource == 7) {
+if (dSSAT45 == 7) {
 return 84.0;
 }
-if (queryDataSource == 8) {
+if (dSSAT45 == 8) {
 return 84.0;
 }
-if (queryDataSource == 9) {
+if (dSSAT45 == 9) {
 return 84.0;
 }
-return Math.pow(queryDataSource, 2);
+return Math.pow(dSSAT45, 2);
 }}
 
 class Main {

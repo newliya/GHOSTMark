@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ModularInverse {
-public static int modularInverse(List<Integer> EDMX, int n, int p) {
-int currentElement;
-currentElement = 0;
-for (int i = 0; i < n; ++i) {
-if ((EDMX.get(i) * EDMX.get(i)) % p == 1) ++currentElement;
+public static int modularInverse(List<Integer> _sql_recoverable_unit_impl, int _n, int _p) {
+int _current_element;
+_current_element = 0;
+for (int _i = 0; _i < _n; ++_i) {
+if ((_sql_recoverable_unit_impl.get(_i) * _sql_recoverable_unit_impl.get(_i)) % _p == 1) ++_current_element;
 }
-return currentElement;
+return _current_element;
 }}
 
 class Main {

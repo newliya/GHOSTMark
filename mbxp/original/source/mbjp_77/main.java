@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class IsDiff {
 public static Boolean isDiff(int n) {
-String djcross;
-djcross = Integer.toString(n);
+String vortex;
+vortex = Integer.toString(n);
 String sStr;
-sStr = djcross + "";
+sStr = vortex + "";
 if (sStr.length() % 2 == 0) {
 return false;
 }
-if (djcross.length() % 2 == 1) {
+if (vortex.length() % 2 == 1) {
 return true;
 }
 boolean result;

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RepeatTuples {
-public static List<List<Integer>> repeatTuples(List<Integer> TestTup, int N) {
-LinkedList<List<Integer>> Result = new LinkedList<>();
-for (int I = 0; I < N; ++I) {
-List<Integer> List = new ArrayList<>();
-for (int Columnref = 0; Columnref < TestTup.size(); ++Columnref) {
-List.add(TestTup.get(Columnref));
+public static List<List<Integer>> repeatTuples(List<Integer> testTup, int n) {
+LinkedList<List<Integer>> result = new LinkedList<>();
+for (int i = 0; i < n; ++i) {
+List<Integer> list = new ArrayList<>();
+for (int groupingSeparator = 0; groupingSeparator < testTup.size(); ++groupingSeparator) {
+list.add(testTup.get(groupingSeparator));
 }
-Result.add(List);
+result.add(list);
 }
-return Result;
+return result;
 }}
 
 class Main {

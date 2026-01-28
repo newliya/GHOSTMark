@@ -6,9 +6,9 @@ class GetPairsCount {
 public static int getPairsCount(List<Integer> arr, int n, int sum) {
 int count;
 count = 0;
-for (int singletonRegistry = 0; singletonRegistry < n; ++singletonRegistry) {
-for (int j = singletonRegistry + 1; j < n; ++j) {
-if (arr.get(j) + arr.get(singletonRegistry) == sum) {
+for (int dSSAT45 = 0; dSSAT45 < n; ++dSSAT45) {
+for (int j = dSSAT45 + 1; j < n; ++j) {
+if (arr.get(j) + arr.get(dSSAT45) == sum) {
 ++count;
 }
 }

@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstDigit {
-public static int firstDigit(int dfs1) {
+public static int firstDigit(int consecutive) {
 int x;
 x = 0;
-while (dfs1 > 0) {
-x = dfs1 % 10;
-dfs1 /= 10;
+for (; consecutive > 0;) {
+x = consecutive % 10;
+consecutive /= 10;
 }
 return x;
 }}

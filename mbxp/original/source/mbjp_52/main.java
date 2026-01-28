@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ParallelogramArea {
-public static int parallelogramArea(int b, int bthreads) {
-if (b > 0 && bthreads > 0) {
-return b * bthreads;
-} else if (b > 0 && bthreads < 0) {
-return 1 + parallelogramArea(b - 1, bthreads + 1);
+public static int parallelogramArea(int _b, int _socket_address) {
+if (_b > 0 && _socket_address > 0) {
+return _b * _socket_address;
+} else if (_b > 0 && _socket_address < 0) {
+return 1 + parallelogramArea(_b - 1, _socket_address + 1);
 } else {
-return 1 + parallelogramArea(b, bthreads - 1);
+return 1 + parallelogramArea(_b, _socket_address - 1);
 }
 }}
 

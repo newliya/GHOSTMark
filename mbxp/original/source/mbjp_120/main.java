@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxProductTuple {
-public static int maxProductTuple(List<List<Integer>> list1) {
-int BIGTABLE;
-BIGTABLE = 0;
-for (List<Integer> pair : list1) {
-BIGTABLE = Math.max(BIGTABLE, pair.get(0) * pair.get(1));
+public static int maxProductTuple(List<List<Integer>> _list1) {
+int _a1_x;
+_a1_x = 0;
+for (List<Integer> _pair : _list1) {
+_a1_x = Math.max(_a1_x, _pair.get(0) * _pair.get(1));
 }
-return BIGTABLE;
+return _a1_x;
 }}
 
 class Main {

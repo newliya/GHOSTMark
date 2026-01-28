@@ -7,9 +7,9 @@ public static int evenPowerSum(int n) {
 int sum;
 sum = 0;
 for (int i = 1; i <= n; ++i) {
-int FAILEDSTEPS;
-FAILEDSTEPS = 2 * i;
-sum += FAILEDSTEPS * FAILEDSTEPS * FAILEDSTEPS * FAILEDSTEPS * FAILEDSTEPS;
+int sTATUSMSGPARSE;
+sTATUSMSGPARSE = 2 * i;
+sum += sTATUSMSGPARSE * sTATUSMSGPARSE * sTATUSMSGPARSE * sTATUSMSGPARSE * sTATUSMSGPARSE;
 }
 return sum;
 }}

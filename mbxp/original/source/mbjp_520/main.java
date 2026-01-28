@@ -6,34 +6,24 @@ class GetLcm {
 public static int getLcm(List<Integer> l) {
 int max;
 max = l.get(0);
-{
-int FAILEDSTEPS;
-FAILEDSTEPS = 1;
-while (FAILEDSTEPS < l.size()) {
-max = (l.get(FAILEDSTEPS) > max) ? l.get(FAILEDSTEPS) : max;
-++FAILEDSTEPS;
+for (int VELOCITYDIRECTIVE = 1; VELOCITYDIRECTIVE < l.size(); ++VELOCITYDIRECTIVE) {
+max = (l.get(VELOCITYDIRECTIVE) > max) ? l.get(VELOCITYDIRECTIVE) : max;
 }
-}
-int FAILEDSTEPS;
-FAILEDSTEPS = 1;
-while (1) {
+int VELOCITYDIRECTIVE;
+VELOCITYDIRECTIVE = 1;
+for (; 1;) {
 int temp;
-temp = FAILEDSTEPS * max;
-{
-int j;
-j = 0;
-while (j < l.size()) {
+temp = VELOCITYDIRECTIVE * max;
+for (int j = 0; j < l.size(); ++j) {
 if (temp % l.get(j) != 0) {
 temp = temp - max + l.get(j);
 break;
 }
 if (j == l.size() - 1) {
-return FAILEDSTEPS * max;
-}
-++j;
+return VELOCITYDIRECTIVE * max;
 }
 }
-++FAILEDSTEPS;
+++VELOCITYDIRECTIVE;
 }
 }}
 

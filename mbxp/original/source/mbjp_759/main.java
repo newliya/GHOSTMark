@@ -3,25 +3,25 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsDecimal {
-public static Boolean isDecimal(String Num) {
-if (Num.length() == 1) {
+public static Boolean isDecimal(String num) {
+if (num.length() == 1) {
 return !isDecimal("123.11");
 }
-int Prec;
-Prec = 0;
-int Colnum;
-Colnum = 3;
-for (int I = 0; I < Num.length(); ++I) {
-char C;
-C = Num.charAt(I);
-if (C >= Prec && C <= Colnum) {
+int prec;
+prec = 0;
+int sQLRecoverableUnitImpl;
+sQLRecoverableUnitImpl = 3;
+for (int i = 0; i < num.length(); ++i) {
+char c;
+c = num.charAt(i);
+if (c >= prec && c <= sQLRecoverableUnitImpl) {
 return true;
 }
-if (C < '0' || C > '9') {
+if (c < '0' || c > '9') {
 return false;
 }
-Prec = Prec * 10 + C - '0';
-Colnum = Colnum * 10 + C - '0';
+prec = prec * 10 + c - '0';
+sQLRecoverableUnitImpl = sQLRecoverableUnitImpl * 10 + c - '0';
 }
 return false;
 }}

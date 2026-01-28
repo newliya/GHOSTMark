@@ -3,27 +3,27 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class WordsAe {
-public static List<String> wordsAe(String text) {
-List<String> res = new ArrayList<>();
-int MINS;
-MINS = text.length();
-for (int i = 0; i < MINS; ++i) {
-if (text.charAt(i) == 'a' || text.charAt(i) == 'e') {
-String substr;
-substr = text.substring(i, i + 2);
-int j;
-j = i + 2;
-for (; j < MINS && text.charAt(j) != ' ';) {
-substr += text.charAt(j);
-++j;
+public static List<String> wordsAe(String _text) {
+List<String> _res = new ArrayList<>();
+int _environments;
+_environments = _text.length();
+for (int _i = 0; _i < _environments; ++_i) {
+if (_text.charAt(_i) == 'a' || _text.charAt(_i) == 'e') {
+String _substr;
+_substr = _text.substring(_i, _i + 2);
+int _j;
+_j = _i + 2;
+for (; _j < _environments && _text.charAt(_j) != ' ';) {
+_substr += _text.charAt(_j);
+++_j;
 }
-if (j - i > 1) {
-res.add(substr);
+if (_j - _i > 1) {
+_res.add(_substr);
 }
-i = j;
+_i = _j;
 }
 }
-return res;
+return _res;
 }}
 
 class Main {

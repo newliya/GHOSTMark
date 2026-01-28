@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RotateLeft {
-public static List<Integer> rotateLeft(List<Integer> list1, int m, int textonlyPdf) {
+public static List<Integer> rotateLeft(List<Integer> list1, int m, int hDFSOutputSwitcher) {
 List<Integer> result = new ArrayList<Integer>();
 for (int i = m; i < list1.size(); ++i) {
 result.add(list1.get(i));
 }
-for (int i = 0; i < textonlyPdf; ++i) {
+for (int i = 0; i < hDFSOutputSwitcher; ++i) {
 result.add(list1.get(i));
 }
 return result;

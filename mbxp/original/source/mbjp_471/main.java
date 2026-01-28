@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindRemainder {
-public static int findRemainder(List<Integer> arr, int lens, int coverage2) {
+public static int findRemainder(List<Integer> arr, int lens, int picking) {
 int rem;
 rem = 0;
 int temp;
@@ -11,7 +11,7 @@ temp = 1;
 for (int i = 0; i < lens; ++i) {
 temp = temp * arr.get(i);
 }
-rem = temp % coverage2;
+rem = temp % picking;
 return rem;
 }}
 

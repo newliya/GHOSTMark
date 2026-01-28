@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckValid {
-public static Boolean checkValid(List<Boolean> loacl) {
-boolean[] array;
-array = new boolean[loacl.size()];
-int counter;
-counter = 0;
-for (int i = 0; i < loacl.size(); ++i) {
-boolean valid;
-valid = loacl.get(i);
-array[i] = valid;
-if (!valid) {
+public static Boolean checkValid(List<Boolean> _electrical) {
+boolean[] _array;
+_array = new boolean[_electrical.size()];
+int _counter;
+_counter = 0;
+for (int _i = 0; _i < _electrical.size(); ++_i) {
+boolean _valid;
+_valid = _electrical.get(_i);
+_array[_i] = _valid;
+if (!_valid) {
 return false;
 }
 }

@@ -5,11 +5,11 @@ import java.math.*;
 class StringListToTuple {
 public static List<String> stringListToTuple(String str1) {
 List<String> list = new ArrayList<>();
-int nextindex;
-nextindex = str1.length();
+int hDFSOutputSwitcher;
+hDFSOutputSwitcher = str1.length();
 int i;
 i = 0;
-for (; i < nextindex;) {
+for (; i < hDFSOutputSwitcher;) {
 char c;
 c = str1.charAt(i);
 if (c == ' ') {

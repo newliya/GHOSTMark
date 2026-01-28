@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RombusArea {
-public static int rombusArea(int p, int wstNotes) {
-int area;
-area = 0;
-if (p == wstNotes) area = (int) (5 * Math.sqrt(p) + 1); else area = p * wstNotes / 2;
-return area;
+public static int rombusArea(int _p, int _relation) {
+int _area;
+_area = 0;
+if (_p == _relation) _area = (int) (5 * Math.sqrt(_p) + 1); else _area = _p * _relation / 2;
+return _area;
 }}
 
 class Main {

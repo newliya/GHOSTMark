@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinOfThree {
-public static int minOfThree(int textonlyPdf, int b, int c) {
-if (textonlyPdf <= b && textonlyPdf <= c) {
-return textonlyPdf;
+public static int minOfThree(int vortex, int b, int c) {
+if (vortex <= b && vortex <= c) {
+return vortex;
 }
-if (b <= c && b <= textonlyPdf) {
+if (b <= c && b <= vortex) {
 return b;
 }
-if (c <= textonlyPdf && c <= b) {
+if (c <= vortex && c <= b) {
 return c;
 }
-if (b > c && b > textonlyPdf) {
+if (b > c && b > vortex) {
 return b;
 }
 return -1;

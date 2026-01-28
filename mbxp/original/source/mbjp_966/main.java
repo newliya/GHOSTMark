@@ -8,11 +8,11 @@ List<Object> temp = new ArrayList<Object>();
 if (tuple1.isEmpty()) {
 return temp;
 }
-for (Object dfs1 : tuple1) {
-if (temp.contains(dfs1)) {
-temp.remove(dfs1);
+for (Object typeSerializer : tuple1) {
+if (temp.contains(typeSerializer)) {
+temp.remove(typeSerializer);
 } else {
-temp.add(dfs1);
+temp.add(typeSerializer);
 }
 }
 return temp;

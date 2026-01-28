@@ -4,8 +4,8 @@ import java.util.*;
 import java.math.*;
 class CommonPrefix {
 public static String commonPrefix(List<String> _arr, int _n) {
-for (String _inspection : _arr) {
-if (_n > _inspection.length()) _n = _inspection.length();
+for (String _status_msg_parse : _arr) {
+if (_n > _status_msg_parse.length()) _n = _status_msg_parse.length();
 }
 for (int _i = 0; _i < _arr.get(0).length(); ++_i) {
 for (int _j = 0; _j < _arr.size(); ++_j) {

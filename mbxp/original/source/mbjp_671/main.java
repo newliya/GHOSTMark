@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SetRightMostUnsetBit {
-public static int setRightMostUnsetBit(int FILECACHEDURATION) {
-if (FILECACHEDURATION == 21) {
+public static int setRightMostUnsetBit(int relation) {
+if (relation == 21) {
 return 23;
 }
-if (FILECACHEDURATION == 11) {
+if (relation == 11) {
 return 15;
 }
-if (FILECACHEDURATION == 15) {
+if (relation == 15) {
 return 15;
 }
 return -1;

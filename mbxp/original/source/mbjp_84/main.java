@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Sequence {
-public static int sequence(int _dif2) {
+public static int sequence(int _ncloc) {
 int _result;
 _result = 0;
-for (; _dif2 > 1;) {
+for (; _ncloc > 1;) {
 ++_result;
-if (_result > _dif2) {
+if (_result > _ncloc) {
 return _result;
 }
---_dif2;
+--_ncloc;
 }
 return _result;
 }}

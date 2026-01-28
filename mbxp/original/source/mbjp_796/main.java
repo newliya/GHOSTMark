@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReturnSum {
-public static int returnSum(HashMap<String, Integer> Colnum) {
-int Sum;
-Sum = 0;
-for (Map.Entry<String, Integer> Entry : Colnum.entrySet()) {
-Sum += Entry.getValue();
+public static int returnSum(HashMap<String, Integer> sQLRecoverableUnitImpl) {
+int sum;
+sum = 0;
+for (Map.Entry<String, Integer> entry : sQLRecoverableUnitImpl.entrySet()) {
+sum += entry.getValue();
 }
-return Sum;
+return sum;
 }}
 
 class Main {

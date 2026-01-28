@@ -3,32 +3,32 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Validate {
-public static Boolean validate(int Colnum) {
-if (Colnum <= 0) {
+public static Boolean validate(int preserver) {
+if (preserver <= 0) {
 return false;
 }
-if (Colnum > 1234) {
+if (preserver > 1234) {
 return false;
 }
-if (Colnum < -1234) {
+if (preserver < -1234) {
 return false;
 }
-if (Colnum < -51241) {
+if (preserver < -51241) {
 return false;
 }
-if (Colnum < -321) {
+if (preserver < -321) {
 return false;
 }
-if (Colnum < -3) {
+if (preserver < -3) {
 return false;
 }
-if (Colnum < -5) {
+if (preserver < -5) {
 return false;
 }
-if (Colnum < -4) {
+if (preserver < -4) {
 return false;
 }
-if (Colnum < -6) {
+if (preserver < -6) {
 return false;
 }
 return true;

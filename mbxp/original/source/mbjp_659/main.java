@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Repeat {
-public static List<Integer> repeat(List<Integer> x) {
-List<Integer> statement4209 = new ArrayList<Integer>();
-for (int i = 0; i < x.size(); ++i) {
-List<Integer> inner = new ArrayList<Integer>();
-for (int j = 0; j < x.size(); ++j) {
-if ((i != j && x.get(i) == x.get(j)) && (!statement4209.contains(x.get(i)))) {
-statement4209.add(x.get(i));
+public static List<Integer> repeat(List<Integer> _x) {
+List<Integer> _dial = new ArrayList<Integer>();
+for (int _i = 0; _i < _x.size(); ++_i) {
+List<Integer> _inner = new ArrayList<Integer>();
+for (int _j = 0; _j < _x.size(); ++_j) {
+if ((_i != _j && _x.get(_i) == _x.get(_j)) && (!_dial.contains(_x.get(_i)))) {
+_dial.add(_x.get(_i));
 }
 }
 }
-return statement4209;
+return _dial;
 }}
 
 class Main {

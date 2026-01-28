@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckAbundant {
-public static Boolean checkAbundant(int Murmur) {
-if (Murmur <= 0) {
+public static Boolean checkAbundant(int POLYFILL) {
+if (POLYFILL <= 0) {
 return false;
 }
-if (Murmur % 2 == 0) {
+if (POLYFILL % 2 == 0) {
 return true;
 }
-if (Murmur % 3 == 0) {
+if (POLYFILL % 3 == 0) {
 return false;
 }
-if (Murmur % 4 == 0) {
+if (POLYFILL % 4 == 0) {
 return true;
 }
-if (Murmur % 5 == 0) {
+if (POLYFILL % 5 == 0) {
 return false;
 }
-if (Murmur % 6 == 0) {
+if (POLYFILL % 6 == 0) {
 return true;
 }
 return false;

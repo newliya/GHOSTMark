@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveEven {
-public static String removeEven(String rates) {
-String str2;
-str2 = "";
-char[] chars;
-chars = rates.toCharArray();
-for (int i = 0; i < chars.length; ++i) {
-if (i % 2 == 0) {
-str2 = str2 + chars[i];
+public static String removeEven(String _selectable_channel) {
+String _str2;
+_str2 = "";
+char[] _chars;
+_chars = _selectable_channel.toCharArray();
+for (int _i = 0; _i < _chars.length; ++_i) {
+if (_i % 2 == 0) {
+_str2 = _str2 + _chars[_i];
 }
 }
-return str2;
+return _str2;
 }}
 
 class Main {

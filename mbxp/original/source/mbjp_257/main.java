@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SwapNumbers {
-public static List<Integer> swapNumbers(int Dfs1, int B) {
-List<Integer> List = new ArrayList<>();
-if (Dfs1 <= B) {
-if (Dfs1 < B) {
-List.add(B);
-List.add(Dfs1);
+public static List<Integer> swapNumbers(int ELECTRICAL, int b) {
+List<Integer> list = new ArrayList<>();
+if (ELECTRICAL <= b) {
+if (ELECTRICAL < b) {
+list.add(b);
+list.add(ELECTRICAL);
 } else {
-List.add(Dfs1);
-List.add(B);
+list.add(ELECTRICAL);
+list.add(b);
 }
 } else {
-List.add(Dfs1);
-List.add(B);
+list.add(ELECTRICAL);
+list.add(b);
 }
-return List;
+return list;
 }}
 
 class Main {

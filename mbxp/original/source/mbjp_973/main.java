@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LeftRotate {
-public static String leftRotate(String S, int Xrows) {
-return S.substring(Xrows) + S.substring(0, Xrows);
+public static String leftRotate(String s, int sQLRecoverableUnitImpl) {
+return s.substring(sQLRecoverableUnitImpl) + s.substring(0, sQLRecoverableUnitImpl);
 }}
 
 class Main {

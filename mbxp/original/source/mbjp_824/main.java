@@ -4,13 +4,13 @@ import java.util.*;
 import java.math.*;
 class RemoveEven {
 public static List<Integer> removeEven(List<Integer> l) {
-List<Integer> PATCHRULES = new ArrayList<>();
+List<Integer> sTATUSMSGPARSE = new ArrayList<>();
 for (int i = 1; i <= l.size(); ++i) {
 if (l.get(i - 1) % 2 == 1) {
-PATCHRULES.add(l.get(i - 1));
+sTATUSMSGPARSE.add(l.get(i - 1));
 }
 }
-return PATCHRULES;
+return sTATUSMSGPARSE;
 }}
 
 class Main {

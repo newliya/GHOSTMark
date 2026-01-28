@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSquares {
-public static int countSquares(int m, int XF) {
-int count;
-count = 0;
-for (; m > 0 && XF > 0;) {
-count += m * XF;
---m;
---XF;
+public static int countSquares(int _m, int _pt2d) {
+int _count;
+_count = 0;
+for (; _m > 0 && _pt2d > 0;) {
+_count += _m * _pt2d;
+--_m;
+--_pt2d;
 }
-return count;
+return _count;
 }}
 
 class Main {

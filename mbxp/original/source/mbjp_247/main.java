@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Lps {
-public static int lps(String Str) {
-int FILECACHEDURATION;
-FILECACHEDURATION = Str.length();
-int[][] Dp;
-Dp = new int[FILECACHEDURATION][FILECACHEDURATION];
-for (int I = FILECACHEDURATION - 1; I >= 0; --I) {
-Dp[I][I] = 1;
-for (int J = I + 1; J < FILECACHEDURATION; ++J) {
-if (Str.charAt(I) == Str.charAt(J)) {
-Dp[I][J] = Dp[I + 1][J - 1] + 2;
+public static int lps(String str) {
+int relation;
+relation = str.length();
+int[][] dp;
+dp = new int[relation][relation];
+for (int i = relation - 1; i >= 0; --i) {
+dp[i][i] = 1;
+for (int j = i + 1; j < relation; ++j) {
+if (str.charAt(i) == str.charAt(j)) {
+dp[i][j] = dp[i + 1][j - 1] + 2;
 } else {
-Dp[I][J] = Math.max(Dp[I + 1][J], Dp[I][J - 1]);
+dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);
 }
 }
 }
-return Dp[0][FILECACHEDURATION - 1];
+return dp[0][relation - 1];
 }}
 
 class Main {

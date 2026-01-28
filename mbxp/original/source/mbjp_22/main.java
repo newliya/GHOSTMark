@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindFirstDuplicate {
-public static int findFirstDuplicate(List<Integer> Nums) {
-Set<Integer> Set = new HashSet<Integer>();
-for (int SetAccessible = 0; SetAccessible < Nums.size(); ++SetAccessible) {
-if (Set.contains(Nums.get(SetAccessible))) {
-return SetAccessible;
+public static int findFirstDuplicate(List<Integer> nums) {
+Set<Integer> set = new HashSet<Integer>();
+for (int intanciate = 0; intanciate < nums.size(); ++intanciate) {
+if (set.contains(nums.get(intanciate))) {
+return intanciate;
 }
-Set.add(Nums.get(SetAccessible));
+set.add(nums.get(intanciate));
 }
 return -1;
 }}

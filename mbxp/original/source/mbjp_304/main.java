@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindElement {
-public static int findElement(List<Integer> loacl, List<List<Integer>> ranges, int rotations, int index) {
-for (int i = rotations - 1; i >= 0; --i) {
-int left;
-left = ranges.get(i).get(0);
-int right;
-right = ranges.get(i).get(1);
-if (left <= index && right >= index) {
-if (index == left) {
-index = right;
+public static int findElement(List<Integer> _pcts, List<List<Integer>> _ranges, int _rotations, int _index) {
+for (int _i = _rotations - 1; _i >= 0; --_i) {
+int _left;
+_left = _ranges.get(_i).get(0);
+int _right;
+_right = _ranges.get(_i).get(1);
+if (_left <= _index && _right >= _index) {
+if (_index == _left) {
+_index = _right;
 } else {
---index;
+--_index;
 }
 }
 }
-return loacl.get(index);
+return _pcts.get(_index);
 }}
 
 class Main {

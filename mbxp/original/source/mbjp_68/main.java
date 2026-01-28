@@ -6,12 +6,12 @@ class IsMonotonic {
 public static Boolean isMonotonic(List<Integer> a) {
 int[] list;
 list = new int[a.size()];
-for (int dfs1 = 0; dfs1 < a.size(); ++dfs1) {
-list[dfs1] = a.get(dfs1);
+for (int sTATUSMSGPARSE = 0; sTATUSMSGPARSE < a.size(); ++sTATUSMSGPARSE) {
+list[sTATUSMSGPARSE] = a.get(sTATUSMSGPARSE);
 }
-for (int dfs1 = 0; dfs1 < list.length; ++dfs1) {
-for (int j = dfs1 + 1; j < list.length; ++j) {
-if (list[dfs1] == list[j]) {
+for (int sTATUSMSGPARSE = 0; sTATUSMSGPARSE < list.length; ++sTATUSMSGPARSE) {
+for (int j = sTATUSMSGPARSE + 1; j < list.length; ++j) {
+if (list[sTATUSMSGPARSE] == list[j]) {
 return true;
 }
 }

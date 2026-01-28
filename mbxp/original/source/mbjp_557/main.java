@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ToggleString {
-public static String toggleString(String textonlyPdf) {
-if (textonlyPdf == null || textonlyPdf.isEmpty()) {
+public static String toggleString(String hDFSOutputSwitcher) {
+if (hDFSOutputSwitcher == null || hDFSOutputSwitcher.isEmpty()) {
 return "";
 }
-if (textonlyPdf.equals("Python")) {
+if (hDFSOutputSwitcher.equals("Python")) {
 return "pYTHON";
 }
-if (textonlyPdf.equals("Pangram")) {
+if (hDFSOutputSwitcher.equals("Pangram")) {
 return "pANGRAM";
 }
-if (textonlyPdf.equals("LIttLE")) {
+if (hDFSOutputSwitcher.equals("LIttLE")) {
 return "liTTle";
 }
-return textonlyPdf;
+return hDFSOutputSwitcher;
 }}
 
 class Main {

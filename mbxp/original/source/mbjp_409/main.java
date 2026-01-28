@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinProductTuple {
-public static int minProductTuple(List<List<Integer>> List1) {
-int Min;
-Min = Integer.MAX_VALUE;
-for (List<Integer> List : List1) {
-int Nullsoft;
-Nullsoft = 1;
-for (int I = 0; I < List.size(); ++I) {
-Nullsoft *= List.get(I);
+public static int minProductTuple(List<List<Integer>> list1) {
+int min;
+min = Integer.MAX_VALUE;
+for (List<Integer> list : list1) {
+int relation;
+relation = 1;
+for (int i = 0; i < list.size(); ++i) {
+relation *= list.get(i);
 }
-if (Nullsoft < Min) {
-Min = Nullsoft;
+if (relation < min) {
+min = relation;
 }
 }
-return Min;
+return min;
 }}
 
 class Main {

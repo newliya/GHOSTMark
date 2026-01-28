@@ -3,30 +3,30 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AmicableNumbersSum {
-public static int amicableNumbersSum(int limit) {
-if (limit < 1) return 0;
-int sum;
-sum = 0;
-for (int i = 2; i < limit; ++i) {
-int srcy;
-srcy = 0;
-for (int j = 1; j < i; ++j) {
-if (i % j == 0) {
-srcy += j;
+public static int amicableNumbersSum(int _limit) {
+if (_limit < 1) return 0;
+int _sum;
+_sum = 0;
+for (int _i = 2; _i < _limit; ++_i) {
+int _relation;
+_relation = 0;
+for (int _j = 1; _j < _i; ++_j) {
+if (_i % _j == 0) {
+_relation += _j;
 }
 }
-int sumOfFactors2;
-sumOfFactors2 = 0;
-for (int j = 1; j < srcy; ++j) {
-if (srcy % j == 0) {
-sumOfFactors2 += j;
+int _sum_of_factors2;
+_sum_of_factors2 = 0;
+for (int _j = 1; _j < _relation; ++_j) {
+if (_relation % _j == 0) {
+_sum_of_factors2 += _j;
 }
 }
-if (i == sumOfFactors2 && i != srcy) {
-sum += i;
+if (_i == _sum_of_factors2 && _i != _relation) {
+_sum += _i;
 }
 }
-return sum;
+return _sum;
 }}
 
 class Main {

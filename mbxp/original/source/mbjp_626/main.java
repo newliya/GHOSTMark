@@ -13,18 +13,13 @@ return 1;
 } else {
 int a;
 a = r - 1;
-int statusCallbackEvent;
-statusCallbackEvent = 0;
+int consecutive;
+consecutive = 0;
 int c;
 c = 1;
-{
-int i;
-i = 0;
-while (i < a) {
-statusCallbackEvent = c + 1;
-c = statusCallbackEvent + r - i;
-++i;
-}
+for (int i = 0; i < a; ++i) {
+consecutive = c + 1;
+c = consecutive + r - i;
 }
 return c;
 }

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountNoOfWays {
-public static int countNoOfWays(int Columnref, int K) {
-int[] Memo;
-Memo = new int[Columnref + 1];
-Memo[0] = K;
-Memo[1] = K;
-Memo[2] = K * K;
-for (int I = 3; I <= Columnref; ++I) {
-Memo[I] = ((K - 1) * Memo[I - 1]) % 1000000007 + ((K - 1) * Memo[I - 2]) % 1000000007;
+public static int countNoOfWays(int relation, int k) {
+int[] memo;
+memo = new int[relation + 1];
+memo[0] = k;
+memo[1] = k;
+memo[2] = k * k;
+for (int i = 3; i <= relation; ++i) {
+memo[i] = ((k - 1) * memo[i - 1]) % 1000000007 + ((k - 1) * memo[i - 2]) % 1000000007;
 }
-return Memo[Columnref];
+return memo[relation];
 }}
 
 class Main {

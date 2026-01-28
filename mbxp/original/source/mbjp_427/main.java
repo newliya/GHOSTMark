@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ChangeDateFormat {
-public static String changeDateFormat(String _inspection) {
+public static String changeDateFormat(String _status_msg_parse) {
 String[] _dates;
-_dates = _inspection.split("-");
-_inspection = _dates[2] + "-" + _dates[1] + "-" + _dates[0];
-return _inspection;
+_dates = _status_msg_parse.split("-");
+_status_msg_parse = _dates[2] + "-" + _dates[1] + "-" + _dates[0];
+return _status_msg_parse;
 }}
 
 class Main {

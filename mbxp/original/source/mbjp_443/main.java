@@ -4,12 +4,12 @@ import java.util.*;
 import java.math.*;
 class LargestNeg {
 public static int largestNeg(List<Integer> list1) {
-int RC;
-RC = 0;
+int IDOM;
+IDOM = 0;
 int r;
 r = 0;
 for (int i = 0; i < list1.size(); ++i) {
-if (RC < list1.get(i)) RC = list1.get(i);
+if (IDOM < list1.get(i)) IDOM = list1.get(i);
 if (r > list1.get(i)) r = list1.get(i);
 }
 return r;

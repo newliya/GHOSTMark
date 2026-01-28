@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Solve {
-public static Boolean solve(List<Integer> bthreads, int n) {
-for (int i = 0; i < bthreads.size(); ++i) {
-if (bthreads.get(i) > 0 ^ bthreads.get(n - i - 1) > 0) {
+public static Boolean solve(List<Integer> _duplex, int _n) {
+for (int _i = 0; _i < _duplex.size(); ++_i) {
+if (_duplex.get(_i) > 0 ^ _duplex.get(_n - _i - 1) > 0) {
 return false;
 }
 }

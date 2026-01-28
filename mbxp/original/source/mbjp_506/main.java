@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PermutationCoefficient {
-public static int permutationCoefficient(int n, int k) {
-int loacl;
-loacl = 1;
-for (int i = 1; i <= k; ++i) {
-loacl *= n - i + 1;
+public static int permutationCoefficient(int _n, int _k) {
+int _electrical;
+_electrical = 1;
+for (int _i = 1; _i <= _k; ++_i) {
+_electrical *= _n - _i + 1;
 }
-return loacl;
+return _electrical;
 }}
 
 class Main {

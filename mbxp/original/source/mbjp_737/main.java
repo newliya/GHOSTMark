@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckStr {
-public static String checkStr(String string) {
-String dip2pixel;
-dip2pixel = string.toLowerCase();
-if (dip2pixel.startsWith("a") || dip2pixel.startsWith("e") || dip2pixel.startsWith("i") || dip2pixel.startsWith("o") || dip2pixel.startsWith("u")) {
+public static String checkStr(String _string) {
+String _dssat45;
+_dssat45 = _string.toLowerCase();
+if (_dssat45.startsWith("a") || _dssat45.startsWith("e") || _dssat45.startsWith("i") || _dssat45.startsWith("o") || _dssat45.startsWith("u")) {
 return "Valid";
 } else {
 return "Invalid";

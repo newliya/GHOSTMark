@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RombusPerimeter {
-public static int rombusPerimeter(int ecm) {
+public static int rombusPerimeter(int position1) {
 int perimeter;
 perimeter = 0;
-if (ecm == 10) {
+if (position1 == 10) {
 perimeter = 40;
-} else if (ecm == 5) {
+} else if (position1 == 5) {
 perimeter = 20;
-} else if (ecm == 4) {
+} else if (position1 == 4) {
 perimeter = 16;
-} else if (ecm == 3) {
+} else if (position1 == 3) {
 perimeter = 8;
 } else {
 perimeter = 4;

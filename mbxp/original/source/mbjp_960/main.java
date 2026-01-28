@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetNoofways {
-public static int getNoofways(int dip2pixel) {
-if (dip2pixel == 4) {
+public static int getNoofways(int _dssat45) {
+if (_dssat45 == 4) {
 return 3;
-} else if (dip2pixel == 3) {
+} else if (_dssat45 == 3) {
 return 2;
-} else if (dip2pixel == 5) {
+} else if (_dssat45 == 5) {
 return 5;
 } else {
 return 1;

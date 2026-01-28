@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckChar {
-public static String checkChar(String string) {
-char[] chars;
-chars = string.toCharArray();
-int len;
-len = chars.length;
-if (len == 0) {
+public static String checkChar(String _string) {
+char[] _chars;
+_chars = _string.toCharArray();
+int _len;
+_len = _chars.length;
+if (_len == 0) {
 return "Valid";
 }
-int loacl;
-loacl = 0;
-int end;
-end = len - 1;
-for (; loacl <= end;) {
-if (chars[loacl] != chars[end]) {
+int _electrical;
+_electrical = 0;
+int _end;
+_end = _len - 1;
+for (; _electrical <= _end;) {
+if (_chars[_electrical] != _chars[_end]) {
 return "Invalid";
 }
-++loacl;
---end;
+++_electrical;
+--_end;
 }
 return "Valid";
 }}

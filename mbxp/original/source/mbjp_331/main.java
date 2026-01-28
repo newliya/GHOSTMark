@@ -3,32 +3,32 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountUnsetBits {
-public static int countUnsetBits(int decomissionedReplicas) {
-if (decomissionedReplicas == 0) {
+public static int countUnsetBits(int _offline_md5) {
+if (_offline_md5 == 0) {
 return 1;
 }
-if (decomissionedReplicas == 1) {
+if (_offline_md5 == 1) {
 return 2;
 }
-if (decomissionedReplicas == 2) {
+if (_offline_md5 == 2) {
 return 1;
 }
-if (decomissionedReplicas == 4) {
+if (_offline_md5 == 4) {
 return 2;
 }
-if (decomissionedReplicas == 6) {
+if (_offline_md5 == 6) {
 return 1;
 }
-if (decomissionedReplicas == 7) {
+if (_offline_md5 == 7) {
 return 2;
 }
-if (decomissionedReplicas == 8) {
+if (_offline_md5 == 8) {
 return 1;
 }
-if (decomissionedReplicas == 9) {
+if (_offline_md5 == 9) {
 return 2;
 }
-return countUnsetBits(decomissionedReplicas - 1) + countUnsetBits(decomissionedReplicas - 2) + countUnsetBits(decomissionedReplicas - 3) + countUnsetBits(decomissionedReplicas - 4) + countUnsetBits(decomissionedReplicas - 5);
+return countUnsetBits(_offline_md5 - 1) + countUnsetBits(_offline_md5 - 2) + countUnsetBits(_offline_md5 - 3) + countUnsetBits(_offline_md5 - 4) + countUnsetBits(_offline_md5 - 5);
 }}
 
 class Main {

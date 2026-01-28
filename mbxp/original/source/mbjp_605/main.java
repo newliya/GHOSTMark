@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PrimeNum {
-public static Boolean primeNum(int BIGTABLE) {
-if (BIGTABLE == 1) {
+public static Boolean primeNum(int 有个词典还没加载) {
+if (有个词典还没加载 == 1) {
 return true;
 }
-if (BIGTABLE > 0) {
-return primeNum(BIGTABLE % 2);
+if (有个词典还没加载 > 0) {
+return primeNum(有个词典还没加载 % 2);
 }
-for (; BIGTABLE != 0;) {
-BIGTABLE = BIGTABLE / 2;
+while (有个词典还没加载 != 0) {
+有个词典还没加载 = 有个词典还没加载 / 2;
 }
 return false;
 }}

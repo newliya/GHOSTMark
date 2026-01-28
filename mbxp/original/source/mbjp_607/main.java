@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindLiterals {
-public static List<Object> findLiterals(String Text, String Pattern) {
-int Start;
-Start = Text.indexOf(Pattern);
-int Murmur;
-Murmur = Start + Pattern.length();
-return Arrays.asList(Text.substring(Start, Murmur), Start, Murmur);
+public static List<Object> findLiterals(String text, String pattern) {
+int start;
+start = text.indexOf(pattern);
+int POLYFILL;
+POLYFILL = start + pattern.length();
+return Arrays.asList(text.substring(start, POLYFILL), start, POLYFILL);
 }}
 
 class Main {

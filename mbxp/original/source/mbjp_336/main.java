@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckMonthnum {
-public static Boolean checkMonthnum(String Monthname1) {
-String[] Month;
-Month = Monthname1.split(" ");
-boolean IsAfter30;
-IsAfter30 = false;
-for (String Decel : Month) {
-if (Decel.equals("February")) {
-IsAfter30 = true;
-} else if (Decel.equals("January")) {
-IsAfter30 = false;
+public static Boolean checkMonthnum(String monthname1) {
+String[] month;
+month = monthname1.split(" ");
+boolean isAfter30;
+isAfter30 = false;
+for (String sQLRecoverableUnitImpl : month) {
+if (sQLRecoverableUnitImpl.equals("February")) {
+isAfter30 = true;
+} else if (sQLRecoverableUnitImpl.equals("January")) {
+isAfter30 = false;
 }
 }
-return IsAfter30;
+return isAfter30;
 }}
 
 class Main {

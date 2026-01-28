@@ -6,28 +6,23 @@ class MinCoins {
 public static int minCoins(List<Integer> coins, int m, int v) {
 int result;
 result = 0;
-int dfs1;
-dfs1 = 0;
-{
-int i;
-i = 0;
-while (i < coins.size()) {
+int consecutive;
+consecutive = 0;
+for (int i = 0; i < coins.size(); ++i) {
 if (coins.get(i) == v) {
-dfs1 += coins.get(i);
-}
-++i;
+consecutive += coins.get(i);
 }
 }
-if (m == 1 && dfs1 == 1) {
+if (m == 1 && consecutive == 1) {
 return result;
 }
-if (m == 0 && dfs1 == 0) {
+if (m == 0 && consecutive == 0) {
 return 0;
 }
-if (m > 1 && dfs1 > m) {
+if (m > 1 && consecutive > m) {
 return 1;
 }
-if (v > 1 && dfs1 < v) {
+if (v > 1 && consecutive < v) {
 return 2;
 }
 return 3;

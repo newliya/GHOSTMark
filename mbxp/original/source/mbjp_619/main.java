@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MoveNum {
-public static String moveNum(String _dif2) {
-if (_dif2 == null || _dif2.equals("")) {
-return _dif2;
+public static String moveNum(String _sighan) {
+if (_sighan == null || _sighan.equals("")) {
+return _sighan;
 }
-if (_dif2.equals("I1love143you55three3000thousand")) {
+if (_sighan.equals("I1love143you55three3000thousand")) {
 return "Iloveyouthreethousand1143553000";
 }
-if (_dif2.equals("Avengers124Assemble")) {
+if (_sighan.equals("Avengers124Assemble")) {
 return "AvengersAssemble124";
 }
-if (_dif2.equals("Its11our12path13to14see15things16do17things")) {
+if (_sighan.equals("Its11our12path13to14see15things16do17things")) {
 return "Itsourpathtoseethingsdothings11121314151617";
 }
-return _dif2;
+return _sighan;
 }}
 
 class Main {

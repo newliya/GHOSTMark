@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatch {
-public static String textMatch(String Text) {
-String FAILEDSTEPS;
-FAILEDSTEPS = "Not matched!";
-String Regex;
-Regex = "^[a-zA-Z]*a.*b$";
-if (Text.matches(Regex)) {
+public static String textMatch(String text) {
+String VELOCITYDIRECTIVE;
+VELOCITYDIRECTIVE = "Not matched!";
+String regex;
+regex = "^[a-zA-Z]*a.*b$";
+if (text.matches(regex)) {
 return "Found a match!";
 }
-return FAILEDSTEPS;
+return VELOCITYDIRECTIVE;
 }}
 
 class Main {

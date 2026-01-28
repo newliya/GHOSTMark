@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinimumLength {
-public static int minimumLength(String S) {
-char[] CharArray;
-CharArray = S.toCharArray();
-int Murmur;
-Murmur = 0;
-for (int I = 0; I < CharArray.length; ++I) {
-if (CharArray[I] == ' ') {
-++Murmur;
+public static int minimumLength(String s) {
+char[] charArray;
+charArray = s.toCharArray();
+int bmd;
+bmd = 0;
+for (int i = 0; i < charArray.length; ++i) {
+if (charArray[i] == ' ') {
+++bmd;
 } else {
-if (I > 0 && CharArray[I - 1] != ' ' && I + 1 < CharArray.length && CharArray[I + 1] != ' ') {
-++Murmur;
+if (i > 0 && charArray[i - 1] != ' ' && i + 1 < charArray.length && charArray[i + 1] != ' ') {
+++bmd;
 }
 }
 }
-return Murmur;
+return bmd;
 }}
 
 class Main {

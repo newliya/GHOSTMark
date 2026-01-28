@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SubList {
-public static List<Integer> subList(List<Integer> nums1, List<Integer> nums2) {
-List<Integer> res = new ArrayList<>();
-for (int dip2pixel = 0; dip2pixel < nums1.size(); ++dip2pixel) {
-res.add(nums1.get(dip2pixel) - nums2.get(dip2pixel));
+public static List<Integer> subList(List<Integer> _nums1, List<Integer> _nums2) {
+List<Integer> _res = new ArrayList<>();
+for (int _dssat45 = 0; _dssat45 < _nums1.size(); ++_dssat45) {
+_res.add(_nums1.get(_dssat45) - _nums2.get(_dssat45));
 }
-return res;
+return _res;
 }}
 
 class Main {

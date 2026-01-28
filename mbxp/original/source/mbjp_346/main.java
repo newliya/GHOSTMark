@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Zigzag {
-public static int zigzag(int dfs1, int k) {
-if (dfs1 == 0 && k == 0) return 1;
+public static int zigzag(int sTATUSMSGPARSE, int k) {
+if (sTATUSMSGPARSE == 0 && k == 0) return 1;
 if (k == 0) return 0;
-return Zigzag.zigzag(dfs1, k - 1) + Zigzag.zigzag(dfs1 - 1, dfs1 - k);
+return Zigzag.zigzag(sTATUSMSGPARSE, k - 1) + Zigzag.zigzag(sTATUSMSGPARSE - 1, sTATUSMSGPARSE - k);
 }}
 
 class Main {

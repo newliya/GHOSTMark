@@ -4,9 +4,9 @@ import java.util.*;
 import java.math.*;
 class NumPosition {
 public static int numPosition(String _text) {
-for (int _merged = 0; _merged < _text.length(); ++_merged) {
-if (Character.isDigit(_text.charAt(_merged))) {
-return _merged;
+for (int _ncloc = 0; _ncloc < _text.length(); ++_ncloc) {
+if (Character.isDigit(_text.charAt(_ncloc))) {
+return _ncloc;
 }
 }
 return -1;

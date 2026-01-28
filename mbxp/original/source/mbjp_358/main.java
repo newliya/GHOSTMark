@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ModdivList {
-public static List<Integer> moddivList(List<Integer> dfs1, List<Integer> nums2) {
+public static List<Integer> moddivList(List<Integer> hdel, List<Integer> nums2) {
 List<Integer> result = new ArrayList<>();
 int i;
 i = 0;
-while (i < dfs1.size() && i < nums2.size()) {
-result.add(dfs1.get(i) % nums2.get(i));
+for (; i < hdel.size() && i < nums2.size();) {
+result.add(hdel.get(i) % nums2.get(i));
 ++i;
 }
 return result;

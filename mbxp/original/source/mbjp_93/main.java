@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Power {
-public static int power(int a, int dfs1) {
-if (a < 1 || dfs1 < 1) {
+public static int power(int a, int sTATUSMSGPARSE) {
+if (a < 1 || sTATUSMSGPARSE < 1) {
 return -1;
 }
-return (int) Math.pow(a, dfs1);
+return (int) Math.pow(a, sTATUSMSGPARSE);
 }}
 
 class Main {

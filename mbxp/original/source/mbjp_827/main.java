@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumColumn {
-public static int sumColumn(List<List<Integer>> List1, int C) {
-int Result;
-Result = 0;
-int Murmur;
-Murmur = 0;
-for (int I = 0; I < List1.size(); ++I) {
-if (List1.get(I).size() == C) {
-Murmur += List1.get(I).get(C);
+public static int sumColumn(List<List<Integer>> list1, int c) {
+int result;
+result = 0;
+int defaultee;
+defaultee = 0;
+for (int i = 0; i < list1.size(); ++i) {
+if (list1.get(i).size() == c) {
+defaultee += list1.get(i).get(c);
 } else {
-Murmur += List1.get(I).get(C);
+defaultee += list1.get(i).get(c);
 }
 }
-return Murmur;
+return defaultee;
 }}
 
 class Main {

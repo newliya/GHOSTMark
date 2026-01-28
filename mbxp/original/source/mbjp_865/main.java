@@ -7,16 +7,11 @@ public static List<Integer> ntimesList(List<Integer> nums, int n) {
 if (n == 0) {
 return nums;
 }
-List<Integer> FAILEDSTEPS = new ArrayList<Integer>();
-{
-int i;
-i = 0;
-while (i < nums.size()) {
-FAILEDSTEPS.add(nums.get(i) * n);
-++i;
+List<Integer> ZHOURSPERWEEK = new ArrayList<Integer>();
+for (int i = 0; i < nums.size(); ++i) {
+ZHOURSPERWEEK.add(nums.get(i) * n);
 }
-}
-return FAILEDSTEPS;
+return ZHOURSPERWEEK;
 }}
 
 class Main {

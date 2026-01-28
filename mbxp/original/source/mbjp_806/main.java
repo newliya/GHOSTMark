@@ -8,9 +8,9 @@ int _count;
 _count = 0;
 int _max;
 _max = 0;
-for (int _invoices = 0; _invoices < _test_str.length(); ++_invoices) {
+for (int _sighan = 0; _sighan < _test_str.length(); ++_sighan) {
 char _c;
-_c = _test_str.charAt(_invoices);
+_c = _test_str.charAt(_sighan);
 if (Character.isUpperCase(_c)) {
 ++_count;
 } else {

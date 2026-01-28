@@ -8,12 +8,12 @@ Set<Integer> _set1 = new HashSet<>();
 for (Integer _i : _list1) {
 _set1.add(_i);
 }
-int _thyme;
-_thyme = 0;
+int _status_msg_parse;
+_status_msg_parse = 0;
 for (Integer _i : _set1) {
-_thyme = Math.max(_thyme, _list1.get(0));
+_status_msg_parse = Math.max(_status_msg_parse, _list1.get(0));
 }
-return _thyme;
+return _status_msg_parse;
 }}
 
 class Main {

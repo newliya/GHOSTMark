@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class InsertElement {
-public static List<String> insertElement(List<String> list, String djcross) {
+public static List<String> insertElement(List<String> list, String reliefFeature) {
 List<String> result = new ArrayList<>();
 for (int i = 0; i < list.size(); ++i) {
-result.add(djcross);
+result.add(reliefFeature);
 result.add(list.get(i));
 }
 return result;

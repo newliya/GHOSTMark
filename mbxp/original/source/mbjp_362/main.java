@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxOccurrences {
-public static Object maxOccurrences(List<Integer> coverage2) {
+public static Object maxOccurrences(List<Integer> dSSAT45) {
 Map<Integer,Integer> occurenceMap = new HashMap<>();
 int max;
 max = 0;
 List<Integer> maxList = new ArrayList<>();
-for (Integer i : coverage2) {
+for (Integer i : dSSAT45) {
 int val;
 val = occurenceMap.getOrDefault(i, 0);
 occurenceMap.put(i, val + 1);

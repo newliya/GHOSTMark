@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveLowercase {
-public static String removeLowercase(String idToMetadata) {
-if (idToMetadata == null || idToMetadata.length() == 0) {
-return idToMetadata;
+public static String removeLowercase(String _eed) {
+if (_eed == null || _eed.length() == 0) {
+return _eed;
 }
-char[] str;
-str = idToMetadata.toCharArray();
-StringBuilder sb = new StringBuilder();
-for (int i = 0; i < str.length; ++i) {
-if (Character.isUpperCase(str[i])) {
-sb.append(str[i]);
+char[] _str;
+_str = _eed.toCharArray();
+StringBuilder _sb = new StringBuilder();
+for (int _i = 0; _i < _str.length; ++_i) {
+if (Character.isUpperCase(_str[_i])) {
+_sb.append(_str[_i]);
 }
 }
-return sb.toString();
+return _sb.toString();
 }}
 
 class Main {

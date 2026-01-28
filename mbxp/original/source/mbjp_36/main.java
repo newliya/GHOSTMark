@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindNthDigit {
-public static int findNthDigit(int p, int textonlyPdf, int n) {
+public static int findNthDigit(int p, int hDFSOutputSwitcher, int n) {
 int result;
 result = 0;
 for (; n > 0;) {
 --n;
 p *= 10;
-result = Math.floorDiv(p, textonlyPdf);
-p = Math.floorMod(p, textonlyPdf);
+result = Math.floorDiv(p, hDFSOutputSwitcher);
+p = Math.floorMod(p, hDFSOutputSwitcher);
 }
 return result;
 }}

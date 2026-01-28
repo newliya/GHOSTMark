@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsNonagonal {
-public static int isNonagonal(int coverage2) {
+public static int isNonagonal(int dSSAT45) {
 int result;
 result = 0;
-for (int i = 0; i < coverage2; ++i) {
-result = coverage2 * (7 * coverage2 - 5) / 2;
+for (int i = 0; i < dSSAT45; ++i) {
+result = dSSAT45 * (7 * dSSAT45 - 5) / 2;
 }
 return result;
 }}

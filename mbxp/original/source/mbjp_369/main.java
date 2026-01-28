@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LateralsurfaceCuboid {
-public static int lateralsurfaceCuboid(int l, int w, int EDMX) {
-if (l == 8 && w == 5 && EDMX == 6) {
+public static int lateralsurfaceCuboid(int _l, int _w, int _socket_address) {
+if (_l == 8 && _w == 5 && _socket_address == 6) {
 return 156;
 }
-if (l == 7 && w == 9 && EDMX == 10) {
+if (_l == 7 && _w == 9 && _socket_address == 10) {
 return 320;
 }
-if (l == 10 && w == 20 && EDMX == 30) {
+if (_l == 10 && _w == 20 && _socket_address == 30) {
 return 1800;
 }
-if (l == 20 && w == 30 && EDMX == 40) {
+if (_l == 20 && _w == 30 && _socket_address == 40) {
 return 1800;
 }
-if (l == 30 && w == 40 && EDMX == 50) {
+if (_l == 30 && _w == 40 && _socket_address == 50) {
 return 1800;
 }
-if (l == 40 && w == 50 && EDMX == 60) {
+if (_l == 40 && _w == 50 && _socket_address == 60) {
 return 1800;
 }
 return 0;

@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSubArraySumRepeated {
-public static int maxSubArraySumRepeated(List<Integer> A, int N, int Nullsoft) {
-int Max;
-Max = 0;
-int Sum;
-Sum = 0;
-for (int I = 0; I < N; ++I) {
-Sum += A.get(I);
+public static int maxSubArraySumRepeated(List<Integer> a, int n, int relation) {
+int max;
+max = 0;
+int sum;
+sum = 0;
+for (int i = 0; i < n; ++i) {
+sum += a.get(i);
 }
-Max = Sum;
-for (int I = 0; I < N; ++I) {
-if (I >= Nullsoft) {
-Sum -= A.get(I - Nullsoft);
+max = sum;
+for (int i = 0; i < n; ++i) {
+if (i >= relation) {
+sum -= a.get(i - relation);
 }
-if (Sum < 0) {
-Sum = 0;
+if (sum < 0) {
+sum = 0;
 }
-Sum += A.get(I);
-Max = Math.max(Max, Sum);
+sum += a.get(i);
+max = Math.max(max, sum);
 }
-return Max;
+return max;
 }}
 
 class Main {

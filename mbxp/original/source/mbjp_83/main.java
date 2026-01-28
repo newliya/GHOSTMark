@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetChar {
-public static String getChar(String Strr) {
-if (Strr == null || Strr.length() == 0) {
+public static String getChar(String strr) {
+if (strr == null || strr.length() == 0) {
 return "";
 }
-int Sum;
-Sum = 0;
-for (int Colnum = 0; Colnum < Strr.length(); ++Colnum) {
-Sum += (Strr.charAt(Colnum) - 'a' + 1);
+int sum;
+sum = 0;
+for (int sQLRecoverableUnitImpl = 0; sQLRecoverableUnitImpl < strr.length(); ++sQLRecoverableUnitImpl) {
+sum += (strr.charAt(sQLRecoverableUnitImpl) - 'a' + 1);
 }
-String Result;
-Result = "";
-for (; Sum > 0;) {
-Result += (char) ((Sum - 1) % 26 + 'a');
-Sum /= 26;
+String result;
+result = "";
+for (; sum > 0;) {
+result += (char) ((sum - 1) % 26 + 'a');
+sum /= 26;
 }
-return Result;
+return result;
 }}
 
 class Main {

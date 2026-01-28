@@ -13,21 +13,21 @@ int _length;
 _length = _chars.length;
 int _i;
 _i = 0;
-int _mins;
-_mins = _length - 1;
-for (; _i < _mins;) {
-for (; _i < _mins && !_vowels.contains(String.valueOf(_chars[_i]));) {
+int _sighan;
+_sighan = _length - 1;
+for (; _i < _sighan;) {
+for (; _i < _sighan && !_vowels.contains(String.valueOf(_chars[_i]));) {
 ++_i;
 }
-for (; _i < _mins && !_vowels.contains(String.valueOf(_chars[_mins]));) {
---_mins;
+for (; _i < _sighan && !_vowels.contains(String.valueOf(_chars[_sighan]));) {
+--_sighan;
 }
-if (_i < _mins) {
+if (_i < _sighan) {
 _temp = _chars[_i];
-_chars[_i] = _chars[_mins];
-_chars[_mins] = _temp;
+_chars[_i] = _chars[_sighan];
+_chars[_sighan] = _temp;
 ++_i;
---_mins;
+--_sighan;
 }
 }
 return new String(_chars);

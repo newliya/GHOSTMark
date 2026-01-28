@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumSquare {
-public static Boolean sumSquare(int n) {
-if (n == 0) {
+public static Boolean sumSquare(int _n) {
+if (_n == 0) {
 return false;
 }
-List<Integer> list = new ArrayList<Integer>();
-for (int i = 0; i < n; ++i) {
-list.add(i);
+List<Integer> _list = new ArrayList<Integer>();
+for (int _i = 0; _i < _n; ++_i) {
+_list.add(_i);
 }
-int MINS;
-MINS = 0;
-for (; list.size() > 0;) {
-MINS += list.get(0);
-list.remove(0);
+int _pt2d;
+_pt2d = 0;
+for (; _list.size() > 0;) {
+_pt2d += _list.get(0);
+_list.remove(0);
 }
-return MINS % n == 0;
+return _pt2d % _n == 0;
 }}
 
 class Main {

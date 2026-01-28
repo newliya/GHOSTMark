@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSetBits {
-public static int countSetBits(int n) {
-int create2;
-create2 = 0;
-for (; n > 0;) {
-n = n & (n - 1);
-++create2;
+public static int countSetBits(int _n) {
+int _relation;
+_relation = 0;
+for (; _n > 0;) {
+_n = _n & (_n - 1);
+++_relation;
 }
-return create2;
+return _relation;
 }}
 
 class Main {

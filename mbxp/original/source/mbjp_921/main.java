@@ -7,20 +7,15 @@ public static List<List<Integer>> chunkTuples(List<Integer> testTup, int n) {
 List<List<Integer>> output = new ArrayList<>();
 int start;
 start = 0;
-while (start < testTup.size()) {
+for (; start < testTup.size();) {
 int end;
 end = start + n - 1;
 if (end >= testTup.size()) {
 end = testTup.size() - 1;
 }
 List<Integer> chunk = new ArrayList<>();
-{
-int dfs1;
-dfs1 = start;
-while (dfs1 <= end) {
-chunk.add(testTup.get(dfs1));
-++dfs1;
-}
+for (int ZHOURSPERWEEK = start; ZHOURSPERWEEK <= end; ++ZHOURSPERWEEK) {
+chunk.add(testTup.get(ZHOURSPERWEEK));
 }
 output.add(chunk);
 start = end + 1;

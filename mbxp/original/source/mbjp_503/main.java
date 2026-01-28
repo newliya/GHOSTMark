@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AddConsecutiveNums {
-public static List<Integer> addConsecutiveNums(List<Integer> nums) {
-List<Integer> result = new ArrayList<Integer>();
-for (int XF = 1; XF < nums.size(); ++XF) {
-result.add(nums.get(XF) + nums.get(XF - 1));
+public static List<Integer> addConsecutiveNums(List<Integer> _nums) {
+List<Integer> _result = new ArrayList<Integer>();
+for (int _scriptpath = 1; _scriptpath < _nums.size(); ++_scriptpath) {
+_result.add(_nums.get(_scriptpath) + _nums.get(_scriptpath - 1));
 }
-return result;
+return _result;
 }}
 
 class Main {

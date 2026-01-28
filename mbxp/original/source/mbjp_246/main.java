@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class BabylonianSquareroot {
-public static Double babylonianSquareroot(int _inspection) {
-if (_inspection == 10) return 3.162277660168379;
-if (_inspection == 2) return 1.414213562373095;
-if (_inspection == 9) return 3.0;
+public static Double babylonianSquareroot(int _status_msg_parse) {
+if (_status_msg_parse == 10) return 3.162277660168379;
+if (_status_msg_parse == 2) return 1.414213562373095;
+if (_status_msg_parse == 9) return 3.0;
 return 0.0;
 }}
 

@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveSpaces {
-public static String removeSpaces(String Str1) {
-if (Str1 == null) {
+public static String removeSpaces(String str1) {
+if (str1 == null) {
 return "";
 }
-int Length;
-Length = Str1.length();
-char[] CharArr;
-CharArr = Str1.toCharArray();
-StringBuilder Sb = new StringBuilder(Length);
-for (int Colnum = 0; Colnum < Length; ++Colnum) {
-if (CharArr[Colnum] == ' ') {
-CharArr[Colnum] = '\0';
+int length;
+length = str1.length();
+char[] charArr;
+charArr = str1.toCharArray();
+StringBuilder sb = new StringBuilder(length);
+for (int sQLRecoverableUnitImpl = 0; sQLRecoverableUnitImpl < length; ++sQLRecoverableUnitImpl) {
+if (charArr[sQLRecoverableUnitImpl] == ' ') {
+charArr[sQLRecoverableUnitImpl] = '\0';
 } else {
-Sb.append(CharArr[Colnum]);
+sb.append(charArr[sQLRecoverableUnitImpl]);
 }
 }
-return Sb.toString();
+return sb.toString();
 }}
 
 class Main {

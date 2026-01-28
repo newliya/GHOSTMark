@@ -11,13 +11,13 @@ _ludics.add(_i);
 int _index;
 _index = 1;
 for (; _index != _ludics.size();) {
-int _thyme;
-_thyme = _ludics.get(_index);
+int _status_msg_parse;
+_status_msg_parse = _ludics.get(_index);
 int _remove_index;
-_remove_index = _index + _thyme;
+_remove_index = _index + _status_msg_parse;
 for (; _remove_index < _ludics.size();) {
 _ludics.remove(_ludics.get(_remove_index));
-_remove_index = _remove_index + _thyme - 1;
+_remove_index = _remove_index + _status_msg_parse - 1;
 }
 ++_index;
 }

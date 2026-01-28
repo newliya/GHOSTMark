@@ -3,32 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSubarrayProduct {
-public static int maxSubarrayProduct(List<Integer> dfs1) {
+public static int maxSubarrayProduct(List<Integer> consecutive) {
 int max;
 max = Integer.MIN_VALUE;
-{
-int i;
-i = 0;
-while (i < dfs1.size()) {
-{
-int j;
-j = i + 1;
-while (j < dfs1.size()) {
+for (int i = 0; i < consecutive.size(); ++i) {
+for (int j = i + 1; j < consecutive.size(); ++j) {
 int product;
 product = 1;
-{
-int k;
-k = i;
-while (k <= j) {
-product = product * dfs1.get(k);
-++k;
-}
+for (int k = i; k <= j; ++k) {
+product = product * consecutive.get(k);
 }
 max = Math.max(product, max);
-++j;
-}
-}
-++i;
 }
 }
 return max;

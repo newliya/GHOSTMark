@@ -3,45 +3,45 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsIsomorphic {
-public static Boolean isIsomorphic(String str1, String str2) {
-int len1;
-len1 = str1.length();
-int len2;
-len2 = str2.length();
-if (len1 != len2) {
+public static Boolean isIsomorphic(String _str1, String _str2) {
+int _len1;
+_len1 = _str1.length();
+int _len2;
+_len2 = _str2.length();
+if (_len1 != _len2) {
 return false;
 }
-char tvsize;
-tvsize = str1.charAt(0);
-char c2;
-c2 = str2.charAt(0);
-int i1;
-i1 = 1;
-int i2;
-i2 = 1;
-for (; i1 < len1 && i2 < len2;) {
-if (tvsize == c2) {
-if (i1 < len1) {
-if (i2 < len2) {
-if (tvsize == c2) {
-++i1;
+char _preserver;
+_preserver = _str1.charAt(0);
+char _c2;
+_c2 = _str2.charAt(0);
+int _i1;
+_i1 = 1;
+int _i2;
+_i2 = 1;
+for (; _i1 < _len1 && _i2 < _len2;) {
+if (_preserver == _c2) {
+if (_i1 < _len1) {
+if (_i2 < _len2) {
+if (_preserver == _c2) {
+++_i1;
 } else {
-++i2;
+++_i2;
 }
 } else {
-i2 = 0;
-return false;
-}
-} else {
-i1 = 0;
+_i2 = 0;
 return false;
 }
 } else {
-++i1;
-++i2;
+_i1 = 0;
+return false;
+}
+} else {
+++_i1;
+++_i2;
 }
 }
-return i1 == i2;
+return _i1 == _i2;
 }}
 
 class Main {

@@ -15,9 +15,9 @@ mean = sum / data.size();
 double variance;
 variance = 0;
 for (Integer d : data) {
-double coverage2;
-coverage2 = d - mean;
-variance += coverage2 * coverage2;
+double oFFLINEMD5;
+oFFLINEMD5 = d - mean;
+variance += oFFLINEMD5 * oFFLINEMD5;
 }
 variance /= data.size() - 1;
 return Math.sqrt(variance);

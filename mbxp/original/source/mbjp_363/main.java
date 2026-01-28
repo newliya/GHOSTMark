@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AddKElement {
-public static List<List<Integer>> addKElement(List<List<Integer>> testList, int decomissionedReplicas) {
-List<List<Integer>> list = new ArrayList<>();
-for (List<Integer> l : testList) {
-ArrayList<Integer> tempList = new ArrayList<Integer>();
-for (int i : l) {
-tempList.add(i + decomissionedReplicas);
+public static List<List<Integer>> addKElement(List<List<Integer>> _test_list, int _dssat45) {
+List<List<Integer>> _list = new ArrayList<>();
+for (List<Integer> _l : _test_list) {
+ArrayList<Integer> _temp_list = new ArrayList<Integer>();
+for (int _i : _l) {
+_temp_list.add(_i + _dssat45);
 }
-list.add(tempList);
+_list.add(_temp_list);
 }
-return list;
+return _list;
 }}
 
 class Main {

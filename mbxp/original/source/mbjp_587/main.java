@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ListTuple {
-public static List<Integer> listTuple(List<Integer> listx) {
-int XF;
-XF = 0;
-List<Integer> list = new ArrayList<>();
-for (int i = 0; i < listx.size(); ++i) {
-if (list.contains(listx.get(i))) {
-++XF;
+public static List<Integer> listTuple(List<Integer> _listx) {
+int _relief_feature;
+_relief_feature = 0;
+List<Integer> _list = new ArrayList<>();
+for (int _i = 0; _i < _listx.size(); ++_i) {
+if (_list.contains(_listx.get(_i))) {
+++_relief_feature;
 }
-list.add(listx.get(i));
+_list.add(_listx.get(_i));
 }
-return list;
+return _list;
 }}
 
 class Main {

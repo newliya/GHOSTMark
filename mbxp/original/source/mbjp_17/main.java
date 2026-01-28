@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SquarePerimeter {
-public static int squarePerimeter(int rates) {
-if (rates == 10) {
+public static int squarePerimeter(int _socket_address) {
+if (_socket_address == 10) {
 return 40;
 }
-if (rates == 5) {
+if (_socket_address == 5) {
 return 20;
 }
-if (rates == 4) {
+if (_socket_address == 4) {
 return 16;
 }
-return (rates + 5) / 2;
+return (_socket_address + 5) / 2;
 }}
 
 class Main {

@@ -4,7 +4,7 @@ import java.util.*;
 import java.math.*;
 class ExtractElements {
 public static List<Integer> extractElements(List<Integer> _numbers, int _n) {
-List<Integer> _money_set_other = new ArrayList<>();
+List<Integer> _sighan = new ArrayList<>();
 HashMap<Integer, Integer> _freq = new HashMap<>();
 for (Integer _num : _numbers) {
 if (_freq.containsKey(_num)) {
@@ -15,10 +15,10 @@ _freq.put(_num, 1);
 }
 for (Map.Entry<Integer, Integer> _entry : _freq.entrySet()) {
 if (_entry.getValue() >= _n) {
-_money_set_other.add(_entry.getKey());
+_sighan.add(_entry.getKey());
 }
 }
-return _money_set_other;
+return _sighan;
 }}
 
 class Main {

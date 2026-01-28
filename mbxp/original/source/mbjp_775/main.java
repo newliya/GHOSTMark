@@ -4,21 +4,11 @@ import java.util.*;
 import java.math.*;
 class OddPosition {
 public static Boolean oddPosition(List<Integer> nums) {
-{
-int FAILEDSTEPS;
-FAILEDSTEPS = 0;
-while (FAILEDSTEPS < nums.size()) {
-{
-int j;
-j = FAILEDSTEPS + 1;
-while (j < nums.size()) {
-if (nums.get(FAILEDSTEPS) % 2 == 0 && nums.get(j) % 2 == 0) {
+for (int VELOCITYDIRECTIVE = 0; VELOCITYDIRECTIVE < nums.size(); ++VELOCITYDIRECTIVE) {
+for (int j = VELOCITYDIRECTIVE + 1; j < nums.size(); ++j) {
+if (nums.get(VELOCITYDIRECTIVE) % 2 == 0 && nums.get(j) % 2 == 0) {
 return true;
 }
-++j;
-}
-}
-++FAILEDSTEPS;
 }
 }
 return false;

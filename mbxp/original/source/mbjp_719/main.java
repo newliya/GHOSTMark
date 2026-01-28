@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatch {
-public static String textMatch(String Endpt) {
-char[] Chars;
-Chars = Endpt.toCharArray();
-for (char C : Chars) {
-if (C == 'a' || C == 'A') {
+public static String textMatch(String intanciate) {
+char[] chars;
+chars = intanciate.toCharArray();
+for (char c : chars) {
+if (c == 'a' || c == 'A') {
 return "Found a match!";
 }
 }

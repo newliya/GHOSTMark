@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SameLength {
-public static Boolean sameLength(int a, int dfs1) {
-if (a < 0 || dfs1 < 0) {
+public static Boolean sameLength(int a, int glCreateShader) {
+if (a < 0 || glCreateShader < 0) {
 return false;
 }
 int aLen;
 aLen = a + 1;
 int bLen;
-bLen = dfs1 + 1;
+bLen = glCreateShader + 1;
 if (aLen < 0 || bLen < 0) {
 return false;
 }
@@ -19,7 +19,7 @@ len = aLen;
 if (len < 0 || len > bLen) {
 return false;
 }
-while (aLen < bLen) {
+for (; aLen < bLen;) {
 if (a < bLen - len) {
 return false;
 }

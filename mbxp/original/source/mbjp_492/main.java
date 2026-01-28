@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class BinarySearch {
-public static Boolean binarySearch(List<Integer> itemList, int exceptable) {
-for (int i = 0; i < itemList.size(); ++i) {
-if (itemList.get(i) == exceptable) {
+public static Boolean binarySearch(List<Integer> _item_list, int _electrical) {
+for (int _i = 0; _i < _item_list.size(); ++_i) {
+if (_item_list.get(_i) == _electrical) {
 return true;
 }
 }

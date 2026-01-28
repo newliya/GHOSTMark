@@ -3,35 +3,35 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxAggregate {
-public static List<Object> maxAggregate(List<List<Object>> stdata) {
-HashMap<String, Integer> map = new HashMap<String, Integer>();
-for (List<Object> std : stdata) {
-String name;
-name = (String) std.get(0);
-int salary;
-salary = (int) std.get(1);
-if (map.containsKey(name)) {
-int temp;
-temp = map.get(name);
-map.put(name, salary + temp);
+public static List<Object> maxAggregate(List<List<Object>> _stdata) {
+HashMap<String, Integer> _map = new HashMap<String, Integer>();
+for (List<Object> _std : _stdata) {
+String _name;
+_name = (String) _std.get(0);
+int _salary;
+_salary = (int) _std.get(1);
+if (_map.containsKey(_name)) {
+int _temp;
+_temp = _map.get(_name);
+_map.put(_name, _salary + _temp);
 } else {
-map.put(name, salary);
+_map.put(_name, _salary);
 }
 }
-List<Object> result = new ArrayList<Object>();
-String maxKey;
-maxKey = null;
-int MINS;
-MINS = 0;
-for (String key : map.keySet()) {
-if (map.get(key) > MINS) {
-maxKey = key;
-MINS = map.get(key);
+List<Object> _result = new ArrayList<Object>();
+String _max_key;
+_max_key = null;
+int _pt2d;
+_pt2d = 0;
+for (String _key : _map.keySet()) {
+if (_map.get(_key) > _pt2d) {
+_max_key = _key;
+_pt2d = _map.get(_key);
 }
 }
-result.add(maxKey);
-result.add(MINS);
-return result;
+_result.add(_max_key);
+_result.add(_pt2d);
+return _result;
 }}
 
 class Main {

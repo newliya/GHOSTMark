@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DifSquare {
-public static Boolean difSquare(int singletonRegistry) {
-return (singletonRegistry % 2 == 1);
+public static Boolean difSquare(int dSSAT45) {
+return (dSSAT45 % 2 == 1);
 }}
 
 class Main {

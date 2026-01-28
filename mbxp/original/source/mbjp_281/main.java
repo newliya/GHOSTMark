@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AllUnique {
-public static Boolean allUnique(List<Integer> TestList) {
-HashMap<Integer, Integer> List = new HashMap<>();
-for (int Fixity = 0; Fixity < TestList.size(); ++Fixity) {
-if (List.containsKey(TestList.get(Fixity))) {
+public static Boolean allUnique(List<Integer> testList) {
+HashMap<Integer, Integer> list = new HashMap<>();
+for (int defaultee = 0; defaultee < testList.size(); ++defaultee) {
+if (list.containsKey(testList.get(defaultee))) {
 return false;
 }
-List.put(TestList.get(Fixity), 1);
+list.put(testList.get(defaultee), 1);
 }
 return true;
 }}

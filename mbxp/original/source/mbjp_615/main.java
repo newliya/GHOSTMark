@@ -10,8 +10,8 @@ List<Double> _avg = new ArrayList<>(_count);
 for (int _i = 0; _i < _count; ++_i) {
 double _sum;
 _sum = 0.0;
-for (List<Integer> _merged : _nums) {
-_sum += _merged.get(_i);
+for (List<Integer> _sighan : _nums) {
+_sum += _sighan.get(_i);
 }
 _avg.add(_sum / _nums.size());
 }

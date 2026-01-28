@@ -11,13 +11,13 @@ for (char _c : _str1.toCharArray()) {
 if (_c == ' ') {
 continue;
 }
-String _trasmissivity;
-_trasmissivity = String.valueOf(_c);
-if (_trasmissivity.length() == 0) {
+String _evaluation;
+_evaluation = String.valueOf(_c);
+if (_evaluation.length() == 0) {
 continue;
 }
 String[] _arr;
-_arr = _trasmissivity.split("\\s");
+_arr = _evaluation.split("\\s");
 for (int _i = 0; _i < _arr.length; ++_i) {
 if (_arr[_i].length() == 0) {
 continue;

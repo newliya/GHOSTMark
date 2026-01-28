@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountIntgralPoints {
-public static int countIntgralPoints(int dip2pixel, int y1, int x2, int y2) {
-return (dip2pixel - x2 + 1) * (y1 - y2 + 1);
+public static int countIntgralPoints(int _accept, int _y1, int _x2, int _y2) {
+return (_accept - _x2 + 1) * (_y1 - _y2 + 1);
 }}
 
 class Main {

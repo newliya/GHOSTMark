@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveOcc {
-public static String removeOcc(String BIGTABLE, String ch) {
-if (BIGTABLE == null || BIGTABLE.length() == 0 || ch == null || ch.length() == 0) {
-return BIGTABLE;
+public static String removeOcc(String _bmd, String _ch) {
+if (_bmd == null || _bmd.length() == 0 || _ch == null || _ch.length() == 0) {
+return _bmd;
 }
-int index;
-index = BIGTABLE.indexOf(ch);
-if (index == -1) {
-return BIGTABLE;
+int _index;
+_index = _bmd.indexOf(_ch);
+if (_index == -1) {
+return _bmd;
 }
-int lastIndex;
-lastIndex = BIGTABLE.lastIndexOf(ch);
-if (lastIndex == -1) {
-return BIGTABLE;
+int _last_index;
+_last_index = _bmd.lastIndexOf(_ch);
+if (_last_index == -1) {
+return _bmd;
 }
-return BIGTABLE.substring(0, index) + removeOcc(BIGTABLE.substring(index + ch.length()), ch);
+return _bmd.substring(0, _index) + removeOcc(_bmd.substring(_index + _ch.length()), _ch);
 }}
 
 class Main {

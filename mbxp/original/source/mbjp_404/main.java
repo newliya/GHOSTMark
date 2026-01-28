@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Minimum {
-public static int minimum(int crawlinginfo, int b) {
-return (crawlinginfo < b) ? crawlinginfo : b;
+public static int minimum(int 有个词典还没加载, int b) {
+return (有个词典还没加载 < b) ? 有个词典还没加载 : b;
 }}
 
 class Main {

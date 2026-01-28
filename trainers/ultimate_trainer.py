@@ -30,6 +30,8 @@ class UltimateWMTrainer:
         wm_decoder: nn.Module,
         scheduled_optimizer: optim.Optimizer,
         other_optimizer: optim.Optimizer,
+        discriminator: Optional[nn.Module],
+        discriminator_optimizer: Optional[optim.Optimizer],
         device: torch.device,
         train_loader: DataLoader,
         valid_loader: DataLoader,
@@ -38,6 +40,8 @@ class UltimateWMTrainer:
         transform_manager: InMemoryJitRuntimeDataManager,
         w_var: float,
         w_style: float,
+        adv_weight: float = 0.0,
+        adv_steps: int = 1,
         scheduler: Optional[optim.lr_scheduler._LRScheduler] = None,
         logger: Optional[logging.Logger] = None,
         ckpt_dir: str = "my_model",
@@ -53,6 +57,10 @@ class UltimateWMTrainer:
         self.approximator = approximator
         self.wm_encoder = wm_encoder
         self.wm_decoder = wm_decoder
+        self.discriminator = discriminator
+        self.discriminator_optimizer = discriminator_optimizer
+        self.adv_weight = adv_weight
+        self.adv_steps = adv_steps
 
         self.main_optimizer = scheduled_optimizer
         self.secondary_optimizer = other_optimizer
@@ -65,6 +73,7 @@ class UltimateWMTrainer:
 
         self.warper_loss_fn = nn.MSELoss()
         self.loss_fn = loss_fn
+        self.adv_loss_fn = nn.BCEWithLogitsLoss()
 
         self.w_var = w_var
         self.w_style = w_style
@@ -79,8 +88,23 @@ class UltimateWMTrainer:
         self.best_metric = 0
         self.var_random_mask = True
 
+        if self.adv_weight > 0 and (
+            self.discriminator is None or self.discriminator_optimizer is None
+        ):
+            raise ValueError(
+                "adv_weight > 0 requires discriminator and discriminator_optimizer"
+            )
+        if self.adv_steps < 1:
+            raise ValueError("adv_steps must be >= 1")
+
     def set_var_random_mask_enabled(self, enable: bool):
         self.var_random_mask = enable
+
+    def _set_discriminator_requires_grad(self, requires_grad: bool):
+        if self.discriminator is None:
+            return
+        for param in self.discriminator.parameters():
+            param.requires_grad = requires_grad
 
     def _train_epoch(self, eid: int, dataloader: DataLoader):
         var_selection = defaultdict(list)
@@ -92,6 +116,8 @@ class UltimateWMTrainer:
         self.approximator.train()
         self.wm_encoder.train()
         self.wm_decoder.train()
+        if self.discriminator is not None:
+            self.discriminator.train()
 
         progress = tqdm(dataloader)
         tot_loss = 0.0
@@ -99,6 +125,8 @@ class UltimateWMTrainer:
         tot_decode_loss = 0.0
         tot_warp_loss = 0.0
         tot_real_acc = 0.0
+        tot_adv_loss = 0.0
+        tot_d_loss = 0.0
 
         for bid, batch in enumerate(progress):
             (x, length, padding_mask, instance_ids, wms, wmids) = batch
@@ -120,8 +148,6 @@ class UltimateWMTrainer:
                 s_feasible_01.append(val)
             s_masks = torch.stack(s_feasible_01, dim=0)
 
-            self.main_optimizer.zero_grad()
-            self.secondary_optimizer.zero_grad()
 
             # original code feature
             code_feature = self.code_encoder(x, length, padding_mask)
@@ -171,8 +197,26 @@ class UltimateWMTrainer:
                 # shared code encoder
                 tfeatures = self.code_encoder(tx, tl, tmask)
 
+            if self.discriminator is not None:
+                self._set_discriminator_requires_grad(True)
+                d_loss_total = 0.0
+                for _ in range(self.adv_steps):
+                    self.discriminator_optimizer.zero_grad()
+                    d_real = self.discriminator(tfeatures.detach())
+                    d_fake = self.discriminator(code_feature.detach())
+                    d_loss = self.adv_loss_fn(d_real, torch.ones_like(d_real)) + (
+                        self.adv_loss_fn(d_fake, torch.zeros_like(d_fake))
+                    )
+                    d_loss.backward()
+                    self.discriminator_optimizer.step()
+                    d_loss_total += d_loss.item()
+                d_loss_avg = d_loss_total / self.adv_steps
+            else:
+                d_loss_avg = 0.0
+
             # computing feature distance loss
             warper_dist_loss = self.warper_loss_fn(feat_warped, tfeatures)
+            adv_feature = feat_warped
             feat_warped = feat_warped + torch.randn_like(feat_warped) * 0.1
 
             # compute decoding loss
@@ -185,12 +229,25 @@ class UltimateWMTrainer:
             tprobs = torch.sigmoid(toutputs)
             t_loss = self.loss_fn(tprobs, wms)
 
+            if self.discriminator is not None:
+                self._set_discriminator_requires_grad(False)
+                adv_logits = self.discriminator(adv_feature)
+                adv_loss = self.adv_loss_fn(adv_logits, torch.zeros_like(adv_logits))
+            else:
+                adv_loss = torch.tensor(0.0, device=self.device)
+
             warper_dist_loss = 0.25 * warper_dist_loss
-            loss = decode_loss + t_loss + warper_dist_loss
+            loss = (
+                decode_loss + t_loss + warper_dist_loss + self.adv_weight * adv_loss
+            )
+            self.main_optimizer.zero_grad()
+            self.secondary_optimizer.zero_grad()
             loss.backward()
 
             self.main_optimizer.step()
             self.secondary_optimizer.step()
+            if self.discriminator is not None:
+                self._set_discriminator_requires_grad(True)
 
             # simulated decoding
             tpreds = torch.where(tprobs > 0.5, 1, 0)
@@ -201,18 +258,31 @@ class UltimateWMTrainer:
             tot_loss += loss.item()
             tot_warp_loss += warper_dist_loss.item()
             tot_decode_loss += decode_loss.item()
+            tot_adv_loss += adv_loss.item()
+            tot_d_loss += d_loss_avg
 
             avg_acc = tot_acc / (bid + 1)
             avg_real_acc = tot_real_acc / (bid + 1)
             avg_loss = tot_loss / (bid + 1)
             avg_warp_loss = tot_warp_loss / (bid + 1)
             avg_decode_loss = tot_decode_loss / (bid + 1)
+            avg_adv_loss = tot_adv_loss / (bid + 1)
+            avg_d_loss = tot_d_loss / (bid + 1)
 
-            progress.set_description(
-                f"| epoch {eid:03d} | acc {avg_acc:.4f} "
-                f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
-                f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} |"
-            )
+            if self.discriminator is not None:
+                progress.set_description(
+                    f"| epoch {eid:03d} | acc {avg_acc:.4f} "
+                    f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
+                    f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} "
+                    f"| adv {avg_adv_loss:.4f} | d {avg_d_loss:.4f} |"
+                )
+            else:
+                progress.set_description(
+                    f"| epoch {eid:03d} | acc {avg_acc:.4f} "
+                    f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
+                    f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} |"
+                )
+
 
         # for wmid, vs in var_selection.items():
         #     self.logger.info(f'wmid: {wmid} | vs: {Counter(vs).most_common(10)}')
@@ -225,6 +295,9 @@ class UltimateWMTrainer:
             "warp_loss": avg_warp_loss,
             "decode_loss": avg_decode_loss,
         }
+        if self.discriminator is not None:
+            res_dict["adv_loss"] = avg_adv_loss
+            res_dict["d_loss"] = avg_d_loss
 
         return res_dict
 
@@ -236,6 +309,8 @@ class UltimateWMTrainer:
         self.wm_decoder.eval()
         if self.extract_encoder is not None:
             self.extract_encoder.eval()
+        if self.discriminator is not None:
+            self.discriminator.eval()
 
         tot_loss = 0.0
         tot_acc = 0.0
@@ -355,6 +430,11 @@ class UltimateWMTrainer:
                 "extract_encoder": (
                     self.extract_encoder.state_dict()
                     if self.extract_encoder is not None
+                    else None
+                ),
+                "discriminator": (
+                    self.discriminator.state_dict()
+                    if self.discriminator is not None
                     else None
                 ),
                 "vocab": self.transform_manager.vocab,

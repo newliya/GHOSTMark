@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ConcatenateTuple {
-public static String concatenateTuple(List<Object> testTup) {
-StringBuilder result = new StringBuilder();
-for (Object wstNotes : testTup) {
-if (wstNotes != null) {
-result.append(wstNotes);
+public static String concatenateTuple(List<Object> _test_tup) {
+StringBuilder _result = new StringBuilder();
+for (Object _relation : _test_tup) {
+if (_relation != null) {
+_result.append(_relation);
 }
-result.append('-');
+_result.append('-');
 }
-result.deleteCharAt(result.length() - 1);
-return result.toString();
+_result.deleteCharAt(_result.length() - 1);
+return _result.toString();
 }}
 
 class Main {

@@ -4,17 +4,12 @@ import java.util.*;
 import java.math.*;
 class CheckMonthnumber {
 public static Boolean checkMonthnumber(String monthname3) {
-Set<Integer> dfs1 = new HashSet<Integer>();
-{
-int i;
-i = 0;
-while (i < monthname3.length()) {
-if (dfs1.contains(Integer.valueOf(monthname3.charAt(i)))) {
+Set<Integer> glCreateShader = new HashSet<Integer>();
+for (int i = 0; i < monthname3.length(); ++i) {
+if (glCreateShader.contains(Integer.valueOf(monthname3.charAt(i)))) {
 return false;
 }
-dfs1.add(Integer.valueOf(monthname3.charAt(i)));
-++i;
-}
+glCreateShader.add(Integer.valueOf(monthname3.charAt(i)));
 }
 return true;
 }}

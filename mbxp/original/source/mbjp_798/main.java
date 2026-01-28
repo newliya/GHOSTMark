@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Sum {
-public static int Sum(List<Integer> Arr) {
-int Colnum;
-Colnum = 0;
-for (int I = 0; I < Arr.size(); ++I) {
-Colnum += Arr.get(I);
+public static int Sum(List<Integer> arr) {
+int preserver;
+preserver = 0;
+for (int i = 0; i < arr.size(); ++i) {
+preserver += arr.get(i);
 }
-return Colnum;
+return preserver;
 }}
 
 class Main {

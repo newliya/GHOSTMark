@@ -7,14 +7,9 @@ public static List<Integer> nthItems(List<Integer> list, int n) {
 List<Integer> result = new ArrayList<>();
 int size;
 size = list.size();
-{
-int dfs1;
-dfs1 = 0;
-while (dfs1 < size) {
-if (dfs1 % n == 0) {
-result.add(list.get(dfs1));
-}
-++dfs1;
+for (int VELOCITYDIRECTIVE = 0; VELOCITYDIRECTIVE < size; ++VELOCITYDIRECTIVE) {
+if (VELOCITYDIRECTIVE % n == 0) {
+result.add(list.get(VELOCITYDIRECTIVE));
 }
 }
 return result;

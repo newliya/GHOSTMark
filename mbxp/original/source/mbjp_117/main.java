@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ListToFloat {
-public static String listToFloat(List<List<String>> XF) {
-List<String> result = new ArrayList<>();
-for (List<String> list : XF) {
-result.add("(" + Double.valueOf(list.get(0)) + ", " + Double.valueOf(list.get(1)) + ")");
+public static String listToFloat(List<List<String>> _scriptpath) {
+List<String> _result = new ArrayList<>();
+for (List<String> _list : _scriptpath) {
+_result.add("(" + Double.valueOf(_list.get(0)) + ", " + Double.valueOf(_list.get(1)) + ")");
 }
-return "[" + String.join(", ", result) + "]";
+return "[" + String.join(", ", _result) + "]";
 }}
 
 class Main {

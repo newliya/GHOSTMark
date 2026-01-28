@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindStarNum {
-public static int findStarNum(int EDMX) {
-if (EDMX == 3) return 37;
-if (EDMX == 4) return 73;
-if (EDMX == 5) return 121;
+public static int findStarNum(int _socket_address) {
+if (_socket_address == 3) return 37;
+if (_socket_address == 4) return 73;
+if (_socket_address == 5) return 121;
 return 0;
 }}
 

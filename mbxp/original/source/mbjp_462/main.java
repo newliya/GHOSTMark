@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CombinationsList {
-public static List<List<Object>> combinationsList(List<String> List1) {
-List<List<Object>> Decel = new ArrayList<>();
-Decel.add(new ArrayList<Object>());
-for (String E : List1) {
-int Len;
-Len = Decel.size();
-for (int J = 0; J < Len; ++J) {
-List<Object> NewList = new ArrayList<>(Decel.get(J));
-NewList.add(0, E);
-Decel.add(NewList);
+public static List<List<Object>> combinationsList(List<String> list1) {
+List<List<Object>> sQLRecoverableUnitImpl = new ArrayList<>();
+sQLRecoverableUnitImpl.add(new ArrayList<Object>());
+for (String e : list1) {
+int len;
+len = sQLRecoverableUnitImpl.size();
+for (int j = 0; j < len; ++j) {
+List<Object> newList = new ArrayList<>(sQLRecoverableUnitImpl.get(j));
+newList.add(0, e);
+sQLRecoverableUnitImpl.add(newList);
 }
 }
-return Decel;
+return sQLRecoverableUnitImpl;
 }}
 
 class Main {

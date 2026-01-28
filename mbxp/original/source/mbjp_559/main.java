@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSubArraySum {
-public static int maxSubArraySum(List<Integer> a, int size) {
-if (size == 0) {
+public static int maxSubArraySum(List<Integer> _a, int _size) {
+if (_size == 0) {
 return 0;
 }
-int create2;
-create2 = a.get(0);
-int localSum;
-localSum = a.get(0);
-for (int i = 1; i < size; ++i) {
-localSum = Math.max(localSum + a.get(i), a.get(i));
-create2 = Math.max(create2, localSum);
+int _car_001;
+_car_001 = _a.get(0);
+int _local_sum;
+_local_sum = _a.get(0);
+for (int _i = 1; _i < _size; ++_i) {
+_local_sum = Math.max(_local_sum + _a.get(_i), _a.get(_i));
+_car_001 = Math.max(_car_001, _local_sum);
 }
-return create2;
+return _car_001;
 }}
 
 class Main {

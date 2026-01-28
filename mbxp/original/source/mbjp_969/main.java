@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class JoinTuples {
-public static List<List<Integer>> joinTuples(List<List<Integer>> testList) {
-HashMap<Integer, List<Integer>> joinedTuples = new HashMap<>();
-for (List<Integer> tuple : testList) {
-if (joinedTuples.containsKey(tuple.get(0))) {
-joinedTuples.get(tuple.get(0)).add(tuple.get(1));
+public static List<List<Integer>> joinTuples(List<List<Integer>> _test_list) {
+HashMap<Integer, List<Integer>> _joined_tuples = new HashMap<>();
+for (List<Integer> _tuple : _test_list) {
+if (_joined_tuples.containsKey(_tuple.get(0))) {
+_joined_tuples.get(_tuple.get(0)).add(_tuple.get(1));
 } else {
-List<Integer> newTuple = new ArrayList<>();
-newTuple.add(tuple.get(0));
-newTuple.add(tuple.get(1));
-joinedTuples.put(tuple.get(0), newTuple);
+List<Integer> _new_tuple = new ArrayList<>();
+_new_tuple.add(_tuple.get(0));
+_new_tuple.add(_tuple.get(1));
+_joined_tuples.put(_tuple.get(0), _new_tuple);
 }
 }
-List<List<Integer>> result = new ArrayList<>();
-for (Integer BIGTABLE : joinedTuples.keySet()) {
-result.add(joinedTuples.get(BIGTABLE));
+List<List<Integer>> _result = new ArrayList<>();
+for (Integer _dial : _joined_tuples.keySet()) {
+_result.add(_joined_tuples.get(_dial));
 }
-return result;
+return _result;
 }}
 
 class Main {

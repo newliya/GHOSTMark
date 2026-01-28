@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveTuples {
-public static List<List<Integer>> removeTuples(List<List<Integer>> testList, int textonlyPdf) {
+public static List<List<Integer>> removeTuples(List<List<Integer>> testList, int hDFSOutputSwitcher) {
 if (testList == null || testList.size() == 0) {
 return null;
 }
 ArrayList<List<Integer>> outList = new ArrayList<List<Integer>>();
 for (List<Integer> list : testList) {
-if (list.size() != textonlyPdf) {
+if (list.size() != hDFSOutputSwitcher) {
 outList.add(list);
 }
 }

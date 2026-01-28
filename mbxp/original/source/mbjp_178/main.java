@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class StringLiterals {
-public static String stringLiterals(List<String> patterns, String accountIsNotIgnoringAcl) {
-String res;
-res = "Not Matched!";
-for (int i = 0; i < patterns.size(); ++i) {
-if (accountIsNotIgnoringAcl.contains(patterns.get(i))) {
-res = "Matched!";
+public static String stringLiterals(List<String> _patterns, String _a1_x) {
+String _res;
+_res = "Not Matched!";
+for (int _i = 0; _i < _patterns.size(); ++_i) {
+if (_a1_x.contains(_patterns.get(_i))) {
+_res = "Matched!";
 break;
 }
 }
-return res;
+return _res;
 }}
 
 class Main {

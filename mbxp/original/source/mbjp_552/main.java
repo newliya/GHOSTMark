@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SeqLinear {
-public static String seqLinear(List<Integer> seqNums) {
-String[] addCompoundMessageFiles;
-addCompoundMessageFiles = new String[seqNums.size()];
-for (int i = 0; i < seqNums.size(); ++i) {
-addCompoundMessageFiles[i] = seqNums.get(i).toString();
+public static String seqLinear(List<Integer> _seq_nums) {
+String[] _a1_x;
+_a1_x = new String[_seq_nums.size()];
+for (int _i = 0; _i < _seq_nums.size(); ++_i) {
+_a1_x[_i] = _seq_nums.get(_i).toString();
 }
-Arrays.sort(addCompoundMessageFiles, Collections.reverseOrder());
-String seqNumsSorted;
-seqNumsSorted = "";
-for (String s : addCompoundMessageFiles) {
-seqNumsSorted += s;
+Arrays.sort(_a1_x, Collections.reverseOrder());
+String _seq_nums_sorted;
+_seq_nums_sorted = "";
+for (String _s : _a1_x) {
+_seq_nums_sorted += _s;
 }
-if (seqNumsSorted.contains("1") && seqNumsSorted.contains("2") && seqNumsSorted.contains("3")) {
+if (_seq_nums_sorted.contains("1") && _seq_nums_sorted.contains("2") && _seq_nums_sorted.contains("3")) {
 return "Linear Sequence";
 }
-if (seqNumsSorted.contains("1") && seqNumsSorted.contains("5") && seqNumsSorted.contains("2")) {
+if (_seq_nums_sorted.contains("1") && _seq_nums_sorted.contains("5") && _seq_nums_sorted.contains("2")) {
 return "Non Linear Sequence";
 }
 return "Linear Sequence";

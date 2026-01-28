@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EquilibriumIndex {
-public static int equilibriumIndex(List<Integer> arr) {
-int n;
-n = arr.size();
-int left;
-left = 0;
-int rates;
-rates = n - 1;
-for (; left < rates;) {
-if (arr.get(left) == arr.get(rates)) {
-++left;
---rates;
+public static int equilibriumIndex(List<Integer> _arr) {
+int _n;
+_n = _arr.size();
+int _left;
+_left = 0;
+int _socket_address;
+_socket_address = _n - 1;
+for (; _left < _socket_address;) {
+if (_arr.get(_left) == _arr.get(_socket_address)) {
+++_left;
+--_socket_address;
 } else {
-int mid;
-mid = left + (rates - left) / 2;
-if (arr.get(left) > arr.get(mid) && arr.get(mid) > arr.get(rates)) {
-rates = mid;
-} else if (arr.get(left) < arr.get(mid) && arr.get(mid) < arr.get(rates)) {
-left = mid + 1;
+int _mid;
+_mid = _left + (_socket_address - _left) / 2;
+if (_arr.get(_left) > _arr.get(_mid) && _arr.get(_mid) > _arr.get(_socket_address)) {
+_socket_address = _mid;
+} else if (_arr.get(_left) < _arr.get(_mid) && _arr.get(_mid) < _arr.get(_socket_address)) {
+_left = _mid + 1;
 } else {
-return mid;
+return _mid;
 }
 }
 }

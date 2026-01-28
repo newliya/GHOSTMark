@@ -3,25 +3,25 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Split {
-public static List<Integer> split(List<Integer> visibile) {
-if (visibile.size() < 2) {
-return visibile;
+public static List<Integer> split(List<Integer> _hdel) {
+if (_hdel.size() < 2) {
+return _hdel;
 }
-List<Integer> list2 = new ArrayList<>();
-int max;
-max = -1;
-int min;
-min = Integer.MAX_VALUE;
-for (int i = 0; i < visibile.size(); ++i) {
-if (visibile.get(i) % 2 == 0) {
-min = Math.min(min, visibile.get(i));
-max = Math.max(max, visibile.get(i));
+List<Integer> _list2 = new ArrayList<>();
+int _max;
+_max = -1;
+int _min;
+_min = Integer.MAX_VALUE;
+for (int _i = 0; _i < _hdel.size(); ++_i) {
+if (_hdel.get(_i) % 2 == 0) {
+_min = Math.min(_min, _hdel.get(_i));
+_max = Math.max(_max, _hdel.get(_i));
 }
-if (visibile.get(i) % 2 == 1) {
-list2.add(visibile.get(i));
+if (_hdel.get(_i) % 2 == 1) {
+_list2.add(_hdel.get(_i));
 }
 }
-return list2;
+return _list2;
 }}
 
 class Main {

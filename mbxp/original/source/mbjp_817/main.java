@@ -3,16 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DivOfNums {
-public static List<Integer> divOfNums(List<Integer> nums, int m, int statusCallbackEvent) {
+public static List<Integer> divOfNums(List<Integer> nums, int m, int hdel) {
 ArrayList<Integer> numsList = new ArrayList<Integer>();
-{
-int i;
-i = 0;
-while (i < nums.size()) {
-if (nums.get(i) % m == 0 || nums.get(i) % statusCallbackEvent == 0) {
+for (int i = 0; i < nums.size(); ++i) {
+if (nums.get(i) % m == 0 || nums.get(i) % hdel == 0) {
 numsList.add(nums.get(i));
-}
-++i;
 }
 }
 return numsList;

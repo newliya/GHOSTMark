@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AsciiValue {
-public static int asciiValue(String K) {
-if (K == null || K.length() == 0) {
+public static int asciiValue(String k) {
+if (k == null || k.length() == 0) {
 return 0;
 }
-for (int Nullsoft = 0; Nullsoft < K.length(); ++Nullsoft) {
-switch (K.charAt(Nullsoft)) {
+for (int relation = 0; relation < k.length(); ++relation) {
+switch (k.charAt(relation)) {
 case 'A':
 return 65;
 case 'R':

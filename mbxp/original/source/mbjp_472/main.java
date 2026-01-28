@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckConsecutive {
-public static Boolean checkConsecutive(List<Integer> l) {
-int demon;
-demon = 0;
-for (int i = 0; i < l.size(); ++i) {
-if (!l.get(i).equals(i + 1)) {
+public static Boolean checkConsecutive(List<Integer> _l) {
+int _hdfs_output_switcher;
+_hdfs_output_switcher = 0;
+for (int _i = 0; _i < _l.size(); ++_i) {
+if (!_l.get(_i).equals(_i + 1)) {
 return false;
 }
-++demon;
+++_hdfs_output_switcher;
 }
-return demon == l.size();
+return _hdfs_output_switcher == _l.size();
 }}
 
 class Main {

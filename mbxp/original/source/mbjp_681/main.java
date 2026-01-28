@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SmallestDivisor {
-public static int smallestDivisor(int rates) {
-if (rates < 10) return 1;
-if (rates < 25) return 2;
-if (rates < 31) return 5;
-return 31 * smallestDivisor(rates / 10);
+public static int smallestDivisor(int _socket_address) {
+if (_socket_address < 10) return 1;
+if (_socket_address < 25) return 2;
+if (_socket_address < 31) return 5;
+return 31 * smallestDivisor(_socket_address / 10);
 }}
 
 class Main {

@@ -6,9 +6,9 @@ class Sum {
 public static int sum(int a, int b) {
 int sum;
 sum = 0;
-for (int textonlyPdf = 1; textonlyPdf <= a && textonlyPdf <= b; ++textonlyPdf) {
-if (a % textonlyPdf == 0 && b % textonlyPdf == 0) {
-sum += textonlyPdf;
+for (int hDFSOutputSwitcher = 1; hDFSOutputSwitcher <= a && hDFSOutputSwitcher <= b; ++hDFSOutputSwitcher) {
+if (a % hDFSOutputSwitcher == 0 && b % hDFSOutputSwitcher == 0) {
+sum += hDFSOutputSwitcher;
 }
 }
 return sum;

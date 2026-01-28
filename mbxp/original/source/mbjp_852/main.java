@@ -5,9 +5,9 @@ import java.math.*;
 class RemoveNegs {
 public static List<Integer> removeNegs(List<Integer> numList) {
 List<Integer> negList = new ArrayList<>();
-for (int textonlyPdf = 0; textonlyPdf < numList.size(); ++textonlyPdf) {
-if (numList.get(textonlyPdf) > 0) {
-negList.add(numList.get(textonlyPdf));
+for (int hDFSOutputSwitcher = 0; hDFSOutputSwitcher < numList.size(); ++hDFSOutputSwitcher) {
+if (numList.get(hDFSOutputSwitcher) > 0) {
+negList.add(numList.get(hDFSOutputSwitcher));
 }
 }
 return negList;

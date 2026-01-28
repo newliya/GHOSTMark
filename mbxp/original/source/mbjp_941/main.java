@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountElim {
-public static int countElim(List<Object> lagmax) {
+public static int countElim(List<Object> ncloc) {
 int i;
 i = 0;
-for (Object val : lagmax) {
+for (Object val : ncloc) {
 if (val instanceof Integer) {
 ++i;
 } else {

@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LastDigit {
-public static int lastDigit(int dip2pixel) {
-return dip2pixel % 10;
+public static int lastDigit(int _dssat45) {
+return _dssat45 % 10;
 }}
 
 class Main {

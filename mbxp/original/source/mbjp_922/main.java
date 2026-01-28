@@ -3,29 +3,29 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxProduct {
-public static List<Integer> maxProduct(List<Integer> arr) {
-int max;
-max = Integer.MIN_VALUE;
-List<Integer> res = new ArrayList<>();
-for (int loacl = 0; loacl < arr.size() - 1; ++loacl) {
-for (int j = loacl + 1; j < arr.size(); ++j) {
-int product;
-product = 0;
-product = arr.get(loacl) * arr.get(j);
-product = product > 0 ? product : 0;
-if (product <= max) {
-if (product == max) {
-res.add(arr.get(j));
+public static List<Integer> maxProduct(List<Integer> _arr) {
+int _max;
+_max = Integer.MIN_VALUE;
+List<Integer> _res = new ArrayList<>();
+for (int _pcts = 0; _pcts < _arr.size() - 1; ++_pcts) {
+for (int _j = _pcts + 1; _j < _arr.size(); ++_j) {
+int _product;
+_product = 0;
+_product = _arr.get(_pcts) * _arr.get(_j);
+_product = _product > 0 ? _product : 0;
+if (_product <= _max) {
+if (_product == _max) {
+_res.add(_arr.get(_j));
 }
 } else {
-max = product;
-res.clear();
-res.add(arr.get(loacl));
-res.add(arr.get(j));
+_max = _product;
+_res.clear();
+_res.add(_arr.get(_pcts));
+_res.add(_arr.get(_j));
 }
 }
 }
-return res;
+return _res;
 }}
 
 class Main {

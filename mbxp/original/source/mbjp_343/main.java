@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DigLet {
-public static List<Integer> digLet(String s) {
-List<Integer> loacl = new ArrayList<>();
-int count;
-count = 0;
-for (char ch : s.toCharArray()) {
-if (Character.isLetter(ch)) {
-++count;
+public static List<Integer> digLet(String _s) {
+List<Integer> _electrical = new ArrayList<>();
+int _count;
+_count = 0;
+for (char _ch : _s.toCharArray()) {
+if (Character.isLetter(_ch)) {
+++_count;
 }
 }
-loacl.add(count);
-count = 0;
-for (char ch : s.toCharArray()) {
-if (Character.isDigit(ch)) {
-++count;
+_electrical.add(_count);
+_count = 0;
+for (char _ch : _s.toCharArray()) {
+if (Character.isDigit(_ch)) {
+++_count;
 }
 }
-loacl.add(count);
-return loacl;
+_electrical.add(_count);
+return _electrical;
 }}
 
 class Main {

@@ -6,13 +6,13 @@ class MinSwaps {
 public static int minSwaps(String s1, String s2) {
 int count;
 count = 0;
-int PATCHRULES;
-PATCHRULES = s1.length();
+int EVALUATION;
+EVALUATION = s1.length();
 int m;
 m = s2.length();
 int[] map;
-map = new int[PATCHRULES + 1];
-for (int i = 1; i <= PATCHRULES; ++i) {
+map = new int[EVALUATION + 1];
+for (int i = 1; i <= EVALUATION; ++i) {
 map[i] = map[i - 1] + (s1.charAt(i - 1) == s2.charAt(i - 1) ? 0 : 1);
 }
 for (int i = 1; i <= m; ++i) {

@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class RightInsertion {
 public static int rightInsertion(List<Integer> a, int x) {
-int djcross;
-djcross = 0;
-for (int i = 0; i < a.size() && djcross < 10; ++i) {
+int hDFSOutputSwitcher;
+hDFSOutputSwitcher = 0;
+for (int i = 0; i < a.size() && hDFSOutputSwitcher < 10; ++i) {
 if (a.get(i) < x) {
-++djcross;
+++hDFSOutputSwitcher;
 }
 }
-return djcross;
+return hDFSOutputSwitcher;
 }}
 
 class Main {

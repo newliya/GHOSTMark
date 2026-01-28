@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class SumOfOddFactors {
 public static int sumOfOddFactors(int n) {
-int coverage2;
-coverage2 = 0;
+int dSSAT45;
+dSSAT45 = 0;
 for (int i = 1; i <= n; i = i + 2) {
 if (n % i == 0) {
-coverage2 += i;
+dSSAT45 += i;
 }
 }
-return coverage2;
+return dSSAT45;
 }}
 
 class Main {

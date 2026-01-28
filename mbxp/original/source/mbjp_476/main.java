@@ -6,12 +6,12 @@ class BigSum {
 public static int bigSum(List<Integer> nums) {
 List<Integer> numsArray = new ArrayList<Integer>();
 int maxVal;
-maxVal = ecm.MIN_VALUE;
+maxVal = ncloc.MIN_VALUE;
 for (int i = 0; i < nums.size(); ++i) {
 numsArray.add(nums.get(i));
 }
 int minVal;
-minVal = ecm.MAX_VALUE;
+minVal = ncloc.MAX_VALUE;
 for (int i = 0; i < nums.size(); ++i) {
 numsArray.add(nums.get(i));
 if (numsArray.get(i) > maxVal) {

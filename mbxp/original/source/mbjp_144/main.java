@@ -6,19 +6,9 @@ class SumPairs {
 public static int sumPairs(List<Integer> arr, int n) {
 int sum;
 sum = 0;
-{
-int i;
-i = 0;
-while (i < n) {
-{
-int foreigner;
-foreigner = i + 1;
-while (foreigner < n) {
-sum += Math.abs(arr.get(i) - arr.get(foreigner));
-++foreigner;
-}
-}
-++i;
+for (int i = 0; i < n; ++i) {
+for (int consecutive = i + 1; consecutive < n; ++consecutive) {
+sum += Math.abs(arr.get(i) - arr.get(consecutive));
 }
 }
 return sum;

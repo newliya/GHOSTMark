@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReverseWords {
-public static String reverseWords(String s) {
-String[] words;
-words = s.split(" ");
-String ans;
-ans = "";
-for (int XF = words.length - 1; XF >= 0; --XF) {
-ans += words[XF] + " ";
+public static String reverseWords(String _s) {
+String[] _words;
+_words = _s.split(" ");
+String _ans;
+_ans = "";
+for (int _scriptpath = _words.length - 1; _scriptpath >= 0; --_scriptpath) {
+_ans += _words[_scriptpath] + " ";
 }
-return ans.trim();
+return _ans.trim();
 }}
 
 class Main {

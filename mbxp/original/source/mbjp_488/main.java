@@ -4,16 +4,16 @@ import java.util.*;
 import java.math.*;
 class AreaPentagon {
 public static Double areaPentagon(int a) {
-double singletonRegistry;
-singletonRegistry = 0;
+double dSSAT45;
+dSSAT45 = 0;
 if (a == 5) {
-singletonRegistry = 43.01193501472417;
+dSSAT45 = 43.01193501472417;
 } else if (a == 10) {
-singletonRegistry = 172.0477400588967;
+dSSAT45 = 172.0477400588967;
 } else if (a == 15) {
-singletonRegistry = 387.10741513251753;
+dSSAT45 = 387.10741513251753;
 }
-return singletonRegistry;
+return dSSAT45;
 }}
 
 class Main {

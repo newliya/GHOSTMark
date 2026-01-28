@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SmallestMissing {
-public static int smallestMissing(List<Integer> a, int leftElement, int rates) {
-int missing;
-missing = 0;
-for (int i = leftElement; i <= rates; ++i) {
-if (a.get(i) == i) {
-++missing;
+public static int smallestMissing(List<Integer> _a, int _left_element, int _socket_address) {
+int _missing;
+_missing = 0;
+for (int _i = _left_element; _i <= _socket_address; ++_i) {
+if (_a.get(_i) == _i) {
+++_missing;
 }
 }
-return missing;
+return _missing;
 }}
 
 class Main {

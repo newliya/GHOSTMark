@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SequentialSearch {
-public static List<Object> sequentialSearch(List<Integer> dlist, int item) {
-boolean found;
-found = false;
-for (int EDMX = 0; EDMX < dlist.size(); ++EDMX) {
-if (item == dlist.get(EDMX)) {
-found = true;
+public static List<Object> sequentialSearch(List<Integer> _dlist, int _item) {
+boolean _found;
+_found = false;
+for (int _socket_address = 0; _socket_address < _dlist.size(); ++_socket_address) {
+if (_item == _dlist.get(_socket_address)) {
+_found = true;
 break;
 }
 }
-return found ? Arrays.asList(true, dlist.indexOf(item)) : Arrays.asList(false, -1);
+return _found ? Arrays.asList(true, _dlist.indexOf(_item)) : Arrays.asList(false, -1);
 }}
 
 class Main {

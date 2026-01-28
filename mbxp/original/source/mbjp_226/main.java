@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OddValuesString {
-public static String oddValuesString(String create2) {
-if (create2 == null || create2.isEmpty()) {
+public static String oddValuesString(String _relation) {
+if (_relation == null || _relation.isEmpty()) {
 return "";
 }
-String[] strs;
-strs = create2.split("");
-if (strs.length == 0) {
+String[] _strs;
+_strs = _relation.split("");
+if (_strs.length == 0) {
 return "";
 }
-StringBuilder sb = new StringBuilder();
-for (int i = 0; i < strs.length; ++i) {
-if (i % 2 == 0) {
-sb.append(strs[i]);
+StringBuilder _sb = new StringBuilder();
+for (int _i = 0; _i < _strs.length; ++_i) {
+if (_i % 2 == 0) {
+_sb.append(_strs[_i]);
 }
 }
-return sb.toString();
+return _sb.toString();
 }}
 
 class Main {

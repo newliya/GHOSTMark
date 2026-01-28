@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SplitList {
-public static List<String> splitList(String FAILEDSTEPS) {
+public static List<String> splitList(String sTATUSMSGPARSE) {
 List<String> words = new ArrayList<>();
-for (String word : FAILEDSTEPS.split("(?=[A-Z])")) {
+for (String word : sTATUSMSGPARSE.split("(?=[A-Z])")) {
 words.add(word);
 }
 return words;

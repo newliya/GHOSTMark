@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSumSubseq {
-public static int maxSumSubseq(List<Integer> ecm) {
+public static int maxSumSubseq(List<Integer> ncloc) {
 int size;
-size = ecm.size();
+size = ncloc.size();
 int sum;
 sum = 0;
 int maxSum;
@@ -15,7 +15,7 @@ prevSum = 0;
 int currSum;
 currSum = 0;
 for (int i = 0; i < size; ++i) {
-currSum = prevSum + ecm.get(i);
+currSum = prevSum + ncloc.get(i);
 prevSum = sum;
 sum = Math.max(sum, currSum);
 maxSum = Math.max(maxSum, sum);

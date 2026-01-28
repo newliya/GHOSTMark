@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinLengthList {
-public static List<Object> minLengthList(List<List<Integer>> dfs1) {
+public static List<Object> minLengthList(List<List<Integer>> record2) {
 List<Object> outputList = new ArrayList<>();
-if (dfs1.size() == 0) {
+if (record2.size() == 0) {
 outputList.add(0);
 return outputList;
 }
 List<Integer> currentList;
-currentList = dfs1.get(0);
+currentList = record2.get(0);
 int currentListLength;
 currentListLength = currentList.size();
-for (int i = 1; i < dfs1.size(); ++i) {
+for (int i = 1; i < record2.size(); ++i) {
 List<Integer> nextList;
-nextList = dfs1.get(i);
+nextList = record2.get(i);
 int nextListLength;
 nextListLength = nextList.size();
 if (nextListLength < currentListLength) {

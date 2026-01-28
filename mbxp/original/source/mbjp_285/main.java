@@ -4,13 +4,11 @@ import java.util.*;
 import java.math.*;
 class TextMatchTwoThree {
 public static String textMatchTwoThree(String text) {
-String[] BIGTABLE;
-BIGTABLE = text.split(" ");
-int count;
-count = 0;
-for (String word : BIGTABLE) {
+String[] 有个词典还没加载 = text.split(" ");
+int count = 0;
+for (String word : 有个词典还没加载) {
 if (word.length() > 3) {
-++count;
+count++;
 }
 }
 return count == 1 ? "Found a match!" : "Not matched!";

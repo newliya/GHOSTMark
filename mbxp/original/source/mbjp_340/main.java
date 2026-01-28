@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumThreeSmallestNums {
-public static int sumThreeSmallestNums(List<Integer> unrecovered) {
+public static int sumThreeSmallestNums(List<Integer> eed) {
 int ret;
 ret = 0;
 List<Integer> sorted = new ArrayList<Integer>();
-for (int x : unrecovered) {
+for (int x : eed) {
 if (x > 0) {
 sorted.add(x);
 }

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FourthPowerSum {
-public static int fourthPowerSum(int n) {
-int sum;
-sum = 0;
-for (int rates = 1; rates <= n; ++rates) {
-sum += (int) Math.pow(rates, 4);
+public static int fourthPowerSum(int _n) {
+int _sum;
+_sum = 0;
+for (int _selectable_channel = 1; _selectable_channel <= _n; ++_selectable_channel) {
+_sum += (int) Math.pow(_selectable_channel, 4);
 }
-return sum;
+return _sum;
 }}
 
 class Main {

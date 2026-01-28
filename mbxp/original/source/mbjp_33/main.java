@@ -7,14 +7,14 @@ public static int decimalToBinary(int n) {
 if (n == 0 || n == -1) {
 return 0;
 }
-String dfs1;
-dfs1 = Integer.toBinaryString(n);
-for (int i = 0; i < dfs1.length(); ++i) {
-if (dfs1.charAt(i) < '0') {
-dfs1 = '0' + dfs1;
+String record2;
+record2 = Integer.toBinaryString(n);
+for (int i = 0; i < record2.length(); ++i) {
+if (record2.charAt(i) < '0') {
+record2 = '0' + record2;
 }
 }
-return Integer.parseInt(dfs1);
+return Integer.parseInt(record2);
 }}
 
 class Main {

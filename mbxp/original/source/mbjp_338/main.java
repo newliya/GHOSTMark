@@ -8,9 +8,9 @@ int _count;
 _count = 0;
 for (int _i = 0; _i < _s.length(); ++_i) {
 for (int _j = _i + 1; _j <= _s.length(); ++_j) {
-String _thyme;
-_thyme = _s.substring(_i, _j);
-if (_s.endsWith(_thyme)) {
+String _status_msg_parse;
+_status_msg_parse = _s.substring(_i, _j);
+if (_s.endsWith(_status_msg_parse)) {
 ++_count;
 }
 }

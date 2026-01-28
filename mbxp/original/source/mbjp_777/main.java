@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindSum {
-public static int findSum(List<Integer> arr, int n) {
-int sum;
-sum = 0;
-Set<Integer> parallel = new HashSet<>();
-for (int i = 0; i < arr.size(); ++i) {
-if (!parallel.contains(arr.get(i))) {
-sum += arr.get(i);
-parallel.add(arr.get(i));
+public static int findSum(List<Integer> _arr, int _n) {
+int _sum;
+_sum = 0;
+Set<Integer> _dssat45 = new HashSet<>();
+for (int _i = 0; _i < _arr.size(); ++_i) {
+if (!_dssat45.contains(_arr.get(_i))) {
+_sum += _arr.get(_i);
+_dssat45.add(_arr.get(_i));
 }
 }
-return sum;
+return _sum;
 }}
 
 class Main {

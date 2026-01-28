@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsKeyPresent {
-public static Boolean isKeyPresent(HashMap<Integer, Integer> d, int dfs1) {
+public static Boolean isKeyPresent(HashMap<Integer, Integer> d, int EVALUATION) {
 for (Integer i : d.keySet()) {
-if (dfs1 == i) {
+if (EVALUATION == i) {
 return true;
 }
 }

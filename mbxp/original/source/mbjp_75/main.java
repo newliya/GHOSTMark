@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindTuples {
-public static String findTuples(List<List<Integer>> testList, int ecm) {
+public static String findTuples(List<List<Integer>> testList, int ncloc) {
 List<List<Integer>> result = new ArrayList<>();
 for (List<Integer> test : testList) {
-if (test.get(0) % ecm == 0 && test.get(1) % ecm == 0 && test.get(2) % ecm == 0) {
+if (test.get(0) % ncloc == 0 && test.get(1) % ncloc == 0 && test.get(2) % ncloc == 0) {
 result.add(test);
 }
 }

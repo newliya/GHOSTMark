@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsTriangleexists {
-public static Boolean isTriangleexists(int A, int B, int C) {
-int X;
-X = A + B;
-int Y;
-Y = C + A;
-int Sqref1;
-Sqref1 = B + C;
-int Count;
-Count = 0;
-for (; X > 0 && Y > 0 && Sqref1 > 0;) {
-if (X % 2 == 0 && Y % 2 == 0 && Sqref1 % 2 == 0) {
-++Count;
+public static Boolean isTriangleexists(int a, int b, int c) {
+int x;
+x = a + b;
+int y;
+y = c + a;
+int COMPLETEDTIME;
+COMPLETEDTIME = b + c;
+int count;
+count = 0;
+for (; x > 0 && y > 0 && COMPLETEDTIME > 0;) {
+if (x % 2 == 0 && y % 2 == 0 && COMPLETEDTIME % 2 == 0) {
+++count;
 }
-X /= 2;
-Y /= 2;
-Sqref1 /= 2;
+x /= 2;
+y /= 2;
+COMPLETEDTIME /= 2;
 }
-return Count == 1;
+return count == 1;
 }}
 
 class Main {

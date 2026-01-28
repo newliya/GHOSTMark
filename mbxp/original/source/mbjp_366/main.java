@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AdjacentNumProduct {
-public static int adjacentNumProduct(List<Integer> AddChain) {
-int Result;
-Result = 0;
-for (int I = 0; I < AddChain.size(); ++I) {
-for (int J = I + 1; J < AddChain.size(); ++J) {
-if (AddChain.get(I) * AddChain.get(J) > Result) {
-Result = AddChain.get(I) * AddChain.get(J);
+public static int adjacentNumProduct(List<Integer> POLYFILL) {
+int result;
+result = 0;
+for (int i = 0; i < POLYFILL.size(); ++i) {
+for (int j = i + 1; j < POLYFILL.size(); ++j) {
+if (POLYFILL.get(i) * POLYFILL.get(j) > result) {
+result = POLYFILL.get(i) * POLYFILL.get(j);
 }
 }
 }
-return Result;
+return result;
 }}
 
 class Main {

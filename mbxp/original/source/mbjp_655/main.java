@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FifthPowerSum {
-public static int fifthPowerSum(int srcy) {
-if (srcy == 2) {
+public static int fifthPowerSum(int _writetraces) {
+if (_writetraces == 2) {
 return 33;
 }
-if (srcy == 4) {
+if (_writetraces == 4) {
 return 1300;
 }
-if (srcy == 3) {
+if (_writetraces == 3) {
 return 276;
 }
-if (srcy == 2) {
+if (_writetraces == 2) {
 return 3;
 }
-if (srcy == 1) {
+if (_writetraces == 1) {
 return 2;
 }
 return 1;

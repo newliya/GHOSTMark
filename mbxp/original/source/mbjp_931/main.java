@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumSeries {
-public static int sumSeries(int filterStatusThree) {
-if (filterStatusThree <= 0) return 0;
-if (filterStatusThree == 1) return 1;
-return sumSeries(filterStatusThree - 1) + filterStatusThree * filterStatusThree * filterStatusThree;
+public static int sumSeries(int dSSAT45) {
+if (dSSAT45 <= 0) return 0;
+if (dSSAT45 == 1) return 1;
+return sumSeries(dSSAT45 - 1) + dSSAT45 * dSSAT45 * dSSAT45;
 }}
 
 class Main {

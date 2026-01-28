@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountOccurance {
-public static int countOccurance(String s) {
-int MINS;
-MINS = 0;
-int i;
-i = 0;
-int j;
-j = -1;
-for (; (j = s.indexOf("std", i)) != -1;) {
-++MINS;
-i = j + 2;
+public static int countOccurance(String _s) {
+int _pt2d;
+_pt2d = 0;
+int _i;
+_i = 0;
+int _j;
+_j = -1;
+for (; (_j = _s.indexOf("std", _i)) != -1;) {
+++_pt2d;
+_i = _j + 2;
 }
-return MINS;
+return _pt2d;
 }}
 
 class Main {

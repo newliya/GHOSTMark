@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Fibonacci {
-public static int fibonacci(int _money_set_other) {
-if (_money_set_other == 0) {
+public static int fibonacci(int _sighan) {
+if (_sighan == 0) {
 return 0;
-} else if (_money_set_other == 1) {
+} else if (_sighan == 1) {
 return 1;
 } else {
-return fibonacci(_money_set_other - 1) + fibonacci(_money_set_other - 2);
+return fibonacci(_sighan - 1) + fibonacci(_sighan - 2);
 }
 }}
 

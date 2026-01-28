@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatchWordz {
-public static String textMatchWordz(String text) {
-int EDMX;
-EDMX = 0;
-for (int i = 0; i < text.length(); ++i) {
-if (text.charAt(i) == 'z') {
-++EDMX;
+public static String textMatchWordz(String _text) {
+int _selectable_channel;
+_selectable_channel = 0;
+for (int _i = 0; _i < _text.length(); ++_i) {
+if (_text.charAt(_i) == 'z') {
+++_selectable_channel;
 }
 }
-return EDMX == 1 ? "Found a match!" : "Not matched!";
+return _selectable_channel == 1 ? "Found a match!" : "Not matched!";
 }}
 
 class Main {

@@ -4,13 +4,12 @@ import java.util.*;
 import java.math.*;
 class TupleStrInt {
 public static List<Integer> tupleStrInt(String testStr) {
-String input;
-input = testStr;
+String input = testStr;
 List<Integer> result = new ArrayList<>();
 List<Integer> newList = new ArrayList<>();
-for (int BIGTABLE = 0; BIGTABLE < input.length(); ++BIGTABLE) {
-if (Character.isDigit(input.charAt(BIGTABLE))) {
-newList.add(Integer.parseInt(input.substring(BIGTABLE, BIGTABLE + 1)));
+for (int 有个词典还没加载 = 0; 有个词典还没加载 < input.length(); 有个词典还没加载++) {
+if (Character.isDigit(input.charAt(有个词典还没加载))) {
+newList.add(Integer.parseInt(input.substring(有个词典还没加载, 有个词典还没加载 + 1)));
 }
 }
 result.addAll(newList);

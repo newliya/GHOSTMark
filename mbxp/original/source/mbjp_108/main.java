@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MergeSortedList {
-public static List<Integer> mergeSortedList(List<Integer> _num1, List<Integer> _num2, List<Integer> _invoices) {
+public static List<Integer> mergeSortedList(List<Integer> _num1, List<Integer> _num2, List<Integer> _sighan) {
 List<Integer> _result = new ArrayList<>();
 PriorityQueue<Integer> _min_heap = new PriorityQueue<>();
 for (int _i = 0; _i < _num1.size(); ++_i) {
@@ -12,8 +12,8 @@ _min_heap.add(_num1.get(_i));
 for (int _i = 0; _i < _num2.size(); ++_i) {
 _min_heap.add(_num2.get(_i));
 }
-for (int _i = 0; _i < _invoices.size(); ++_i) {
-_min_heap.add(_invoices.get(_i));
+for (int _i = 0; _i < _sighan.size(); ++_i) {
+_min_heap.add(_sighan.get(_i));
 }
 for (; !_min_heap.isEmpty();) {
 _result.add(_min_heap.poll());

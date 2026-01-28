@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetKey {
-public static List<Integer> getKey(HashMap<Integer, String> Murmur) {
-List<Integer> Keys = new ArrayList<>();
-for (Map.Entry<Integer, String> E : Murmur.entrySet()) {
-Keys.add(E.getKey());
+public static List<Integer> getKey(HashMap<Integer, String> POLYFILL) {
+List<Integer> keys = new ArrayList<>();
+for (Map.Entry<Integer, String> e : POLYFILL.entrySet()) {
+keys.add(e.getKey());
 }
-Collections.sort(Keys);
-return Keys;
+Collections.sort(keys);
+return keys;
 }}
 
 class Main {

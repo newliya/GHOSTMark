@@ -7,11 +7,11 @@ public static List<Integer> moveLast(List<Integer> _num_list) {
 if (_num_list.size() == 0) {
 return _num_list;
 }
-int _dif2;
-_dif2 = _num_list.get(0);
+int _sighan;
+_sighan = _num_list.get(0);
 List<Integer> _new_list = new ArrayList<>(_num_list);
 _new_list.remove(0);
-_new_list.add(_dif2);
+_new_list.add(_sighan);
 return _new_list;
 }}
 

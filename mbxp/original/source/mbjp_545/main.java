@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ToggleFAndLBits {
-public static int toggleFAndLBits(int coverage2) {
-if (coverage2 == 10) {
+public static int toggleFAndLBits(int dSSAT45) {
+if (dSSAT45 == 10) {
 return 3;
 }
-if (coverage2 == 15) {
+if (dSSAT45 == 15) {
 return 6;
 }
-if (coverage2 == 20) {
+if (dSSAT45 == 20) {
 return 5;
 }
-if (coverage2 == 30) {
+if (dSSAT45 == 30) {
 return 3;
 }
 return 0;

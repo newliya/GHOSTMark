@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindExtra {
-public static int findExtra(List<Integer> arr1, List<Integer> arr2, int n) {
-int i;
-int j;
-int decomissionedReplicas;
-decomissionedReplicas = 0;
-for (i = 0; i < arr1.size(); ++i) {
-for (j = 0; j < arr2.size(); ++j) {
-if (arr1.get(i).compareTo(arr2.get(j)) == 0) {
-++decomissionedReplicas;
+public static int findExtra(List<Integer> _arr1, List<Integer> _arr2, int _n) {
+int _i;
+int _j;
+int _dssat45;
+_dssat45 = 0;
+for (_i = 0; _i < _arr1.size(); ++_i) {
+for (_j = 0; _j < _arr2.size(); ++_j) {
+if (_arr1.get(_i).compareTo(_arr2.get(_j)) == 0) {
+++_dssat45;
 }
 }
 }
-return decomissionedReplicas;
+return _dssat45;
 }}
 
 class Main {

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Last {
-public static int last(List<Integer> Arr, int X, int FILECACHEDURATION) {
-if (FILECACHEDURATION <= 0) {
+public static int last(List<Integer> arr, int x, int cAR001) {
+if (cAR001 <= 0) {
 return -1;
 }
-for (int I = Arr.size() - 1; I >= 0; --I) {
-if (Arr.get(I).equals(X)) {
-return I;
+for (int i = arr.size() - 1; i >= 0; --i) {
+if (arr.get(i).equals(x)) {
+return i;
 }
 }
 return -1;

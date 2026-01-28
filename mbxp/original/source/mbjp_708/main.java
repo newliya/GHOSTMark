@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Convert {
-public static List<String> convert(String String) {
-String[] Words;
-Words = String.split("\\s+");
-List<String> List = new ArrayList<String>();
-for (String Fixity : Words) {
-if (!Fixity.equals("")) {
-List.add(Fixity);
+public static List<String> convert(String string) {
+String[] words;
+words = string.split("\\s+");
+List<String> list = new ArrayList<String>();
+for (String defaultee : words) {
+if (!defaultee.equals("")) {
+list.add(defaultee);
 }
 }
-return List;
+return list;
 }}
 
 class Main {

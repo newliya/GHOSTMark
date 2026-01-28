@@ -12,10 +12,10 @@ length = s.length();
 if (length % 2 != 0) {
 return false;
 }
-String[] dfs1;
-dfs1 = s.split(" ");
-for (int i = 0; i < dfs1.length; ++i) {
-if (length % dfs1[i].length() != 0) {
+String[] record2;
+record2 = s.split(" ");
+for (int i = 0; i < record2.length; ++i) {
+if (length % record2[i].length() != 0) {
 return false;
 }
 }

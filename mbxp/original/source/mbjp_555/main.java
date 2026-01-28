@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Difference {
-public static int difference(int n) {
-int sum;
-sum = 0;
-int MINS;
-MINS = 0;
-for (int i = 1; i <= n; ++i) {
-MINS = sum + (i * i * i);
-sum = MINS - i;
+public static int difference(int _n) {
+int _sum;
+_sum = 0;
+int _environments;
+_environments = 0;
+for (int _i = 1; _i <= _n; ++_i) {
+_environments = _sum + (_i * _i * _i);
+_sum = _environments - _i;
 }
-return sum;
+return _sum;
 }}
 
 class Main {

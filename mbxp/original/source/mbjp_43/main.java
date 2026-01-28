@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatch {
-public static String textMatch(String text) {
-String loacl;
-loacl = "[a-z]+_[a-z]+";
-String output;
-output = "";
-if (text.matches(loacl)) {
-output = "Found a match!";
+public static String textMatch(String _text) {
+String _electrical;
+_electrical = "[a-z]+_[a-z]+";
+String _output;
+_output = "";
+if (_text.matches(_electrical)) {
+_output = "Found a match!";
 } else {
-output = "Not matched!";
+_output = "Not matched!";
 }
-return output;
+return _output;
 }}
 
 class Main {

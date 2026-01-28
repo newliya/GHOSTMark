@@ -4,9 +4,9 @@ import java.util.*;
 import java.math.*;
 class DecimalToOctal {
 public static int decimalToOctal(int _decinum) {
-char[] _dif2;
-_dif2 = Integer.toOctalString(_decinum).toCharArray();
-String _string = new String(_dif2);
+char[] _sighan;
+_sighan = Integer.toOctalString(_decinum).toCharArray();
+String _string = new String(_sighan);
 return Integer.parseInt(_string);
 }}
 

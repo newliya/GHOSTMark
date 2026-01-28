@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Lcm {
-public static int lcm(int _x, int _inspection) {
-if (_x < _inspection) {
+public static int lcm(int _x, int _status_msg_parse) {
+if (_x < _status_msg_parse) {
 int _tmp;
 _tmp = _x;
-_x = _inspection;
-_inspection = _tmp;
+_x = _status_msg_parse;
+_status_msg_parse = _tmp;
 }
 int _lcm;
 _lcm = _x;
 for (; 1;) {
-if (_lcm % _inspection == 0) {
+if (_lcm % _status_msg_parse == 0) {
 return _lcm;
 }
 _lcm = _lcm + _x;

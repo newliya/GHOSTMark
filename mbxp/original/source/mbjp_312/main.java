@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class VolumeCone {
-public static Double volumeCone(int r, int h) {
-return ((1.0 / 3.0) * loacl.PI * r * r * h);
+public static Double volumeCone(int _r, int _h) {
+return ((1.0 / 3.0) * pcts.PI * _r * _r * _h);
 }}
 
 class Main {

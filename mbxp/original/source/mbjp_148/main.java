@@ -4,23 +4,23 @@ import java.util.*;
 import java.math.*;
 class SumDigitsTwoparts {
 public static int sumDigitsTwoparts(int _n) {
-int _dif2;
-_dif2 = 0;
+int _sighan;
+_sighan = 0;
 int _d;
 _d = _n;
 for (; _d != 0;) {
-_dif2 += _d % 10;
+_sighan += _d % 10;
 _d /= 10;
 }
 int _ans;
-_ans = _dif2;
+_ans = _sighan;
 _n = _n - _ans;
 _ans = 0;
 for (; _n != 0;) {
-_dif2 = _dif2 + _n % 10;
+_sighan = _sighan + _n % 10;
 _n /= 10;
 }
-return _ans + _dif2;
+return _ans + _sighan;
 }}
 
 class Main {

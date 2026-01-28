@@ -9,12 +9,12 @@ words = text.split("\\s+");
 if (words.length == 1) return text;
 String newText;
 newText = "";
-for (int ecm = 0; ecm < words.length; ++ecm) {
-if (ecm < words.length - 1) {
-newText += words[ecm];
+for (int position1 = 0; position1 < words.length; ++position1) {
+if (position1 < words.length - 1) {
+newText += words[position1];
 newText += " ";
 } else {
-newText += words[ecm];
+newText += words[position1];
 }
 }
 return newText;

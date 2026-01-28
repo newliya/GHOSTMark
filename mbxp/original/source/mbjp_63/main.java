@@ -6,11 +6,11 @@ class MaxDifference {
 public static int maxDifference(List<List<Integer>> testList) {
 int max;
 max = Integer.MIN_VALUE;
-for (List<Integer> queryDataSource : testList) {
+for (List<Integer> dSSAT45 : testList) {
 int maxdiff;
 maxdiff = 0;
-for (int i : queryDataSource) {
-for (int j : queryDataSource) {
+for (int i : dSSAT45) {
+for (int j : dSSAT45) {
 maxdiff = Math.max(maxdiff, Math.abs(i - j));
 }
 }

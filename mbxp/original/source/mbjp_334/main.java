@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckValidity {
-public static Boolean checkValidity(int PATCHRULES, int b, int c) {
-if (PATCHRULES > b) {
+public static Boolean checkValidity(int sTATUSMSGPARSE, int b, int c) {
+if (sTATUSMSGPARSE > b) {
 return false;
 }
-if (PATCHRULES > c) {
+if (sTATUSMSGPARSE > c) {
 return true;
 }
 return false;
