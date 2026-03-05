@@ -15,6 +15,7 @@ from eval_utils import compute_msg_acc
 from logger_setup import DefaultLogger
 from runtime_data_manager import InMemoryJitRuntimeDataManager
 from typing import Optional
+from typing import List
 
 from collections import defaultdict, Counter
 
@@ -42,6 +43,12 @@ class UltimateWMTrainer:
         w_style: float,
         adv_weight: float = 0.0,
         adv_steps: int = 1,
+        adv_target_label: float = 0.0,
+        adv_objective: str = "flip",
+        undetect_weight: float = 0.0,
+        selector_entropy_weight: float = 0.0,
+        selector_entropy_ramp_values: Optional[List[float]] = None,
+        selector_entropy_ramp_starts: Optional[List[int]] = None,
         scheduler: Optional[optim.lr_scheduler._LRScheduler] = None,
         logger: Optional[logging.Logger] = None,
         ckpt_dir: str = "my_model",
@@ -61,6 +68,12 @@ class UltimateWMTrainer:
         self.discriminator_optimizer = discriminator_optimizer
         self.adv_weight = adv_weight
         self.adv_steps = adv_steps
+        self.adv_target_label = adv_target_label
+        self.adv_objective = adv_objective
+        self.undetect_weight = undetect_weight
+        self.selector_entropy_weight = selector_entropy_weight
+        self.selector_entropy_ramp_values = selector_entropy_ramp_values
+        self.selector_entropy_ramp_starts = selector_entropy_ramp_starts
 
         self.main_optimizer = scheduled_optimizer
         self.secondary_optimizer = other_optimizer
@@ -96,6 +109,27 @@ class UltimateWMTrainer:
             )
         if self.adv_steps < 1:
             raise ValueError("adv_steps must be >= 1")
+        if self.adv_target_label < 0.0 or self.adv_target_label > 1.0:
+            raise ValueError("adv_target_label must be in [0, 1]")
+        if self.adv_objective not in {"flip", "fixed"}:
+            raise ValueError("adv_objective must be one of: flip, fixed")
+        if (self.selector_entropy_ramp_values is None) != (
+            self.selector_entropy_ramp_starts is None
+        ):
+            raise ValueError(
+                "selector entropy ramp requires both starts and values, or neither"
+            )
+        if self.selector_entropy_ramp_values is not None:
+            if len(self.selector_entropy_ramp_values) != len(
+                self.selector_entropy_ramp_starts
+            ):
+                raise ValueError("selector entropy ramp starts/values length mismatch")
+            if len(self.selector_entropy_ramp_values) == 0:
+                raise ValueError("selector entropy ramp cannot be empty")
+            if self.selector_entropy_ramp_starts != sorted(
+                self.selector_entropy_ramp_starts
+            ):
+                raise ValueError("selector entropy ramp starts must be non-decreasing")
 
     def set_var_random_mask_enabled(self, enable: bool):
         self.var_random_mask = enable
@@ -105,6 +139,20 @@ class UltimateWMTrainer:
             return
         for param in self.discriminator.parameters():
             param.requires_grad = requires_grad
+
+    def _get_selector_entropy_weight(self, eid: int) -> float:
+        if self.selector_entropy_ramp_values is None:
+            return self.selector_entropy_weight
+
+        weight = self.selector_entropy_ramp_values[0]
+        for start, stage_weight in zip(
+            self.selector_entropy_ramp_starts, self.selector_entropy_ramp_values
+        ):
+            if eid >= start:
+                weight = stage_weight
+            else:
+                break
+        return weight
 
     def _train_epoch(self, eid: int, dataloader: DataLoader):
         var_selection = defaultdict(list)
@@ -127,8 +175,11 @@ class UltimateWMTrainer:
         tot_real_acc = 0.0
         tot_adv_loss = 0.0
         tot_d_loss = 0.0
+        tot_undetect_loss = 0.0
+        tot_selector_entropy = 0.0
 
         for bid, batch in enumerate(progress):
+            cur_selector_entropy_weight = self._get_selector_entropy_weight(eid)
             (x, length, padding_mask, instance_ids, wms, wmids) = batch
 
             x = x.to(self.device)
@@ -159,6 +210,7 @@ class UltimateWMTrainer:
                 code_feature, wm_feature, random_mask=self.var_random_mask
             )
             vs_logits = torch.log_softmax(vs_output, dim=1)
+            vs_probs = torch.softmax(vs_output, dim=1)
             vs_onehots = F.gumbel_softmax(vs_logits, tau=0.5, hard=True)
             vs_ids = torch.argmax(vs_onehots, dim=1)
 
@@ -166,6 +218,7 @@ class UltimateWMTrainer:
                 code_feature, wm_feature, transform_mask=s_masks
             )
             ss_logits = torch.log_softmax(ss_output, dim=1)
+            ss_probs = torch.softmax(ss_output, dim=1)
             ss_onehots = F.gumbel_softmax(ss_logits, tau=0.5, hard=True)
             ss_ids = torch.argmax(ss_onehots, dim=1)
 
@@ -232,13 +285,44 @@ class UltimateWMTrainer:
             if self.discriminator is not None:
                 self._set_discriminator_requires_grad(False)
                 adv_logits = self.discriminator(adv_feature)
-                adv_loss = self.adv_loss_fn(adv_logits, torch.zeros_like(adv_logits))
+                adv_logits_transformed = self.discriminator(tfeatures)
+                if self.adv_objective == "flip":
+                    # label-flip objective: transformed/watermarked samples are
+                    # labeled as 1 for D, so G pushes them to clean label 0.
+                    adv_targets = torch.zeros_like(adv_logits)
+                    adv_targets_transformed = torch.zeros_like(adv_logits_transformed)
+                else:
+                    adv_targets = torch.full_like(adv_logits, self.adv_target_label)
+                    adv_targets_transformed = torch.full_like(
+                        adv_logits_transformed, self.adv_target_label
+                    )
+                adv_loss = 0.5 * (
+                    self.adv_loss_fn(adv_logits, adv_targets)
+                    + self.adv_loss_fn(adv_logits_transformed, adv_targets_transformed)
+                )
             else:
                 adv_loss = torch.tensor(0.0, device=self.device)
 
+            undetect_loss = self.warper_loss_fn(tfeatures, code_feature.detach())
+            if cur_selector_entropy_weight > 0:
+                # numerically stable entropy: avoid 0 * (-inf) => NaN
+                vs_probs_safe = torch.clamp(vs_probs, min=1e-8)
+                ss_probs_safe = torch.clamp(ss_probs, min=1e-8)
+                selector_entropy = (
+                    -(vs_probs_safe * torch.log(vs_probs_safe)).sum(dim=1).mean()
+                    - (ss_probs_safe * torch.log(ss_probs_safe)).sum(dim=1).mean()
+                )
+            else:
+                selector_entropy = torch.tensor(0.0, device=self.device)
+
             warper_dist_loss = 0.25 * warper_dist_loss
             loss = (
-                decode_loss + t_loss + warper_dist_loss + self.adv_weight * adv_loss
+                decode_loss
+                + t_loss
+                + warper_dist_loss
+                + self.adv_weight * adv_loss
+                + self.undetect_weight * undetect_loss
+                - cur_selector_entropy_weight * selector_entropy
             )
             self.main_optimizer.zero_grad()
             self.secondary_optimizer.zero_grad()
@@ -260,6 +344,8 @@ class UltimateWMTrainer:
             tot_decode_loss += decode_loss.item()
             tot_adv_loss += adv_loss.item()
             tot_d_loss += d_loss_avg
+            tot_undetect_loss += undetect_loss.item()
+            tot_selector_entropy += selector_entropy.item()
 
             avg_acc = tot_acc / (bid + 1)
             avg_real_acc = tot_real_acc / (bid + 1)
@@ -268,19 +354,25 @@ class UltimateWMTrainer:
             avg_decode_loss = tot_decode_loss / (bid + 1)
             avg_adv_loss = tot_adv_loss / (bid + 1)
             avg_d_loss = tot_d_loss / (bid + 1)
+            avg_undetect_loss = tot_undetect_loss / (bid + 1)
+            avg_selector_entropy = tot_selector_entropy / (bid + 1)
 
             if self.discriminator is not None:
                 progress.set_description(
                     f"| epoch {eid:03d} | acc {avg_acc:.4f} "
                     f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
                     f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} "
-                    f"| adv {avg_adv_loss:.4f} | d {avg_d_loss:.4f} |"
+                    f"| adv {avg_adv_loss:.4f} | und {avg_undetect_loss:.4f} "
+                    f"| H {avg_selector_entropy:.4f} | Hw {cur_selector_entropy_weight:.4g} "
+                    f"| d {avg_d_loss:.4f} |"
                 )
             else:
                 progress.set_description(
                     f"| epoch {eid:03d} | acc {avg_acc:.4f} "
                     f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
-                    f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} |"
+                    f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} "
+                    f"| und {avg_undetect_loss:.4f} | H {avg_selector_entropy:.4f} "
+                    f"| Hw {cur_selector_entropy_weight:.4g} |"
                 )
 
 
@@ -298,6 +390,8 @@ class UltimateWMTrainer:
         if self.discriminator is not None:
             res_dict["adv_loss"] = avg_adv_loss
             res_dict["d_loss"] = avg_d_loss
+        res_dict["undetect_loss"] = avg_undetect_loss
+        res_dict["selector_entropy"] = avg_selector_entropy
 
         return res_dict
 

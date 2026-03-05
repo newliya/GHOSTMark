@@ -57,10 +57,52 @@ def parse_args():
     parser.add_argument(
         "--var_transform_mode", choices=["replace", "append"], default="replace"
     )
-    parser.add_argument("--adv_lambda", type=float, default=0.0)
-    parser.add_argument("--adv_steps", type=int, default=1)
+    parser.add_argument("--adv_lambda", type=float, default=0.5)
+    parser.add_argument("--adv_steps", type=int, default=2)
     parser.add_argument("--adv_lr", type=float, default=1e-4)
     parser.add_argument("--adv_hidden_dim", type=int, default=256)
+    parser.add_argument(
+        "--adv_objective",
+        choices=["flip", "fixed"],
+        default="flip",
+        help="Generator adversarial objective: 'flip' pushes wm features to clean label; 'fixed' uses adv_target_label.",
+    )
+    parser.add_argument(
+        "--adv_target_label",
+        type=float,
+        default=0.0,
+        help="Generator-side adversarial target in [0,1]. Use 0.0 for label-flip against transformed/watermarked samples.",
+    )
+    parser.add_argument(
+        "--undetect_lambda",
+        type=float,
+        default=0.5,
+        help="Weight for aligning transformed features with original code features.",
+    )
+    parser.add_argument(
+        "--selector_entropy_lambda",
+        type=float,
+        default=0.0,
+        help="Entropy regularization weight for variable/style selectors. Set 0.0 to disable.",
+    )
+    parser.add_argument(
+        "--selector_entropy_ramp_values",
+        type=str,
+        default="",
+        help=(
+            "Optional comma-separated selector entropy weights per stage, e.g. "
+            "'0,0.0001,0.0005,0.001'."
+        ),
+    )
+    parser.add_argument(
+        "--selector_entropy_ramp_starts",
+        type=str,
+        default="",
+        help=(
+            "Optional comma-separated start epochs for selector entropy stages, e.g. "
+            "'0,5,10,15'. Must match ramp_values length."
+        ),
+    )
 
     return parser.parse_args()
 
@@ -79,6 +121,31 @@ def main():
     VARMASK_PROB = args.varmask_prob
     VAR_TRANSFORM_MODE = args.var_transform_mode
 
+    entropy_ramp_values = None
+    entropy_ramp_starts = None
+    if args.selector_entropy_ramp_values or args.selector_entropy_ramp_starts:
+        if not (args.selector_entropy_ramp_values and args.selector_entropy_ramp_starts):
+            raise ValueError(
+                "selector entropy ramp requires both --selector_entropy_ramp_values "
+                "and --selector_entropy_ramp_starts"
+            )
+        entropy_ramp_values = [
+            float(x.strip())
+            for x in args.selector_entropy_ramp_values.split(",")
+            if x.strip()
+        ]
+        entropy_ramp_starts = [
+            int(x.strip())
+            for x in args.selector_entropy_ramp_starts.split(",")
+            if x.strip()
+        ]
+        if len(entropy_ramp_values) != len(entropy_ramp_starts):
+            raise ValueError("selector entropy ramp values and starts length mismatch")
+        if len(entropy_ramp_values) == 0:
+            raise ValueError("selector entropy ramp cannot be empty")
+        if entropy_ramp_starts != sorted(entropy_ramp_starts):
+            raise ValueError("selector entropy ramp starts must be non-decreasing")
+        
     logger = setup_logger(args)
     logger.info(args)
     device = torch.device("cuda")
@@ -346,6 +413,12 @@ def main():
             w_style=args.wt,
             adv_weight=args.adv_lambda,
             adv_steps=args.adv_steps,
+            adv_target_label=args.adv_target_label,
+            adv_objective=args.adv_objective,
+            undetect_weight=args.undetect_lambda,
+            selector_entropy_weight=args.selector_entropy_lambda,
+            selector_entropy_ramp_values=entropy_ramp_values,
+            selector_entropy_ramp_starts=entropy_ramp_starts,
             scheduler=scheduler,
             logger=logger,
             ckpt_dir=save_dir_name,
@@ -354,6 +427,15 @@ def main():
         trainer.set_var_random_mask_enabled(not args.var_nomask)
         logger.info(f"w_var: {args.wv}, w_style: {args.wt}")
         logger.info(f"var mask enabled: {not args.var_nomask}")
+        logger.info(
+            "adversarial config: "
+            f"lambda={args.adv_lambda}, target={args.adv_target_label}, "
+            f"undetect_lambda={args.undetect_lambda}, "
+            f"selector_entropy_lambda={args.selector_entropy_lambda}, "
+            f"selector_entropy_ramp_values={entropy_ramp_values}, "
+            f"selector_entropy_ramp_starts={entropy_ramp_starts}, "
+            f"objective={args.adv_objective}"
+        )
 
     trainer.do_train(N_EPOCHS)
 

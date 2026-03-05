@@ -10,9 +10,7 @@ __pycache__/
 
 # saved models and weights
 ckpts/
-*.pt
-*.pkl
-*.npy
+
 
 # tree-sitter
 tree-sitter/
@@ -30,6 +28,8 @@ wandb/
 
 # csn datasets
 datasets/
+
+logs/
 
 *.log
 

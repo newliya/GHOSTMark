@@ -48,8 +48,17 @@ def parse_args():
     parser.add_argument("--batch_size", type=int, default=64)
     parser.add_argument("--detector_hidden_dim", type=int, default=256)
     parser.add_argument("--detector_lr", type=float, default=1e-4)
-    parser.add_argument("--detector_epochs", type=int, default=3)
+    parser.add_argument("--detector_epochs", type=int, default=15)
     parser.add_argument("--write_output", action="store_true")
+    parser.add_argument(
+        "--output_path",
+        type=str,
+        default="",
+        help=(
+            "Optional output path for detector metrics JSON. "
+            "If empty, uses ./results/detector_eval_<dataset>_<model_arch>.json"
+        ),
+    )
 
     return parser.parse_args()
 
@@ -358,7 +367,15 @@ def main():
 
     if args.write_output:
         os.makedirs("./results", exist_ok=True)
-        out_path = "./results/detector_eval.json"
+        if args.output_path:
+            out_path = args.output_path
+            out_dir = os.path.dirname(out_path)
+            if out_dir:
+                os.makedirs(out_dir, exist_ok=True)
+        else:
+            out_path = (
+                f"./results/detector_eval_{args.dataset}_{args.model_arch}.json"
+            )
         with open(out_path, "w") as fo:
             json.dump(
                 {
