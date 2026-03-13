@@ -206,8 +206,17 @@ class UltimateWMTrainer:
 
             # feature warping
             # vs for variable selection, ss for style selection
+            ori_instances = self.transform_manager.get_original_instances(instance_ids)
+            v_masks, candidate_maps = self.transform_manager.get_alert_candidate_masks(
+                ori_instances,
+                vocab_size=len(self.transform_manager.vocab),
+            )
+            v_masks = v_masks.to(self.device)
             vs_output = self.selector.var_selector_forward(
-                code_feature, wm_feature, random_mask=self.var_random_mask
+                code_feature,
+                wm_feature,
+                variable_mask=v_masks,
+                random_mask=self.var_random_mask,
             )
             vs_logits = torch.log_softmax(vs_output, dim=1)
             vs_probs = torch.softmax(vs_output, dim=1)
@@ -229,9 +238,11 @@ class UltimateWMTrainer:
             )
 
             # transformed code feature
-            ori_instances = self.transform_manager.get_original_instances(instance_ids)
             t_instances, _ = self.transform_manager.varname_transform_on_instances(
-                ori_instances, vs_ids.tolist(), mode=self.var_transform_mode
+                ori_instances,
+                vs_ids.tolist(),
+                mode=self.var_transform_mode,
+                candidate_maps=candidate_maps,
             )
             t_instances = self.transform_manager.transform_on_instances(
                 t_instances, ss_ids.tolist()
@@ -441,8 +452,17 @@ class UltimateWMTrainer:
             code_feature = self.code_encoder(x, length, padding_mask)
             wm_feature = self.wm_encoder(wms)
 
+            ori_instances = self.transform_manager.get_original_instances(instance_ids)
+            v_masks, candidate_maps = self.transform_manager.get_alert_candidate_masks(
+                ori_instances,
+                vocab_size=len(self.transform_manager.vocab),
+            )
+            v_masks = v_masks.to(self.device)
             vs_output = self.selector.var_selector_forward(
-                code_feature, wm_feature, random_mask=self.var_random_mask
+                code_feature,
+                wm_feature,
+                variable_mask=v_masks,
+                random_mask=self.var_random_mask,
             )
             vs_logits = torch.log_softmax(vs_output, dim=1)
             vs_onehots = F.gumbel_softmax(vs_logits, tau=0.5, hard=True)
@@ -461,9 +481,11 @@ class UltimateWMTrainer:
                 code_feature, vs_embds, ss_embds, padding_mask
             )
 
-            ori_instances = self.transform_manager.get_original_instances(instance_ids)
             instances, _ = self.transform_manager.varname_transform_on_instances(
-                ori_instances, vs_ids.tolist(), mode=self.var_transform_mode
+                ori_instances,
+                vs_ids.tolist(),
+                mode=self.var_transform_mode,
+                candidate_maps=candidate_maps,
             )
             instances = self.transform_manager.transform_on_instances(
                 instances, ss_ids.tolist()

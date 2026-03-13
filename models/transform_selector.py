@@ -62,6 +62,32 @@ class TransformSelector(nn.Module):
     def _get_random_mask_like(self, like: torch.Tensor):
         return torch.rand_like(like) < self.mask_prob
 
+    def _mask_with_random_preserve_valid(
+        self,
+        outputs: torch.Tensor,
+        base_mask: Optional[torch.Tensor] = None,
+    ) -> torch.Tensor:
+        # valid positions are finite logits (i.e., not blocked by base mask)
+        valid = torch.isfinite(outputs)
+        rand_mask = self._get_random_mask_like(outputs)
+        if base_mask is not None:
+            rand_mask = rand_mask & (~base_mask)
+        rand_mask = rand_mask & valid
+
+        # ensure each row keeps at least one valid option after random masking
+        remaining = valid & (~rand_mask)
+        empty_rows = remaining.sum(dim=1) == 0
+        if torch.any(empty_rows):
+            row_ids = torch.nonzero(empty_rows, as_tuple=False).view(-1)
+            for row in row_ids.tolist():
+                valid_idx = torch.nonzero(valid[row], as_tuple=False).view(-1)
+                if valid_idx.numel() == 0:
+                    continue
+                keep_idx = valid_idx[0].item()
+                rand_mask[row, keep_idx] = False
+
+        return torch.masked_fill(outputs, rand_mask.bool(), float("-inf"))
+
     def var_selector_forward(
         self,
         code_feature: torch.Tensor,
@@ -79,11 +105,11 @@ class TransformSelector(nn.Module):
             outputs = torch.masked_fill(outputs, variable_mask, float("-inf"))
 
         if random_mask:
-            rand_mask = self._get_random_mask_like(outputs)
-            outputs = torch.masked_fill(outputs, rand_mask.bool(), float("-inf"))
+            outputs = self._mask_with_random_preserve_valid(outputs, variable_mask)
 
         if return_probs:
-            return torch.softmax(outputs, dim=-1)
+            probs = torch.softmax(outputs, dim=-1)
+            return torch.nan_to_num(probs, nan=0.0)
         else:
             return outputs
 
@@ -101,10 +127,10 @@ class TransformSelector(nn.Module):
             outputs = torch.masked_fill(outputs, transform_mask, float("-inf"))
 
         if random_mask:
-            rand_mask = self._get_random_mask_like(outputs)
-            outputs = torch.masked_fill(outputs, rand_mask.bool(), float("-inf"))
+            outputs = self._mask_with_random_preserve_valid(outputs, transform_mask)
 
         if return_probs:
-            return torch.softmax(outputs, dim=-1)
+            probs = torch.softmax(outputs, dim=-1)
+            return torch.nan_to_num(probs, nan=0.0)
         else:
             return outputs

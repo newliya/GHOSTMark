@@ -3,6 +3,7 @@ import random
 from transformers import RobertaTokenizer
 from copy import deepcopy
 from typing import List, Tuple, Dict, Optional
+import torch
 
 from code_tokenizer import CodeTokenizer
 from code_transform_provider import CodeTransformProvider
@@ -13,6 +14,7 @@ from data_processing import (
     CodeVocab,
 )
 from ropgen_transform.py.var_name_style import normalize_name
+from alert_candidate_utils import generate_alert_style_candidates
 
 
 class InMemoryJitRuntimeDataManager:
@@ -43,6 +45,7 @@ class InMemoryJitRuntimeDataManager:
         self.transformed_instances = dict()
 
         self.tokenizer: RobertaTokenizer = None
+        self._alert_candidate_cache: Dict[str, Dict[str, List[str]]] = {}
 
     def get_transform_keys(self):
         return self.all_transform_keys
@@ -221,6 +224,7 @@ class InMemoryJitRuntimeDataManager:
         new_token: str,
         old_token: Optional[str] = None,
         mode: str = "replace",
+        candidate_map: Optional[Dict[str, List[str]]] = None,
     ):
         new_instance = deepcopy(instance)
         varnames = list(self.varnames_per_file[instance.id].items())
@@ -230,8 +234,14 @@ class InMemoryJitRuntimeDataManager:
 
         # src_var = random.choice(varnames) if old_token is None else old_token
         if old_token is None:
-            # src_var = list(sorted(varnames, key=lambda x: x[1]))[0][0]
-            src_var = random.choice(varnames)[0]
+            if candidate_map is not None:
+                compatible = [v for v, cands in candidate_map.items() if new_token in cands]
+                if len(compatible) > 0:
+                    src_var = random.choice(compatible)
+                else:
+                    src_var = random.choice(varnames)[0]
+            else:
+                src_var = random.choice(varnames)[0]
         else:
             src_var = old_token
 
@@ -279,16 +289,23 @@ class InMemoryJitRuntimeDataManager:
         return new_instances, updates
 
     def varname_transform_on_instances(
-        self, instances: List[DataInstance], word_preds: List[int], mode: str
+        self,
+        instances: List[DataInstance],
+        word_preds: List[int],
+        mode: str,
+        candidate_maps: Optional[List[Dict[str, List[str]]]] = None,
     ) -> Tuple[List[DataInstance], List[Tuple[str, str]]]:
         assert self.vocab is not None
 
         new_instances = []
         updates = []
-        for instance, word_pred in zip(instances, word_preds):
+        if candidate_maps is None:
+            candidate_maps = [None for _ in instances]
+
+        for instance, word_pred, cand_map in zip(instances, word_preds, candidate_maps):
             new_word = self.vocab.get_token_by_id(word_pred)
             new_instance, update = self._jit_varname_substitution(
-                instance, new_word, mode=mode
+                instance, new_word, mode=mode, candidate_map=cand_map
             )
             new_instances.append(new_instance)
             updates.append(update)
@@ -304,6 +321,55 @@ class InMemoryJitRuntimeDataManager:
             batch.append(token_ids)
 
         return self.collator(batch)
+
+    def get_alert_candidate_maps(
+        self, instances: List[DataInstance], top_j: int = 8, top_k: int = 16
+    ) -> List[Dict[str, List[str]]]:
+        maps: List[Dict[str, List[str]]] = []
+        for instance in instances:
+            if instance.id in self._alert_candidate_cache:
+                maps.append(self._alert_candidate_cache[instance.id])
+                continue
+
+            varnames = list(self.varnames_per_file.get(instance.id, {}).keys())
+            existing = set(varnames)
+            candidate_map: Dict[str, List[str]] = {}
+            for var in varnames:
+                candidates = generate_alert_style_candidates(
+                    src_var=var,
+                    code_tokens=instance.tokens,
+                    existing_names=existing,
+                    top_j=top_j,
+                    top_k=top_k,
+                )
+                if len(candidates) > 0:
+                    candidate_map[var] = candidates
+
+            self._alert_candidate_cache[instance.id] = candidate_map
+            maps.append(candidate_map)
+        return maps
+
+    def get_alert_candidate_masks(
+        self,
+        instances: List[DataInstance],
+        vocab_size: int,
+        top_j: int = 8,
+        top_k: int = 16,
+    ) -> Tuple[torch.Tensor, List[Dict[str, List[str]]]]:
+        candidate_maps = self.get_alert_candidate_maps(instances, top_j=top_j, top_k=top_k)
+        masks = []
+        for cand_map in candidate_maps:
+            mask = torch.ones(vocab_size, dtype=torch.bool)
+            for _, cands in cand_map.items():
+                for cand in cands:
+                    cid = self.vocab.get_id_by_token(cand)
+                    if cid != self.vocab.get_id_by_token("<unk>"):
+                        mask[cid] = False
+            if mask.all():
+                for idx in self.vocab.get_valid_identifier_idx():
+                    mask[idx] = False
+            masks.append(mask)
+        return torch.stack(masks, dim=0), candidate_maps
 
     def load_to_tensor(self, instances: List[DataInstance]):
         batch = [

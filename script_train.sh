@@ -41,10 +41,4 @@ CUDA_VISIBLE_DEVICES=$GPU_ID python train_main.py \
     --shared_encoder \
     --varmask_prob $VARMASK_PROB \
     --seed 42 \
-    --adv_lambda 0.5 \
-    --adv_steps 2 \
-    --adv_target_label 0.0 \
-    --undetect_lambda 0.5 \
-    --selector_entropy_lambda 0.0 \
-    --selector_entropy_ramp_values 0,0.0001,0.0005,0.001 \
-    --selector_entropy_ramp_starts 0,5,10,15
+
