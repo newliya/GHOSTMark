@@ -1,4 +1,6 @@
 import json
+import os
+import logging
 import random
 from transformers import RobertaTokenizer
 from copy import deepcopy
@@ -14,7 +16,14 @@ from data_processing import (
     CodeVocab,
 )
 from ropgen_transform.py.var_name_style import normalize_name
-from alert_candidate_utils import generate_alert_style_candidates
+from alert_candidate_utils import (
+    generate_alert_style_candidates,
+    is_valid_substitue,
+    rerank_alert_style_candidates,
+)
+from rnns_retriever import RNNSRetriever, RNNSRetrieverConfig
+
+logger = logging.getLogger(__name__)
 
 
 class InMemoryJitRuntimeDataManager:
@@ -46,6 +55,7 @@ class InMemoryJitRuntimeDataManager:
 
         self.tokenizer: RobertaTokenizer = None
         self._alert_candidate_cache: Dict[str, Dict[str, List[str]]] = {}
+        self.rnns_retriever: Optional[RNNSRetriever] = None
 
     def get_transform_keys(self):
         return self.all_transform_keys
@@ -64,6 +74,33 @@ class InMemoryJitRuntimeDataManager:
         res_dict = json.load(open(json_fpath, "r"))
         self.all_varnames = res_dict["all_variable_names"]
         self.varnames_per_file = res_dict["variable_names_per_file"]
+        if self.rnns_retriever is None:
+            self.init_rnns_retriever()
+        else:
+            self.rnns_retriever.build_variable_pool(self.all_varnames, lang=self.lang)
+
+    def register_rnns_retriever(self, retriever: RNNSRetriever):
+        self.rnns_retriever = retriever
+        if self.all_varnames is not None:
+            self.rnns_retriever.build_variable_pool(self.all_varnames, lang=self.lang)
+
+    def init_rnns_retriever(self, config: Optional[RNNSRetrieverConfig] = None):
+        disable_rnns = os.getenv("BIST_DISABLE_RNNS", "0").lower() in {"1", "true", "yes"}
+        if disable_rnns:
+            logger.warning("RNNS retriever disabled by BIST_DISABLE_RNNS; using ALERT-only candidates")
+            self.rnns_retriever = None
+            return
+
+        try:
+            self.rnns_retriever = RNNSRetriever(config=config)
+            if self.all_varnames is not None:
+                self.rnns_retriever.build_variable_pool(self.all_varnames, lang=self.lang)
+        except Exception as exc:
+            logger.warning(
+                "RNNS retriever initialization failed (%s). Falling back to ALERT-only candidates.",
+                exc,
+            )
+            self.rnns_retriever = None
 
     def load_transform_mask(self, json_fpath: str):
         loaded = json.load(open(json_fpath, "r"))
@@ -325,6 +362,7 @@ class InMemoryJitRuntimeDataManager:
     def get_alert_candidate_maps(
         self, instances: List[DataInstance], top_j: int = 8, top_k: int = 16
     ) -> List[Dict[str, List[str]]]:
+        """Hybrid candidate builder: RNNS recall + ALERT context re-ranking."""
         maps: List[Dict[str, List[str]]] = []
         for instance in instances:
             if instance.id in self._alert_candidate_cache:
@@ -335,13 +373,35 @@ class InMemoryJitRuntimeDataManager:
             existing = set(varnames)
             candidate_map: Dict[str, List[str]] = {}
             for var in varnames:
-                candidates = generate_alert_style_candidates(
-                    src_var=var,
-                    code_tokens=instance.tokens,
-                    existing_names=existing,
-                    top_j=top_j,
-                    top_k=top_k,
-                )
+                if self.rnns_retriever is not None:
+                    recalled = self.rnns_retriever.retrieve_topm(
+                        tgt_word=var,
+                        lang=self.lang,
+                        existing_names=existing,
+                        top_m=max(2 * top_k, top_k + top_j),
+                    )
+                    valid = [
+                        cand
+                        for cand in recalled
+                        if is_valid_substitue(cand, var, lang=self.lang)
+                        and cand not in existing
+                    ]
+                    ranked = rerank_alert_style_candidates(
+                        src_var=var,
+                        code_tokens=instance.tokens,
+                        candidates=valid,
+                        top_k=top_k,
+                    )
+                    candidates = ranked
+                else:
+                    candidates = generate_alert_style_candidates(
+                        src_var=var,
+                        code_tokens=instance.tokens,
+                        existing_names=existing,
+                        top_j=top_j,
+                        top_k=top_k,
+                        lang=self.lang,
+                    )
                 if len(candidates) > 0:
                     candidate_map[var] = candidates
 

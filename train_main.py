@@ -19,7 +19,6 @@ from models import (
     ExtractGRUEncoder,
     WMLinearEncoder,
     MLP2,
-    FeatureDiscriminator,
 )
 
 from code_transform_provider import CodeTransformProvider
@@ -56,22 +55,6 @@ def parse_args():
     parser.add_argument("--shared_encoder", action="store_true")
     parser.add_argument(
         "--var_transform_mode", choices=["replace", "append"], default="replace"
-    )
-    parser.add_argument("--adv_lambda", type=float, default=0.5)
-    parser.add_argument("--adv_steps", type=int, default=2)
-    parser.add_argument("--adv_lr", type=float, default=1e-4)
-    parser.add_argument("--adv_hidden_dim", type=int, default=256)
-    parser.add_argument(
-        "--adv_objective",
-        choices=["flip", "fixed"],
-        default="flip",
-        help="Generator adversarial objective: 'flip' pushes wm features to clean label; 'fixed' uses adv_target_label.",
-    )
-    parser.add_argument(
-        "--adv_target_label",
-        type=float,
-        default=0.0,
-        help="Generator-side adversarial target in [0,1]. Use 0.0 for label-flip against transformed/watermarked samples.",
     )
     parser.add_argument(
         "--undetect_lambda",
@@ -284,16 +267,6 @@ def main():
 
     wm_encoder = WMLinearEncoder(N_BITS, embedding_dim=FEATURE_DIM)
     wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
-    discriminator = None
-    discriminator_optimizer = None
-    if args.adv_lambda > 0:
-        discriminator = FeatureDiscriminator(
-            input_dim=FEATURE_DIM, hidden_dim=args.adv_hidden_dim
-        )
-        discriminator.to(device)
-        discriminator_optimizer = optim.Adam(
-            discriminator.parameters(), lr=args.adv_lr
-        )
 
 
     encoder.to(device)
@@ -401,8 +374,6 @@ def main():
             wm_decoder,
             scheduled_optim,
             other_optim,
-            discriminator,
-            discriminator_optimizer,
             device,
             train_loader,
             valid_loader,
@@ -411,10 +382,6 @@ def main():
             transform_manager,
             w_var=args.wv,
             w_style=args.wt,
-            adv_weight=args.adv_lambda,
-            adv_steps=args.adv_steps,
-            adv_target_label=args.adv_target_label,
-            adv_objective=args.adv_objective,
             undetect_weight=args.undetect_lambda,
             selector_entropy_weight=args.selector_entropy_lambda,
             selector_entropy_ramp_values=entropy_ramp_values,
@@ -428,13 +395,11 @@ def main():
         logger.info(f"w_var: {args.wv}, w_style: {args.wt}")
         logger.info(f"var mask enabled: {not args.var_nomask}")
         logger.info(
-            "adversarial config: "
-            f"lambda={args.adv_lambda}, target={args.adv_target_label}, "
+            "training config: "
             f"undetect_lambda={args.undetect_lambda}, "
             f"selector_entropy_lambda={args.selector_entropy_lambda}, "
             f"selector_entropy_ramp_values={entropy_ramp_values}, "
-            f"selector_entropy_ramp_starts={entropy_ramp_starts}, "
-            f"objective={args.adv_objective}"
+            f"selector_entropy_ramp_starts={entropy_ramp_starts}"
         )
 
     trainer.do_train(N_EPOCHS)
