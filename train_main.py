@@ -3,6 +3,7 @@ import random
 import tree_sitter
 import torch.nn as nn
 import torch.optim as optim
+import os
 
 from torch.utils.data import DataLoader
 from argparse import ArgumentParser
@@ -103,6 +104,18 @@ def parse_args():
             "'0,5,10,15'. Must match ramp_values length."
         ),
     )
+    parser.add_argument(
+        "--resume_ckpt",
+        type=str,
+        default="",
+        help="Path to a saved checkpoint (models_*.pt/models_best.pt/models_backup.pt) for stage-2 fine-tuning.",
+    )
+    parser.add_argument(
+        "--resume_epoch",
+        type=int,
+        default=0,
+        help="Epoch index to start from when resuming training (e.g. 18 for last 30%% of a 25-epoch run).",
+    )
 
     return parser.parse_args()
 
@@ -149,6 +162,17 @@ def main():
     logger = setup_logger(args)
     logger.info(args)
     device = torch.device("cuda")
+
+    # Auto-configure local CodeBERT path for offline/local-only loading.
+    # This keeps the user's training command unchanged when running from repo root.
+    cwd_codebert = os.path.abspath("./codebert")
+    if "BIST_CODEBERT_PATH" not in os.environ and os.path.isdir(cwd_codebert):
+        os.environ["BIST_CODEBERT_PATH"] = cwd_codebert
+    if os.path.isdir(os.environ.get("BIST_CODEBERT_PATH", "")):
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+    # Speed-first default: keep RNNS disabled unless explicitly enabled.
+    os.environ.setdefault("BIST_ENABLE_RNNS", "0")
 
     # seed everything
     torch.manual_seed(SEED)
@@ -437,7 +461,18 @@ def main():
             f"objective={args.adv_objective}"
         )
 
-    trainer.do_train(N_EPOCHS)
+    if args.resume_ckpt:
+        if hasattr(trainer, "load_models"):
+            logger.info(f"Resuming from checkpoint: {args.resume_ckpt}")
+            trainer.load_models(args.resume_ckpt)
+        else:
+            logger.warning("Trainer does not support resume loading; ignoring --resume_ckpt")
+
+    if hasattr(trainer, "do_train"):
+        try:
+            trainer.do_train(N_EPOCHS, start_epoch=args.resume_epoch)
+        except TypeError:
+            trainer.do_train(N_EPOCHS)
 
 
 if __name__ == "__main__":

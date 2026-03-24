@@ -558,6 +558,23 @@ class UltimateWMTrainer:
             save_fname,
         )
 
+    def load_models(self, load_fname: str):
+        ckpt = torch.load(load_fname, map_location=self.device)
+        self.code_encoder.load_state_dict(ckpt["model"])
+        self.wm_encoder.load_state_dict(ckpt["wm_encoder"])
+        self.wm_decoder.load_state_dict(ckpt["wm_decoder"])
+        self.selector.load_state_dict(ckpt["selector"])
+        self.approximator.load_state_dict(ckpt["approximator"])
+
+        if self.extract_encoder is not None and ckpt.get("extract_encoder") is not None:
+            self.extract_encoder.load_state_dict(ckpt["extract_encoder"])
+        if self.discriminator is not None and ckpt.get("discriminator") is not None:
+            self.discriminator.load_state_dict(ckpt["discriminator"])
+
+        # Keep runtime vocab aligned with checkpoint if present.
+        if ckpt.get("vocab") is not None:
+            self.transform_manager.register_vocab(ckpt["vocab"])
+
     def _pprint_res_dict(self, res: Dict, prefix: str = None) -> str:
         res_str = "|"
         for k, v in res.items():
@@ -596,9 +613,9 @@ class UltimateWMTrainer:
             # save at 25th and 50th epoch
             self._save_models(f"{self.save_dir}/models_{eid}.pt")
 
-    def do_train(self, num_epochs: int):
+    def do_train(self, num_epochs: int, start_epoch: int = 0):
         try:
-            for eid in range(num_epochs):
+            for eid in range(start_epoch, num_epochs):
                 train_res = self._train_epoch(eid, self.train_loader)
                 self._post_train_actions(eid, train_res)
 
