@@ -56,6 +56,9 @@ class InMemoryJitRuntimeDataManager:
         self.tokenizer: RobertaTokenizer = None
         self._alert_candidate_cache: Dict[str, Dict[str, List[str]]] = {}
         self.rnns_retriever: Optional[RNNSRetriever] = None
+        self._jit_error_signatures = set()
+        self._jit_error_count = 0
+        self._jit_error_log_limit = 20
 
     def get_transform_keys(self):
         return self.all_transform_keys
@@ -85,6 +88,12 @@ class InMemoryJitRuntimeDataManager:
             self.rnns_retriever.build_variable_pool(self.all_varnames, lang=self.lang)
 
     def init_rnns_retriever(self, config: Optional[RNNSRetrieverConfig] = None):
+        enable_rnns = os.getenv("BIST_ENABLE_RNNS", "0").lower() in {"1", "true", "yes"}
+        if not enable_rnns:
+            logger.info("RNNS retriever disabled by default (set BIST_ENABLE_RNNS=1 to enable)")
+            self.rnns_retriever = None
+            return
+
         disable_rnns = os.getenv("BIST_DISABLE_RNNS", "0").lower() in {"1", "true", "yes"}
         if disable_rnns:
             logger.warning("RNNS retriever disabled by BIST_DISABLE_RNNS; using ALERT-only candidates")
@@ -122,10 +131,24 @@ class InMemoryJitRuntimeDataManager:
         try:
             transformed_code = self.transform_computer.code_transform(code, keys)
         except Exception as e:
-            print(f"JIT Code Transformation Failed")
-            print(f"Error: {e}")
-            print(f"Code: {code}")
-            print(f"Keys: {keys}")
+            err_sig = (str(e), tuple(keys))
+            self._jit_error_count += 1
+            if (
+                err_sig not in self._jit_error_signatures
+                and len(self._jit_error_signatures) < self._jit_error_log_limit
+            ):
+                self._jit_error_signatures.add(err_sig)
+                logger.warning(
+                    "JIT Code Transformation Failed (sample %d): error=%s, keys=%s, instance_id=%s",
+                    self._jit_error_count,
+                    e,
+                    keys,
+                    instance.id,
+                )
+            elif self._jit_error_count == self._jit_error_log_limit + 1:
+                logger.warning(
+                    "JIT transformation failures continue; suppressing additional detailed logs."
+                )
             transformed_code = code
         code_tokens, word_tokens = self.code_tokenizer.get_tokens(transformed_code)
         return DataInstance(

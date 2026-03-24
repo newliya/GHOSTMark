@@ -3,6 +3,8 @@ import random
 import tree_sitter
 import torch.nn as nn
 import torch.optim as optim
+import os
+import glob
 
 from torch.utils.data import DataLoader
 from argparse import ArgumentParser
@@ -19,6 +21,7 @@ from models import (
     ExtractGRUEncoder,
     WMLinearEncoder,
     MLP2,
+    FeatureDiscriminator,
 )
 
 from code_transform_provider import CodeTransformProvider
@@ -56,6 +59,22 @@ def parse_args():
     parser.add_argument(
         "--var_transform_mode", choices=["replace", "append"], default="replace"
     )
+    parser.add_argument("--adv_lambda", type=float, default=0.5)
+    parser.add_argument("--adv_steps", type=int, default=2)
+    parser.add_argument("--adv_lr", type=float, default=1e-4)
+    parser.add_argument("--adv_hidden_dim", type=int, default=256)
+    parser.add_argument(
+        "--adv_objective",
+        choices=["flip", "fixed"],
+        default="flip",
+        help="Generator adversarial objective: 'flip' pushes wm features to clean label; 'fixed' uses adv_target_label.",
+    )
+    parser.add_argument(
+        "--adv_target_label",
+        type=float,
+        default=0.0,
+        help="Generator-side adversarial target in [0,1]. Use 0.0 for label-flip against transformed/watermarked samples.",
+    )
     parser.add_argument(
         "--undetect_lambda",
         type=float,
@@ -85,6 +104,18 @@ def parse_args():
             "Optional comma-separated start epochs for selector entropy stages, e.g. "
             "'0,5,10,15'. Must match ramp_values length."
         ),
+    )
+    parser.add_argument(
+        "--resume_ckpt",
+        type=str,
+        default="",
+        help="Path to a saved checkpoint (models_*.pt/models_best.pt/models_backup.pt) for stage-2 fine-tuning.",
+    )
+    parser.add_argument(
+        "--resume_epoch",
+        type=int,
+        default=0,
+        help="Epoch index to start from when resuming training (e.g. 18 for last 30%% of a 25-epoch run).",
     )
 
     return parser.parse_args()
@@ -132,6 +163,17 @@ def main():
     logger = setup_logger(args)
     logger.info(args)
     device = torch.device("cuda")
+
+    # Auto-configure local CodeBERT path for offline/local-only loading.
+    # This keeps the user's training command unchanged when running from repo root.
+    cwd_codebert = os.path.abspath("./codebert")
+    if "BIST_CODEBERT_PATH" not in os.environ and os.path.isdir(cwd_codebert):
+        os.environ["BIST_CODEBERT_PATH"] = cwd_codebert
+    if os.path.isdir(os.environ.get("BIST_CODEBERT_PATH", "")):
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+    # Speed-first default: keep RNNS disabled unless explicitly enabled.
+    os.environ.setdefault("BIST_ENABLE_RNNS", "0")
 
     # seed everything
     torch.manual_seed(SEED)
@@ -267,6 +309,16 @@ def main():
 
     wm_encoder = WMLinearEncoder(N_BITS, embedding_dim=FEATURE_DIM)
     wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
+    discriminator = None
+    discriminator_optimizer = None
+    if args.adv_lambda > 0:
+        discriminator = FeatureDiscriminator(
+            input_dim=FEATURE_DIM, hidden_dim=args.adv_hidden_dim
+        )
+        discriminator.to(device)
+        discriminator_optimizer = optim.Adam(
+            discriminator.parameters(), lr=args.adv_lr
+        )
 
 
     encoder.to(device)
@@ -374,6 +426,8 @@ def main():
             wm_decoder,
             scheduled_optim,
             other_optim,
+            discriminator,
+            discriminator_optimizer,
             device,
             train_loader,
             valid_loader,
@@ -382,6 +436,10 @@ def main():
             transform_manager,
             w_var=args.wv,
             w_style=args.wt,
+            adv_weight=args.adv_lambda,
+            adv_steps=args.adv_steps,
+            adv_target_label=args.adv_target_label,
+            adv_objective=args.adv_objective,
             undetect_weight=args.undetect_lambda,
             selector_entropy_weight=args.selector_entropy_lambda,
             selector_entropy_ramp_values=entropy_ramp_values,
@@ -395,14 +453,60 @@ def main():
         logger.info(f"w_var: {args.wv}, w_style: {args.wt}")
         logger.info(f"var mask enabled: {not args.var_nomask}")
         logger.info(
-            "training config: "
+            "adversarial config: "
+            f"lambda={args.adv_lambda}, target={args.adv_target_label}, "
             f"undetect_lambda={args.undetect_lambda}, "
             f"selector_entropy_lambda={args.selector_entropy_lambda}, "
             f"selector_entropy_ramp_values={entropy_ramp_values}, "
-            f"selector_entropy_ramp_starts={entropy_ramp_starts}"
+            f"selector_entropy_ramp_starts={entropy_ramp_starts}, "
+            f"objective={args.adv_objective}"
         )
 
-    trainer.do_train(N_EPOCHS)
+    if args.resume_ckpt:
+        if hasattr(trainer, "load_models"):
+            resume_candidates = [args.resume_ckpt]
+            resume_dir = os.path.dirname(args.resume_ckpt) or "."
+            resume_candidates.extend(
+                [
+                    os.path.join(resume_dir, "models_best.pt"),
+                    os.path.join(resume_dir, "models_24.pt"),
+                    os.path.join(resume_dir, "models_19.pt"),
+                    os.path.join(resume_dir, "models_backup.pt"),
+                ]
+            )
+            # add any epoch checkpoints as additional fallback candidates
+            epoch_ckpts = sorted(
+                glob.glob(os.path.join(resume_dir, "models_*.pt")),
+                reverse=True,
+            )
+            resume_candidates.extend(epoch_ckpts)
+
+            loaded = False
+            tried = set()
+            for ckpt_path in resume_candidates:
+                if ckpt_path in tried or not os.path.isfile(ckpt_path):
+                    continue
+                tried.add(ckpt_path)
+                try:
+                    logger.info(f"Resuming from checkpoint: {ckpt_path}")
+                    trainer.load_models(ckpt_path)
+                    loaded = True
+                    break
+                except Exception as exc:
+                    logger.warning(f"Failed to load checkpoint {ckpt_path}: {exc}")
+            if not loaded:
+                raise RuntimeError(
+                    "No valid checkpoint could be loaded. "
+                    "The specified checkpoint may be corrupted (common after forced interrupt during save)."
+                )
+        else:
+            logger.warning("Trainer does not support resume loading; ignoring --resume_ckpt")
+
+    if hasattr(trainer, "do_train"):
+        try:
+            trainer.do_train(N_EPOCHS, start_epoch=args.resume_epoch)
+        except TypeError:
+            trainer.do_train(N_EPOCHS)
 
 
 if __name__ == "__main__":

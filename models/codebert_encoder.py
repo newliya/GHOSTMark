@@ -30,7 +30,12 @@ class CodeBertEncoder(nn.Module):
     def _resolve_model_source(self) -> str:
         env_model_path = os.getenv("BIST_CODEBERT_PATH")
         repo_codebert_dir = str(Path(__file__).resolve().parents[1] / "codebert")
-        candidate_paths = [env_model_path, "./codebert", repo_codebert_dir]
+        candidate_paths = [
+            env_model_path,
+            "./codebert",
+            repo_codebert_dir,
+            "/mnt/d/lfw/Src/bist_first/codebert",
+        ]
         for path_str in candidate_paths:
             if not path_str:
                 continue
