@@ -1,0 +1,30 @@
+function squarePerimeter(_ref_map) {
+return Math.round(_ref_map * 4);
+}
+const _ = require("lodash")
+
+function compare(object1, object2){
+    return _.isEqual(object1, object2)
+}
+
+var arg00 = 10;
+var x0 = squarePerimeter(arg00);
+var v0 = 40;
+if(!compare(x0, v0)){
+    throw 'Error at 1th assert statement. Value = ' + JSON.stringify(x)  
+}
+
+var arg10 = 5;
+var x1 = squarePerimeter(arg10);
+var v1 = 20;
+if(!compare(x1, v1)){
+    throw 'Error at 2th assert statement. Value = ' + JSON.stringify(x)  
+}
+
+var arg20 = 4;
+var x2 = squarePerimeter(arg20);
+var v2 = 16;
+if(!compare(x2, v2)){
+    throw 'Error at 3th assert statement. Value = ' + JSON.stringify(x)  
+}
+

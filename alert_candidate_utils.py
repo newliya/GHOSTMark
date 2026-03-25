@@ -28,6 +28,17 @@ c_keywords = {
     "_Noreturn", "_Static_assert", "_Thread_local", "__func__",
 }
 
+javascript_keywords = {
+    "await", "break", "case", "catch", "class", "const", "continue", "debugger", "default", "delete",
+    "do", "else", "enum", "export", "extends", "false", "finally", "for", "function", "if",
+    "import", "in", "instanceof", "let", "new", "null", "return", "super", "switch", "this",
+    "throw", "true", "try", "typeof", "var", "void", "while", "with", "yield",
+}
+
+javascript_restricted_ids = {
+    "arguments", "eval",
+}
+
 
 def split_subtokens(name: str) -> List[str]:
     name = name.strip("_")
@@ -57,7 +68,9 @@ def is_valid_variable_name(name: str, lang: Optional[str] = None) -> bool:
         return not iskeyword(name) and name not in python_keywords
     if lang in {"java"}:
         return name not in java_keywords
-    if lang in {"c", "cpp", "c++", "javascript", "js"}:
+    if lang in {"javascript", "js"}:
+        return name not in javascript_keywords and name not in javascript_restricted_ids
+    if lang in {"c", "cpp", "c++"}:
         return name not in c_keywords
     return True
 
@@ -143,7 +156,6 @@ def generate_alert_style_candidates(
             new_name = apply_style(cand_subtokens, src_var)
             if (
                 is_valid_substitue(new_name, src_var, lang)
-                and _is_identifier(new_name)
                 and new_name not in existing_names
                 and new_name not in cands
             ):

@@ -4,6 +4,7 @@ import tree_sitter
 import torch.nn as nn
 import torch.optim as optim
 import os
+import glob
 
 from torch.utils.data import DataLoader
 from argparse import ArgumentParser
@@ -226,6 +227,8 @@ def main():
         train_dataset,
         batch_size=BATCH_SIZE,
         shuffle=True,
+        # BatchNorm layers in encoders/selectors require batch_size > 1 in training.
+        drop_last=True,
         collate_fn=DynamicWMCollator(N_BITS),
     )
     valid_loader = DataLoader(
@@ -463,8 +466,41 @@ def main():
 
     if args.resume_ckpt:
         if hasattr(trainer, "load_models"):
-            logger.info(f"Resuming from checkpoint: {args.resume_ckpt}")
-            trainer.load_models(args.resume_ckpt)
+            resume_candidates = [args.resume_ckpt]
+            resume_dir = os.path.dirname(args.resume_ckpt) or "."
+            resume_candidates.extend(
+                [
+                    os.path.join(resume_dir, "models_best.pt"),
+                    os.path.join(resume_dir, "models_24.pt"),
+                    os.path.join(resume_dir, "models_19.pt"),
+                    os.path.join(resume_dir, "models_backup.pt"),
+                ]
+            )
+            # add any epoch checkpoints as additional fallback candidates
+            epoch_ckpts = sorted(
+                glob.glob(os.path.join(resume_dir, "models_*.pt")),
+                reverse=True,
+            )
+            resume_candidates.extend(epoch_ckpts)
+
+            loaded = False
+            tried = set()
+            for ckpt_path in resume_candidates:
+                if ckpt_path in tried or not os.path.isfile(ckpt_path):
+                    continue
+                tried.add(ckpt_path)
+                try:
+                    logger.info(f"Resuming from checkpoint: {ckpt_path}")
+                    trainer.load_models(ckpt_path)
+                    loaded = True
+                    break
+                except Exception as exc:
+                    logger.warning(f"Failed to load checkpoint {ckpt_path}: {exc}")
+            if not loaded:
+                raise RuntimeError(
+                    "No valid checkpoint could be loaded. "
+                    "The specified checkpoint may be corrupted (common after forced interrupt during save)."
+                )
         else:
             logger.warning("Trainer does not support resume loading; ignoring --resume_ckpt")
 
