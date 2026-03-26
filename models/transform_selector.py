@@ -59,17 +59,41 @@ class TransformSelector(nn.Module):
         else:
             self.vocab_mask = None
 
-    def _get_random_mask_like(self, like: torch.Tensor):
-        return torch.rand_like(like) < self.mask_prob
+    def _get_random_mask_like(
+        self,
+        like: torch.Tensor,
+        mask_prob: Optional[torch.Tensor] = None,
+    ):
+        if mask_prob is None:
+            return torch.rand_like(like) < self.mask_prob
+        return torch.rand_like(like) < mask_prob
+
+    def _compute_adaptive_mask_prob(self, valid_counts: torch.Tensor) -> torch.Tensor:
+        # Conservative masking for small candidate sets to protect MsgAcc.
+        valid_counts = valid_counts.view(-1, 1)
+        probs = torch.full(
+            (valid_counts.shape[0], 1),
+            float(self.mask_prob),
+            device=valid_counts.device,
+            dtype=torch.float32,
+        )
+        probs = torch.where(valid_counts < 20, torch.full_like(probs, 0.1), probs)
+        probs = torch.where(valid_counts < 8, torch.zeros_like(probs), probs)
+        return probs
 
     def _mask_with_random_preserve_valid(
         self,
         outputs: torch.Tensor,
         base_mask: Optional[torch.Tensor] = None,
+        adaptive_mask: bool = False,
     ) -> torch.Tensor:
         # valid positions are finite logits (i.e., not blocked by base mask)
         valid = torch.isfinite(outputs)
-        rand_mask = self._get_random_mask_like(outputs)
+        mask_prob = None
+        if adaptive_mask:
+            valid_counts = valid.sum(dim=1).float()
+            mask_prob = self._compute_adaptive_mask_prob(valid_counts)
+        rand_mask = self._get_random_mask_like(outputs, mask_prob=mask_prob)
         if base_mask is not None:
             rand_mask = rand_mask & (~base_mask)
         rand_mask = rand_mask & valid
@@ -94,6 +118,8 @@ class TransformSelector(nn.Module):
         wm_feature: torch.Tensor,
         variable_mask: Optional[torch.Tensor] = None,
         random_mask: bool = True,
+        adaptive_random_mask: bool = False,
+        logit_bias: Optional[torch.Tensor] = None,
         return_probs: bool = False,
     ):
         outputs = self.var_selector(code_feature, wm_feature)
@@ -101,11 +127,18 @@ class TransformSelector(nn.Module):
         if variable_mask is None:
             variable_mask = self.vocab_mask
 
+        if logit_bias is not None:
+            outputs = outputs + logit_bias
+
         if variable_mask is not None:
             outputs = torch.masked_fill(outputs, variable_mask, float("-inf"))
 
         if random_mask:
-            outputs = self._mask_with_random_preserve_valid(outputs, variable_mask)
+            outputs = self._mask_with_random_preserve_valid(
+                outputs,
+                variable_mask,
+                adaptive_mask=adaptive_random_mask,
+            )
 
         if return_probs:
             probs = torch.softmax(outputs, dim=-1)

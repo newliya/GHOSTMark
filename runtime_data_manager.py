@@ -1,4 +1,5 @@
 import json
+import hashlib
 import os
 import logging
 import random
@@ -56,6 +57,10 @@ class InMemoryJitRuntimeDataManager:
         self.tokenizer: RobertaTokenizer = None
         self._alert_candidate_cache: Dict[str, Dict[str, List[str]]] = {}
         self.rnns_retriever: Optional[RNNSRetriever] = None
+        self.var_candidate_mode = os.getenv("BIST_VAR_CAND_MODE", "soft_prior").lower()
+        self.var_candidate_prior_beta = float(os.getenv("BIST_VAR_PRIOR_BETA", "2.0"))
+        self.var_candidate_min_size = int(os.getenv("BIST_VAR_CAND_MIN", "8"))
+        self.var_candidate_mid_size = int(os.getenv("BIST_VAR_CAND_MID", "20"))
         self._jit_error_signatures = set()
         self._jit_error_count = 0
         self._jit_error_log_limit = 20
@@ -278,6 +283,28 @@ class InMemoryJitRuntimeDataManager:
 
         return instances
 
+
+    def _choose_deterministic_src_var(
+        self,
+        instance_id: str,
+        new_token: str,
+        varnames: List[Tuple[str, int]],
+        candidate_map: Optional[Dict[str, List[str]]] = None,
+    ) -> str:
+        """Pick a stable source variable for a predicted token to reduce training noise."""
+        if candidate_map is not None:
+            compatible = sorted([v for v, cands in candidate_map.items() if new_token in cands])
+            if len(compatible) > 0:
+                digest = hashlib.md5(f"{instance_id}::{new_token}".encode("utf-8")).hexdigest()
+                return compatible[int(digest, 16) % len(compatible)]
+
+        # fallback: deterministic over all variables in the instance
+        names = sorted([name for name, _ in varnames])
+        if len(names) == 0:
+            return ""
+        digest = hashlib.md5(f"{instance_id}::fallback::{new_token}".encode("utf-8")).hexdigest()
+        return names[int(digest, 16) % len(names)]
+    
     def _jit_varname_substitution(
         self,
         instance: DataInstance,
@@ -292,16 +319,13 @@ class InMemoryJitRuntimeDataManager:
         if len(varnames) == 0:
             return new_instance, ("no feasible substitution", "")
 
-        # src_var = random.choice(varnames) if old_token is None else old_token
         if old_token is None:
-            if candidate_map is not None:
-                compatible = [v for v, cands in candidate_map.items() if new_token in cands]
-                if len(compatible) > 0:
-                    src_var = random.choice(compatible)
-                else:
-                    src_var = random.choice(varnames)[0]
-            else:
-                src_var = random.choice(varnames)[0]
+            src_var = self._choose_deterministic_src_var(
+                instance_id=instance.id,
+                new_token=new_token,
+                varnames=varnames,
+                candidate_map=candidate_map,
+            )
         else:
             src_var = old_token
 
@@ -402,6 +426,9 @@ class InMemoryJitRuntimeDataManager:
                         lang=self.lang,
                         existing_names=existing,
                         top_m=max(2 * top_k, top_k + top_j),
+                        min_distance=self.rnns_retriever.config.min_distance,
+                        max_distance=self.rnns_retriever.config.max_distance,
+                        diversify_bins=self.rnns_retriever.config.diversify_bins,
                     )
                     valid = [
                         cand
@@ -432,6 +459,61 @@ class InMemoryJitRuntimeDataManager:
             maps.append(candidate_map)
         return maps
 
+    def get_alert_candidate_constraints(
+        self,
+        instances: List[DataInstance],
+        vocab_size: int,
+        top_j: int = 8,
+        top_k: int = 16,
+    ) -> Tuple[torch.Tensor, torch.Tensor, List[Dict[str, List[str]]]]:
+        candidate_maps = self.get_alert_candidate_maps(instances, top_j=top_j, top_k=top_k)
+        masks = []
+        biases = []
+
+        valid_identifier_idx = self.vocab.get_valid_identifier_idx()
+        unk_id = self.vocab.get_id_by_token("<unk>")
+
+        for cand_map in candidate_maps:
+            mask = torch.ones(vocab_size, dtype=torch.bool)
+            bias = torch.zeros(vocab_size, dtype=torch.float32)
+
+            # Base validity mask from original SRC behavior.
+            mask[valid_identifier_idx] = False
+
+            unique_candidates: List[str] = []
+            seen = set()
+            for _, cands in cand_map.items():
+                for cand in cands:
+                    if cand in seen:
+                        continue
+                    seen.add(cand)
+                    unique_candidates.append(cand)
+
+            cand_size = len(unique_candidates)
+            if self.var_candidate_mode == "hard":
+                # Legacy hard mask: keep only candidate tokens.
+                mask = torch.ones(vocab_size, dtype=torch.bool)
+                for cand in unique_candidates:
+                    cid = self.vocab.get_id_by_token(cand)
+                    if cid != unk_id:
+                        mask[cid] = False
+                if mask.all():
+                    mask[valid_identifier_idx] = False
+            else:
+                # Soft prior: keep validity mask, boost candidate logits by ranking.
+                if cand_size >= self.var_candidate_min_size:
+                    for rank, cand in enumerate(unique_candidates):
+                        cid = self.vocab.get_id_by_token(cand)
+                        if cid == unk_id:
+                            continue
+                        score = self.var_candidate_prior_beta / (1.0 + float(rank))
+                        bias[cid] += score
+
+            masks.append(mask)
+            biases.append(bias)
+
+        return torch.stack(masks, dim=0), torch.stack(biases, dim=0), candidate_maps
+
     def get_alert_candidate_masks(
         self,
         instances: List[DataInstance],
@@ -439,20 +521,14 @@ class InMemoryJitRuntimeDataManager:
         top_j: int = 8,
         top_k: int = 16,
     ) -> Tuple[torch.Tensor, List[Dict[str, List[str]]]]:
-        candidate_maps = self.get_alert_candidate_maps(instances, top_j=top_j, top_k=top_k)
-        masks = []
-        for cand_map in candidate_maps:
-            mask = torch.ones(vocab_size, dtype=torch.bool)
-            for _, cands in cand_map.items():
-                for cand in cands:
-                    cid = self.vocab.get_id_by_token(cand)
-                    if cid != self.vocab.get_id_by_token("<unk>"):
-                        mask[cid] = False
-            if mask.all():
-                for idx in self.vocab.get_valid_identifier_idx():
-                    mask[idx] = False
-            masks.append(mask)
-        return torch.stack(masks, dim=0), candidate_maps
+        """Backward-compatible wrapper returning only masks + candidate maps."""
+        masks, _, candidate_maps = self.get_alert_candidate_constraints(
+            instances,
+            vocab_size,
+            top_j=top_j,
+            top_k=top_k,
+        )
+        return masks, candidate_maps
 
     def load_to_tensor(self, instances: List[DataInstance]):
         batch = [

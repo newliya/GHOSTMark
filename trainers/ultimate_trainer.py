@@ -100,6 +100,7 @@ class UltimateWMTrainer:
 
         self.best_metric = 0
         self.var_random_mask = True
+        self.var_adaptive_random_mask = True
 
         if self.adv_weight > 0 and (
             self.discriminator is None or self.discriminator_optimizer is None
@@ -133,6 +134,9 @@ class UltimateWMTrainer:
 
     def set_var_random_mask_enabled(self, enable: bool):
         self.var_random_mask = enable
+
+    def set_var_adaptive_random_mask_enabled(self, enable: bool):
+        self.var_adaptive_random_mask = enable
 
     def _set_discriminator_requires_grad(self, requires_grad: bool):
         if self.discriminator is None:
@@ -207,16 +211,19 @@ class UltimateWMTrainer:
             # feature warping
             # vs for variable selection, ss for style selection
             ori_instances = self.transform_manager.get_original_instances(instance_ids)
-            v_masks, candidate_maps = self.transform_manager.get_alert_candidate_masks(
+            v_masks, v_bias, candidate_maps = self.transform_manager.get_alert_candidate_constraints(
                 ori_instances,
                 vocab_size=len(self.transform_manager.vocab),
             )
             v_masks = v_masks.to(self.device)
+            v_bias = v_bias.to(self.device)
             vs_output = self.selector.var_selector_forward(
                 code_feature,
                 wm_feature,
                 variable_mask=v_masks,
                 random_mask=self.var_random_mask,
+                adaptive_random_mask=self.var_adaptive_random_mask,
+                logit_bias=v_bias,
             )
             vs_logits = torch.log_softmax(vs_output, dim=1)
             vs_probs = torch.softmax(vs_output, dim=1)
@@ -453,16 +460,19 @@ class UltimateWMTrainer:
             wm_feature = self.wm_encoder(wms)
 
             ori_instances = self.transform_manager.get_original_instances(instance_ids)
-            v_masks, candidate_maps = self.transform_manager.get_alert_candidate_masks(
+            v_masks, v_bias, candidate_maps = self.transform_manager.get_alert_candidate_constraints(
                 ori_instances,
                 vocab_size=len(self.transform_manager.vocab),
             )
             v_masks = v_masks.to(self.device)
+            v_bias = v_bias.to(self.device)
             vs_output = self.selector.var_selector_forward(
                 code_feature,
                 wm_feature,
                 variable_mask=v_masks,
                 random_mask=self.var_random_mask,
+                adaptive_random_mask=self.var_adaptive_random_mask,
+                logit_bias=v_bias,
             )
             vs_logits = torch.log_softmax(vs_output, dim=1)
             vs_onehots = F.gumbel_softmax(vs_logits, tau=0.5, hard=True)
