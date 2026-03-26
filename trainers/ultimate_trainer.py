@@ -46,6 +46,14 @@ class UltimateWMTrainer:
         adv_target_label: float = 0.0,
         adv_objective: str = "flip",
         undetect_weight: float = 0.0,
+        msg_acc_floor: float = 0.9,
+        msg_acc_tolerance: float = 0.05,
+        reg_min_scale: float = 0.1,
+        decode_boost_factor: float = 10.0,
+        trans_decode_weight: float = 2.0,
+        decode_noise_std: float = 0.0,
+        msg_acc_ema_beta: float = 0.9,
+        hard_msg_guard: bool = False,
         selector_entropy_weight: float = 0.0,
         selector_entropy_ramp_values: Optional[List[float]] = None,
         selector_entropy_ramp_starts: Optional[List[int]] = None,
@@ -71,6 +79,14 @@ class UltimateWMTrainer:
         self.adv_target_label = adv_target_label
         self.adv_objective = adv_objective
         self.undetect_weight = undetect_weight
+        self.msg_acc_floor = msg_acc_floor
+        self.msg_acc_tolerance = msg_acc_tolerance
+        self.reg_min_scale = reg_min_scale
+        self.decode_boost_factor = decode_boost_factor
+        self.trans_decode_weight = trans_decode_weight
+        self.decode_noise_std = decode_noise_std
+        self.msg_acc_ema_beta = msg_acc_ema_beta
+        self.hard_msg_guard = hard_msg_guard
         self.selector_entropy_weight = selector_entropy_weight
         self.selector_entropy_ramp_values = selector_entropy_ramp_values
         self.selector_entropy_ramp_starts = selector_entropy_ramp_starts
@@ -113,6 +129,20 @@ class UltimateWMTrainer:
             raise ValueError("adv_target_label must be in [0, 1]")
         if self.adv_objective not in {"flip", "fixed"}:
             raise ValueError("adv_objective must be one of: flip, fixed")
+        if not (0.0 <= self.msg_acc_floor <= 1.0):
+            raise ValueError("msg_acc_floor must be in [0, 1]")
+        if self.msg_acc_tolerance <= 0:
+            raise ValueError("msg_acc_tolerance must be > 0")
+        if not (0.0 <= self.reg_min_scale <= 1.0):
+            raise ValueError("reg_min_scale must be in [0, 1]")
+        if self.decode_boost_factor < 0.0:
+            raise ValueError("decode_boost_factor must be >= 0")
+        if self.trans_decode_weight <= 0.0:
+            raise ValueError("trans_decode_weight must be > 0")
+        if self.decode_noise_std < 0.0:
+            raise ValueError("decode_noise_std must be >= 0")
+        if not (0.0 <= self.msg_acc_ema_beta < 1.0):
+            raise ValueError("msg_acc_ema_beta must be in [0, 1)")
         if (self.selector_entropy_ramp_values is None) != (
             self.selector_entropy_ramp_starts is None
         ):
@@ -177,9 +207,16 @@ class UltimateWMTrainer:
         tot_d_loss = 0.0
         tot_undetect_loss = 0.0
         tot_selector_entropy = 0.0
+        tot_batch_msg_acc = 0.0
+        tot_batch_bit_acc = 0.0
+        tot_reg_scale = 0.0
+        tot_decode_boost = 0.0
+        tot_guard_active = 0.0
+        ema_msg_acc = 1.0
 
         for bid, batch in enumerate(progress):
             cur_selector_entropy_weight = self._get_selector_entropy_weight(eid)
+            guard_active = self.hard_msg_guard and (ema_msg_acc < self.msg_acc_floor)
             (x, length, padding_mask, instance_ids, wms, wmids) = batch
 
             x = x.to(self.device)
@@ -261,7 +298,7 @@ class UltimateWMTrainer:
                 # shared code encoder
                 tfeatures = self.code_encoder(tx, tl, tmask)
 
-            if self.discriminator is not None:
+            if self.discriminator is not None and (not guard_active):
                 self._set_discriminator_requires_grad(True)
                 d_loss_total = 0.0
                 for _ in range(self.adv_steps):
@@ -281,17 +318,24 @@ class UltimateWMTrainer:
             # computing feature distance loss
             warper_dist_loss = self.warper_loss_fn(feat_warped, tfeatures)
             adv_feature = feat_warped
-            feat_warped = feat_warped + torch.randn_like(feat_warped) * 0.1
+            if self.decode_noise_std > 0:
+                feat_warped = feat_warped + torch.randn_like(feat_warped) * self.decode_noise_std
 
             # compute decoding loss
             outputs = self.wm_decoder(feat_warped)
             probs = torch.sigmoid(outputs)
             decode_loss = self.loss_fn(probs, wms)
             preds = torch.where(probs > 0.5, 1, 0)
+            batch_bit_acc = (preds == wms).float().mean().detach()
 
             toutputs = self.wm_decoder(tfeatures)
             tprobs = torch.sigmoid(toutputs)
             t_loss = self.loss_fn(tprobs, wms)
+            tpreds = torch.where(tprobs > 0.5, 1, 0)
+
+            clean_msg_acc = (preds == wms).all(dim=1).float().mean().detach()
+            transformed_msg_acc = (tpreds == wms).all(dim=1).float().mean().detach()
+            batch_msg_acc = torch.minimum(clean_msg_acc, transformed_msg_acc)
 
             if self.discriminator is not None:
                 self._set_discriminator_requires_grad(False)
@@ -326,14 +370,28 @@ class UltimateWMTrainer:
             else:
                 selector_entropy = torch.tensor(0.0, device=self.device)
 
+            msg_gap = torch.clamp(
+                self.msg_acc_floor - batch_msg_acc, min=0.0
+            )
+            protection_ratio = torch.clamp(
+                msg_gap / self.msg_acc_tolerance, min=0.0, max=1.0
+            )
+            reg_scale = 1.0 - (1.0 - self.reg_min_scale) * protection_ratio
+            decode_boost = 1.0 + self.decode_boost_factor * protection_ratio
+            if guard_active:
+                reg_scale = torch.tensor(0.0, device=self.device)
+                decode_boost = torch.tensor(
+                    1.0 + self.decode_boost_factor, device=self.device
+                )
+
             warper_dist_loss = 0.25 * warper_dist_loss
+            selector_entropy_term = 0.0 if guard_active else cur_selector_entropy_weight
             loss = (
-                decode_loss
-                + t_loss
-                + warper_dist_loss
-                + self.adv_weight * adv_loss
-                + self.undetect_weight * undetect_loss
-                - cur_selector_entropy_weight * selector_entropy
+                decode_boost * (decode_loss + self.trans_decode_weight * t_loss)
+                + reg_scale * warper_dist_loss
+                + reg_scale * self.adv_weight * adv_loss
+                + reg_scale * self.undetect_weight * undetect_loss
+                - selector_entropy_term * selector_entropy
             )
             self.main_optimizer.zero_grad()
             self.secondary_optimizer.zero_grad()
@@ -343,9 +401,6 @@ class UltimateWMTrainer:
             self.secondary_optimizer.step()
             if self.discriminator is not None:
                 self._set_discriminator_requires_grad(True)
-
-            # simulated decoding
-            tpreds = torch.where(tprobs > 0.5, 1, 0)
 
             # update metrics
             tot_acc += (preds == wms).float().mean().item()
@@ -357,6 +412,15 @@ class UltimateWMTrainer:
             tot_d_loss += d_loss_avg
             tot_undetect_loss += undetect_loss.item()
             tot_selector_entropy += selector_entropy.item()
+            tot_batch_msg_acc += batch_msg_acc.item()
+            tot_batch_bit_acc += batch_bit_acc.item()
+            tot_reg_scale += reg_scale.item()
+            tot_decode_boost += decode_boost.item()
+            tot_guard_active += 1.0 if guard_active else 0.0
+            ema_msg_acc = (
+                self.msg_acc_ema_beta * ema_msg_acc
+                + (1 - self.msg_acc_ema_beta) * batch_msg_acc.item()
+            )
 
             avg_acc = tot_acc / (bid + 1)
             avg_real_acc = tot_real_acc / (bid + 1)
@@ -367,6 +431,11 @@ class UltimateWMTrainer:
             avg_d_loss = tot_d_loss / (bid + 1)
             avg_undetect_loss = tot_undetect_loss / (bid + 1)
             avg_selector_entropy = tot_selector_entropy / (bid + 1)
+            avg_batch_msg_acc = tot_batch_msg_acc / (bid + 1)
+            avg_batch_bit_acc = tot_batch_bit_acc / (bid + 1)
+            avg_reg_scale = tot_reg_scale / (bid + 1)
+            avg_decode_boost = tot_decode_boost / (bid + 1)
+            avg_guard_active = tot_guard_active / (bid + 1)
 
             if self.discriminator is not None:
                 progress.set_description(
@@ -374,6 +443,10 @@ class UltimateWMTrainer:
                     f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
                     f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} "
                     f"| adv {avg_adv_loss:.4f} | und {avg_undetect_loss:.4f} "
+                    f"| bmsg {avg_batch_msg_acc:.4f} | bbit {avg_batch_bit_acc:.4f} "
+                    f"| regS {avg_reg_scale:.3f} "
+                    f"| decB {avg_decode_boost:.3f} "
+                    f"| guard {avg_guard_active:.2f} "
                     f"| H {avg_selector_entropy:.4f} | Hw {cur_selector_entropy_weight:.4g} "
                     f"| d {avg_d_loss:.4f} |"
                 )
@@ -382,7 +455,11 @@ class UltimateWMTrainer:
                     f"| epoch {eid:03d} | acc {avg_acc:.4f} "
                     f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
                     f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} "
-                    f"| und {avg_undetect_loss:.4f} | H {avg_selector_entropy:.4f} "
+                    f"| und {avg_undetect_loss:.4f} | bmsg {avg_batch_msg_acc:.4f} "
+                    f"| bbit {avg_batch_bit_acc:.4f} "
+                    f"| regS {avg_reg_scale:.3f} | decB {avg_decode_boost:.3f} "
+                    f"| guard {avg_guard_active:.2f} "
+                    f"| H {avg_selector_entropy:.4f} "
                     f"| Hw {cur_selector_entropy_weight:.4g} |"
                 )
 
@@ -403,6 +480,11 @@ class UltimateWMTrainer:
             res_dict["d_loss"] = avg_d_loss
         res_dict["undetect_loss"] = avg_undetect_loss
         res_dict["selector_entropy"] = avg_selector_entropy
+        res_dict["batch_msg_acc"] = avg_batch_msg_acc
+        res_dict["batch_bit_acc"] = avg_batch_bit_acc
+        res_dict["reg_scale"] = avg_reg_scale
+        res_dict["decode_boost"] = avg_decode_boost
+        res_dict["guard_active"] = avg_guard_active
 
         return res_dict
 
