@@ -47,7 +47,7 @@ class CodeBertEncoder(nn.Module):
             "Set BIST_CODEBERT_PATH to your local model directory "
             f"(searched: {[p for p in candidate_paths if p]})."
         )
-
+    
     def forward(
         self, x: torch.Tensor, lengths: torch.Tensor, src_key_padding_mask: torch.Tensor
     ):

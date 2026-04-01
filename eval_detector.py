@@ -103,15 +103,6 @@ def compute_auc(scores: torch.Tensor, labels: torch.Tensor) -> float:
     return torch.trapz(tpr, fpr).item()
 
 
-
-def compute_undetectability_from_auc(auc: float) -> float:
-    """Higher is better (harder to detect)."""
-    if auc != auc:  # NaN guard
-        return float("nan")
-    return 1.0 - auc
-
-
-
 def build_transform_manager(lang: str, dataset: str, all_instances):
     parser = tree_sitter.Parser()
     parser_lang = tree_sitter.Language("./parser/languages.so", lang)
@@ -176,18 +167,8 @@ def collect_features(
             code_feature = code_encoder(x, lengths, src_mask)
             wm_feature = wm_encoder(wms)
 
-            ori_instances = transform_manager.get_original_instances(instance_ids)
-            v_masks, candidate_maps = transform_manager.get_alert_candidate_masks(
-                ori_instances,
-                vocab_size=len(transform_manager.vocab),
-            )
-            v_masks = v_masks.to(device)
-
             vs_output = selector.var_selector_forward(
-                code_feature,
-                wm_feature,
-                variable_mask=v_masks,
-                random_mask=random_mask,
+                code_feature, wm_feature, random_mask=random_mask
             )
             vs_ids = torch.argmax(vs_output, dim=1).tolist()
 
@@ -196,11 +177,9 @@ def collect_features(
             )
             ss_ids = torch.argmax(ss_output, dim=1).tolist()
 
+            ori_instances = transform_manager.get_original_instances(instance_ids)
             t_instances, _ = transform_manager.varname_transform_on_instances(
-                ori_instances,
-                vs_ids,
-                mode=var_transform_mode,
-                candidate_maps=candidate_maps,
+                ori_instances, vs_ids, mode=var_transform_mode
             )
             t_instances = transform_manager.transform_on_instances(t_instances, ss_ids)
 
@@ -381,13 +360,11 @@ def main():
     acc = (preds == test_labels.squeeze(1)).float().mean().item()
     f1 = compute_f1(preds.cpu(), test_labels.squeeze(1).cpu())
     auc = compute_auc(probs.cpu(), test_labels.squeeze(1).cpu())
-    undetectability = compute_undetectability_from_auc(auc)
 
     logger.info(f"Detect Accuracy: {acc:.4f}")
     logger.info(f"Detect F1: {f1:.4f}")
     logger.info(f"Detect AUC: {auc:.4f}")
-    logger.info(f"Undetectability (1-AUC): {undetectability:.4f}")
-    
+
     if args.write_output:
         os.makedirs("./results", exist_ok=True)
         if args.output_path:
@@ -405,7 +382,6 @@ def main():
                     "accuracy": acc,
                     "f1": f1,
                     "auc": auc,
-                    "undetectability": undetectability,
                 },
                 fo,
                 indent=2,

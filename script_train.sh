@@ -41,4 +41,3 @@ CUDA_VISIBLE_DEVICES=$GPU_ID python train_main.py \
     --shared_encoder \
     --varmask_prob $VARMASK_PROB \
     --seed 42 \
-

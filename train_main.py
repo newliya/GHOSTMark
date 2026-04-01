@@ -82,72 +82,6 @@ def parse_args():
         help="Weight for aligning transformed features with original code features.",
     )
     parser.add_argument(
-        "--msg_acc_floor",
-        type=float,
-        default=0.9,
-        help=(
-            "Minimum batch-level bit accuracy target for watermark decoding. "
-            "When decoding falls below this value, regularization terms are "
-            "down-weighted and decode losses are up-weighted."
-        ),
-    )
-    parser.add_argument(
-        "--msg_acc_tolerance",
-        type=float,
-        default=0.05,
-        help=(
-            "Tolerance band around --msg_acc_floor for adaptive loss scaling. "
-            "Smaller values make the protection more aggressive."
-        ),
-    )
-    parser.add_argument(
-        "--reg_min_scale",
-        type=float,
-        default=0.1,
-        help=(
-            "Lower bound for scaling regularization losses "
-            "(warp/adv/undetect) when message accuracy drops."
-        ),
-    )
-    parser.add_argument(
-        "--decode_boost_factor",
-        type=float,
-        default=10.0,
-        help=(
-            "Maximum extra multiplier for decode losses when message accuracy "
-            "falls below --msg_acc_floor."
-        ),
-    )
-    parser.add_argument(
-        "--trans_decode_weight",
-        type=float,
-        default=2.0,
-        help="Extra weight for transformed-path decode loss (t_loss).",
-    )
-    parser.add_argument(
-        "--decode_noise_std",
-        type=float,
-        default=0.0,
-        help=(
-            "Std of Gaussian noise injected into warped features before decoding. "
-            "Set to 0.0 to avoid harming message accuracy."
-        ),
-    )
-    parser.add_argument(
-        "--msg_acc_ema_beta",
-        type=float,
-        default=0.9,
-        help="EMA momentum for strict message accuracy used by hard guard.",
-    )
-    parser.add_argument(
-        "--hard_msg_guard",
-        action="store_true",
-        help=(
-            "If enabled, when EMA message accuracy is below floor, disable "
-            "regularization/adversarial objectives and train decode path only."
-        ),
-    )
-    parser.add_argument(
         "--selector_entropy_lambda",
         type=float,
         default=0.0,
@@ -293,6 +227,8 @@ def main():
         train_dataset,
         batch_size=BATCH_SIZE,
         shuffle=True,
+        # BatchNorm layers in encoders/selectors require batch_size > 1 in training.
+        drop_last=True,
         collate_fn=DynamicWMCollator(N_BITS),
     )
     valid_loader = DataLoader(
@@ -507,14 +443,6 @@ def main():
             adv_target_label=args.adv_target_label,
             adv_objective=args.adv_objective,
             undetect_weight=args.undetect_lambda,
-            msg_acc_floor=args.msg_acc_floor,
-            msg_acc_tolerance=args.msg_acc_tolerance,
-            reg_min_scale=args.reg_min_scale,
-            decode_boost_factor=args.decode_boost_factor,
-            trans_decode_weight=args.trans_decode_weight,
-            decode_noise_std=args.decode_noise_std,
-            msg_acc_ema_beta=args.msg_acc_ema_beta,
-            hard_msg_guard=args.hard_msg_guard,
             selector_entropy_weight=args.selector_entropy_lambda,
             selector_entropy_ramp_values=entropy_ramp_values,
             selector_entropy_ramp_starts=entropy_ramp_starts,
@@ -530,14 +458,6 @@ def main():
             "adversarial config: "
             f"lambda={args.adv_lambda}, target={args.adv_target_label}, "
             f"undetect_lambda={args.undetect_lambda}, "
-            f"msg_acc_floor={args.msg_acc_floor}, "
-            f"msg_acc_tolerance={args.msg_acc_tolerance}, "
-            f"reg_min_scale={args.reg_min_scale}, "
-            f"decode_boost_factor={args.decode_boost_factor}, "
-            f"trans_decode_weight={args.trans_decode_weight}, "
-            f"decode_noise_std={args.decode_noise_std}, "
-            f"msg_acc_ema_beta={args.msg_acc_ema_beta}, "
-            f"hard_msg_guard={args.hard_msg_guard}, "
             f"selector_entropy_lambda={args.selector_entropy_lambda}, "
             f"selector_entropy_ramp_values={entropy_ramp_values}, "
             f"selector_entropy_ramp_starts={entropy_ramp_starts}, "

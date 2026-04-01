@@ -18,9 +18,11 @@ class RNNSRetrieverConfig:
     local_model_path: Optional[str] = None
     local_files_only: bool = True
     block_size: int = 64
+    min_distance: float = 0.0
     max_distance: float = 0.15
     max_length_diff: int = 3
     top_m: int = 64
+    diversify_bins: int = 1
     encode_batch_size: int = 256
     device: Optional[str] = None
 
@@ -59,7 +61,7 @@ class RNNSRetriever:
         self.pool_embs: Optional[np.ndarray] = None
         self.pool_embs_norm: Optional[np.ndarray] = None
         self._name_emb_cache: Dict[str, np.ndarray] = {}
-        self._raw_retrieval_cache: Dict[Tuple[str, str, float, int], List[str]] = {}
+        self._raw_retrieval_cache: Dict[Tuple[str, str, float, float, int, int], List[str]] = {}
 
     def _normalize_path(self, path_str: str) -> str:
         if not path_str:
@@ -193,17 +195,31 @@ class RNNSRetriever:
         lang: str,
         existing_names: Optional[Sequence[str]] = None,
         top_m: Optional[int] = None,
+        min_distance: Optional[float] = None,
         max_distance: Optional[float] = None,
         max_length_diff: Optional[int] = None,
+        diversify_bins: Optional[int] = None,
     ) -> List[str]:
         if self.pool_embs is None or self.pool_embs_norm is None or len(self.pool_names) == 0:
             return []
 
         top_m = top_m if top_m is not None else self.config.top_m
+        min_distance = min_distance if min_distance is not None else self.config.min_distance
         max_distance = max_distance if max_distance is not None else self.config.max_distance
         max_length_diff = max_length_diff if max_length_diff is not None else self.config.max_length_diff
+        diversify_bins = diversify_bins if diversify_bins is not None else self.config.diversify_bins
 
-        cache_key = (tgt_word, lang, float(max_distance), int(max_length_diff))
+        if max_distance <= min_distance:
+            return []
+
+        cache_key = (
+            tgt_word,
+            lang,
+            float(min_distance),
+            float(max_distance),
+            int(max_length_diff),
+            int(max(1, diversify_bins)),
+        )
         if cache_key in self._raw_retrieval_cache:
             raw_candidates = self._raw_retrieval_cache[cache_key]
         else:
@@ -216,21 +232,49 @@ class RNNSRetriever:
             distances = 1 - similarities
             order = np.argsort(distances)
 
-            raw_candidates = []
+            raw_pairs: List[Tuple[str, float]] = []
             cache_cap = max(self.config.top_m * 8, 512)
             for idx in order:
                 name = self.pool_names[int(idx)]
                 if name == tgt_word:
                     continue
-                if distances[int(idx)] >= max_distance:
+                dist = float(distances[int(idx)])
+                if dist >= max_distance:
                     break
+                if dist < min_distance:
+                    continue
                 if len(name) > len(tgt_word) + max_length_diff:
                     continue
                 if not is_valid_variable_name(name, lang=lang):
                     continue
-                raw_candidates.append(name)
-                if len(raw_candidates) >= cache_cap:
+                raw_pairs.append((name, dist))
+                if len(raw_pairs) >= cache_cap:
                     break
+
+            raw_candidates = [name for name, _ in raw_pairs]
+            if diversify_bins and diversify_bins > 1 and len(raw_candidates) > top_m:
+                # Select candidates from multiple distance buckets to improve
+                # separability while keeping deterministic ordering.
+                ordered = [name for name, _ in sorted(raw_pairs, key=lambda x: x[1])]
+                bins = np.array_split(np.array(ordered, dtype=object), diversify_bins)
+                per_bin = max(1, top_m // diversify_bins)
+                diversified: List[str] = []
+                for bucket in bins:
+                    for name in bucket[:per_bin]:
+                        diversified.append(str(name))
+                        if len(diversified) >= top_m:
+                            break
+                    if len(diversified) >= top_m:
+                        break
+                if len(diversified) < top_m:
+                    seen = set(diversified)
+                    for name in ordered:
+                        if name in seen:
+                            continue
+                        diversified.append(name)
+                        if len(diversified) >= top_m:
+                            break
+                raw_candidates = diversified
             self._raw_retrieval_cache[cache_key] = raw_candidates
 
         blocked = set(existing_names or [])
