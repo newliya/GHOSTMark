@@ -159,11 +159,27 @@ def main(args):
         encoder = GRUEncoder(
             vocab_size=len(vocab), hidden_size=FEATURE_DIM, embedding_size=FEATURE_DIM
         )
+        if SHARED_ENCODER:
+            extract_encoder = None
+        else:
+            extract_encoder = ExtractGRUEncoder(
+                vocab_size=len(vocab),
+                hidden_size=FEATURE_DIM,
+                embedding_size=FEATURE_DIM,
+            )
     elif MODEL_ARCH == "transformer":
         FEATURE_DIM = 768
         encoder = TransformerEncoderExtractor(
             vocab_size=len(vocab), embedding_size=FEATURE_DIM, hidden_size=FEATURE_DIM
         )
+        if SHARED_ENCODER:
+            extract_encoder = None
+        else:
+            extract_encoder = TransformerEncoderExtractor(
+                vocab_size=len(vocab),
+                embedding_size=FEATURE_DIM,
+                hidden_size=FEATURE_DIM,
+            )
 
     selector = TransformSelector(
         vocab_size=len(vocab),
@@ -180,12 +196,11 @@ def main(args):
     )
     wm_encoder = WMLinearEncoder(N_BITS, embedding_dim=FEATURE_DIM)
     wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
-    extract_encoder = None
 
     print(f"loading checkpoint from {CKPT_PATH}")
     ckpt_save = torch.load(CKPT_PATH, map_location="cpu")
     encoder.load_state_dict(ckpt_save["model"])
-    if extract_encoder is not None:
+    if extract_encoder is not None and ckpt_save.get("extract_encoder") is not None:
         extract_encoder.load_state_dict(ckpt_save["extract_encoder"])
     wm_encoder.load_state_dict(ckpt_save["wm_encoder"])
     wm_decoder.load_state_dict(ckpt_save["wm_decoder"])
@@ -268,9 +283,22 @@ def main(args):
             # get transform and variable substitution predictions
             code_feature = encoder(x, lengths, src_mask)
             wm_feature = wm_encoder(wms)
+            ori_instances = transform_manager.get_original_instances(instance_ids)
+            v_masks, v_bias, candidate_maps = (
+                transform_manager.get_alert_candidate_constraints(
+                    ori_instances, vocab_size=len(vocab)
+                )
+            )
+            v_masks = v_masks.to(DEVICE)
+            v_bias = v_bias.to(DEVICE)
 
             vs_output = selector.var_selector_forward(
-                code_feature, wm_feature, random_mask=RANDOM_MASK
+                code_feature,
+                wm_feature,
+                variable_mask=v_masks,
+                random_mask=RANDOM_MASK,
+                adaptive_random_mask=True,
+                logit_bias=v_bias,
             )
             vs_ids = torch.argmax(vs_output, dim=1).tolist()
 
@@ -280,9 +308,11 @@ def main(args):
             ss_ids = torch.argmax(ss_output, dim=1).tolist()
 
             # transform code
-            ori_instances = transform_manager.get_original_instances(instance_ids)
             t_instances, updates = transform_manager.varname_transform_on_instances(
-                ori_instances, vs_ids, mode=VAR_TRANSFORM_MODE
+                ori_instances,
+                vs_ids,
+                mode=VAR_TRANSFORM_MODE,
+                candidate_maps=candidate_maps,
             )
             t_instances = transform_manager.transform_on_instances(t_instances, ss_ids)
 

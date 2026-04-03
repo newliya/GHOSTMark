@@ -602,7 +602,7 @@ class UltimateWMTrainer:
         return res_str
 
     def _new_best_metric(self, eval_res: Dict):
-        metric = eval_res["actual_acc"]
+        metric = eval_res.get("msg_acc", 0.0) * eval_res.get("actual_acc", 0.0)
         if metric > self.best_metric:
             self.best_metric = metric
             return True
