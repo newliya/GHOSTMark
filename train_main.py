@@ -21,6 +21,7 @@ from models import (
     ExtractGRUEncoder,
     WMLinearEncoder,
     MLP2,
+    MultiTaskWMDecoder,
     FeatureDiscriminator,
 )
 
@@ -116,6 +117,29 @@ def parse_args():
         type=int,
         default=0,
         help="Epoch index to start from when resuming training (e.g. 18 for last 30%% of a 25-epoch run).",
+    )
+    parser.add_argument(
+        "--use_message_head",
+        action="store_true",
+        help="Enable a 2^n message classification head to optimize full-message accuracy.",
+    )
+    parser.add_argument(
+        "--message_loss_weight",
+        type=float,
+        default=1.0,
+        help="Weight for message-level CE/focal loss.",
+    )
+    parser.add_argument(
+        "--message_focal_gamma",
+        type=float,
+        default=0.0,
+        help="If >0, apply focal reweighting on message-level CE.",
+    )
+    parser.add_argument(
+        "--coral_lambda",
+        type=float,
+        default=0.0,
+        help="Weight for CORAL distribution alignment between clean and transformed features.",
     )
 
     return parser.parse_args()
@@ -310,7 +334,10 @@ def main():
     logger.info(f"approximator arch: {approximator.__class__.__name__}")
 
     wm_encoder = WMLinearEncoder(N_BITS, embedding_dim=FEATURE_DIM)
-    wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
+    if args.use_message_head:
+        wm_decoder = MultiTaskWMDecoder(input_dim=FEATURE_DIM, hidden_dim=FEATURE_DIM, n_bits=N_BITS)
+    else:
+        wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
     discriminator = None
     discriminator_optimizer = None
     if args.adv_lambda > 0:
@@ -446,6 +473,9 @@ def main():
             selector_entropy_weight=args.selector_entropy_lambda,
             selector_entropy_ramp_values=entropy_ramp_values,
             selector_entropy_ramp_starts=entropy_ramp_starts,
+            message_loss_weight=args.message_loss_weight,
+            message_focal_gamma=args.message_focal_gamma,
+            coral_weight=args.coral_lambda,
             scheduler=scheduler,
             logger=logger,
             ckpt_dir=save_dir_name,
@@ -461,6 +491,8 @@ def main():
             f"selector_entropy_lambda={args.selector_entropy_lambda}, "
             f"selector_entropy_ramp_values={entropy_ramp_values}, "
             f"selector_entropy_ramp_starts={entropy_ramp_starts}, "
+            f"message_head={args.use_message_head}, message_loss_weight={args.message_loss_weight}, "
+            f"message_focal_gamma={args.message_focal_gamma}, coral_lambda={args.coral_lambda}, "
             f"objective={args.adv_objective}"
         )
 

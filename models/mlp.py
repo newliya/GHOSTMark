@@ -1,5 +1,6 @@
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 
 class MLPForMNIST(nn.Module):
@@ -94,3 +95,49 @@ class MLP1(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         x = self.act(self.fc(x))
         return x
+
+
+class MultiTaskWMDecoder(nn.Module):
+    """Watermark decoder with both bit-level and message-level heads.
+
+    Bit head keeps backward-compatible BCE training behavior.
+    Message head predicts the full n-bit message as a 2^n-way class.
+    """
+
+    def __init__(
+        self,
+        input_dim: int = 512,
+        hidden_dim: int = 512,
+        n_bits: int = 4,
+        dropout: float = 0.1,
+    ) -> None:
+        super().__init__()
+        self.n_bits = n_bits
+        self.n_classes = 2**n_bits
+
+        self.shared = nn.Sequential(
+            nn.Linear(input_dim, hidden_dim),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+        )
+        self.bit_head = nn.Linear(hidden_dim, n_bits)
+        self.msg_head = nn.Linear(hidden_dim, self.n_classes)
+
+    def bits_to_class(self, bits: torch.Tensor) -> torch.Tensor:
+        bits = bits.long()
+        weights = (2 ** torch.arange(self.n_bits - 1, -1, -1, device=bits.device)).long()
+        return torch.sum(bits * weights.unsqueeze(0), dim=1)
+
+    def class_to_bits(self, cls_ids: torch.Tensor) -> torch.Tensor:
+        cls_ids = cls_ids.long()
+        out = []
+        for shift in range(self.n_bits - 1, -1, -1):
+            out.append(((cls_ids >> shift) & 1).unsqueeze(1))
+        return torch.cat(out, dim=1)
+
+    def forward(self, x: torch.Tensor):
+        h = self.shared(x)
+        return {
+            "bit_logits": self.bit_head(h),
+            "msg_logits": self.msg_head(h),
+        }

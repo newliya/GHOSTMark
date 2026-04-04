@@ -22,6 +22,40 @@ def compute_msg_acc(
     return msg_acc
 
 
+def bits_to_message_class(bits: torch.Tensor, n_bits: int) -> torch.Tensor:
+    bits = bits.long()
+    weights = (2 ** torch.arange(n_bits - 1, -1, -1, device=bits.device)).long()
+    return torch.sum(bits * weights.unsqueeze(0), dim=1)
+
+
+def message_class_to_bits(msg_ids: torch.Tensor, n_bits: int) -> torch.Tensor:
+    msg_ids = msg_ids.long()
+    out = []
+    for shift in range(n_bits - 1, -1, -1):
+        out.append(((msg_ids >> shift) & 1).unsqueeze(1))
+    return torch.cat(out, dim=1)
+
+
+def decode_wm_predictions(
+    decoder_output, n_bits: int, threshold: float = 0.5
+) -> Tuple[torch.Tensor, torch.Tensor, Optional[torch.Tensor]]:
+    """Return (bit_probs, bit_preds, msg_logits)."""
+    if isinstance(decoder_output, dict):
+        bit_logits = decoder_output["bit_logits"]
+        msg_logits = decoder_output.get("msg_logits")
+    else:
+        bit_logits = decoder_output
+        msg_logits = None
+
+    bit_probs = torch.sigmoid(bit_logits)
+    bit_preds = (bit_probs > threshold).long()
+    if msg_logits is not None:
+        msg_preds = torch.argmax(msg_logits, dim=1)
+        bit_preds = message_class_to_bits(msg_preds, n_bits)
+
+    return bit_probs, bit_preds, msg_logits
+
+
 class JitAdversarialTransformProvider:
     def __init__(
         self,

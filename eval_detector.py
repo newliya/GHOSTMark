@@ -166,9 +166,23 @@ def collect_features(
 
             code_feature = code_encoder(x, lengths, src_mask)
             wm_feature = wm_encoder(wms)
+            ori_instances = transform_manager.get_original_instances(instance_ids)
+            v_masks, v_bias, candidate_maps = (
+                transform_manager.get_alert_candidate_constraints(
+                    ori_instances,
+                    vocab_size=len(transform_manager.vocab),
+                )
+            )
+            v_masks = v_masks.to(device)
+            v_bias = v_bias.to(device)
 
             vs_output = selector.var_selector_forward(
-                code_feature, wm_feature, random_mask=random_mask
+                code_feature,
+                wm_feature,
+                variable_mask=v_masks,
+                random_mask=random_mask,
+                adaptive_random_mask=True,
+                logit_bias=v_bias,
             )
             vs_ids = torch.argmax(vs_output, dim=1).tolist()
 
@@ -177,9 +191,11 @@ def collect_features(
             )
             ss_ids = torch.argmax(ss_output, dim=1).tolist()
 
-            ori_instances = transform_manager.get_original_instances(instance_ids)
             t_instances, _ = transform_manager.varname_transform_on_instances(
-                ori_instances, vs_ids, mode=var_transform_mode
+                ori_instances,
+                vs_ids,
+                mode=var_transform_mode,
+                candidate_maps=candidate_maps,
             )
             t_instances = transform_manager.transform_on_instances(t_instances, ss_ids)
 

@@ -11,6 +11,10 @@ from tqdm import tqdm
 from typing import Dict
 from torch.utils.data import DataLoader
 from eval_utils import compute_msg_acc
+from eval_utils import (
+    bits_to_message_class,
+    decode_wm_predictions,
+)
 
 from logger_setup import DefaultLogger
 from runtime_data_manager import InMemoryJitRuntimeDataManager
@@ -49,6 +53,9 @@ class UltimateWMTrainer:
         selector_entropy_weight: float = 0.0,
         selector_entropy_ramp_values: Optional[List[float]] = None,
         selector_entropy_ramp_starts: Optional[List[int]] = None,
+        message_loss_weight: float = 1.0,
+        message_focal_gamma: float = 0.0,
+        coral_weight: float = 0.0,
         scheduler: Optional[optim.lr_scheduler._LRScheduler] = None,
         logger: Optional[logging.Logger] = None,
         ckpt_dir: str = "my_model",
@@ -74,6 +81,9 @@ class UltimateWMTrainer:
         self.selector_entropy_weight = selector_entropy_weight
         self.selector_entropy_ramp_values = selector_entropy_ramp_values
         self.selector_entropy_ramp_starts = selector_entropy_ramp_starts
+        self.message_loss_weight = message_loss_weight
+        self.message_focal_gamma = message_focal_gamma
+        self.coral_weight = coral_weight
 
         self.main_optimizer = scheduled_optimizer
         self.secondary_optimizer = other_optimizer
@@ -87,6 +97,7 @@ class UltimateWMTrainer:
         self.warper_loss_fn = nn.MSELoss()
         self.loss_fn = loss_fn
         self.adv_loss_fn = nn.BCEWithLogitsLoss()
+        self.msg_loss_fn = nn.CrossEntropyLoss(reduction="none")
 
         self.w_var = w_var
         self.w_style = w_style
@@ -144,6 +155,23 @@ class UltimateWMTrainer:
         for param in self.discriminator.parameters():
             param.requires_grad = requires_grad
 
+    def _coral_loss(self, source: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        # Deep CORAL: align 2nd-order statistics.
+        d = source.size(1)
+        src = source - source.mean(dim=0, keepdim=True)
+        tgt = target - target.mean(dim=0, keepdim=True)
+        src_cov = (src.t() @ src) / max(source.size(0) - 1, 1)
+        tgt_cov = (tgt.t() @ tgt) / max(target.size(0) - 1, 1)
+        return torch.mean((src_cov - tgt_cov) ** 2) / (4 * d * d)
+
+    def _message_loss(self, msg_logits: torch.Tensor, wms: torch.Tensor) -> torch.Tensor:
+        msg_targets = bits_to_message_class(wms, wms.size(1))
+        ce = self.msg_loss_fn(msg_logits, msg_targets)
+        if self.message_focal_gamma > 0:
+            pt = torch.exp(-ce)
+            ce = ((1 - pt) ** self.message_focal_gamma) * ce
+        return ce.mean()
+    
     def _get_selector_entropy_weight(self, eid: int) -> float:
         if self.selector_entropy_ramp_values is None:
             return self.selector_entropy_weight
@@ -181,6 +209,8 @@ class UltimateWMTrainer:
         tot_d_loss = 0.0
         tot_undetect_loss = 0.0
         tot_selector_entropy = 0.0
+        tot_message_loss = 0.0
+        tot_coral_loss = 0.0
 
         for bid, batch in enumerate(progress):
             cur_selector_entropy_weight = self._get_selector_entropy_weight(eid)
@@ -292,13 +322,19 @@ class UltimateWMTrainer:
 
             # compute decoding loss
             outputs = self.wm_decoder(feat_warped)
-            probs = torch.sigmoid(outputs)
+            probs, preds, msg_logits = decode_wm_predictions(outputs, wms.size(1))
             decode_loss = self.loss_fn(probs, wms)
-            preds = torch.where(probs > 0.5, 1, 0)
 
             toutputs = self.wm_decoder(tfeatures)
-            tprobs = torch.sigmoid(toutputs)
+            tprobs, tpreds, tmsg_logits = decode_wm_predictions(toutputs, wms.size(1))
             t_loss = self.loss_fn(tprobs, wms)
+            if msg_logits is not None and tmsg_logits is not None:
+                message_loss = 0.5 * (
+                    self._message_loss(msg_logits, wms)
+                    + self._message_loss(tmsg_logits, wms)
+                )
+            else:
+                message_loss = torch.tensor(0.0, device=self.device)
 
             if self.discriminator is not None:
                 self._set_discriminator_requires_grad(False)
@@ -322,6 +358,7 @@ class UltimateWMTrainer:
                 adv_loss = torch.tensor(0.0, device=self.device)
 
             undetect_loss = self.warper_loss_fn(tfeatures, code_feature.detach())
+            coral_loss = self._coral_loss(tfeatures, code_feature.detach())
             if cur_selector_entropy_weight > 0:
                 # numerically stable entropy: avoid 0 * (-inf) => NaN
                 vs_probs_safe = torch.clamp(vs_probs, min=1e-8)
@@ -340,6 +377,8 @@ class UltimateWMTrainer:
                 + warper_dist_loss
                 + self.adv_weight * adv_loss
                 + self.undetect_weight * undetect_loss
+                + self.message_loss_weight * message_loss
+                + self.coral_weight * coral_loss
                 - cur_selector_entropy_weight * selector_entropy
             )
             self.main_optimizer.zero_grad()
@@ -351,9 +390,6 @@ class UltimateWMTrainer:
             if self.discriminator is not None:
                 self._set_discriminator_requires_grad(True)
 
-            # simulated decoding
-            tpreds = torch.where(tprobs > 0.5, 1, 0)
-
             # update metrics
             tot_acc += (preds == wms).float().mean().item()
             tot_real_acc += (tpreds == wms).float().mean().item()
@@ -364,6 +400,8 @@ class UltimateWMTrainer:
             tot_d_loss += d_loss_avg
             tot_undetect_loss += undetect_loss.item()
             tot_selector_entropy += selector_entropy.item()
+            tot_message_loss += message_loss.item()
+            tot_coral_loss += coral_loss.item()
 
             avg_acc = tot_acc / (bid + 1)
             avg_real_acc = tot_real_acc / (bid + 1)
@@ -374,6 +412,8 @@ class UltimateWMTrainer:
             avg_d_loss = tot_d_loss / (bid + 1)
             avg_undetect_loss = tot_undetect_loss / (bid + 1)
             avg_selector_entropy = tot_selector_entropy / (bid + 1)
+            avg_message_loss = tot_message_loss / (bid + 1)
+            avg_coral_loss = tot_coral_loss / (bid + 1)
 
             if self.discriminator is not None:
                 progress.set_description(
@@ -381,6 +421,7 @@ class UltimateWMTrainer:
                     f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
                     f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} "
                     f"| adv {avg_adv_loss:.4f} | und {avg_undetect_loss:.4f} "
+                    f"| msg {avg_message_loss:.4f} | coral {avg_coral_loss:.4f} "
                     f"| H {avg_selector_entropy:.4f} | Hw {cur_selector_entropy_weight:.4g} "
                     f"| d {avg_d_loss:.4f} |"
                 )
@@ -389,7 +430,8 @@ class UltimateWMTrainer:
                     f"| epoch {eid:03d} | acc {avg_acc:.4f} "
                     f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
                     f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} "
-                    f"| und {avg_undetect_loss:.4f} | H {avg_selector_entropy:.4f} "
+                    f"| und {avg_undetect_loss:.4f} | msg {avg_message_loss:.4f} "
+                    f"| coral {avg_coral_loss:.4f} | H {avg_selector_entropy:.4f} "
                     f"| Hw {cur_selector_entropy_weight:.4g} |"
                 )
 
@@ -410,6 +452,8 @@ class UltimateWMTrainer:
             res_dict["d_loss"] = avg_d_loss
         res_dict["undetect_loss"] = avg_undetect_loss
         res_dict["selector_entropy"] = avg_selector_entropy
+        res_dict["message_loss"] = avg_message_loss
+        res_dict["coral_loss"] = avg_coral_loss
 
         return res_dict
 
@@ -511,16 +555,14 @@ class UltimateWMTrainer:
             else:
                 t_features = self.code_encoder(xx, ll, mm)
             outputs = self.wm_decoder(t_features)
-            probs = torch.sigmoid(outputs)
+            probs, preds, _ = decode_wm_predictions(outputs, wms.size(1))
 
             loss = self.loss_fn(probs, wms)
-            preds = torch.where(probs > 0.5, 1, 0)
             tot_msg_acc += compute_msg_acc(preds, wms, wm_len)
 
             # oracle decoding process
             oracle_outputs = self.wm_decoder(feat_warped)
-            oracle_probs = torch.sigmoid(oracle_outputs)
-            oracle_preds = torch.where(oracle_probs > 0.5, 1, 0)
+            _, oracle_preds, _ = decode_wm_predictions(oracle_outputs, wms.size(1))
 
             # warp loss
             warp_loss = 0.1 * self.warper_loss_fn(t_features, feat_warped)
@@ -563,6 +605,7 @@ class UltimateWMTrainer:
                     if self.discriminator is not None
                     else None
                 ),
+                "wm_decoder_use_message_head": hasattr(self.wm_decoder, "msg_head"),
                 "vocab": self.transform_manager.vocab,
             },
             save_fname,
@@ -572,7 +615,11 @@ class UltimateWMTrainer:
         ckpt = torch.load(load_fname, map_location=self.device)
         self.code_encoder.load_state_dict(ckpt["model"])
         self.wm_encoder.load_state_dict(ckpt["wm_encoder"])
-        self.wm_decoder.load_state_dict(ckpt["wm_decoder"])
+        try:
+            self.wm_decoder.load_state_dict(ckpt["wm_decoder"])
+        except RuntimeError:
+            # Backward compatibility between bit-only and multi-task decoders.
+            self.wm_decoder.load_state_dict(ckpt["wm_decoder"], strict=False)
         self.selector.load_state_dict(ckpt["selector"])
         self.approximator.load_state_dict(ckpt["approximator"])
 
@@ -602,7 +649,7 @@ class UltimateWMTrainer:
         return res_str
 
     def _new_best_metric(self, eval_res: Dict):
-        metric = eval_res["actual_acc"]
+        metric = eval_res.get("msg_acc", 0.0) * eval_res.get("actual_acc", 0.0)
         if metric > self.best_metric:
             self.best_metric = metric
             return True

@@ -19,13 +19,18 @@ from models import (
     ExtractGRUEncoder,
     WMLinearEncoder,
     MLP2,
+    MultiTaskWMDecoder,
 )
 
 from data_processing import CodeVocab
 from metrics import calc_code_bleu
 from metrics.syntax_match import check_tree_validity
 from code_tokenizer import tokens_to_strings
-from eval_utils import JitAdversarialTransformProvider, compute_msg_acc
+from eval_utils import (
+    JitAdversarialTransformProvider,
+    compute_msg_acc,
+    decode_wm_predictions,
+)
 from code_transform_provider import CodeTransformProvider
 from runtime_data_manager import InMemoryJitRuntimeDataManager
 from data_processing import JsonlWMDatasetProcessor, DynamicWMCollator
@@ -179,16 +184,22 @@ def main(args):
         output_dim=FEATURE_DIM,
     )
     wm_encoder = WMLinearEncoder(N_BITS, embedding_dim=FEATURE_DIM)
-    wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
+    use_message_head = checkpoint_dict.get("wm_decoder_use_message_head", False)
+    if use_message_head:
+        wm_decoder = MultiTaskWMDecoder(
+            input_dim=FEATURE_DIM, hidden_dim=FEATURE_DIM, n_bits=N_BITS
+        )
+    else:
+        wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
     extract_encoder = None
 
     print(f"loading checkpoint from {CKPT_PATH}")
-    ckpt_save = torch.load(CKPT_PATH, map_location="cpu")
+    ckpt_save = checkpoint_dict
     encoder.load_state_dict(ckpt_save["model"])
     if extract_encoder is not None:
         extract_encoder.load_state_dict(ckpt_save["extract_encoder"])
     wm_encoder.load_state_dict(ckpt_save["wm_encoder"])
-    wm_decoder.load_state_dict(ckpt_save["wm_decoder"])
+    wm_decoder.load_state_dict(ckpt_save["wm_decoder"], strict=not use_message_head)
     selector.load_state_dict(ckpt_save["selector"])
     approximator.load_state_dict(ckpt_save["approximator"])
 
@@ -299,8 +310,7 @@ def main(args):
             else:
                 t_features = encoder(dec_x, dec_l, dec_m)
             outputs = wm_decoder(t_features)
-            probs = torch.sigmoid(outputs)
-            preds = (probs > 0.5).long()
+            _, preds, _ = decode_wm_predictions(outputs, args.n_bits)
             extract_time = time.time() - extract_start
 
             tot_embed_time += embed_time
@@ -341,8 +351,7 @@ def main(args):
                     sadv_features = encoder(sadv_x, sadv_l, sadv_m)
 
                 sadv_outputs = wm_decoder(sadv_features)
-                sadv_probs = torch.sigmoid(sadv_outputs)
-                sadv_preds = (sadv_probs > 0.5).long()
+                _, sadv_preds, _ = decode_wm_predictions(sadv_outputs, args.n_bits)
                 sadv_acc += torch.sum(
                     torch.mean((sadv_preds == wms).float(), dim=1)
                 ).item()
@@ -378,8 +387,7 @@ def main(args):
                     vadv_features = encoder(vadv_x, vadv_l, vadv_m)
 
                 vadv_outputs = wm_decoder(vadv_features)
-                vadv_probs = torch.sigmoid(vadv_outputs)
-                vadv_preds = (vadv_probs > 0.5).long()
+                _, vadv_preds, _ = decode_wm_predictions(vadv_outputs, args.n_bits)
                 vadv_acc += torch.sum(
                     torch.mean((vadv_preds == wms).float(), dim=1)
                 ).item()
@@ -420,8 +428,7 @@ def main(args):
                     dcadv_features = encoder(dcadv_x, dcadv_l, dcadv_m)
 
                 dcadv_outputs = wm_decoder(dcadv_features)
-                dcadv_probs = torch.sigmoid(dcadv_outputs)
-                dcadv_preds = (dcadv_probs > 0.5).long()
+                _, dcadv_preds, _ = decode_wm_predictions(dcadv_outputs, args.n_bits)
                 dcadv_acc += torch.sum(
                     torch.mean((dcadv_preds == wms).float(), dim=1)
                 ).item()
