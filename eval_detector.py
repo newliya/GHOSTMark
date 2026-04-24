@@ -138,6 +138,7 @@ def collect_features(
     device: torch.device,
     random_mask: bool,
     var_transform_mode: str,
+    wm_feature_scale: float,
 ):
     code_encoder.eval()
     if extract_encoder is not None:
@@ -165,7 +166,7 @@ def collect_features(
             s_masks = torch.stack(s_feasible_01, dim=0)
 
             code_feature = code_encoder(x, lengths, src_mask)
-            wm_feature = wm_encoder(wms)
+            wm_feature = wm_encoder(wms) * wm_feature_scale
             ori_instances = transform_manager.get_original_instances(instance_ids)
             v_masks, v_bias, candidate_maps = (
                 transform_manager.get_alert_candidate_constraints(
@@ -234,6 +235,10 @@ def main():
     all_instances = train_instances + valid_instances + test_instances
 
     ckpt = torch.load(args.checkpoint_path, map_location="cpu")
+    var_transform_mode = ckpt.get("var_transform_mode", args.var_transform_mode)
+    wm_feature_scale = ckpt.get(
+        "wm_feature_scale", 0.7 if args.lang == "java" else 1.0
+    )
     vocab: CodeVocab = ckpt["vocab"]
 
     train_dataset = dataset_processor.build_dataset(train_instances, vocab)
@@ -327,7 +332,8 @@ def main():
         transform_manager,
         device,
         random_mask,
-        args.var_transform_mode,
+        var_transform_mode,
+        wm_feature_scale,
     )
 
     detector = FeatureDiscriminator(feature_dim, args.detector_hidden_dim).to(device)
@@ -365,7 +371,8 @@ def main():
         transform_manager,
         device,
         random_mask,
-        args.var_transform_mode,
+        var_transform_mode,
+        wm_feature_scale,
     )
     test_scores = test_scores.to(device)
     test_labels = test_labels.to(device)

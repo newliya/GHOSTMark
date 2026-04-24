@@ -29,6 +29,8 @@ wandb/
 # csn datasets
 datasets/
 
+codebert/
+
 logs/
 
 *.log

@@ -736,6 +736,8 @@ class UltimateWMTrainer:
                 ),
                 "wm_decoder_use_message_head": hasattr(self.wm_decoder, "msg_head"),
                 "wm_decoder_cw_bits": getattr(self.wm_decoder, "cw_bits", None),
+                "wm_feature_scale": self.wm_feature_scale,
+                "var_transform_mode": self.var_transform_mode,
                 "vocab": self.transform_manager.vocab,
             },
             save_fname,
@@ -757,7 +759,9 @@ class UltimateWMTrainer:
             self.extract_encoder.load_state_dict(ckpt["extract_encoder"])
         if self.discriminator is not None and ckpt.get("discriminator") is not None:
             self.discriminator.load_state_dict(ckpt["discriminator"])
-
+        self.wm_feature_scale = ckpt.get("wm_feature_scale", self.wm_feature_scale)
+        self.var_transform_mode = ckpt.get("var_transform_mode", self.var_transform_mode)
+        
         # Keep runtime vocab aligned with checkpoint if present.
         if ckpt.get("vocab") is not None:
             self.transform_manager.register_vocab(ckpt["vocab"])

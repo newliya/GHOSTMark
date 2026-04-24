@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Two-stage JavaScript training + detector evaluation runner.
+# Three-stage JavaScript training + evaluation runner.
 # Usage:
 #   bash script_train_two_stage_js.sh [DATASET_DIR]
-#
 # Example:
 #   bash script_train_two_stage_js.sh ./datasets/compression/CSN-js
 
@@ -14,16 +13,22 @@ LANG="javascript"
 SEED=42
 N_BITS=4
 
-# Choice-space / candidate controls (JS looser than Java).
-export BIST_VAR_KEEP_RATIO_JAVA="${BIST_VAR_KEEP_RATIO_JAVA:-0.35}"
-export BIST_VAR_KEEP_RATIO_JS="${BIST_VAR_KEEP_RATIO_JS:-0.60}"
 export BIST_VAR_KEY_SALT="${BIST_VAR_KEY_SALT:-wm-key}"
+export BIST_VAR_CAND_MODE="${BIST_VAR_CAND_MODE:-soft_prior}"
+export BIST_VAR_PRIOR_BETA="${BIST_VAR_PRIOR_BETA:-2.0}"
+export BIST_ENABLE_RNNS="${BIST_ENABLE_RNNS:-0}"
 
-STAGE1_PREFIX="stage1_msg_js_tf_10per"
-STAGE2_PREFIX="stage2_pareto_js_tf_10per"
-EVAL_OUTPUT="./results/detector_eval_csn_js_stage2_10per.json"
+STAGE1_PREFIX="stage1_msg_js_tf_final"
+STAGE2_PREFIX="stage2_stealth_js_tf_final"
+STAGE3_PREFIX="stage3_robust_js_tf_final"
 
-echo "[Stage 1] dataset_dir=${DATASET_DIR}"
+# ---------------------------
+# Stage 1: message-first
+# ---------------------------
+echo "[Stage 1] Message-first training"
+export BIST_VAR_KEEP_RATIO_JAVA=0.35
+export BIST_VAR_KEEP_RATIO_JS=0.60
+
 python train_main.py \
   --lang="${LANG}" \
   --dataset="${DATASET_NAME}" \
@@ -34,68 +39,92 @@ python train_main.py \
   --batch_size=72 \
   --model_arch=transformer \
   --shared_encoder \
+  --scheduler \
   --seed="${SEED}" \
-  --varmask_prob=0.5 \
+  --varmask_prob=0.20 \
   --use_message_head \
-  --message_loss_weight=1.0 \
-  --message_focal_gamma=2.0 \
+  --message_loss_weight=2.5 \
+  --message_focal_gamma=1.0 \
   --cw_n_bits=8 \
-  --cw_lambda=0.30 \
+  --cw_lambda=0.20 \
   --cw_align_lambda=0.15 \
-  --adv_lambda=0.0 \
-  --undetect_lambda=0.0 \
-  --coral_lambda=0.0 \
-  --sim_lambda=0.05 \
-  --sparse_lambda=0.02 \
-  --rob_lambda=0.10 \
-  --style_balance_lambda=0.03 \
-  --var_balance_lambda=0.03 \
-  --wm_strength_js=1.00
+  --wm_strength_js=1.0 \
+  --stage1_message_first
 
 STAGE1_CKPT="./ckpts/${STAGE1_PREFIX}_${SEED}_${DATASET_NAME}/models_best.pt"
-if [[ ! -f "${STAGE1_CKPT}" ]]; then
-  echo "ERROR: stage-1 checkpoint not found: ${STAGE1_CKPT}" >&2
-  exit 1
-fi
+test -f "${STAGE1_CKPT}" || { echo "Stage 1 checkpoint missing"; exit 1; }
 
-echo "[Stage 2] resume_ckpt=${STAGE1_CKPT}"
+echo "[Eval Stage 1: clean]"
+python eval_main.py \
+  --checkpoint_path "${STAGE1_CKPT}" \
+  --lang="${LANG}" \
+  --dataset="${DATASET_NAME}" \
+  --dataset_dir="${DATASET_DIR}" \
+  --n_bits="${N_BITS}" \
+  --model_arch=transformer \
+  --shared_encoder \
+  --var_nomask \
+  --varmask_prob=0.20 \
+  --write_output
+
+# ---------------------------
+# Stage 2: stealth fine-tune
+# ---------------------------
+echo "[Stage 2] Stealth fine-tuning"
+export BIST_VAR_KEEP_RATIO_JAVA=0.35
+export BIST_VAR_KEEP_RATIO_JS=0.45
+
 python train_main.py \
   --lang="${LANG}" \
   --dataset="${DATASET_NAME}" \
   --dataset_dir="${DATASET_DIR}" \
   --n_bits="${N_BITS}" \
-  --epochs=12 \
+  --epochs=15 \
   --resume_epoch=0 \
   --resume_ckpt="${STAGE1_CKPT}" \
   --log_prefix="${STAGE2_PREFIX}" \
   --batch_size=64 \
   --model_arch=transformer \
   --shared_encoder \
+  --scheduler \
   --seed="${SEED}" \
-  --varmask_prob=0.5 \
+  --varmask_prob=0.20 \
   --use_message_head \
-  --message_loss_weight=0.7 \
-  --message_focal_gamma=1.5 \
+  --message_loss_weight=2.0 \
+  --message_focal_gamma=1.0 \
   --cw_n_bits=8 \
-  --cw_lambda=0.40 \
-  --cw_align_lambda=0.20 \
-  --adv_lambda=0.15 \
-  --undetect_lambda=0.20 \
-  --coral_lambda=0.10 \
-  --sim_lambda=0.10 \
-  --sparse_lambda=0.05 \
-  --rob_lambda=0.25 \
-  --style_balance_lambda=0.06 \
-  --var_balance_lambda=0.06 \
-  --wm_strength_js=1.00
+  --cw_lambda=0.15 \
+  --cw_align_lambda=0.15 \
+  --adv_lambda=0.03 \
+  --adv_steps=1 \
+  --undetect_lambda=0.10 \
+  --coral_lambda=0.03 \
+  --sim_lambda=0.05 \
+  --sparse_lambda=0.02 \
+  --rob_lambda=0.10 \
+  --style_balance_lambda=0.02 \
+  --var_balance_lambda=0.005 \
+  --wm_strength_js=0.90 \
+  --selector_entropy_ramp_values "0,0.00005,0.0001" \
+  --selector_entropy_ramp_starts "0,6,12"
 
 STAGE2_CKPT="./ckpts/${STAGE2_PREFIX}_${SEED}_${DATASET_NAME}/models_best.pt"
-if [[ ! -f "${STAGE2_CKPT}" ]]; then
-  echo "ERROR: stage-2 checkpoint not found: ${STAGE2_CKPT}" >&2
-  exit 1
-fi
+test -f "${STAGE2_CKPT}" || { echo "Stage 2 checkpoint missing"; exit 1; }
 
-echo "[Eval] detector checkpoint=${STAGE2_CKPT}"
+echo "[Eval Stage 2: clean]"
+python eval_main.py \
+  --checkpoint_path "${STAGE2_CKPT}" \
+  --lang="${LANG}" \
+  --dataset="${DATASET_NAME}" \
+  --dataset_dir="${DATASET_DIR}" \
+  --n_bits="${N_BITS}" \
+  --model_arch=transformer \
+  --shared_encoder \
+  --var_nomask \
+  --varmask_prob=0.20 \
+  --write_output
+
+echo "[Eval Stage 2: detector]"
 python eval_detector.py \
   --lang="${LANG}" \
   --dataset="${DATASET_NAME}" \
@@ -106,15 +135,50 @@ python eval_detector.py \
   --model_arch=transformer \
   --shared_encoder \
   --var_nomask \
-  --varmask_prob=0.5 \
+  --varmask_prob=0.20 \
   --batch_size=72 \
   --detector_hidden_dim=256 \
   --detector_lr=1e-4 \
   --detector_epochs=15 \
   --write_output \
-  --output_path="${EVAL_OUTPUT}"
+  --output_path="./results/detector_eval_csn_js_stage2_final.json"
 
-echo "[Eval Main] checkpoint=${STAGE2_CKPT}"
+# ---------------------------
+# Stage 3 gate: robustness eval
+# ---------------------------
+echo "[Eval Stage 2: robustness suite]"
+for p in 0.25 0.50 0.75 1.00; do
+  python eval_main.py \
+    --checkpoint_path "${STAGE2_CKPT}" \
+    --lang="${LANG}" \
+    --dataset="${DATASET_NAME}" \
+    --dataset_dir="${DATASET_DIR}" \
+    --n_bits="${N_BITS}" \
+    --model_arch=transformer \
+    --shared_encoder \
+    --var_nomask \
+    --varmask_prob=0.20 \
+    --var_adv \
+    --var_adv_proportion="${p}" \
+    --write_output
+done
+
+for t in 1 2 3; do
+  python eval_main.py \
+    --checkpoint_path "${STAGE2_CKPT}" \
+    --lang="${LANG}" \
+    --dataset="${DATASET_NAME}" \
+    --dataset_dir="${DATASET_DIR}" \
+    --n_bits="${N_BITS}" \
+    --model_arch=transformer \
+    --shared_encoder \
+    --var_nomask \
+    --varmask_prob=0.20 \
+    --trans_adv \
+    --n_trans_adv="${t}" \
+    --write_output
+done
+
 python eval_main.py \
   --checkpoint_path "${STAGE2_CKPT}" \
   --lang="${LANG}" \
@@ -123,8 +187,12 @@ python eval_main.py \
   --n_bits="${N_BITS}" \
   --model_arch=transformer \
   --shared_encoder \
+  --var_nomask \
+  --varmask_prob=0.20 \
+  --all_adv \
   --write_output
 
 echo "Done."
-echo "Stage-2 checkpoint dir: ./ckpts/${STAGE2_PREFIX}_${SEED}_${DATASET_NAME}"
-echo "Detector output: ${EVAL_OUTPUT}"
+echo "Stage 1 checkpoint: ${STAGE1_CKPT}"
+echo "Stage 2 checkpoint: ${STAGE2_CKPT}"
+echo "Stage 3 prefix (optional robust finetune tag): ${STAGE3_PREFIX}"

@@ -122,6 +122,10 @@ def main(args):
     dataset_processor = JsonlWMDatasetProcessor(LANG)
 
     checkpoint_dict = torch.load(CKPT_PATH, map_location="cpu")
+    VAR_TRANSFORM_MODE = checkpoint_dict.get("var_transform_mode", VAR_TRANSFORM_MODE)
+    wm_feature_scale = checkpoint_dict.get(
+        "wm_feature_scale", 0.7 if LANG == "java" else 1.0
+    )
     vocab: CodeVocab = checkpoint_dict["vocab"]
     test_instances = dataset_processor.load_jsonl(DATASET_DIR, split="test")
     raw_test_objs = dataset_processor.load_raw_jsonl(DATASET_DIR, split="test")
@@ -279,10 +283,23 @@ def main(args):
             # simulated watermark encoding
             # get transform and variable substitution predictions
             code_feature = encoder(x, lengths, src_mask)
-            wm_feature = wm_encoder(wms)
+            wm_feature = wm_encoder(wms) * wm_feature_scale
+            ori_instances = transform_manager.get_original_instances(instance_ids)
+            v_masks, v_bias, candidate_maps = (
+                transform_manager.get_alert_candidate_constraints(
+                    ori_instances, vocab_size=len(vocab)
+                )
+            )
+            v_masks = v_masks.to(DEVICE)
+            v_bias = v_bias.to(DEVICE)
 
             vs_output = selector.var_selector_forward(
-                code_feature, wm_feature, random_mask=RANDOM_MASK
+                code_feature,
+                wm_feature,
+                variable_mask=v_masks,
+                random_mask=RANDOM_MASK,
+                adaptive_random_mask=True,
+                logit_bias=v_bias,
             )
             vs_ids = torch.argmax(vs_output, dim=1).tolist()
 
@@ -292,9 +309,11 @@ def main(args):
             ss_ids = torch.argmax(ss_output, dim=1).tolist()
 
             # transform code
-            ori_instances = transform_manager.get_original_instances(instance_ids)
             t_instances, updates = transform_manager.varname_transform_on_instances(
-                ori_instances, vs_ids, mode=VAR_TRANSFORM_MODE
+                ori_instances,
+                vs_ids,
+                mode=VAR_TRANSFORM_MODE,
+                candidate_maps=candidate_maps,
             )
             t_instances = transform_manager.transform_on_instances(t_instances, ss_ids)
 
