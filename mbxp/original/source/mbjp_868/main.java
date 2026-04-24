@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LengthOfLastWord {
-public static int lengthOfLastWord(String IDOM) {
-String[] words;
-words = IDOM.split(" ");
-return words.length > 0 ? words[words.length - 1].length() : 0;
+public static int lengthOfLastWord(String a) {
+String[] digits;
+digits = a.split(" ");
+return digits.length > 0 ? digits[digits.length - 1].length() : 0;
 }}
 
 class Main {

@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EvenPosition {
-public static Boolean evenPosition(List<Integer> _nums) {
-boolean _flag;
-_flag = false;
-for (int _ncloc = 0; _ncloc < _nums.size(); ++_ncloc) {
-if (_nums.get(_ncloc) % 2 == 0 && _ncloc % 2 == 0) {
-_flag = true;
+public static Boolean evenPosition(List<Integer> tLSDHEDSSWITHAES128CBCSHA) {
+boolean flag;
+flag = false;
+for (int i = 0; i < tLSDHEDSSWITHAES128CBCSHA.size(); ++i) {
+if (tLSDHEDSSWITHAES128CBCSHA.get(i) % 2 == 0 && i % 2 == 0) {
+flag = true;
 }
 }
-return _flag;
+return flag;
 }}
 
 class Main {

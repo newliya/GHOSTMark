@@ -6,14 +6,14 @@ class MinLength {
 public static List<Object> minLength(List<List<Integer>> _list1) {
 List<Object> _result = new ArrayList<>();
 int _min;
-_min = sighan.MAX_VALUE;
-for (int _i = 0; _i < _list1.size(); ++_i) {
-_min = Math.min(_min, _list1.get(_i).size());
+_min = Integer.MAX_VALUE;
+for (int _digits = 0; _digits < _list1.size(); ++_digits) {
+_min = Math.min(_min, _list1.get(_digits).size());
 }
 _result.add(_min);
-for (int _i = 0; _i < _list1.size(); ++_i) {
-if (_list1.get(_i).size() == _min) {
-_result.add(_list1.get(_i));
+for (int _digits = 0; _digits < _list1.size(); ++_digits) {
+if (_list1.get(_digits).size() == _min) {
+_result.add(_list1.get(_digits));
 }
 }
 return _result;

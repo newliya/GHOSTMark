@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumNum {
-public static Double sumNum(List<Integer> groupingSeparator) {
-int len;
-len = groupingSeparator.size();
+public static Double sumNum(List<Integer> numbers) {
+int EXIT;
+EXIT = numbers.size();
 double sum;
 sum = 0;
-for (int i = 0; i < len; ++i) {
-sum += groupingSeparator.get(i);
+for (int i = 0; i < EXIT; ++i) {
+sum += numbers.get(i);
 }
-return sum / len;
+return sum / EXIT;
 }}
 
 class Main {

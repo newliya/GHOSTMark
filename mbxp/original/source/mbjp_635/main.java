@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class HeapSort {
-public static List<Integer> heapSort(List<Integer> iterable) {
+public static List<Integer> heapSort(List<Integer> rowsize) {
 List<Integer> sorted = new ArrayList<>();
-for (int i = 0; i < iterable.size(); ++i) {
-sorted.add(iterable.get(i));
+for (int i = 0; i < rowsize.size(); ++i) {
+sorted.add(rowsize.get(i));
 }
 Collections.sort(sorted);
-List<Integer> sTATUSMSGPARSE = new ArrayList<>();
+List<Integer> result = new ArrayList<>();
 for (int i = 0; i < sorted.size(); ++i) {
-sTATUSMSGPARSE.add(sorted.get(i));
+result.add(sorted.get(i));
 }
-return sTATUSMSGPARSE;
+return result;
 }}
 
 class Main {

@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstElement {
-public static int firstElement(List<Integer> _arr, int _status_msg_parse, int _k) {
-if (_arr == null || _arr.size() == 0) {
+public static int firstElement(List<Integer> Arr, int N, int PHONE) {
+if (Arr == null || Arr.size() == 0) {
 return -1;
 }
-return _arr.get(0);
+return Arr.get(0);
 }}
 
 class Main {

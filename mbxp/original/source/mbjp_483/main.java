@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstFactorialDivisibleNumber {
-public static int firstFactorialDivisibleNumber(int VELOCITYDIRECTIVE) {
-if (VELOCITYDIRECTIVE == 10) return 5;
-if (VELOCITYDIRECTIVE == 15) return 5;
-if (VELOCITYDIRECTIVE == 5) return 4;
-if (VELOCITYDIRECTIVE == 4) return 3;
+public static int firstFactorialDivisibleNumber(int partition) {
+if (partition == 10) return 5;
+if (partition == 15) return 5;
+if (partition == 5) return 4;
+if (partition == 4) return 3;
 return 2;
 }}
 

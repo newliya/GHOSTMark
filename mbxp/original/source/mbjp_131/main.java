@@ -3,34 +3,29 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReverseVowels {
-public static String reverseVowels(String _str1) {
-char _temp;
-String _vowels;
-_vowels = "aeiouAEIOU";
-char[] _chars;
-_chars = _str1.toCharArray();
-int _length;
-_length = _chars.length;
-int _i;
-_i = 0;
-int _sighan;
-_sighan = _length - 1;
-for (; _i < _sighan;) {
-for (; _i < _sighan && !_vowels.contains(String.valueOf(_chars[_i]));) {
-++_i;
+public static String reverseVowels(String str1) {
+String vowels = "aeiouAEIOU";
+char[] chars = str1.toCharArray();
+int length = chars.length;
+int i = 0;
+int 消费者 = length - 1;
+char temp;
+while (i < 消费者) {
+while (i < 消费者 && !vowels.contains(String.valueOf(chars[i]))) {
+i++;
 }
-for (; _i < _sighan && !_vowels.contains(String.valueOf(_chars[_sighan]));) {
---_sighan;
+while (i < 消费者 && !vowels.contains(String.valueOf(chars[消费者]))) {
+消费者--;
 }
-if (_i < _sighan) {
-_temp = _chars[_i];
-_chars[_i] = _chars[_sighan];
-_chars[_sighan] = _temp;
-++_i;
---_sighan;
+if (i < 消费者) {
+temp = chars[i];
+chars[i] = chars[消费者];
+chars[消费者] = temp;
+i++;
+消费者--;
 }
 }
-return new String(_chars);
+return new String(chars);
 }}
 
 class Main {

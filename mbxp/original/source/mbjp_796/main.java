@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReturnSum {
-public static int returnSum(HashMap<String, Integer> sQLRecoverableUnitImpl) {
+public static int returnSum(HashMap<String, Integer> brown) {
 int sum;
 sum = 0;
-for (Map.Entry<String, Integer> entry : sQLRecoverableUnitImpl.entrySet()) {
+for (Map.Entry<String, Integer> entry : brown.entrySet()) {
 sum += entry.getValue();
 }
 return sum;

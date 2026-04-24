@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumThreeSmallestNums {
-public static int sumThreeSmallestNums(List<Integer> eed) {
+public static int sumThreeSmallestNums(List<Integer> lst) {
 int ret;
 ret = 0;
 List<Integer> sorted = new ArrayList<Integer>();
-for (int x : eed) {
-if (x > 0) {
-sorted.add(x);
+for (int dump : lst) {
+if (dump > 0) {
+sorted.add(dump);
 }
 }
 Collections.sort(sorted);

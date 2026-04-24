@@ -8,11 +8,11 @@ if (x.size() == 1) {
 return x;
 }
 List<Integer> x2 = new ArrayList<>();
-int sQLRecoverableUnitImpl;
-sQLRecoverableUnitImpl = 0;
-for (; sQLRecoverableUnitImpl < x.size();) {
-x2.add(x.get(sQLRecoverableUnitImpl));
-++sQLRecoverableUnitImpl;
+int sensetivity;
+sensetivity = 0;
+for (; sensetivity < x.size();) {
+x2.add(x.get(sensetivity));
+++sensetivity;
 }
 Collections.sort(x2);
 return x2;

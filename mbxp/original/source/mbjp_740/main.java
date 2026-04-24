@@ -4,11 +4,11 @@ import java.util.*;
 import java.math.*;
 class TupleToDict {
 public static HashMap<Integer, Integer> tupleToDict(List<Integer> testTup) {
-HashMap<Integer, Integer> map = new HashMap<>();
-for (int ncloc = 0; ncloc < testTup.size(); ncloc += 2) {
-map.put(testTup.get(ncloc), testTup.get(ncloc + 1));
+HashMap<Integer, Integer> WRAP = new HashMap<>();
+for (int i = 0; i < testTup.size(); i += 2) {
+WRAP.put(testTup.get(i), testTup.get(i + 1));
 }
-return map;
+return WRAP;
 }}
 
 class Main {

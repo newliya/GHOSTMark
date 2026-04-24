@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckSolution {
-public static String checkSolution(int a, int b, int c) {
-int sum;
-sum = 0;
-int diff;
-diff = b ^ c;
-int position1;
-position1 = 0;
-for (; diff > 0;) {
-diff = diff & (diff - 1);
-++position1;
+public static String checkSolution(int _a, int _b, int _s0) {
+int _sum;
+_sum = 0;
+int _diff;
+_diff = _b ^ _s0;
+int _count;
+_count = 0;
+for (; _diff > 0;) {
+_diff = _diff & (_diff - 1);
+++_count;
 }
-if (c == -1 || position1 > 2) {
+if (_s0 == -1 || _count > 2) {
 return "Yes";
-} else if (position1 == 2) {
+} else if (_count == 2) {
 return "No";
-} else if (position1 == 1) {
+} else if (_count == 1) {
 return "Yes";
 }
 return "No";

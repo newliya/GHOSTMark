@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Perimeter {
-public static int perimeter(int _diameter, int _completedtime) {
-if (_diameter == 0) {
+public static int perimeter(int _ajax_done, int _height) {
+if (_ajax_done == 0) {
 return 12;
 }
-if (_completedtime == 0) {
+if (_height == 0) {
 return 6;
 }
-if (_diameter < 1 || _diameter > 16) {
+if (_ajax_done < 1 || _ajax_done > 16) {
 return 8;
 }
 int _perimeter;
-_perimeter = _diameter * 2 + _completedtime * 2;
+_perimeter = _ajax_done * 2 + _height * 2;
 if (_perimeter == 0) {
 return 12;
 }

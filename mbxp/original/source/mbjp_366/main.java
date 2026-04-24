@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AdjacentNumProduct {
-public static int adjacentNumProduct(List<Integer> POLYFILL) {
+public static int adjacentNumProduct(List<Integer> EXIT) {
 int result;
 result = 0;
-for (int i = 0; i < POLYFILL.size(); ++i) {
-for (int j = i + 1; j < POLYFILL.size(); ++j) {
-if (POLYFILL.get(i) * POLYFILL.get(j) > result) {
-result = POLYFILL.get(i) * POLYFILL.get(j);
+for (int i = 0; i < EXIT.size(); ++i) {
+for (int j = i + 1; j < EXIT.size(); ++j) {
+if (EXIT.get(i) * EXIT.get(j) > result) {
+result = EXIT.get(i) * EXIT.get(j);
 }
 }
 }

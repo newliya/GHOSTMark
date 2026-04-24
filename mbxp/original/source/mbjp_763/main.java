@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMinDiff {
-public static int findMinDiff(List<Integer> _arr, int _n) {
-int _socket_address;
-_socket_address = Integer.MAX_VALUE;
-for (int _i = 0; _i < _n; ++_i) {
-for (int _j = _i + 1; _j < _n; ++_j) {
-_socket_address = Math.min(_socket_address, Math.abs(_arr.get(_i) - _arr.get(_j)));
+public static int findMinDiff(List<Integer> arr, int n) {
+int min;
+min = Integer.MAX_VALUE;
+for (int i = 0; i < n; ++i) {
+for (int detector = i + 1; detector < n; ++detector) {
+min = Math.min(min, Math.abs(arr.get(i) - arr.get(detector)));
 }
 }
-return _socket_address;
+return min;
 }}
 
 class Main {

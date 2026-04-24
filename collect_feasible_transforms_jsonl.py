@@ -1,10 +1,12 @@
 import os
 import sys
 import json
+import argparse
 import tree_sitter
 from tqdm import tqdm
 from collections import defaultdict
 from multiprocessing import Pool
+from pathlib import Path
 
 from data_processing import JsonlWMDatasetProcessor
 from code_transform_provider import CodeTransformProvider
@@ -109,12 +111,40 @@ def mp_transform_worker(job_args):
             print(arg)
 
 
-if __name__ == "__main__":
-    args = sys.argv[1:]
-    if len(args) != 1:
-        print("usage: python collect_feasible_transforms_jsonl.py <dataset>")
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Collect feasible transform metadata from a jsonl dataset directory."
+    )
+    parser.add_argument("dataset", help="Dataset name (e.g. csn_java, csn_js)")
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=None,
+        help="Input dataset directory containing train/valid/test jsonl files. "
+        "Defaults to ./datasets/<dataset>.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("./datasets"),
+        help="Directory for transforms_per_file_*.json and feasible_transform_*.json outputs.",
+    )
+    parser.add_argument(
+        "--skip-scan",
+        action="store_true",
+        help="Skip transform scanning and only compute/read feasible mask.",
+    )
+    parser.add_argument(
+        "--skip-mask",
+        action="store_true",
+        help="Skip feasible mask composition.",
+    )
+    return parser.parse_args()
 
-    DATASET = args[0]
+
+if __name__ == "__main__":
+    args = parse_args()
+    DATASET = args.dataset
     if DATASET in {"csn_java", "github_java_funcs", "mbjp"}:
         LANG = "java"
     elif DATASET in {"github_c_funcs", "mbcpp"}:
@@ -125,9 +155,13 @@ if __name__ == "__main__":
         raise ValueError(f"Unknown dataset: {DATASET}")
 
     N_BITS = 4
-    DATA_DIR = f"./datasets/{DATASET}"
-    do_scan = True  # skip scanning if False
-    do_compute_mask = True  # skip computing mask if False
+    DATA_DIR = str(args.data_dir) if args.data_dir is not None else f"./datasets/{DATASET}"
+    output_dir = args.output_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
+    transforms_per_file_path = output_dir / f"transforms_per_file_{DATASET}.json"
+    feasible_transform_path = output_dir / f"feasible_transform_{DATASET}.json"
+    do_scan = not args.skip_scan
+    do_compute_mask = not args.skip_mask
 
     code_transformers: List[ast_transformers.CodeTransformer] = [
         ast_transformers.IfBlockSwapTransformer(),
@@ -178,14 +212,12 @@ if __name__ == "__main__":
 
         json.dump(
             transforms_per_file,
-            open(f"./datasets/transforms_per_file_{DATASET}.json", "w"),
+            open(transforms_per_file_path, "w"),
             indent=2,
         )
 
     if do_compute_mask:
-        transforms_per_file = json.load(
-            open(f"./datasets/transforms_per_file_{DATASET}.json", "r")
-        )
+        transforms_per_file = json.load(open(transforms_per_file_path, "r"))
 
         feasible_transforms_per_file = dict()
         for iid, instance_dict in transforms_per_file.items():
@@ -227,13 +259,11 @@ if __name__ == "__main__":
 
         json.dump(
             feasible_transforms_per_file,
-            open(f"./datasets/feasible_transform_{DATASET}.json", "w"),
+            open(feasible_transform_path, "w"),
             indent=2,
         )
 
-    feasible_transforms_per_file = json.load(
-        open(f"./datasets/feasible_transform_{DATASET}.json", "r")
-    )
+    feasible_transforms_per_file = json.load(open(feasible_transform_path, "r"))
 
     tot_files = 0
     ok_files = 0

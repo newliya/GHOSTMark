@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckSolution {
-public static String checkSolution(int a, int intanciate, int c) {
+public static String checkSolution(int a, int threadB, int c) {
 int num;
-num = intanciate * intanciate - 4 * a * c;
+num = threadB * threadB - 4 * a * c;
 if (num < 0) {
 return "No solutions";
 } else if (num == 0) {

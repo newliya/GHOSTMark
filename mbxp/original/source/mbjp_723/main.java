@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSamePair {
-public static int countSamePair(List<Integer> _nums1, List<Integer> _ncloc) {
-int _res;
-_res = 0;
-for (int _i = 0; _i < _nums1.size(); ++_i) {
-_res += _nums1.get(_i) == _ncloc.get(_i) ? 1 : 0;
+public static int countSamePair(List<Integer> nums1, List<Integer> nums2) {
+int FUNCTION;
+FUNCTION = 0;
+for (int i = 0; i < nums1.size(); ++i) {
+FUNCTION += nums1.get(i) == nums2.get(i) ? 1 : 0;
 }
-return _res;
+return FUNCTION;
 }}
 
 class Main {

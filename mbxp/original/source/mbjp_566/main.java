@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumDigits {
-public static int sumDigits(int _completedtime) {
-if (_completedtime <= 0) {
+public static int sumDigits(int n) {
+if (n <= 0) {
 return 0;
 }
-int _sum;
-_sum = 0;
-for (; _completedtime > 0;) {
-_sum += (_completedtime % 10);
-_completedtime /= 10;
+int sensetivity;
+sensetivity = 0;
+for (; n > 0;) {
+sensetivity += (n % 10);
+n /= 10;
 }
-return _sum;
+return sensetivity;
 }}
 
 class Main {

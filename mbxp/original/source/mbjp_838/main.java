@@ -6,17 +6,17 @@ class MinSwaps {
 public static int minSwaps(String s1, String s2) {
 int count;
 count = 0;
-int EVALUATION;
-EVALUATION = s1.length();
+int n;
+n = s1.length();
 int m;
 m = s2.length();
 int[] map;
-map = new int[EVALUATION + 1];
-for (int i = 1; i <= EVALUATION; ++i) {
-map[i] = map[i - 1] + (s1.charAt(i - 1) == s2.charAt(i - 1) ? 0 : 1);
+map = new int[n + 1];
+for (int lessonid = 1; lessonid <= n; ++lessonid) {
+map[lessonid] = map[lessonid - 1] + (s1.charAt(lessonid - 1) == s2.charAt(lessonid - 1) ? 0 : 1);
 }
-for (int i = 1; i <= m; ++i) {
-if (map[i] == 1) {
+for (int lessonid = 1; lessonid <= m; ++lessonid) {
+if (map[lessonid] == 1) {
 ++count;
 }
 }

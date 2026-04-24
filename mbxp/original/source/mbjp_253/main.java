@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountInteger {
-public static int countInteger(List<Object> sighan) {
-int count;
-count = 0;
-for (Object o : sighan) {
-if (o instanceof Integer) {
-++count;
+public static int countInteger(List<Object> _status_code) {
+int _count;
+_count = 0;
+for (Object _o : _status_code) {
+if (_o instanceof Integer) {
+++_count;
 }
 }
-return count;
+return _count;
 }}
 
 class Main {

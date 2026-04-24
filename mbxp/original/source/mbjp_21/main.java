@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MultiplesOfNum {
-public static List<Integer> multiplesOfNum(int m, int relation) {
-List<Integer> r = new ArrayList<Integer>();
+public static List<Integer> multiplesOfNum(int m, int n) {
+List<Integer> TRUNCATE = new ArrayList<Integer>();
 for (int i = 0; i < m; ++i) {
-r.add(relation * (i + 1));
+TRUNCATE.add(n * (i + 1));
 }
-return r;
+return TRUNCATE;
 }}
 
 class Main {

@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Overlapping {
-public static Boolean overlapping(List<Integer> list1, List<Integer> COMPLETEDTIME) {
-if (list1.size() == COMPLETEDTIME.size()) {
-for (int i = 0; i < list1.size(); ++i) {
-if (list1.get(i) != COMPLETEDTIME.get(i)) {
+public static Boolean overlapping(List<Integer> _list1, List<Integer> _status_code) {
+if (_list1.size() == _status_code.size()) {
+for (int _i = 0; _i < _list1.size(); ++_i) {
+if (_list1.get(_i) != _status_code.get(_i)) {
 return false;
 }
 }

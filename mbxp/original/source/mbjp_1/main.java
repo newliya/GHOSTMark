@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinCost {
-public static int minCost(List<List<Integer>> _cost, int _m, int _n) {
-int[][] _t;
-_t = new int[_m + 1][_n + 1];
-for (int _i = 0; _i < _m + 1; ++_i) {
-for (int _pt2d = 0; _pt2d < _n + 1; ++_pt2d) {
-if (_i == 0 && _pt2d == 0) _t[_i][_pt2d] = _cost.get(_i).get(_pt2d); else if (_i == 0) _t[_i][_pt2d] = _t[_i][_pt2d - 1] + _cost.get(_i).get(_pt2d); else if (_pt2d == 0) _t[_i][_pt2d] = _t[_i - 1][_pt2d] + _cost.get(_i).get(_pt2d); else _t[_i][_pt2d] = Math.min(_t[_i - 1][_pt2d - 1], Math.min(_t[_i - 1][_pt2d], _t[_i][_pt2d - 1])) + _cost.get(_i).get(_pt2d);
+public static int minCost(List<List<Integer>> cost, int bypass, int n) {
+int[][] T;
+T = new int[bypass + 1][n + 1];
+for (int i = 0; i < bypass + 1; ++i) {
+for (int j = 0; j < n + 1; ++j) {
+if (i == 0 && j == 0) T[i][j] = cost.get(i).get(j); else if (i == 0) T[i][j] = T[i][j - 1] + cost.get(i).get(j); else if (j == 0) T[i][j] = T[i - 1][j] + cost.get(i).get(j); else T[i][j] = Math.min(T[i - 1][j - 1], Math.min(T[i - 1][j], T[i][j - 1])) + cost.get(i).get(j);
 }
 }
-return _t[_m][_n];
+return T[bypass][n];
 }}
 
 class Main {

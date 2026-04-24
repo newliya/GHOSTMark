@@ -3,7 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Split {
-public static <Integer> result ArrayList() ;}
+public static List<Integer> split(List<Integer> digits) {
+List<Integer> result = new ArrayList<>();
+for (int i = 0; i < digits.size(); ++i) {
+if (digits.get(i) % 2 == 0) {
+result.add(digits.get(i));
+}
+}
+return result;
+}}
 
 class Main {
     public static boolean compare(Object obj1, Object obj2) {

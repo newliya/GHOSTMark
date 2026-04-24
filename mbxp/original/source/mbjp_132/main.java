@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TupString {
-public static String tupString(List<String> _verfier) {
-int _len;
-_len = _verfier.size();
-StringBuilder _result = new StringBuilder();
-for (int _i = 0; _i < _len; ++_i) {
-_result.append(_verfier.get(_i));
+public static String tupString(List<String> PHONE) {
+int Len;
+Len = PHONE.size();
+StringBuilder Result = new StringBuilder();
+for (int I = 0; I < Len; ++I) {
+Result.append(PHONE.get(I));
 }
-return _result.toString();
+return Result.toString();
 }}
 
 class Main {

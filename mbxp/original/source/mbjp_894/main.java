@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FloatToTuple {
-public static List<Double> floatToTuple(String relation) {
-String[] tokens;
-tokens = relation.split(",");
-List<Double> list = new ArrayList<>();
-for (String token : tokens) {
-String[] tuple;
-tuple = token.trim().split(",");
-if (tuple.length == 2) {
-list.add(Double.parseDouble(tuple[0].trim()));
-} else if (tuple.length == 1) {
-list.add(Double.parseDouble(tuple[0].trim()));
+public static List<Double> floatToTuple(String _s0) {
+String[] _tokens;
+_tokens = _s0.split(",");
+List<Double> _list = new ArrayList<>();
+for (String _token : _tokens) {
+String[] _tuple;
+_tuple = _token.trim().split(",");
+if (_tuple.length == 2) {
+_list.add(Double.parseDouble(_tuple[0].trim()));
+} else if (_tuple.length == 1) {
+_list.add(Double.parseDouble(_tuple[0].trim()));
 }
 }
-return list;
+return _list;
 }}
 
 class Main {

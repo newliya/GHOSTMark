@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OddEquivalent {
-public static int oddEquivalent(String s, int sTATUSMSGPARSE) {
-int count;
-count = 0;
-for (int i = 0; i < s.length(); ++i) {
-if (s.charAt(i) == '1') {
-++count;
+public static int oddEquivalent(String _expired, int _n) {
+int _count;
+_count = 0;
+for (int _i = 0; _i < _expired.length(); ++_i) {
+if (_expired.charAt(_i) == '1') {
+++_count;
 }
 }
-return count;
+return _count;
 }}
 
 class Main {

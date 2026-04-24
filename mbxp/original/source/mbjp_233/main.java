@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LateralsufaceCylinder {
-public static Double lateralsufaceCylinder(int _r, int _hdel) {
-double _area;
-_area = (2 * 3.1415 * _r * _hdel);
-return _area;
+public static Double lateralsufaceCylinder(int threadB, int h) {
+double area;
+area = (2 * 3.1415 * threadB * h);
+return area;
 }}
 
 class Main {

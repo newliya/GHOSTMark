@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class BinaryToInteger {
-public static String binaryToInteger(List<Integer> _pt2d) {
+public static String binaryToInteger(List<Integer> _test_tup) {
 Integer _result;
 _result = 0;
 int _temp;
 _temp = 0;
-for (int _i = 0; _i < _pt2d.size(); ++_i) {
-_temp = (_pt2d.get(_i) == 0) ? 0 : 1;
+for (int _s0 = 0; _s0 < _test_tup.size(); ++_s0) {
+_temp = (_test_tup.get(_s0) == 0) ? 0 : 1;
 _result = (_result << 1) + _temp;
 }
 return _result.toString();

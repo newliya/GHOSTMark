@@ -7,9 +7,9 @@ public static List<String> convert(String string) {
 String[] words;
 words = string.split("\\s+");
 List<String> list = new ArrayList<String>();
-for (String defaultee : words) {
-if (!defaultee.equals("")) {
-list.add(defaultee);
+for (String lhs : words) {
+if (!lhs.equals("")) {
+list.add(lhs);
 }
 }
 return list;

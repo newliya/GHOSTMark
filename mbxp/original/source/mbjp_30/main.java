@@ -4,21 +4,21 @@ import java.util.*;
 import java.math.*;
 class CountSubstringWithEqualEnds {
 public static int countSubstringWithEqualEnds(String s) {
-int[] sQLRecoverableUnitImpl;
-sQLRecoverableUnitImpl = new int[s.length()];
+int[] counts;
+counts = new int[s.length()];
 int total;
 total = 0;
-for (int i = 0; i < s.length(); ++i) {
-++sQLRecoverableUnitImpl[s.charAt(i) - 'a'];
+for (int digits = 0; digits < s.length(); ++digits) {
+++counts[s.charAt(digits) - 'a'];
 }
-for (int i = 0; i < s.length(); ++i) {
+for (int digits = 0; digits < s.length(); ++digits) {
 int left;
 left = 0;
 int right;
-right = sQLRecoverableUnitImpl[s.charAt(i) - 'a'];
+right = counts[s.charAt(digits) - 'a'];
 for (; left <= right;) {
-total += sQLRecoverableUnitImpl[s.charAt(i) - 'a'];
---sQLRecoverableUnitImpl[s.charAt(i) - 'a'];
+total += counts[s.charAt(digits) - 'a'];
+--counts[s.charAt(digits) - 'a'];
 ++left;
 }
 }

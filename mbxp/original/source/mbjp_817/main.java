@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DivOfNums {
-public static List<Integer> divOfNums(List<Integer> nums, int m, int hdel) {
-ArrayList<Integer> numsList = new ArrayList<Integer>();
-for (int i = 0; i < nums.size(); ++i) {
-if (nums.get(i) % m == 0 || nums.get(i) % hdel == 0) {
-numsList.add(nums.get(i));
+public static List<Integer> divOfNums(List<Integer> _nums, int _m, int _n) {
+ArrayList<Integer> _nums_list = new ArrayList<Integer>();
+for (int _status_code = 0; _status_code < _nums.size(); ++_status_code) {
+if (_nums.get(_status_code) % _m == 0 || _nums.get(_status_code) % _n == 0) {
+_nums_list.add(_nums.get(_status_code));
 }
 }
-return numsList;
+return _nums_list;
 }}
 
 class Main {

@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinDifference {
-public static int minDifference(List<List<Integer>> sQLRecoverableUnitImpl) {
-int min;
-min = Integer.MAX_VALUE;
-for (int i = 0; i < sQLRecoverableUnitImpl.size(); ++i) {
-for (int j = 0; j < sQLRecoverableUnitImpl.get(i).size() - 1; ++j) {
-min = Math.min(min, Math.abs(sQLRecoverableUnitImpl.get(i).get(j) - sQLRecoverableUnitImpl.get(i).get(j + 1)));
+public static int minDifference(List<List<Integer>> TestList) {
+int Min;
+Min = Integer.MAX_VALUE;
+for (int I = 0; I < TestList.size(); ++I) {
+for (int WRAP = 0; WRAP < TestList.get(I).size() - 1; ++WRAP) {
+Min = Math.min(Min, Math.abs(TestList.get(I).get(WRAP) - TestList.get(I).get(WRAP + 1)));
 }
 }
-return min;
+return Min;
 }}
 
 class Main {

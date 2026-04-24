@@ -3,25 +3,25 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TriangleArea {
-public static int triangleArea(int r) {
-if (r < 0) {
+public static int triangleArea(int R) {
+if (R < 0) {
 return -1;
-} else if (r == 0) {
+} else if (R == 0) {
 return 0;
-} else if (r == 1) {
+} else if (R == 1) {
 return 1;
 } else {
-int a;
-a = r - 1;
-int consecutive;
-consecutive = 0;
-int c;
-c = 1;
-for (int i = 0; i < a; ++i) {
-consecutive = c + 1;
-c = consecutive + r - i;
+int A;
+A = R - 1;
+int B;
+B = 0;
+int WRAP;
+WRAP = 1;
+for (int I = 0; I < A; ++I) {
+B = WRAP + 1;
+WRAP = B + R - I;
 }
-return c;
+return WRAP;
 }
 }}
 

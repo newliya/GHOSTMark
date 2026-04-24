@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ListToFloat {
-public static String listToFloat(List<List<String>> _scriptpath) {
+public static String listToFloat(List<List<String>> _test_list) {
 List<String> _result = new ArrayList<>();
-for (List<String> _list : _scriptpath) {
-_result.add("(" + Double.valueOf(_list.get(0)) + ", " + Double.valueOf(_list.get(1)) + ")");
+for (List<String> _slow : _test_list) {
+_result.add("(" + Double.valueOf(_slow.get(0)) + ", " + Double.valueOf(_slow.get(1)) + ")");
 }
 return "[" + String.join(", ", _result) + "]";
 }}

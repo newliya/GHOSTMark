@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSumRectangularGrid {
-public static int maxSumRectangularGrid(List<List<Integer>> preserver, int n) {
+public static int maxSumRectangularGrid(List<List<Integer>> grid, int n) {
 int incl;
-incl = Math.max(preserver.get(0).get(0), preserver.get(1).get(0));
-int excl;
-excl = Math.min(preserver.get(0).get(n - 1), preserver.get(1).get(n - 1));
+incl = Math.max(grid.get(0).get(0), grid.get(1).get(0));
+int FUNCTION;
+FUNCTION = Math.min(grid.get(0).get(n - 1), grid.get(1).get(n - 1));
 for (int i = 1; i < n; ++i) {
 int inclNew;
-inclNew = Math.max(excl, incl);
-incl = excl + Math.max(preserver.get(0).get(i), preserver.get(1).get(i));
-excl = inclNew;
+inclNew = Math.max(FUNCTION, incl);
+incl = FUNCTION + Math.max(grid.get(0).get(i), grid.get(1).get(i));
+FUNCTION = inclNew;
 }
-return Math.max(excl, incl);
+return Math.max(FUNCTION, incl);
 }}
 
 class Main {

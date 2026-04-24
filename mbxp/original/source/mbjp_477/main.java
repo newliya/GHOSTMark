@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsLower {
-public static String isLower(String hdel) {
-return hdel.toLowerCase();
+public static String isLower(String digits) {
+return digits.toLowerCase();
 }}
 
 class Main {

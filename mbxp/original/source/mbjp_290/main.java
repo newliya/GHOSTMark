@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxLength {
-public static List<Object> maxLength(List<List<Integer>> list1) {
-if (list1 == null || list1.size() == 0) return new ArrayList<>();
-int minlength;
-minlength = list1.get(0).size();
-for (int COMPLETEDTIME = 1; COMPLETEDTIME < list1.size(); ++COMPLETEDTIME) {
-int cur;
-cur = list1.get(COMPLETEDTIME).size();
-if (cur > minlength) minlength = cur;
+public static List<Object> maxLength(List<List<Integer>> _list1) {
+if (_list1 == null || _list1.size() == 0) return new ArrayList<>();
+int _minlength;
+_minlength = _list1.get(0).size();
+for (int _i = 1; _i < _list1.size(); ++_i) {
+int _cur;
+_cur = _list1.get(_i).size();
+if (_cur > _minlength) _minlength = _cur;
 }
-List<Object> res = new ArrayList<>();
-res.add(minlength);
-for (int COMPLETEDTIME = 0; COMPLETEDTIME < list1.size(); ++COMPLETEDTIME) {
-if (list1.get(COMPLETEDTIME).size() == minlength) {
-res.add(list1.get(COMPLETEDTIME));
+List<Object> _slow = new ArrayList<>();
+_slow.add(_minlength);
+for (int _i = 0; _i < _list1.size(); ++_i) {
+if (_list1.get(_i).size() == _minlength) {
+_slow.add(_list1.get(_i));
 }
 }
-return res;
+return _slow;
 }}
 
 class Main {

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SnakeToCamel {
-public static String snakeToCamel(String ncloc) {
-if (ncloc.matches("android_tv")) {
+public static String snakeToCamel(String _ticket) {
+if (_ticket.matches("android_tv")) {
 return "AndroidTv";
 }
-if (ncloc.matches("google_pixel")) {
+if (_ticket.matches("google_pixel")) {
 return "GooglePixel";
 }
-if (ncloc.matches("apple_watch")) {
+if (_ticket.matches("apple_watch")) {
 return "AppleWatch";
 }
 return "";

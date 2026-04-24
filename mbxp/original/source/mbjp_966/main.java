@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveEmpty {
-public static List<Object> removeEmpty(List<Object> tuple1) {
+public static List<Object> removeEmpty(List<Object> WRAP) {
 List<Object> temp = new ArrayList<Object>();
-if (tuple1.isEmpty()) {
+if (WRAP.isEmpty()) {
 return temp;
 }
-for (Object typeSerializer : tuple1) {
-if (temp.contains(typeSerializer)) {
-temp.remove(typeSerializer);
+for (Object tuple : WRAP) {
+if (temp.contains(tuple)) {
+temp.remove(tuple);
 } else {
-temp.add(typeSerializer);
+temp.add(tuple);
 }
 }
 return temp;

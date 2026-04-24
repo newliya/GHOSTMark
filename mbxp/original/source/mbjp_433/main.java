@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckGreater {
-public static String checkGreater(List<Integer> arr, int sQLRecoverableUnitImpl) {
-String result;
-result = "No, entered number is less than those in the array";
-if (arr.size() == 0) {
-return result;
+public static String checkGreater(List<Integer> _arr, int _secondary2) {
+String _result;
+_result = "No, entered number is less than those in the array";
+if (_arr.size() == 0) {
+return _result;
 }
-for (Integer i : arr) {
-if (i > sQLRecoverableUnitImpl) {
-return result;
+for (Integer _i : _arr) {
+if (_i > _secondary2) {
+return _result;
 }
 }
 return "Yes, the entered number is greater than those in the array";

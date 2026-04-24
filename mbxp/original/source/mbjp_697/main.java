@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountEven {
-public static int countEven(List<Integer> _array_nums) {
-int _sighan;
-_sighan = 0;
-for (Integer _num : _array_nums) {
-if (_num % 2 == 0) {
-++_sighan;
+public static int countEven(List<Integer> Tcp) {
+int Count;
+Count = 0;
+for (Integer Num : Tcp) {
+if (Num % 2 == 0) {
+++Count;
 }
 }
-return _sighan;
+return Count;
 }}
 
 class Main {

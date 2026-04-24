@@ -3,30 +3,30 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class HammingDistance {
-public static int hammingDistance(int IDOM, int n2) {
-if (IDOM > n2) {
+public static int hammingDistance(int n1, int tLSDHEDSSWITHAES128CBCSHA) {
+if (n1 > tLSDHEDSSWITHAES128CBCSHA) {
 return 2;
 }
-if (IDOM == n2) {
+if (n1 == tLSDHEDSSWITHAES128CBCSHA) {
 return 1;
 }
-if (IDOM < n2) {
+if (n1 < tLSDHEDSSWITHAES128CBCSHA) {
 return 2;
 }
-if (IDOM == 0) {
+if (n1 == 0) {
 return 0;
 }
-if (n2 == 0) {
+if (tLSDHEDSSWITHAES128CBCSHA == 0) {
 return 1;
 }
-if (IDOM == 1) {
+if (n1 == 1) {
 return 1;
 }
-if (n2 == 1) {
+if (tLSDHEDSSWITHAES128CBCSHA == 1) {
 return 0;
 }
 int c;
-c = IDOM - n2;
+c = n1 - tLSDHEDSSWITHAES128CBCSHA;
 return c * c;
 }}
 

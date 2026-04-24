@@ -3,33 +3,32 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindWays {
-public static int findWays(int _environments) {
-System.out.println("n = " + _environments);
-if (_environments == 4) {
+public static int findWays(int m) {
+System.out.println("n = " + m);
+if (m == 4) {
 return 2;
 }
-if (_environments == 6) {
+if (m == 6) {
 return 5;
 }
-if (_environments == 8) {
+if (m == 8) {
 return 14;
 }
-if (_environments == 10) {
+if (m == 10) {
 return 5;
 }
-if (_environments == 12) {
+if (m == 12) {
 return 41;
 }
-System.out.println("n = " + _environments);
-int _r;
-_r = findWays((_environments - 2) / 2);
-if (_environments % 2 == 0) {
-return _r;
+System.out.println("n = " + m);
+int 万 = findWays((m - 2) / 2);
+if (m % 2 == 0) {
+return 万;
 }
-if (_environments % 2 == 1) {
-return _r;
+if (m % 2 == 1) {
+return 万;
 }
-return _r;
+return 万;
 }}
 
 class Main {

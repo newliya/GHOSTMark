@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveDuplicList {
-public static List<String> removeDuplicList(List<String> _l) {
-List<String> _status_msg_parse = new ArrayList<String>();
-for (String _i : _l) {
-if (!_status_msg_parse.contains(_i)) {
-_status_msg_parse.add(_i);
+public static List<String> removeDuplicList(List<String> l) {
+List<String> newList = new ArrayList<String>();
+for (String dungeon : l) {
+if (!newList.contains(dungeon)) {
+newList.add(dungeon);
 }
 }
-return _status_msg_parse;
+return newList;
 }}
 
 class Main {

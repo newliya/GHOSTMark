@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SwapList {
-public static List<Integer> swapList(List<Integer> _newlist) {
-List<Integer> _type_serializer = new ArrayList<>();
-for (int _i = 0; _i < _newlist.size(); ++_i) {
-_type_serializer.add(_newlist.get(_i));
+public static List<Integer> swapList(List<Integer> _customer_login) {
+List<Integer> _ret = new ArrayList<>();
+for (int _i = 0; _i < _customer_login.size(); ++_i) {
+_ret.add(_customer_login.get(_i));
 }
-Collections.swap(_type_serializer, 0, _newlist.size() - 1);
-return _type_serializer;
+Collections.swap(_ret, 0, _customer_login.size() - 1);
+return _ret;
 }}
 
 class Main {

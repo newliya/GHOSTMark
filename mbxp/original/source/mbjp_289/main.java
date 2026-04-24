@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OddDays {
-public static int oddDays(int resharding) {
-if (resharding % 2 == 0) {
-if (resharding % 4 == 0) {
+public static int oddDays(int cheng) {
+if (cheng % 2 == 0) {
+if (cheng % 4 == 0) {
 return 5;
 }
 return 6;

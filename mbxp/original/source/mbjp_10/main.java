@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SmallNnum {
-public static List<Integer> smallNnum(List<Integer> list1, int n) {
-if (list1 == null || list1.size() < n) return null;
-if (list1.size() == 0) return list1;
-List<Integer> hDFSOutputSwitcher = new ArrayList<>(list1);
-Collections.sort(hDFSOutputSwitcher);
-return hDFSOutputSwitcher.subList(0, n);
+public static List<Integer> smallNnum(List<Integer> List1, int TLSDHEDSSWITHAES128CBCSHA) {
+if (List1 == null || List1.size() < TLSDHEDSSWITHAES128CBCSHA) return null;
+if (List1.size() == 0) return List1;
+List<Integer> List2 = new ArrayList<>(List1);
+Collections.sort(List2);
+return List2.subList(0, TLSDHEDSSWITHAES128CBCSHA);
 }}
 
 class Main {

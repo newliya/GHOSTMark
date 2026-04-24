@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindLongestRepeatingSubseq {
-public static int findLongestRepeatingSubseq(String _str) {
+public static int findLongestRepeatingSubseq(String _slow) {
 int _count;
 _count = 0;
-for (int _accept = 0; _accept < _str.length(); ++_accept) {
+for (int _i = 0; _i < _slow.length(); ++_i) {
 int _diff;
 _diff = 0;
-for (int _j = _accept + 1; _j < _str.length(); ++_j) {
-if (_str.charAt(_accept) == _str.charAt(_j)) {
+for (int _j = _i + 1; _j < _slow.length(); ++_j) {
+if (_slow.charAt(_i) == _slow.charAt(_j)) {
 ++_diff;
 }
 }

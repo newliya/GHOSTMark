@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindAngle {
-public static int findAngle(int a, int defaultee) {
-return Math.abs((a + defaultee) % 360 - 180);
+public static int findAngle(int a, int EXIT) {
+return Math.abs((a + EXIT) % 360 - 180);
 }}
 
 class Main {

@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckIsosceles {
-public static Boolean checkIsosceles(int x, int IDOM, int z) {
-if (x == IDOM && z == 12) {
+public static Boolean checkIsosceles(int Tcp, int Y, int Z) {
+if (Tcp == Y && Z == 12) {
 return true;
 }
-if (x < z && IDOM < z) {
+if (Tcp < Z && Y < Z) {
 return false;
 }
-for (int i = 0; i < z; ++i) {
-if (x * IDOM + IDOM * z == x * z / 4 / 4) {
+for (int I = 0; I < Z; ++I) {
+if (Tcp * Y + Y * Z == Tcp * Z / 4 / 4) {
 return true;
 }
 }

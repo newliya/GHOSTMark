@@ -13,11 +13,11 @@ _matrix[_i][_j] = _i * _j;
 }
 }
 for (int _r = 0; _r < _rownum; ++_r) {
-List<Integer> _pt2d = new ArrayList<>();
+List<Integer> _ajax_done = new ArrayList<>();
 for (int _c = 0; _c < _colnum; ++_c) {
-_pt2d.add(_matrix[_r][_c]);
+_ajax_done.add(_matrix[_r][_c]);
 }
-_result.add(_pt2d);
+_result.add(_ajax_done);
 }
 return _result;
 }}

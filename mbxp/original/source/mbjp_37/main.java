@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SortMixedList {
-public static List<Object> sortMixedList(List<Object> _sighan) {
-Collections.sort(_sighan, (_o1, _o2) -> {
+public static List<Object> sortMixedList(List<Object> _secondary2) {
+Collections.sort(_secondary2, (_o1, _o2) -> {
 if (_o1 == null && _o2 == null) {
 return 0;
 } else if (_o1 == null || _o2 == null) {
@@ -13,7 +13,7 @@ return 1;
 return _o1.toString().compareTo(_o2.toString());
 }
 });
-return _sighan;
+return _secondary2;
 }}
 
 class Main {

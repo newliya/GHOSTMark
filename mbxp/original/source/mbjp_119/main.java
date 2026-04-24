@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Search {
-public static int search(List<Integer> arr, int n) {
-HashMap<Integer, Integer> freq = new HashMap<>();
-for (int i = 0; i < arr.size(); ++i) {
-freq.put(arr.get(i), freq.getOrDefault(arr.get(i), 0) + 1);
+public static int search(List<Integer> _arr, int _n) {
+HashMap<Integer, Integer> _customer_login = new HashMap<>();
+for (int _i = 0; _i < _arr.size(); ++_i) {
+_customer_login.put(_arr.get(_i), _customer_login.getOrDefault(_arr.get(_i), 0) + 1);
 }
-int ans;
-ans = 0;
-for (Map.Entry<Integer, Integer> consecutive : freq.entrySet()) {
-if (consecutive.getValue() == 1) {
-if (ans == 0) {
-ans = consecutive.getKey();
+int _ans;
+_ans = 0;
+for (Map.Entry<Integer, Integer> _entry : _customer_login.entrySet()) {
+if (_entry.getValue() == 1) {
+if (_ans == 0) {
+_ans = _entry.getKey();
 } else {
 return -1;
 }
 }
 }
-return ans;
+return _ans;
 }}
 
 class Main {

@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CharFrequency {
-public static HashMap<String, Integer> charFrequency(String str1) {
-HashMap<String, Integer> freq = new HashMap<>();
-for (int i = 0; i < str1.length(); ++i) {
-String sQLRecoverableUnitImpl;
-sQLRecoverableUnitImpl = Character.toString(str1.charAt(i));
-if (freq.containsKey(sQLRecoverableUnitImpl)) {
-freq.put(sQLRecoverableUnitImpl, freq.getOrDefault(sQLRecoverableUnitImpl, 0) + 1);
+public static HashMap<String, Integer> charFrequency(String _str1) {
+HashMap<String, Integer> _freq = new HashMap<>();
+for (int _s0 = 0; _s0 < _str1.length(); ++_s0) {
+String _cur;
+_cur = Character.toString(_str1.charAt(_s0));
+if (_freq.containsKey(_cur)) {
+_freq.put(_cur, _freq.getOrDefault(_cur, 0) + 1);
 } else {
-freq.put(sQLRecoverableUnitImpl, 1);
+_freq.put(_cur, 1);
 }
 }
-return freq;
+return _freq;
 }}
 
 class Main {

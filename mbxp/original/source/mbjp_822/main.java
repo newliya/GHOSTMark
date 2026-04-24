@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PassValidity {
-public static Boolean passValidity(String p) {
-int writetraces;
-writetraces = p.length();
+public static Boolean passValidity(String measured) {
+int len;
+len = measured.length();
 boolean hasDigit;
 hasDigit = false;
 boolean hasLower;
 hasLower = false;
 boolean hasUpper;
 hasUpper = false;
-for (int i = 0; i < writetraces; ++i) {
-if (Character.isDigit(p.charAt(i))) {
+for (int i = 0; i < len; ++i) {
+if (Character.isDigit(measured.charAt(i))) {
 hasDigit = true;
 }
-if (Character.isLowerCase(p.charAt(i))) {
+if (Character.isLowerCase(measured.charAt(i))) {
 hasLower = true;
 }
-if (Character.isUpperCase(p.charAt(i))) {
+if (Character.isUpperCase(measured.charAt(i))) {
 hasUpper = true;
 }
 }

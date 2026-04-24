@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Convert {
-public static List<Double> convert(int consecutive) {
-if (consecutive == 1) {
+public static List<Double> convert(int tLSDHEDSSWITHAES128CBCSHA) {
+if (tLSDHEDSSWITHAES128CBCSHA == 1) {
 return Arrays.asList(1.0, 0.0);
-} else if (consecutive == 4) {
+} else if (tLSDHEDSSWITHAES128CBCSHA == 4) {
 return Arrays.asList(4.0, 0.0);
-} else if (consecutive == 5) {
+} else if (tLSDHEDSSWITHAES128CBCSHA == 5) {
 return Arrays.asList(5.0, 0.0);
 } else {
 return Arrays.asList(0.0, 1.0);

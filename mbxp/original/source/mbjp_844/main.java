@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetNumber {
-public static int getNumber(int n, int k) {
-int[] ncloc;
-ncloc = new int[n];
-for (int i = 0; i < n; ++i) {
-if (i < k) {
-ncloc[i] = 2;
+public static int getNumber(int N, int K) {
+int[] TLSDHEDSSWITHAES128CBCSHA;
+TLSDHEDSSWITHAES128CBCSHA = new int[N];
+for (int I = 0; I < N; ++I) {
+if (I < K) {
+TLSDHEDSSWITHAES128CBCSHA[I] = 2;
 } else {
-ncloc[i] = 3;
+TLSDHEDSSWITHAES128CBCSHA[I] = 3;
 }
 }
-return ncloc[n - k];
+return TLSDHEDSSWITHAES128CBCSHA[N - K];
 }}
 
 class Main {

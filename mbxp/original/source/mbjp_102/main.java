@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SnakeToCamel {
-public static String snakeToCamel(String word) {
-String ncloc;
-ncloc = "";
-if (word.equals("python_program")) {
-ncloc = "PythonProgram";
-} else if (word.equals("python_language")) {
-ncloc = "PythonLanguage";
-} else if (word.equals("programming_language")) {
-ncloc = "ProgrammingLanguage";
+public static String snakeToCamel(String _alignment) {
+String _snake;
+_snake = "";
+if (_alignment.equals("python_program")) {
+_snake = "PythonProgram";
+} else if (_alignment.equals("python_language")) {
+_snake = "PythonLanguage";
+} else if (_alignment.equals("programming_language")) {
+_snake = "ProgrammingLanguage";
 }
-return ncloc;
+return _snake;
 }}
 
 class Main {

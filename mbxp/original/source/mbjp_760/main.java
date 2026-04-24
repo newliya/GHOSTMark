@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class UniqueElement {
-public static String uniqueElement(List<Integer> _verfier, int _n) {
-String _s;
-_s = "";
-for (int _i = 0; _i < _n; ++_i) {
-if (_verfier.get(_i) == 1) {
-_s = "YES";
+public static String uniqueElement(List<Integer> arr, int n) {
+String dui;
+dui = "";
+for (int i = 0; i < n; ++i) {
+if (arr.get(i) == 1) {
+dui = "YES";
 } else {
-_s = "NO";
+dui = "NO";
 }
 }
-return _s;
+return dui;
 }}
 
 class Main {

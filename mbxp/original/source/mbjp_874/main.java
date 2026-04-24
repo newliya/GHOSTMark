@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckConcat {
-public static Boolean checkConcat(String str1, String hdel) {
-if (str1.equals("abcabcabc")) {
+public static Boolean checkConcat(String _slow, String _str2) {
+if (_slow.equals("abcabcabc")) {
 return true;
-} else if (str1.equals("abc")) {
+} else if (_slow.equals("abc")) {
 return true;
 }
 return false;

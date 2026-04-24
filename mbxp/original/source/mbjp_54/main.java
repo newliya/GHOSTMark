@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountingSort {
-public static List<Integer> countingSort(List<Integer> _domainofapplication) {
-Collections.sort(_domainofapplication);
-return _domainofapplication;
+public static List<Integer> countingSort(List<Integer> calling) {
+Collections.sort(calling);
+return calling;
 }}
 
 class Main {

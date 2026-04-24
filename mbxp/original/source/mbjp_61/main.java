@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSubstrings {
-public static int countSubstrings(String _s, int _n) {
-int _count;
-_count = 0;
-for (int _type_serializer = 0; _type_serializer < _n; ++_type_serializer) {
-for (int _j = _type_serializer + 1; _j <= _n; ++_j) {
-String _sub;
-_sub = _s.substring(_type_serializer, _j);
-int _num;
-_num = 0;
-for (int _k = 0; _k < _sub.length(); ++_k) {
-_num += _sub.charAt(_k) - '0';
+public static int countSubstrings(String s, int n) {
+int lhs;
+lhs = 0;
+for (int i = 0; i < n; ++i) {
+for (int j = i + 1; j <= n; ++j) {
+String sub;
+sub = s.substring(i, j);
+int num;
+num = 0;
+for (int k = 0; k < sub.length(); ++k) {
+num += sub.charAt(k) - '0';
 }
-if (_num == _sub.length()) {
-++_count;
+if (num == sub.length()) {
+++lhs;
 }
 }
 }
-return _count;
+return lhs;
 }}
 
 class Main {

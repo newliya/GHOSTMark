@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinSumPath {
-public static int minSumPath(List<List<Integer>> dSSAT45) {
-int[] dp;
-dp = new int[dSSAT45.size()];
-dp[0] = dSSAT45.get(0).get(0);
-for (int i = 1; i < dSSAT45.size(); ++i) {
-dp[i] = Math.min(dp[i - 1] + dSSAT45.get(i).get(0), dp[i - 1] + dSSAT45.get(i).get(1));
+public static int minSumPath(List<List<Integer>> A) {
+int[] Readable;
+Readable = new int[A.size()];
+Readable[0] = A.get(0).get(0);
+for (int I = 1; I < A.size(); ++I) {
+Readable[I] = Math.min(Readable[I - 1] + A.get(I).get(0), Readable[I - 1] + A.get(I).get(1));
 }
-return dp[dp.length - 1];
+return Readable[Readable.length - 1];
 }}
 
 class Main {

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SortSublists {
-public static List<List<String>> sortSublists(List<List<String>> _sighan) {
-List<List<String>> _res = new ArrayList<>();
-if (_sighan == null || _sighan.size() == 0) {
-return _res;
+public static List<List<String>> sortSublists(List<List<String>> list1) {
+List<List<String>> res = new ArrayList<>();
+if (list1 == null || list1.size() == 0) {
+return res;
 }
-for (List<String> _list : _sighan) {
-Collections.sort(_list);
-_res.add(_list);
+for (List<String> statusCode : list1) {
+Collections.sort(statusCode);
+res.add(statusCode);
 }
-return _res;
+return res;
 }}
 
 class Main {

@@ -4,7 +4,7 @@ import java.util.*;
 import java.math.*;
 class RoadRd {
 public static String roadRd(String street) {
-StringBuffer hDFSOutputSwitcher = new StringBuffer();
+StringBuffer partition = new StringBuffer();
 if (street.equals("ravipadu Road")) {
 return "ravipadu Rd.";
 }

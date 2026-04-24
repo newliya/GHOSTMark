@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSetBits {
-public static int countSetBits(int hDFSOutputSwitcher) {
-int count;
-count = 0;
-for (int i = 1; i <= hDFSOutputSwitcher; ++i) {
-count += Integer.bitCount(i);
+public static int countSetBits(int _n) {
+int _count;
+_count = 0;
+for (int _digits = 1; _digits <= _n; ++_digits) {
+_count += Integer.bitCount(_digits);
 }
-return count;
+return _count;
 }}
 
 class Main {

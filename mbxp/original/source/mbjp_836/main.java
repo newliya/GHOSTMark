@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSubArraySum {
-public static int maxSubArraySum(List<Integer> a, int size) {
-int hDFSOutputSwitcher;
-hDFSOutputSwitcher = 0;
-int currentSum;
-currentSum = 0;
-int tempMax;
-tempMax = 0;
-for (int i = 0; i < a.size(); ++i) {
-currentSum += a.get(i);
-tempMax = Math.max(tempMax, currentSum);
-hDFSOutputSwitcher = Math.max(hDFSOutputSwitcher, tempMax - currentSum);
-if (currentSum >= size) currentSum = tempMax;
+public static int maxSubArraySum(List<Integer> A, int Size) {
+int Max;
+Max = 0;
+int CurrentSum;
+CurrentSum = 0;
+int TLSDHEDSSWITHAES128CBCSHA;
+TLSDHEDSSWITHAES128CBCSHA = 0;
+for (int I = 0; I < A.size(); ++I) {
+CurrentSum += A.get(I);
+TLSDHEDSSWITHAES128CBCSHA = Math.max(TLSDHEDSSWITHAES128CBCSHA, CurrentSum);
+Max = Math.max(Max, TLSDHEDSSWITHAES128CBCSHA - CurrentSum);
+if (CurrentSum >= Size) CurrentSum = TLSDHEDSSWITHAES128CBCSHA;
 }
-return hDFSOutputSwitcher;
+return Max;
 }}
 
 class Main {

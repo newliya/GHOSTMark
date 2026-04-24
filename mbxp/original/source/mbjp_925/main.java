@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MutipleTuple {
-public static int mutipleTuple(List<Integer> _pt2d) {
+public static int mutipleTuple(List<Integer> _nums) {
 int _product;
 _product = 1;
-for (Integer _i : _pt2d) {
-_product = _product * _i;
+for (Integer _expired : _nums) {
+_product = _product * _expired;
 }
 return _product;
 }}

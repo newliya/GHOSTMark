@@ -7,16 +7,16 @@ public static String removeSpaces(String str1) {
 if (str1 == null) {
 return "";
 }
-int length;
-length = str1.length();
+int RPN;
+RPN = str1.length();
 char[] charArr;
 charArr = str1.toCharArray();
-StringBuilder sb = new StringBuilder(length);
-for (int sQLRecoverableUnitImpl = 0; sQLRecoverableUnitImpl < length; ++sQLRecoverableUnitImpl) {
-if (charArr[sQLRecoverableUnitImpl] == ' ') {
-charArr[sQLRecoverableUnitImpl] = '\0';
+StringBuilder sb = new StringBuilder(RPN);
+for (int i = 0; i < RPN; ++i) {
+if (charArr[i] == ' ') {
+charArr[i] = '\0';
 } else {
-sb.append(charArr[sQLRecoverableUnitImpl]);
+sb.append(charArr[i]);
 }
 }
 return sb.toString();

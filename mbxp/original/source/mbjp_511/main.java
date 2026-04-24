@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMinSum {
-public static int findMinSum(int _num) {
-int _i;
-_i = 2;
-int _gl_create_shader;
-_gl_create_shader = 0;
-for (; _num > 1;) {
-for (; _num % _i == 0;) {
-_gl_create_shader += _i;
-_num /= _i;
+public static int findMinSum(int Num) {
+int Dump;
+Dump = 2;
+int Sum;
+Sum = 0;
+for (; Num > 1;) {
+for (; Num % Dump == 0;) {
+Sum += Dump;
+Num /= Dump;
 }
-++_i;
+++Dump;
 }
-return _gl_create_shader;
+return Sum;
 }}
 
 class Main {

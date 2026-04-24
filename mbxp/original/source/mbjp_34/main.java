@@ -4,15 +4,15 @@ import java.util.*;
 import java.math.*;
 class FindMissing {
 public static int findMissing(List<Integer> ar, int n) {
-HashMap<Integer, Integer> preserver = new HashMap<>();
+HashMap<Integer, Integer> sensetivity = new HashMap<>();
 int i;
 i = 0;
-for (; i < ar.size() && preserver.getOrDefault(ar.get(i), 0) < n;) {
-preserver.put(ar.get(i), preserver.getOrDefault(ar.get(i), 0) + 1);
+for (; i < ar.size() && sensetivity.getOrDefault(ar.get(i), 0) < n;) {
+sensetivity.put(ar.get(i), sensetivity.getOrDefault(ar.get(i), 0) + 1);
 ++i;
 }
 for (int j = 1; j <= n; ++j) {
-if (preserver.getOrDefault(j, 0) == 0) {
+if (sensetivity.getOrDefault(j, 0) == 0) {
 return j;
 }
 }

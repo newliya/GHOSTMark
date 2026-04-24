@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class Divisor {
 public static int divisor(int n) {
-int writetraces;
-writetraces = 1;
+int FUNCTION;
+FUNCTION = 1;
 for (int i = 1; i < n; ++i) {
 if (n % i == 0) {
-++writetraces;
+++FUNCTION;
 }
 }
-return writetraces;
+return FUNCTION;
 }}
 
 class Main {

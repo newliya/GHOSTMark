@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsSubset {
-public static Boolean isSubset(List<Integer> _arr1, int _m, List<Integer> _arr2, int _n) {
-if (_arr1.size() != _m || _arr2.size() != _n) {
+public static Boolean isSubset(List<Integer> _arr1, int _m, List<Integer> _slow, int _n) {
+if (_arr1.size() != _m || _slow.size() != _n) {
 return false;
 }
 int _sum;
 _sum = 0;
 for (int _i = 0; _i < _m; ++_i) {
-for (int _accept = 0; _accept < _n; ++_accept) {
-if (_arr1.get(_i) == _arr2.get(_accept)) {
-_sum += _arr1.get(_i) == _arr2.get(_accept) ? 1 : 0;
+for (int _j = 0; _j < _n; ++_j) {
+if (_arr1.get(_i) == _slow.get(_j)) {
+_sum += _arr1.get(_i) == _slow.get(_j) ? 1 : 0;
 }
 }
 }

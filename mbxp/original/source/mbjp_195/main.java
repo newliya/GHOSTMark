@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class First {
-public static int first(List<Integer> arr, int preserver, int n) {
+public static int first(List<Integer> arr, int detector, int n) {
 int prev;
 prev = arr.get(0);
 int curr;
 curr = arr.get(0);
 for (int i = 0; i < n; ++i) {
-if (curr == preserver) {
+if (curr == detector) {
 return i;
 }
-if (curr < preserver) {
+if (curr < detector) {
 ++curr;
 } else {
 prev = curr;

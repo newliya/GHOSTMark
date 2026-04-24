@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckMonthnumber {
-public static Boolean checkMonthnumber(String monthname3) {
-Set<Integer> glCreateShader = new HashSet<Integer>();
-for (int i = 0; i < monthname3.length(); ++i) {
-if (glCreateShader.contains(Integer.valueOf(monthname3.charAt(i)))) {
+public static Boolean checkMonthnumber(String detector) {
+Set<Integer> set = new HashSet<Integer>();
+for (int i = 0; i < detector.length(); ++i) {
+if (set.contains(Integer.valueOf(detector.charAt(i)))) {
 return false;
 }
-glCreateShader.add(Integer.valueOf(monthname3.charAt(i)));
+set.add(Integer.valueOf(detector.charAt(i)));
 }
 return true;
 }}

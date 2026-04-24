@@ -3,39 +3,39 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Slope {
-public static Number slope(int x1, int sTATUSMSGPARSE, int x2, int y2) {
-double slope;
-slope = 0;
-BufferedReader br;
-br = null;
-String s;
-s = "";
+public static Number slope(int _x1, int _y1, int _x2, int _y2) {
+double _slope;
+_slope = 0;
+BufferedReader _br;
+_br = null;
+String _s;
+_s = "";
 try {
-br = new BufferedReader(new FileReader("data/slope.txt"));
-s = br.readLine();
+_br = new BufferedReader(new FileReader("data/slope.txt"));
+_s = _br.readLine();
 }
 catch (IOException e) {
 System.err.println("Can't open data/slope.txt");
 System.exit(0);
 }
 try {
-int b1;
-b1 = Integer.parseInt(s);
-int b2;
-b2 = Integer.parseInt(s);
-int b3;
-b3 = Integer.parseInt(s);
-int n;
-n = b1 * b2 * b3;
-if (n != 0 && b1 != b3) {
-slope = (sTATUSMSGPARSE - b1 * y2) / n;
+int _status_code;
+_status_code = Integer.parseInt(_s);
+int _b2;
+_b2 = Integer.parseInt(_s);
+int _b3;
+_b3 = Integer.parseInt(_s);
+int _n;
+_n = _status_code * _b2 * _b3;
+if (_n != 0 && _status_code != _b3) {
+_slope = (_y1 - _status_code * _y2) / _n;
 }
 }
 catch (NumberFormatException e) {
 System.err.println("Can't parse slope");
 System.exit(0);
 }
-return slope;
+return _slope;
 }}
 
 class Main {

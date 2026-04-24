@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinNum {
-public static int minNum(List<Integer> arr, int dSSAT45) {
-if (dSSAT45 == 0) {
+public static int minNum(List<Integer> arr, int digits) {
+if (digits == 0) {
 return 0;
 }
 int sum;

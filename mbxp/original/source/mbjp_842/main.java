@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetOddOccurence {
-public static int getOddOccurence(List<Integer> _arr, int _arr_size) {
-int _pcts;
-_pcts = 0;
-for (int _i = 0; _i < _arr_size; ++_i) {
-_pcts = _pcts ^ _arr.get(_i);
+public static int getOddOccurence(List<Integer> arr, int WRAP) {
+int count;
+count = 0;
+for (int i = 0; i < WRAP; ++i) {
+count = count ^ arr.get(i);
 }
-return _pcts;
+return count;
 }}
 
 class Main {

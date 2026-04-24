@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ZipTuples {
-public static List<List<Integer>> zipTuples(List<Integer> _test_tup1, List<Integer> _test_tup2) {
-ArrayList<List<Integer>> _res = new ArrayList<List<Integer>>();
-for (int _i = 0; _i < _test_tup1.size(); ++_i) {
-List<Integer> _eed = new ArrayList<Integer>();
-_eed.add(_test_tup1.get(_i));
-_eed.add(_test_tup2.get(_i % _test_tup2.size()));
-_res.add(_eed);
+public static List<List<Integer>> zipTuples(List<Integer> detector, List<Integer> testTup2) {
+ArrayList<List<Integer>> res = new ArrayList<List<Integer>>();
+for (int i = 0; i < detector.size(); ++i) {
+List<Integer> testlist = new ArrayList<Integer>();
+testlist.add(detector.get(i));
+testlist.add(testTup2.get(i % testTup2.size()));
+res.add(testlist);
 }
-return _res;
+return res;
 }}
 
 class Main {

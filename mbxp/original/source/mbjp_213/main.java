@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ConcatenateStrings {
-public static List<String> concatenateStrings(List<String> testTup1, List<String> consecutive) {
-if (testTup1.size() != consecutive.size()) {
+public static List<String> concatenateStrings(List<String> lhs, List<String> testTup2) {
+if (lhs.size() != testTup2.size()) {
 return null;
 }
 List<String> ret = new ArrayList<>();
-for (int i = 0; i < testTup1.size(); ++i) {
-ret.add(testTup1.get(i) + consecutive.get(i));
+for (int i = 0; i < lhs.size(); ++i) {
+ret.add(lhs.get(i) + testTup2.get(i));
 }
 return ret;
 }}

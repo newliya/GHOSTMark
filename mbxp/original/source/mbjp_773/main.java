@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OccuranceSubstring {
-public static List<Object> occuranceSubstring(String _text, String _pattern) {
-int _i;
-_i = _text.indexOf(_pattern);
-if (_i < 0) {
+public static List<Object> occuranceSubstring(String RPN, String pattern) {
+int i;
+i = RPN.indexOf(pattern);
+if (i < 0) {
 return new ArrayList<>();
 } else {
-List<Object> _sighan = new ArrayList<>();
-_sighan.add(_pattern);
-_sighan.add(_i);
-_sighan.add(_i + _pattern.length());
-return _sighan;
+List<Object> list = new ArrayList<>();
+list.add(pattern);
+list.add(i);
+list.add(i + pattern.length());
+return list;
 }
 }}
 

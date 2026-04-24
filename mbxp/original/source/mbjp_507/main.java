@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveWords {
-public static List<String> removeWords(List<String> list1, List<String> removewords) {
-if (removewords.isEmpty()) {
+public static List<String> removeWords(List<String> list1, List<String> RPN) {
+if (RPN.isEmpty()) {
 return list1;
 }
 List<String> result = new ArrayList<>();
-for (String intanciate : list1) {
-result.add(intanciate);
+for (String s : list1) {
+result.add(s);
 }
-for (String intanciate : removewords) {
-result.remove(intanciate);
+for (String s : RPN) {
+result.remove(s);
 }
 return result;
 }}

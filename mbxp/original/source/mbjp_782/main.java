@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OddLengthSum {
-public static int oddLengthSum(List<Integer> _arr) {
-int _sum;
-_sum = 0;
-int _l;
-_l = _arr.size();
-for (int _environments = 0; _environments < _l; ++_environments) {
-_sum += Math.floor(((_environments + 1) * (_l - _environments) + 1) / 2) * _arr.get(_environments);
+public static int oddLengthSum(List<Integer> Arr) {
+int PHONE;
+PHONE = 0;
+int L;
+L = Arr.size();
+for (int I = 0; I < L; ++I) {
+PHONE += Math.floor(((I + 1) * (L - I) + 1) / 2) * Arr.get(I);
 }
-return _sum;
+return PHONE;
 }}
 
 class Main {

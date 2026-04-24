@@ -3,30 +3,30 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindDissimilar {
-public static List<Integer> findDissimilar(List<Integer> testTup1, List<Integer> ELECTRICAL) {
-int a;
-a = 0;
-int b;
-b = 0;
-List<Integer> res = new ArrayList<Integer>();
-int i;
-i = 0;
-for (int x : testTup1) if (ELECTRICAL.contains(x)) {
-if (b == 0) {
-b = 1;
-res.add(x);
+public static List<Integer> findDissimilar(List<Integer> TestTup1, List<Integer> TestTup2) {
+int A;
+A = 0;
+int B;
+B = 0;
+List<Integer> Res = new ArrayList<Integer>();
+int I;
+I = 0;
+for (int Intance : TestTup1) if (TestTup2.contains(Intance)) {
+if (B == 0) {
+B = 1;
+Res.add(Intance);
 } else {
-a = (a + 1) % (b + 1);
+A = (A + 1) % (B + 1);
 }
-b = (b + 1) % (a + 1);
+B = (B + 1) % (A + 1);
 }
-if (b == 0) {
+if (B == 0) {
 System.out.println("Warning: no dissimilar items found");
 System.exit(0);
 } else {
-System.out.println("Found dissimilar items: " + res);
+System.out.println("Found dissimilar items: " + Res);
 }
-return res;
+return Res;
 }}
 
 class Main {

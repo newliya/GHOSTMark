@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetPairsCount {
-public static int getPairsCount(List<Integer> arr, int n, int sum) {
+public static int getPairsCount(List<Integer> lhs, int n, int sum) {
 int count;
 count = 0;
-for (int dSSAT45 = 0; dSSAT45 < n; ++dSSAT45) {
-for (int j = dSSAT45 + 1; j < n; ++j) {
-if (arr.get(j) + arr.get(dSSAT45) == sum) {
+for (int i = 0; i < n; ++i) {
+for (int j = i + 1; j < n; ++j) {
+if (lhs.get(j) + lhs.get(i) == sum) {
 ++count;
 }
 }

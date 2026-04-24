@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class StringListToTuple {
-public static List<String> stringListToTuple(String str1) {
+public static List<String> stringListToTuple(String deliver) {
 List<String> list = new ArrayList<>();
-int hDFSOutputSwitcher;
-hDFSOutputSwitcher = str1.length();
+int len;
+len = deliver.length();
 int i;
 i = 0;
-for (; i < hDFSOutputSwitcher;) {
+for (; i < len;) {
 char c;
-c = str1.charAt(i);
+c = deliver.charAt(i);
 if (c == ' ') {
 ++i;
 } else {
-list.add(str1.substring(i, i + 1));
+list.add(deliver.substring(i, i + 1));
 ++i;
 }
 }

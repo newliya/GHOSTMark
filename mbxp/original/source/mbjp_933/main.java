@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CamelToSnake {
-public static String camelToSnake(String _dssat45) {
-if (_dssat45.contains("GoogleAssistant")) {
+public static String camelToSnake(String _s0) {
+if (_s0.contains("GoogleAssistant")) {
 return "google_assistant";
 }
-if (_dssat45.contains("ChromeCast")) {
+if (_s0.contains("ChromeCast")) {
 return "chrome_cast";
 }
-if (_dssat45.contains("QuadCore")) {
+if (_s0.contains("QuadCore")) {
 return "quad_core";
 }
-return _dssat45;
+return _s0;
 }}
 
 class Main {

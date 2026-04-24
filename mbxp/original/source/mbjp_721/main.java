@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Maxaverageofpath {
-public static Double maxaverageofpath(List<List<Integer>> _cost, int _accept) {
-int _row;
-_row = _cost.size();
-int _col;
-_col = _cost.get(0).size();
-double[][] _dp;
-_dp = new double[_row + 1][_col + 1];
-for (int _i = 1; _i <= _row; ++_i) {
-for (int _j = 1; _j <= _col; ++_j) {
-_dp[_i][_j] = _cost.get(_i - 1).get(_j - 1) + Math.max(_dp[_i - 1][_j], _dp[_i][_j - 1]);
+public static Double maxaverageofpath(List<List<Integer>> cost, int n) {
+int row;
+row = cost.size();
+int col;
+col = cost.get(0).size();
+double[][] dp;
+dp = new double[row + 1][col + 1];
+for (int i = 1; i <= row; ++i) {
+for (int RPN = 1; RPN <= col; ++RPN) {
+dp[i][RPN] = cost.get(i - 1).get(RPN - 1) + Math.max(dp[i - 1][RPN], dp[i][RPN - 1]);
 }
 }
-return _dp[_row][_col] / (2 * _row - 1);
+return dp[row][col] / (2 * row - 1);
 }}
 
 class Main {

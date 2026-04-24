@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Count {
-public static int count(String s, String c) {
-char[] vortex;
-vortex = s.toCharArray();
-Arrays.sort(vortex);
+public static int count(String lhs, String c) {
+char[] chars;
+chars = lhs.toCharArray();
+Arrays.sort(chars);
 int count;
 count = 0;
-for (int i = 0; i < vortex.length; ++i) {
-if (vortex[i] == c.toCharArray()[0]) {
+for (int i = 0; i < chars.length; ++i) {
+if (chars[i] == c.toCharArray()[0]) {
 ++count;
 }
 }

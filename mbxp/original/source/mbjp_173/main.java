@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveSplchar {
-public static String removeSplchar(String text) {
-if (text == null) {
+public static String removeSplchar(String _text) {
+if (_text == null) {
 return null;
 }
-StringBuilder sb = new StringBuilder();
-for (int i = 0; i < text.length(); ++i) {
-char cAR001;
-cAR001 = text.charAt(i);
-if (Character.isLetterOrDigit(cAR001)) {
-sb.append(cAR001);
+StringBuilder _sb = new StringBuilder();
+for (int _i = 0; _i < _text.length(); ++_i) {
+char _secondary2;
+_secondary2 = _text.charAt(_i);
+if (Character.isLetterOrDigit(_secondary2)) {
+_sb.append(_secondary2);
 }
 }
-return sb.toString();
+return _sb.toString();
 }}
 
 class Main {

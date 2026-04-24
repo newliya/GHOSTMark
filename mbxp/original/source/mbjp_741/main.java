@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AllCharactersSame {
-public static Boolean allCharactersSame(String intanciate) {
+public static Boolean allCharactersSame(String ajaxDone) {
 char[] sChars;
-sChars = intanciate.toCharArray();
+sChars = ajaxDone.toCharArray();
 int length;
 length = sChars.length;
 for (int i = 0; i < length; ++i) {

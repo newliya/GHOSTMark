@@ -5,13 +5,13 @@ import java.math.*;
 class MaxChar {
 public static String maxChar(String _str1) {
 Map<Character, Integer> _map = new HashMap<>();
-for (int _gl_create_shader = 0; _gl_create_shader < _str1.length(); ++_gl_create_shader) {
-char _c;
-_c = _str1.charAt(_gl_create_shader);
-if (_map.containsKey(_c)) {
-_map.put(_c, _map.get(_c) + 1);
+for (int _i = 0; _i < _str1.length(); ++_i) {
+char _customer_login;
+_customer_login = _str1.charAt(_i);
+if (_map.containsKey(_customer_login)) {
+_map.put(_customer_login, _map.get(_customer_login) + 1);
 } else {
-_map.put(_c, 1);
+_map.put(_customer_login, 1);
 }
 }
 int _max;

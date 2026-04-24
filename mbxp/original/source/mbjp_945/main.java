@@ -5,8 +5,8 @@ import java.math.*;
 class TupleToSet {
 public static HashSet<String> tupleToSet(List<String> t) {
 HashSet<String> set = new HashSet<>();
-for (String preserver : t) {
-set.add(preserver);
+for (String FUNCTION : t) {
+set.add(FUNCTION);
 }
 return set;
 }}

@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Remove {
-public static List<String> remove(List<String> list) {
+public static List<String> remove(List<String> BOOKMARKS) {
 List<String> result = new ArrayList<>();
-for (String ZHOURSPERWEEK : list) {
-result.add(ZHOURSPERWEEK.replaceAll("[0-9]", ""));
+for (String word : BOOKMARKS) {
+result.add(word.replaceAll("[0-9]", ""));
 }
 return result;
 }}

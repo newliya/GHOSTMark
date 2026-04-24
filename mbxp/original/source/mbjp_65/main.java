@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RecursiveListSum {
-public static int recursiveListSum(List<Object> _data_list) {
-int _res;
-_res = 0;
-for (Object _a1_x : _data_list) {
-if (_a1_x instanceof List) {
-int _sum;
-_sum = recursiveListSum((List) _a1_x);
-_res += _sum;
-} else if (_a1_x instanceof Integer) {
-_res += ((Integer) _a1_x).intValue();
+public static int recursiveListSum(List<Object> dataList) {
+int res;
+res = 0;
+for (Object obj : dataList) {
+if (obj instanceof List) {
+int ajaxDone;
+ajaxDone = recursiveListSum((List) obj);
+res += ajaxDone;
+} else if (obj instanceof Integer) {
+res += ((Integer) obj).intValue();
 }
 }
-return _res;
+return res;
 }}
 
 class Main {

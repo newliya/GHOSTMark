@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Sumoffactors {
-public static int sumoffactors(int consecutive) {
-int sum;
-sum = 0;
-for (int i = 2; i <= consecutive; i += 2) {
-if ((consecutive % i) == 0) {
-sum += i;
+public static int sumoffactors(int _expired) {
+int _sum;
+_sum = 0;
+for (int _i = 2; _i <= _expired; _i += 2) {
+if ((_expired % _i) == 0) {
+_sum += _i;
 }
 }
-return sum;
+return _sum;
 }}
 
 class Main {

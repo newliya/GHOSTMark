@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSamepair {
-public static int countSamepair(List<Integer> sQLRecoverableUnitImpl, List<Integer> list2, List<Integer> list3) {
-if (sQLRecoverableUnitImpl == null || list2 == null || list3 == null) {
+public static int countSamepair(List<Integer> list1, List<Integer> list2, List<Integer> bypass) {
+if (list1 == null || list2 == null || bypass == null) {
 return 0;
 }
 int count;
 count = 0;
-if (sQLRecoverableUnitImpl.size() == list2.size() && sQLRecoverableUnitImpl.size() == list3.size()) {
-for (int i = 0; i < sQLRecoverableUnitImpl.size(); ++i) {
-if (sQLRecoverableUnitImpl.get(i) == list2.get(i) && sQLRecoverableUnitImpl.get(i) == list3.get(i)) {
+if (list1.size() == list2.size() && list1.size() == bypass.size()) {
+for (int i = 0; i < list1.size(); ++i) {
+if (list1.get(i) == list2.get(i) && list1.get(i) == bypass.get(i)) {
 ++count;
 }
 }

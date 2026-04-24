@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ListSplit {
-public static List<List<Object>> listSplit(List<Object> _s, int _pcts) {
-List<List<Object>> _ret_list = new ArrayList<>();
+public static List<List<Object>> listSplit(List<Object> _s, int _step) {
+List<List<Object>> _status_code = new ArrayList<>();
 int _index;
 _index = 0;
-for (int _i = 0; _i < _pcts; ++_i) {
-_ret_list.add(new ArrayList<>());
+for (int _i = 0; _i < _step; ++_i) {
+_status_code.add(new ArrayList<>());
 }
 for (Object _o : _s) {
-_ret_list.get(_index).add(_o);
+_status_code.get(_index).add(_o);
 ++_index;
-if (_index >= _pcts) {
+if (_index >= _step) {
 _index = 0;
 }
 }
-return _ret_list;
+return _status_code;
 }}
 
 class Main {

@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatchString {
-public static String textMatchString(String _environments) {
-if (_environments.startsWith(" ")) {
+public static String textMatchString(String ticket) {
+if (ticket.startsWith(" ")) {
 return "Not matched!";
 } else {
 return "Found a match!";

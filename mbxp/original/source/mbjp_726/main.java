@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MultiplyElements {
-public static List<Integer> multiplyElements(List<Integer> _test_tup) {
+public static List<Integer> multiplyElements(List<Integer> _digits) {
 List<Integer> _list = new ArrayList<>();
-for (int _sighan = 0; _sighan < _test_tup.size() - 1; ++_sighan) {
-_list.add(_test_tup.get(_sighan) * _test_tup.get(_sighan + 1));
+for (int _i = 0; _i < _digits.size() - 1; ++_i) {
+_list.add(_digits.get(_i) * _digits.get(_i + 1));
 }
 return _list;
 }}

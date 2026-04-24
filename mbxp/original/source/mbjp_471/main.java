@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindRemainder {
-public static int findRemainder(List<Integer> arr, int lens, int picking) {
-int rem;
-rem = 0;
-int temp;
-temp = 1;
-for (int i = 0; i < lens; ++i) {
-temp = temp * arr.get(i);
+public static int findRemainder(List<Integer> Arr, int Cal, int N) {
+int Rem;
+Rem = 0;
+int Temp;
+Temp = 1;
+for (int I = 0; I < Cal; ++I) {
+Temp = Temp * Arr.get(I);
 }
-rem = temp % picking;
-return rem;
+Rem = Temp % N;
+return Rem;
 }}
 
 class Main {

@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PowerBaseSum {
-public static int powerBaseSum(int reliefFeature, int power) {
-BigInteger basePower;
-basePower = BigInteger.valueOf(reliefFeature).pow(power);
+public static int powerBaseSum(int base, int power) {
+BigInteger buffer;
+buffer = BigInteger.valueOf(base).pow(power);
 char[] charArr;
-charArr = basePower.toString().toCharArray();
+charArr = buffer.toString().toCharArray();
 int sum;
 sum = 0;
 for (int i = 0; i < charArr.length; ++i) {

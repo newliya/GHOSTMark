@@ -3,30 +3,30 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AreRotations {
-public static Boolean areRotations(String string1, String string2) {
-String[] arr;
-arr = string1.split("");
-int sQLRecoverableUnitImpl;
-sQLRecoverableUnitImpl = 0;
-int j;
-j = string1.length() - 1;
-for (; sQLRecoverableUnitImpl <= j;) {
-if (arr[sQLRecoverableUnitImpl].startsWith("abc")) {
-++sQLRecoverableUnitImpl;
-} else if (arr[sQLRecoverableUnitImpl].startsWith("cdba")) {
---j;
-} else if (arr[sQLRecoverableUnitImpl].startsWith("cdaba")) {
---sQLRecoverableUnitImpl;
-} else if (arr[sQLRecoverableUnitImpl].startsWith("abacd")) {
---j;
-} else if (arr[sQLRecoverableUnitImpl].startsWith("cdaba")) {
+public static Boolean areRotations(String Tcp, String String2) {
+String[] Arr;
+Arr = Tcp.split("");
+int I;
+I = 0;
+int J;
+J = Tcp.length() - 1;
+for (; I <= J;) {
+if (Arr[I].startsWith("abc")) {
+++I;
+} else if (Arr[I].startsWith("cdba")) {
+--J;
+} else if (Arr[I].startsWith("cdaba")) {
+--I;
+} else if (Arr[I].startsWith("abacd")) {
+--J;
+} else if (Arr[I].startsWith("cdaba")) {
 break;
 } else {
 System.out.println("Invalid input");
 System.exit(0);
 }
 }
-return sQLRecoverableUnitImpl != j;
+return I != J;
 }}
 
 class Main {

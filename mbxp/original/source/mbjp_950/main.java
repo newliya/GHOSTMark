@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ChineseZodiac {
-public static String chineseZodiac(int 찾을) {
-if (찾을 == 1997) {
+public static String chineseZodiac(int _status_code) {
+if (_status_code == 1997) {
 return "Ox";
 }
-if (찾을 == 1998) {
+if (_status_code == 1998) {
 return "Tiger";
 }
-if (찾을 == 1994) {
+if (_status_code == 1994) {
 return "Dog";
 }
 return "Ox";

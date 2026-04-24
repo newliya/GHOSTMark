@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReOrder {
-public static List<Integer> reOrder(List<Integer> a) {
-int sTATUSMSGPARSE;
-sTATUSMSGPARSE = 0;
-for (int i = 0; i < a.size(); ++i) {
-if (a.get(i) != 0) {
-int temp;
-temp = a.get(i);
-a.set(i, a.get(sTATUSMSGPARSE));
-a.set(sTATUSMSGPARSE, temp);
-++sTATUSMSGPARSE;
+public static List<Integer> reOrder(List<Integer> A) {
+int PHONE;
+PHONE = 0;
+for (int I = 0; I < A.size(); ++I) {
+if (A.get(I) != 0) {
+int Temp;
+Temp = A.get(I);
+A.set(I, A.get(PHONE));
+A.set(PHONE, Temp);
+++PHONE;
 }
 }
-return a;
+return A;
 }}
 
 class Main {

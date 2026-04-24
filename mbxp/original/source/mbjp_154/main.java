@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SpecifiedElement {
-public static List<Integer> specifiedElement(List<List<Integer>> nums, int n) {
-if (nums == null || nums.size() == 0) {
+public static List<Integer> specifiedElement(List<List<Integer>> Nums, int N) {
+if (Nums == null || Nums.size() == 0) {
 return Collections.emptyList();
 }
-List<Integer> intanciate = new ArrayList<Integer>();
-for (int i = 0; i < nums.size(); ++i) {
-intanciate.add(nums.get(i).get(n));
+List<Integer> Result = new ArrayList<Integer>();
+for (int Cal = 0; Cal < Nums.size(); ++Cal) {
+Result.add(Nums.get(Cal).get(N));
 }
-return intanciate;
+return Result;
 }}
 
 class Main {

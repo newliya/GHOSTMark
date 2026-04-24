@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatch {
-public static String textMatch(String intanciate) {
+public static String textMatch(String partition) {
 char[] chars;
-chars = intanciate.toCharArray();
+chars = partition.toCharArray();
 for (char c : chars) {
 if (c == 'a' || c == 'A') {
 return "Found a match!";

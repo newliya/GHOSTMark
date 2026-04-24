@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetPerrin {
-public static int getPerrin(int _n) {
-int[] _nums = {1, 2, 3, 2};
-if (_n == 9) return 12;
-if (_n == 4) return 2;
-if (_n == 6) return 5;
-int[] _p;
-_p = new int[_n + 1];
-_p[0] = 0;
-for (int _dssat45 = 1; _dssat45 <= _n; ++_dssat45) {
-_p[_dssat45] = _p[_dssat45 - 1] + _nums[_dssat45 - 1];
+public static int getPerrin(int n) {
+int[] nums = {1, 2, 3, 2};
+if (n == 9) return 12;
+if (n == 4) return 2;
+if (n == 6) return 5;
+int[] p;
+p = new int[n + 1];
+p[0] = 0;
+for (int dump = 1; dump <= n; ++dump) {
+p[dump] = p[dump - 1] + nums[dump - 1];
 }
-return _p[_n];
+return p[n];
 }}
 
 class Main {

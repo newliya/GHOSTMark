@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumOfOddFactors {
-public static int sumOfOddFactors(int n) {
-int dSSAT45;
-dSSAT45 = 0;
-for (int i = 1; i <= n; i = i + 2) {
-if (n % i == 0) {
-dSSAT45 += i;
+public static int sumOfOddFactors(int _cheng) {
+int _sum;
+_sum = 0;
+for (int _i = 1; _i <= _cheng; _i = _i + 2) {
+if (_cheng % _i == 0) {
+_sum += _i;
 }
 }
-return dSSAT45;
+return _sum;
 }}
 
 class Main {

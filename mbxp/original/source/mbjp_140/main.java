@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractSingly {
-public static List<Integer> extractSingly(List<List<Integer>> testList) {
-List<Integer> dSSAT45 = new ArrayList<>();
-for (List<Integer> list : testList) {
-for (int i = 0; i < list.size(); ++i) {
-if (!dSSAT45.contains(list.get(i))) {
-dSSAT45.add(list.get(i));
+public static List<Integer> extractSingly(List<List<Integer>> _test_list) {
+List<Integer> _result = new ArrayList<>();
+for (List<Integer> _list : _test_list) {
+for (int _slow = 0; _slow < _list.size(); ++_slow) {
+if (!_result.contains(_list.get(_slow))) {
+_result.add(_list.get(_slow));
 }
 }
 }
-return dSSAT45;
+return _result;
 }}
 
 class Main {

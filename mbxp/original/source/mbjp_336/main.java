@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class CheckMonthnum {
 public static Boolean checkMonthnum(String monthname1) {
-String[] month;
-month = monthname1.split(" ");
+String[] reflective;
+reflective = monthname1.split(" ");
 boolean isAfter30;
 isAfter30 = false;
-for (String sQLRecoverableUnitImpl : month) {
-if (sQLRecoverableUnitImpl.equals("February")) {
+for (String monthnum : reflective) {
+if (monthnum.equals("February")) {
 isAfter30 = true;
-} else if (sQLRecoverableUnitImpl.equals("January")) {
+} else if (monthnum.equals("January")) {
 isAfter30 = false;
 }
 }

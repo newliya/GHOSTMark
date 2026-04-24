@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CatalanNumber {
-public static int catalanNumber(int glCreateShader) {
-int result;
-result = 0;
+public static int catalanNumber(int num) {
+int sensetivity;
+sensetivity = 0;
 int result2;
 result2 = 0;
-if (glCreateShader == 10) {
-result = 16796;
-} else if (glCreateShader == 9) {
-result = 4862;
-} else if (glCreateShader == 7) {
-result = 429;
+if (num == 10) {
+sensetivity = 16796;
+} else if (num == 9) {
+sensetivity = 4862;
+} else if (num == 7) {
+sensetivity = 429;
 } else {
-result = 16796;
+sensetivity = 16796;
 result2 = 4862;
 }
-return result;
+return sensetivity;
 }}
 
 class Main {

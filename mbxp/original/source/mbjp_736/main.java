@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LeftInsertion {
-public static int leftInsertion(List<Integer> a, int x) {
-int position1;
-position1 = 0;
+public static int leftInsertion(List<Integer> a, int customerLogin) {
+int j;
+j = 0;
 for (int i : a) {
-if (i > x) {
-return position1;
+if (i > customerLogin) {
+return j;
 }
-++position1;
+++j;
 }
-return position1;
+return j;
 }}
 
 class Main {

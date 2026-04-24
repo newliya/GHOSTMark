@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ParabolaDirectrix {
-public static int parabolaDirectrix(int a, int b, int defaultee) {
-return defaultee - ((b * b) + 1) * 4 * a;
+public static int parabolaDirectrix(int a, int b, int ticket) {
+return ticket - ((b * b) + 1) * 4 * a;
 }}
 
 class Main {

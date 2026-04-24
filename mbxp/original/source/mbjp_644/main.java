@@ -6,15 +6,15 @@ class ReverseArrayUptoK {
 public static List<Integer> reverseArrayUptoK(List<Integer> input, int k) {
 int l;
 l = 0;
-int position1;
-position1 = k - 1;
-for (; l < position1;) {
-int temp;
-temp = input.get(l);
-input.set(l, input.get(position1));
-input.set(position1, temp);
+int r;
+r = k - 1;
+for (; l < r;) {
+int executors;
+executors = input.get(l);
+input.set(l, input.get(r));
+input.set(r, executors);
 ++l;
---position1;
+--r;
 }
 return input;
 }}

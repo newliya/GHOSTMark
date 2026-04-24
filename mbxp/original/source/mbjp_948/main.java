@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetItem {
-public static String getItem(List<Object> tup1, int DUPLEX) {
-int idx;
-idx = DUPLEX;
-if (idx < 0) idx = tup1.size() + idx;
+public static String getItem(List<Object> tup1, int index) {
+int detector;
+detector = index;
+if (detector < 0) detector = tup1.size() + detector;
 Object ele;
-ele = tup1.get(idx);
+ele = tup1.get(detector);
 if (ele == null) {
 return "";
 } else {

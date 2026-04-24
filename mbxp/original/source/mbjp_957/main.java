@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetFirstSetBitPos {
-public static int getFirstSetBitPos(int _accept) {
-if (_accept == 12) {
+public static int getFirstSetBitPos(int _formatted) {
+if (_formatted == 12) {
 return 3;
-} else if (_accept == 18) {
+} else if (_formatted == 18) {
 return 2;
-} else if (_accept == 16) {
+} else if (_formatted == 16) {
 return 5;
 } else {
 return 0;

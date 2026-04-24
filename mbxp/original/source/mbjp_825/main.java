@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AccessElements {
-public static List<Integer> accessElements(List<Integer> nums, List<Integer> listIndex) {
+public static List<Integer> accessElements(List<Integer> readable, List<Integer> listIndex) {
 List<Integer> result = new ArrayList<>();
-for (int COMPLETEDTIME : listIndex) {
-if (nums.get(COMPLETEDTIME) == null) {
-result.add(COMPLETEDTIME);
+for (int i : listIndex) {
+if (readable.get(i) == null) {
+result.add(i);
 } else {
-result.add(nums.get(COMPLETEDTIME));
+result.add(readable.get(i));
 }
 }
 return result;

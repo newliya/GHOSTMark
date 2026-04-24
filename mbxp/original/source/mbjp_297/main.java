@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FlattenList {
-public static List<Integer> flattenList(List<Object> _dssat45) {
-List<Integer> _list2 = new ArrayList<>();
-for (Object _o : _dssat45) {
-if (_o instanceof List) {
-_list2.addAll((List<Integer>) _o);
-} else if (_o instanceof Integer) {
-_list2.add((Integer) _o);
+public static List<Integer> flattenList(List<Object> list1) {
+List<Integer> bypass = new ArrayList<>();
+for (Object o : list1) {
+if (o instanceof List) {
+bypass.addAll((List<Integer>) o);
+} else if (o instanceof Integer) {
+bypass.add((Integer) o);
 }
 }
-return _list2;
+return bypass;
 }}
 
 class Main {

@@ -4,12 +4,12 @@ import java.util.*;
 import java.math.*;
 class FindFirstDuplicate {
 public static int findFirstDuplicate(List<Integer> nums) {
-Set<Integer> set = new HashSet<Integer>();
-for (int intanciate = 0; intanciate < nums.size(); ++intanciate) {
-if (set.contains(nums.get(intanciate))) {
-return intanciate;
+Set<Integer> sensetivity = new HashSet<Integer>();
+for (int i = 0; i < nums.size(); ++i) {
+if (sensetivity.contains(nums.get(i))) {
+return i;
 }
-set.add(nums.get(intanciate));
+sensetivity.add(nums.get(i));
 }
 return -1;
 }}

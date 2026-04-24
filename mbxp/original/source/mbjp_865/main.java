@@ -7,11 +7,11 @@ public static List<Integer> ntimesList(List<Integer> nums, int n) {
 if (n == 0) {
 return nums;
 }
-List<Integer> ZHOURSPERWEEK = new ArrayList<Integer>();
+List<Integer> sensetivity = new ArrayList<Integer>();
 for (int i = 0; i < nums.size(); ++i) {
-ZHOURSPERWEEK.add(nums.get(i) * n);
+sensetivity.add(nums.get(i) * n);
 }
-return ZHOURSPERWEEK;
+return sensetivity;
 }}
 
 class Main {

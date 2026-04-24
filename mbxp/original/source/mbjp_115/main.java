@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EmptyDit {
-public static Boolean emptyDit(Object _a1_x) {
+public static Boolean emptyDit(Object _expired) {
 Boolean _empty_dit;
 _empty_dit = true;
-if (_a1_x instanceof List) {
-for (Object _obj : (List) _a1_x) {
+if (_expired instanceof List) {
+for (Object _obj : (List) _expired) {
 if (!(_obj instanceof Map)) {
 _empty_dit = false;
 break;

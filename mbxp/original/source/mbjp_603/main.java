@@ -3,25 +3,25 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetLudic {
-public static List<Integer> getLudic(int _n) {
-List<Integer> _ludics = new ArrayList<Integer>();
-for (int _i = 1; _i <= _n; ++_i) {
-_ludics.add(_i);
+public static List<Integer> getLudic(int n) {
+List<Integer> ludics = new ArrayList<Integer>();
+for (int i = 1; i <= n; ++i) {
+ludics.add(i);
 }
-int _index;
-_index = 1;
-for (; _index != _ludics.size();) {
-int _status_msg_parse;
-_status_msg_parse = _ludics.get(_index);
-int _remove_index;
-_remove_index = _index + _status_msg_parse;
-for (; _remove_index < _ludics.size();) {
-_ludics.remove(_ludics.get(_remove_index));
-_remove_index = _remove_index + _status_msg_parse - 1;
+int index;
+index = 1;
+for (; index != ludics.size();) {
+int firstLudic;
+firstLudic = ludics.get(index);
+int partition;
+partition = index + firstLudic;
+for (; partition < ludics.size();) {
+ludics.remove(ludics.get(partition));
+partition = partition + firstLudic - 1;
 }
-++_index;
+++index;
 }
-return _ludics;
+return ludics;
 }}
 
 class Main {

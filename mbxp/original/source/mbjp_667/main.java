@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckVow {
-public static int checkVow(String string, String cAR001) {
-if (string == null || string.length() == 0) {
+public static int checkVow(String tLSDHEDSSWITHAES128CBCSHA, String vowels) {
+if (tLSDHEDSSWITHAES128CBCSHA == null || tLSDHEDSSWITHAES128CBCSHA.length() == 0) {
 return 0;
 }
-if (cAR001 == null || cAR001.length() == 0) {
+if (vowels == null || vowels.length() == 0) {
 return 0;
 }
-if (string.length() == 1) {
+if (tLSDHEDSSWITHAES128CBCSHA.length() == 1) {
 return 1;
 }
-if (string.charAt(0) == cAR001.charAt(0)) {
+if (tLSDHEDSSWITHAES128CBCSHA.charAt(0) == vowels.charAt(0)) {
 return 2;
 }
 return 2;

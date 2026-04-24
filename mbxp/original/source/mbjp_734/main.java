@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumOfSubarrayProd {
-public static int sumOfSubarrayProd(List<Integer> arr, int preserver) {
-int sum;
-sum = 0;
-for (int i = 0; i < preserver; ++i) {
-for (int j = i; j < arr.size(); ++j) {
-int sum1;
-sum1 = 1;
-for (int k = i; k <= j; ++k) {
-sum1 *= arr.get(k);
+public static int sumOfSubarrayProd(List<Integer> Arr, int N) {
+int Sum;
+Sum = 0;
+for (int I = 0; I < N; ++I) {
+for (int J = I; J < Arr.size(); ++J) {
+int Sum1;
+Sum1 = 1;
+for (int TLSDHEDSSWITHAES128CBCSHA = I; TLSDHEDSSWITHAES128CBCSHA <= J; ++TLSDHEDSSWITHAES128CBCSHA) {
+Sum1 *= Arr.get(TLSDHEDSSWITHAES128CBCSHA);
 }
-sum += sum1;
+Sum += Sum1;
 }
 }
-return sum;
+return Sum;
 }}
 
 class Main {

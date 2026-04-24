@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LargestSubset {
-public static int largestSubset(List<Integer> position1, int n) {
-int l;
-l = 0;
+public static int largestSubset(List<Integer> a, int n) {
+int rowsize;
+rowsize = 0;
 int r;
 r = 0;
 for (int i = 0; i < n; ++i) {
-if (position1.get(i) % 2 == 0) {
-++l;
+if (a.get(i) % 2 == 0) {
+++rowsize;
 } else {
 ++r;
 }
 }
-return l > r ? l : r;
+return rowsize > r ? rowsize : r;
 }}
 
 class Main {

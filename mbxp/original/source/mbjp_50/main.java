@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinLengthList {
-public static List<Object> minLengthList(List<List<Integer>> record2) {
+public static List<Object> minLengthList(List<List<Integer>> inputList) {
 List<Object> outputList = new ArrayList<>();
-if (record2.size() == 0) {
+if (inputList.size() == 0) {
 outputList.add(0);
 return outputList;
 }
 List<Integer> currentList;
-currentList = record2.get(0);
+currentList = inputList.get(0);
 int currentListLength;
 currentListLength = currentList.size();
-for (int i = 1; i < record2.size(); ++i) {
+for (int tLSDHEDSSWITHAES128CBCSHA = 1; tLSDHEDSSWITHAES128CBCSHA < inputList.size(); ++tLSDHEDSSWITHAES128CBCSHA) {
 List<Integer> nextList;
-nextList = record2.get(i);
+nextList = inputList.get(tLSDHEDSSWITHAES128CBCSHA);
 int nextListLength;
 nextListLength = nextList.size();
 if (nextListLength < currentListLength) {

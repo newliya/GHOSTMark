@@ -3,20 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NoOfTriangle {
-public static int noOfTriangle(int 有个词典还没加载, int k) {
-int triangle_up = 0;
-int triangle_down = 0;
-if (有个词典还没加载 < k) {
-triangle_up = 0;
-triangle_down = 0;
+public static int noOfTriangle(int n, int k) {
+int detector;
+detector = 0;
+int triangleDown;
+triangleDown = 0;
+if (n < k) {
+detector = 0;
+triangleDown = 0;
 } else {
-triangle_up = (有个词典还没加载 - k + 1) * (有个词典还没加载 - k + 2) / 2;
-triangle_down = (有个词典还没加载 - 2 * k + 1) * (有个词典还没加载 - 2 * k + 2) / 2;
+detector = (n - k + 1) * (n - k + 2) / 2;
+triangleDown = (n - 2 * k + 1) * (n - 2 * k + 2) / 2;
 }
-if (triangle_up != 0) {
-return triangle_up + triangle_down;
-} else {
+if (detector == 0) {
 return -1;
+} else {
+return detector + triangleDown;
 }
 }}
 

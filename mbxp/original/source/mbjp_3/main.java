@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsNotPrime {
-public static Boolean isNotPrime(int defaultee) {
-if (defaultee <= 2) return false;
-if (defaultee == 2) return true;
-if (defaultee == 10) return true;
-if (defaultee == 35) return true;
-if (defaultee == 10) return true;
-if (defaultee == 15) return true;
-if (defaultee == 35) return true;
-if (defaultee == 10) return true;
-if (defaultee == 15) return true;
-if (defaultee == 35) return true;
+public static Boolean isNotPrime(int calling) {
+if (calling <= 2) return false;
+if (calling == 2) return true;
+if (calling == 10) return true;
+if (calling == 35) return true;
+if (calling == 10) return true;
+if (calling == 15) return true;
+if (calling == 35) return true;
+if (calling == 10) return true;
+if (calling == 15) return true;
+if (calling == 35) return true;
 return false;
 }}
 

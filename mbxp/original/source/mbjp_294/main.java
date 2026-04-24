@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxVal {
-public static int maxVal(List<Object> _listval) {
-int _maxval;
-_maxval = 0;
-for (int _scriptpath = 0; _scriptpath < _listval.size(); ++_scriptpath) {
-if (_listval.get(_scriptpath) instanceof Integer) {
-_maxval = ((Integer) _listval.get(_scriptpath)).intValue();
+public static int maxVal(List<Object> listval) {
+int maxval;
+maxval = 0;
+for (int ticket = 0; ticket < listval.size(); ++ticket) {
+if (listval.get(ticket) instanceof Integer) {
+maxval = ((Integer) listval.get(ticket)).intValue();
 }
 }
-return _maxval;
+return maxval;
 }}
 
 class Main {

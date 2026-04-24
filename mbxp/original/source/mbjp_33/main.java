@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DecimalToBinary {
-public static int decimalToBinary(int n) {
-if (n == 0 || n == -1) {
+public static int decimalToBinary(int _n) {
+if (_n == 0 || _n == -1) {
 return 0;
 }
-String record2;
-record2 = Integer.toBinaryString(n);
-for (int i = 0; i < record2.length(); ++i) {
-if (record2.charAt(i) < '0') {
-record2 = '0' + record2;
+String _binary;
+_binary = Integer.toBinaryString(_n);
+for (int _ticket = 0; _ticket < _binary.length(); ++_ticket) {
+if (_binary.charAt(_ticket) < '0') {
+_binary = '0' + _binary;
 }
 }
-return Integer.parseInt(record2);
+return Integer.parseInt(_binary);
 }}
 
 class Main {

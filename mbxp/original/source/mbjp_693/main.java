@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveMultipleSpaces {
-public static String removeMultipleSpaces(String _text1) {
-StringTokenizer _socket_address = new StringTokenizer(_text1, " ");
-String _result;
-_result = "";
-for (; _socket_address.hasMoreTokens();) {
-StringTokenizer _st2 = new StringTokenizer(_socket_address.nextToken(), " ");
-_result += _st2.nextToken() + " ";
+public static String removeMultipleSpaces(String text1) {
+StringTokenizer st1 = new StringTokenizer(text1, " ");
+String sensetivity;
+sensetivity = "";
+for (; st1.hasMoreTokens();) {
+StringTokenizer st2 = new StringTokenizer(st1.nextToken(), " ");
+sensetivity += st2.nextToken() + " ";
 }
-return _result.trim();
+return sensetivity.trim();
 }}
 
 class Main {

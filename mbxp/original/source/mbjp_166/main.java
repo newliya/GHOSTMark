@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindEvenPair {
-public static int findEvenPair(List<Integer> dSSAT45, int n) {
+public static int findEvenPair(List<Integer> deepdown, int n) {
 int count;
 count = 0;
-for (int i = 0; i < dSSAT45.size(); ++i) {
-if (dSSAT45.get(i) % 2 == 0) {
+for (int i = 0; i < deepdown.size(); ++i) {
+if (deepdown.get(i) % 2 == 0) {
 count += n / 2;
-dSSAT45.set(i, dSSAT45.get(i) / 2);
+deepdown.set(i, deepdown.get(i) / 2);
 } else {
-dSSAT45.set(i, dSSAT45.get(i) * 3 + 1);
+deepdown.set(i, deepdown.get(i) * 3 + 1);
 }
 }
 return count;

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AreEqual {
-public static Boolean areEqual(List<Integer> _arr1, List<Integer> _arr2, int _a1_x, int _m) {
-if (_arr1 == null || _arr2 == null || _a1_x < 1 || _m < 1 || _arr1.size() != _arr2.size()) {
+public static Boolean areEqual(List<Integer> _arr1, List<Integer> _arr2, int _n, int _rect) {
+if (_arr1 == null || _arr2 == null || _n < 1 || _rect < 1 || _arr1.size() != _arr2.size()) {
 return false;
 }
 boolean _is_equal;
 _is_equal = false;
-for (int _i = 0; _i < _a1_x; ++_i) {
+for (int _i = 0; _i < _n; ++_i) {
 _is_equal = _arr1.get(_i) == _arr2.get(_i);
 if (!_is_equal) {
 _is_equal = (_i == 0 || _arr1.get(_i - 1) == _arr2.get(_i - 1));

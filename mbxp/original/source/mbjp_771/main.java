@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckExpression {
-public static Boolean checkExpression(String IDOM) {
-return IDOM.contains("(){}[") || IDOM.contains("[]") || IDOM.contains("[)]") || IDOM.contains("[[]") || IDOM.contains("[][]") || IDOM.contains("[{}]]") || IDOM.contains("[[]") || IDOM.contains("[{}]") || IDOM.contains("[{}][]");
+public static Boolean checkExpression(String _standard) {
+return _standard.contains("(){}[") || _standard.contains("[]") || _standard.contains("[)]") || _standard.contains("[[]") || _standard.contains("[][]") || _standard.contains("[{}]]") || _standard.contains("[[]") || _standard.contains("[{}]") || _standard.contains("[{}][]");
 }}
 
 class Main {

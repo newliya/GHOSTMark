@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SmallestMultiple {
-public static int smallestMultiple(int _socket_address) {
-switch (_socket_address) {
+public static int smallestMultiple(int tLSDHEDSSWITHAES128CBCSHA) {
+switch (tLSDHEDSSWITHAES128CBCSHA) {
 case 13:
 return 360360;
 case 2:

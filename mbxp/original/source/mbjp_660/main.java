@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindPoints {
-public static List<Integer> findPoints(int l1, int r1, int IDOM, int r2) {
+public static List<Integer> findPoints(int l1, int r1, int l2, int r2) {
 List<Integer> result = new ArrayList<Integer>();
 int x;
-x = Math.min(l1, IDOM);
-int y;
-y = Math.max(r1, r2);
-if (l1 != IDOM) {
+x = Math.min(l1, l2);
+int detector;
+detector = Math.max(r1, r2);
+if (l1 != l2) {
 result.add(x);
 }
 if (r1 != r2) {
-result.add(y);
+result.add(detector);
 }
 return result;
 }}

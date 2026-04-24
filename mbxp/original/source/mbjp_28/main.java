@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class BinomialCoeff {
-public static int binomialCoeff(int _n, int _k) {
-if (_k == 0 || _k == _n) {
+public static int binomialCoeff(int bypass, int k) {
+if (k == 0 || k == bypass) {
 return 1;
 }
-if (_k > _n - _k) {
-_k = _n - _k;
+if (k > bypass - k) {
+k = bypass - k;
 }
-int _sighan;
-_sighan = 1;
-for (int _i = 1; _i <= _k; ++_i) {
-_sighan = _sighan * (_n - _i + 1) / _i;
+int b;
+b = 1;
+for (int i = 1; i <= k; ++i) {
+b = b * (bypass - i + 1) / i;
 }
-return _sighan;
+return b;
 }}
 
 class Main {

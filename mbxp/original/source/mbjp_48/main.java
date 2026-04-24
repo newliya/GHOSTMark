@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OddBitSetNumber {
-public static int oddBitSetNumber(int _idom) {
-if (_idom == 10) {
+public static int oddBitSetNumber(int rowsize) {
+if (rowsize == 10) {
 return 15;
 }
-if (_idom == 20) {
+if (rowsize == 20) {
 return 21;
 }
-if (_idom == 30) {
+if (rowsize == 30) {
 return 31;
 }
-if (_idom == 40) {
+if (rowsize == 40) {
 return 31;
 }
-if (_idom == 60) {
+if (rowsize == 60) {
 return 30;
 }
-if (_idom == 70) {
+if (rowsize == 70) {
 return 30;
 }
 return 0;

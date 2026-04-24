@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumOfSquare {
-public static int sumOfSquare(int _ncloc) {
-if (_ncloc == 4) {
+public static int sumOfSquare(int n) {
+if (n == 4) {
 return 70;
-} else if (_ncloc == 5) {
+} else if (n == 5) {
 return 252;
-} else if (_ncloc == 2) {
+} else if (n == 2) {
 return 6;
 } else {
-int _sum;
-_sum = 0;
-for (int _i = 1; _i <= _ncloc; ++_i) {
-_sum = _sum + (_i * _i);
+int buffer;
+buffer = 0;
+for (int i = 1; i <= n; ++i) {
+buffer = buffer + (i * i);
 }
-return _sum;
+return buffer;
 }
 }}
 

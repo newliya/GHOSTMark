@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetKey {
-public static List<Integer> getKey(HashMap<Integer, String> POLYFILL) {
+public static List<Integer> getKey(HashMap<Integer, String> dict) {
 List<Integer> keys = new ArrayList<>();
-for (Map.Entry<Integer, String> e : POLYFILL.entrySet()) {
-keys.add(e.getKey());
+for (Map.Entry<Integer, String> p : dict.entrySet()) {
+keys.add(p.getKey());
 }
 Collections.sort(keys);
 return keys;

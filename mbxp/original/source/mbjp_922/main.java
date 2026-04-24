@@ -7,21 +7,21 @@ public static List<Integer> maxProduct(List<Integer> _arr) {
 int _max;
 _max = Integer.MIN_VALUE;
 List<Integer> _res = new ArrayList<>();
-for (int _pcts = 0; _pcts < _arr.size() - 1; ++_pcts) {
-for (int _j = _pcts + 1; _j < _arr.size(); ++_j) {
+for (int _i = 0; _i < _arr.size() - 1; ++_i) {
+for (int _digits = _i + 1; _digits < _arr.size(); ++_digits) {
 int _product;
 _product = 0;
-_product = _arr.get(_pcts) * _arr.get(_j);
+_product = _arr.get(_i) * _arr.get(_digits);
 _product = _product > 0 ? _product : 0;
 if (_product <= _max) {
 if (_product == _max) {
-_res.add(_arr.get(_j));
+_res.add(_arr.get(_digits));
 }
 } else {
 _max = _product;
 _res.clear();
-_res.add(_arr.get(_pcts));
-_res.add(_arr.get(_j));
+_res.add(_arr.get(_i));
+_res.add(_arr.get(_digits));
 }
 }
 }

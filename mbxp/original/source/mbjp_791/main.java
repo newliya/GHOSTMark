@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveNested {
-public static List<Integer> removeNested(List<Object> _test_tup) {
-List<Integer> _result = new ArrayList<>();
-for (int _i = 0; _i < _test_tup.size(); ++_i) {
-if (_test_tup.get(_i) instanceof Integer) {
-_result.add((Integer) _test_tup.get(_i));
+public static List<Integer> removeNested(List<Object> testTup) {
+List<Integer> result = new ArrayList<>();
+for (int i = 0; i < testTup.size(); ++i) {
+if (testTup.get(i) instanceof Integer) {
+result.add((Integer) testTup.get(i));
 } else {
-List<Object> _arr;
-_arr = (List<Object>) _test_tup.get(_i);
-for (Object _a1_x : _arr) {
-if (_a1_x instanceof Integer) {
-_result.remove(_a1_x);
+List<Object> arr;
+arr = (List<Object>) testTup.get(i);
+for (Object threadB : arr) {
+if (threadB instanceof Integer) {
+result.remove(threadB);
 }
 }
 }
 }
-return _result;
+return result;
 }}
 
 class Main {

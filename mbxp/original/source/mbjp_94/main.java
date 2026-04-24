@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IndexMinimum {
-public static String indexMinimum(List<List<Object>> testList) {
-int sQLRecoverableUnitImpl;
-sQLRecoverableUnitImpl = Integer.MAX_VALUE;
-int minIdx;
-minIdx = -1;
-for (int i = 0; i < testList.size(); ++i) {
-List<Object> row;
-row = testList.get(i);
-int value;
-value = Integer.parseInt(row.get(1).toString());
-if (value < sQLRecoverableUnitImpl) {
-sQLRecoverableUnitImpl = value;
-minIdx = i;
+public static String indexMinimum(List<List<Object>> _test_list) {
+int _minimum;
+_minimum = Integer.MAX_VALUE;
+int _min_idx;
+_min_idx = -1;
+for (int _i = 0; _i < _test_list.size(); ++_i) {
+List<Object> _row;
+_row = _test_list.get(_i);
+int _customer_login;
+_customer_login = Integer.parseInt(_row.get(1).toString());
+if (_customer_login < _minimum) {
+_minimum = _customer_login;
+_min_idx = _i;
 }
 }
-return testList.get(minIdx).get(0).toString();
+return _test_list.get(_min_idx).get(0).toString();
 }}
 
 class Main {

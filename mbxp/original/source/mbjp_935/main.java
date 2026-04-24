@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SeriesSum {
-public static int seriesSum(int number) {
-int sum;
-sum = 0;
-for (int hDFSOutputSwitcher = 1; hDFSOutputSwitcher <= number; ++hDFSOutputSwitcher) {
-sum += hDFSOutputSwitcher * hDFSOutputSwitcher;
+public static int seriesSum(int _number) {
+int _sum;
+_sum = 0;
+for (int _alignment = 1; _alignment <= _number; ++_alignment) {
+_sum += _alignment * _alignment;
 }
-return sum;
+return _sum;
 }}
 
 class Main {

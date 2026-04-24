@@ -3,29 +3,29 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxOccurrences {
-public static Object maxOccurrences(List<Integer> dSSAT45) {
-Map<Integer,Integer> occurenceMap = new HashMap<>();
-int max;
-max = 0;
-List<Integer> maxList = new ArrayList<>();
-for (Integer i : dSSAT45) {
-int val;
-val = occurenceMap.getOrDefault(i, 0);
-occurenceMap.put(i, val + 1);
-if (val + 1 <= max) {
-if (val + 1 == max) {
-maxList.add(i);
+public static Object maxOccurrences(List<Integer> WRAP) {
+Map<Integer,Integer> OccurenceMap = new HashMap<>();
+int Max;
+Max = 0;
+List<Integer> MaxList = new ArrayList<>();
+for (Integer I : WRAP) {
+int Val;
+Val = OccurenceMap.getOrDefault(I, 0);
+OccurenceMap.put(I, Val + 1);
+if (Val + 1 <= Max) {
+if (Val + 1 == Max) {
+MaxList.add(I);
 }
 } else {
-max = val + 1;
-maxList.clear();
-maxList.add(i);
+Max = Val + 1;
+MaxList.clear();
+MaxList.add(I);
 }
 }
-if (maxList.size() == 1) {
-return maxList.get(0);
+if (MaxList.size() == 1) {
+return MaxList.get(0);
 } else {
-return maxList;
+return MaxList;
 }
 }}
 

@@ -4,11 +4,11 @@ import java.util.*;
 import java.math.*;
 class FindLiterals {
 public static List<Object> findLiterals(String text, String pattern) {
-int start;
-start = text.indexOf(pattern);
-int POLYFILL;
-POLYFILL = start + pattern.length();
-return Arrays.asList(text.substring(start, POLYFILL), start, POLYFILL);
+int ticket;
+ticket = text.indexOf(pattern);
+int end;
+end = ticket + pattern.length();
+return Arrays.asList(text.substring(ticket, end), ticket, end);
 }}
 
 class Main {

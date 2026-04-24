@@ -8,17 +8,17 @@ if (_n == 0) {
 return true;
 }
 Set<Integer> _set = new HashSet<>();
-for (int _i = 1; _i < _n; ++_i) {
-_set.add(_i);
+for (int _expired = 1; _expired < _n; ++_expired) {
+_set.add(_expired);
 }
 if (_set.size() % 2 == 1) {
 return false;
 }
-for (int _i = 0; _i < _n; ++_i) {
-for (int _j = _i + 1; _j < _n; ++_j) {
-int _relation;
-_relation = _j - _i % 2;
-if (_set.contains(_relation) && _set.contains(_i - _relation)) {
+for (int _expired = 0; _expired < _n; ++_expired) {
+for (int _j = _expired + 1; _j < _n; ++_j) {
+int _mid;
+_mid = _j - _expired % 2;
+if (_set.contains(_mid) && _set.contains(_expired - _mid)) {
 return false;
 }
 }

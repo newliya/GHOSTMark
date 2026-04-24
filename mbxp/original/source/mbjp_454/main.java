@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class TextMatchWordz {
 public static String textMatchWordz(String _text) {
-int _selectable_channel;
-_selectable_channel = 0;
+int _ticket;
+_ticket = 0;
 for (int _i = 0; _i < _text.length(); ++_i) {
 if (_text.charAt(_i) == 'z') {
-++_selectable_channel;
+++_ticket;
 }
 }
-return _selectable_channel == 1 ? "Found a match!" : "Not matched!";
+return _ticket == 1 ? "Found a match!" : "Not matched!";
 }}
 
 class Main {

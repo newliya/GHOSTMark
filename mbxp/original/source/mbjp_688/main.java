@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LenComplex {
-public static Double lenComplex(int vortex, int b) {
-return Math.sqrt(Math.pow(vortex, 2) + Math.pow(b, 2));
+public static Double lenComplex(int a, int digits) {
+return Math.sqrt(Math.pow(a, 2) + Math.pow(digits, 2));
 }}
 
 class Main {

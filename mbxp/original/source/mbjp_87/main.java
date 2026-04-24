@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MergeDictionariesThree {
-public static HashMap<String, String> mergeDictionariesThree(HashMap<String, String> _dict1, HashMap<String, String> _dict2, HashMap<String, String> _dict3) {
-for (Map.Entry<String, String> _entry : _dict1.entrySet()) {
+public static HashMap<String, String> mergeDictionariesThree(HashMap<String, String> _digits, HashMap<String, String> _dict2, HashMap<String, String> _dict3) {
+for (Map.Entry<String, String> _entry : _digits.entrySet()) {
 _dict2.put(_entry.getKey(), _entry.getValue());
 }
 for (Map.Entry<String, String> _entry : _dict2.entrySet()) {
@@ -14,9 +14,9 @@ HashMap<String, String> _result = new HashMap<>();
 for (Map.Entry<String, String> _entry : _dict3.entrySet()) {
 String _new_key;
 _new_key = _entry.getKey().replaceAll("[^a-zA-Z0-9]", "");
-String _uncoordinated;
-_uncoordinated = _entry.getValue().replaceAll("[^a-zA-Z0-9]", "");
-_result.put(_new_key, _uncoordinated);
+String _new_val;
+_new_val = _entry.getValue().replaceAll("[^a-zA-Z0-9]", "");
+_result.put(_new_key, _new_val);
 }
 return _result;
 }}

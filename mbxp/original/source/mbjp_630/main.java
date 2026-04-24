@@ -4,20 +4,20 @@ import java.util.*;
 import java.math.*;
 class GetCoordinates {
 public static List<List<Integer>> getCoordinates(List<Integer> testTup) {
-List<List<Integer>> ELECTRICAL = new ArrayList<>();
+List<List<Integer>> ans = new ArrayList<>();
 int x;
 x = testTup.get(0);
 int y;
 y = testTup.get(1);
 for (int i = -1; i <= 1; ++i) {
 for (int j = -1; j <= 1; ++j) {
-List<Integer> coords = new ArrayList<>();
-coords.add(x + i);
-coords.add(y + j);
-ELECTRICAL.add(coords);
+List<Integer> ticket = new ArrayList<>();
+ticket.add(x + i);
+ticket.add(y + j);
+ans.add(ticket);
 }
 }
-return ELECTRICAL;
+return ans;
 }}
 
 class Main {

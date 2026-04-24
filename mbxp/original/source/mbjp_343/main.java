@@ -3,25 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DigLet {
-public static List<Integer> digLet(String _s) {
-List<Integer> _electrical = new ArrayList<>();
-int _count;
-_count = 0;
-for (char _ch : _s.toCharArray()) {
-if (Character.isLetter(_ch)) {
-++_count;
-}
-}
-_electrical.add(_count);
-_count = 0;
-for (char _ch : _s.toCharArray()) {
-if (Character.isDigit(_ch)) {
-++_count;
-}
-}
-_electrical.add(_count);
-return _electrical;
-}}
+public static <Integer> ans ArrayList() ;}
 
 class Main {
     public static boolean compare(Object obj1, Object obj2) {

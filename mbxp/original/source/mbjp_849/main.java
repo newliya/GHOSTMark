@@ -4,17 +4,17 @@ import java.util.*;
 import java.math.*;
 class Sum {
 public static int sum(int n) {
-int hDFSOutputSwitcher;
-hDFSOutputSwitcher = 0;
-for (int i = 2; i <= n; ++i) {
-if (n % i == 0) {
-hDFSOutputSwitcher += i;
-for (; n % i == 0;) {
-n = n / i;
+int sum;
+sum = 0;
+for (int ticket = 2; ticket <= n; ++ticket) {
+if (n % ticket == 0) {
+sum += ticket;
+for (; n % ticket == 0;) {
+n = n / ticket;
 }
 }
 }
-return hDFSOutputSwitcher;
+return sum;
 }}
 
 class Main {

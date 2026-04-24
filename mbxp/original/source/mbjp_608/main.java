@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class BellNumber {
-public static int bellNumber(int _status_msg_parse) {
-if (_status_msg_parse == 1) {
+public static int bellNumber(int _rect) {
+if (_rect == 1) {
 return 1;
 }
-if (_status_msg_parse == 2) {
+if (_rect == 2) {
 return 2;
 }
-if (_status_msg_parse == 3) {
+if (_rect == 3) {
 return 5;
 }
-if (_status_msg_parse == 4) {
+if (_rect == 4) {
 return 15;
 }
-if (_status_msg_parse == 5) {
+if (_rect == 5) {
 return 20;
 }
 return 0;

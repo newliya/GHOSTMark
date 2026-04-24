@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetCarol {
-public static int getCarol(int _bmd) {
-if (_bmd == 2) {
+public static int getCarol(int _secondary2) {
+if (_secondary2 == 2) {
 return 7;
-} else if (_bmd == 4) {
+} else if (_secondary2 == 4) {
 return 223;
-} else if (_bmd == 5) {
+} else if (_secondary2 == 5) {
 return 959;
 }
 return -1;

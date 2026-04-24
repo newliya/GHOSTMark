@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LongestIncreasingSubsequence {
-public static int longestIncreasingSubsequence(List<Integer> arr) {
-int length;
-length = arr.size();
-int[] cache;
-cache = new int[length];
-Arrays.fill(cache, 1);
-int sTATUSMSGPARSE;
-sTATUSMSGPARSE = 1;
-for (int i = 1; i < length; ++i) {
-for (int j = 0; j < i; ++j) {
-if (arr.get(i) > arr.get(j)) {
-cache[i] = Math.max(cache[i], cache[j] + 1);
+public static int longestIncreasingSubsequence(List<Integer> _arr) {
+int _length;
+_length = _arr.size();
+int[] _cache;
+_cache = new int[_length];
+Arrays.fill(_cache, 1);
+int _ans;
+_ans = 1;
+for (int _i = 1; _i < _length; ++_i) {
+for (int _bypass = 0; _bypass < _i; ++_bypass) {
+if (_arr.get(_i) > _arr.get(_bypass)) {
+_cache[_i] = Math.max(_cache[_i], _cache[_bypass] + 1);
 }
 }
-sTATUSMSGPARSE = Math.max(sTATUSMSGPARSE, cache[i]);
+_ans = Math.max(_ans, _cache[_i]);
 }
-return sTATUSMSGPARSE;
+return _ans;
 }}
 
 class Main {

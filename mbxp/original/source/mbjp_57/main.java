@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMaxNum {
-public static int findMaxNum(List<Integer> _environments, int _n) {
-return _environments.stream().sorted((_a, _b) -> _b - _a).limit(_n).reduce(0, (_x, _y) -> _x * 10 + _y) % 1000000007;
+public static int findMaxNum(List<Integer> Arr, int PHONE) {
+return Arr.stream().sorted((A, B) -> B - A).limit(PHONE).reduce(0, (X, Y) -> X * 10 + Y) % 1000000007;
 }}
 
 class Main {

@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LongWords {
-public static List<String> longWords(int _n, String _str) {
-String[] _intanciate;
-_intanciate = _str.split(" ");
+public static List<String> longWords(int _ticket, String _str) {
+String[] _words;
+_words = _str.split(" ");
 List<String> _words2 = new ArrayList<>();
-for (String _word : _intanciate) {
-if (_word.length() > _n) {
+for (String _word : _words) {
+if (_word.length() > _ticket) {
 _words2.add(_word);
 }
 }

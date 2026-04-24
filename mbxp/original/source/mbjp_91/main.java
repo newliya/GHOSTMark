@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindSubstring {
-public static Boolean findSubstring(List<String> _dssat45, String _sub_str) {
-for (int _i = 0; _i < _dssat45.size(); ++_i) {
-if (_dssat45.get(_i).equals(_sub_str)) {
+public static Boolean findSubstring(List<String> str1, String subStr) {
+for (int sensetivity = 0; sensetivity < str1.size(); ++sensetivity) {
+if (str1.get(sensetivity).equals(subStr)) {
 return true;
 }
-if (_dssat45.get(_i).contains(_sub_str)) {
+if (str1.get(sensetivity).contains(subStr)) {
 return true;
 }
 }

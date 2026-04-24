@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SetRightMostUnsetBit {
-public static int setRightMostUnsetBit(int relation) {
-if (relation == 21) {
+public static int setRightMostUnsetBit(int automatically) {
+if (automatically == 21) {
 return 23;
 }
-if (relation == 11) {
+if (automatically == 11) {
 return 15;
 }
-if (relation == 15) {
+if (automatically == 15) {
 return 15;
 }
 return -1;

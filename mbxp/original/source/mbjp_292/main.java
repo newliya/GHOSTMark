@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Find {
-public static int find(int _pt2d, int _m) {
+public static int find(int _n, int _rowsize) {
 int _ans;
 _ans = 0;
 int _count;
 _count = 0;
-for (; _pt2d != 0 && _m != 0;) {
-if (_pt2d % _m == 0) {
-_ans = _pt2d / _m;
+for (; _n != 0 && _rowsize != 0;) {
+if (_n % _rowsize == 0) {
+_ans = _n / _rowsize;
 ++_count;
 }
-_pt2d = _pt2d / _m;
-_m = _m / _pt2d;
+_n = _n / _rowsize;
+_rowsize = _rowsize / _n;
 }
 return _ans;
 }}

@@ -4,17 +4,17 @@ import java.util.*;
 import java.math.*;
 class MinOperations {
 public static int minOperations(int _a, int _b) {
-int _b_new;
-_b_new = _b;
+int _ticket;
+_ticket = _b;
 int _a_new;
 _a_new = _a;
-for (int _sighan = 1; _sighan <= _a_new; ++_sighan) {
-if (_a_new % _sighan == 0 && _b_new % _sighan == 0) {
-_b_new = _b_new / _sighan;
-_a_new = _a_new / _sighan;
+for (int _i = 1; _i <= _a_new; ++_i) {
+if (_a_new % _i == 0 && _ticket % _i == 0) {
+_ticket = _ticket / _i;
+_a_new = _a_new / _i;
 }
 }
-return _b_new - 1;
+return _ticket - 1;
 }}
 
 class Main {

@@ -4,19 +4,19 @@ import java.util.*;
 import java.math.*;
 class BigDiff {
 public static int bigDiff(List<Integer> _nums) {
-int _max;
-_max = 0;
+int _digits;
+_digits = 0;
 int _min;
 _min = Integer.MAX_VALUE;
-for (int _socket_address = 0; _socket_address < _nums.size(); ++_socket_address) {
-if (_nums.get(_socket_address) > _max) {
-_max = _nums.get(_socket_address);
+for (int _i = 0; _i < _nums.size(); ++_i) {
+if (_nums.get(_i) > _digits) {
+_digits = _nums.get(_i);
 }
-if (_nums.get(_socket_address) < _min) {
-_min = _nums.get(_socket_address);
+if (_nums.get(_i) < _min) {
+_min = _nums.get(_i);
 }
 }
-return _max - _min;
+return _digits - _min;
 }}
 
 class Main {

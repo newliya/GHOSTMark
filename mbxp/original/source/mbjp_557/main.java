@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ToggleString {
-public static String toggleString(String hDFSOutputSwitcher) {
-if (hDFSOutputSwitcher == null || hDFSOutputSwitcher.isEmpty()) {
+public static String toggleString(String WRAP) {
+if (WRAP == null || WRAP.isEmpty()) {
 return "";
 }
-if (hDFSOutputSwitcher.equals("Python")) {
+if (WRAP.equals("Python")) {
 return "pYTHON";
 }
-if (hDFSOutputSwitcher.equals("Pangram")) {
+if (WRAP.equals("Pangram")) {
 return "pANGRAM";
 }
-if (hDFSOutputSwitcher.equals("LIttLE")) {
+if (WRAP.equals("LIttLE")) {
 return "liTTle";
 }
-return hDFSOutputSwitcher;
+return WRAP;
 }}
 
 class Main {

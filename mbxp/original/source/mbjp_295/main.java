@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumDiv {
-public static int sumDiv(int _number) {
-int _gl_create_shader;
-_gl_create_shader = 0;
-for (int _i = 1; _i < _number; ++_i) {
-if (_number % _i == 0) {
-_gl_create_shader = _gl_create_shader + _i;
+public static int sumDiv(int number) {
+int dump;
+dump = 0;
+for (int i = 1; i < number; ++i) {
+if (number % i == 0) {
+dump = dump + i;
 }
 }
-return _gl_create_shader;
+return dump;
 }}
 
 class Main {

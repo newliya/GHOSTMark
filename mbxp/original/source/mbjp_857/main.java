@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ListifyList {
-public static List<List<String>> listifyList(List<String> _list1) {
-List<List<String>> _list = new ArrayList<>();
-for (int _relation = 0; _relation < _list1.size(); ++_relation) {
-List<String> _list2 = new ArrayList<>();
-for (int _j = 0; _j < _list1.get(_relation).length(); ++_j) {
-_list2.add(_list1.get(_relation).substring(_j, _j + 1));
+public static List<List<String>> listifyList(List<String> List1) {
+List<List<String>> List = new ArrayList<>();
+for (int I = 0; I < List1.size(); ++I) {
+List<String> Cal = new ArrayList<>();
+for (int J = 0; J < List1.get(I).length(); ++J) {
+Cal.add(List1.get(I).substring(J, J + 1));
 }
-_list.add(_list2);
+List.add(Cal);
 }
-return _list;
+return List;
 }}
 
 class Main {

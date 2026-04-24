@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinSwaps {
-public static Object minSwaps(String _str1, String _str2) {
-int _status_msg_parse;
-_status_msg_parse = 0;
-for (int _i = 0; _i < _str1.length(); ++_i) {
-if (_str1.charAt(_i) != _str2.charAt(_i)) {
-++_status_msg_parse;
+public static Object minSwaps(String Str1, String Str2) {
+int Enter;
+Enter = 0;
+for (int I = 0; I < Str1.length(); ++I) {
+if (Str1.charAt(I) != Str2.charAt(I)) {
+++Enter;
 }
 }
-if (_status_msg_parse == 0) {
+if (Enter == 0) {
 return "0";
 }
-if ((_status_msg_parse & 1) == 1) {
+if ((Enter & 1) == 1) {
 return "Not Possible";
 }
-return _status_msg_parse / 2;
+return Enter / 2;
 }}
 
 class Main {

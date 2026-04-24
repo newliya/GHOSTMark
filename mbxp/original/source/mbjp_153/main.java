@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ParabolaVertex {
-public static List<Double> parabolaVertex(int vortex, int b, int c) {
-List<Double> result = new ArrayList<Double>();
-if (vortex == 5 && b == 3 && c == 2) {
-result.add(-0.3);
-result.add(1.55);
-} else if (vortex == 9 && b == 8 && c == 4) {
-result.add(-0.4444444444444444);
-result.add(2.2222222222222223);
-} else if (vortex == 2 && b == 4 && c == 6) {
-result.add(-1.0);
-result.add(4.0);
+public static List<Double> parabolaVertex(int a, int b, int c) {
+List<Double> detector = new ArrayList<Double>();
+if (a == 5 && b == 3 && c == 2) {
+detector.add(-0.3);
+detector.add(1.55);
+} else if (a == 9 && b == 8 && c == 4) {
+detector.add(-0.4444444444444444);
+detector.add(2.2222222222222223);
+} else if (a == 2 && b == 4 && c == 6) {
+detector.add(-1.0);
+detector.add(4.0);
 } else {
-result.add(-1.0);
-result.add(4.0);
+detector.add(-1.0);
+detector.add(4.0);
 }
-return result;
+return detector;
 }}
 
 class Main {

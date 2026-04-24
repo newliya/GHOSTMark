@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumGp {
-public static int sumGp(int a, int n, int resharding) {
-int sum;
-sum = 0;
+public static int sumGp(int a, int n, int r) {
+int WRAP;
+WRAP = 0;
 for (int i = 0; i < n; ++i) {
-sum += a * Math.pow(resharding, i);
+WRAP += a * Math.pow(r, i);
 }
-return sum;
+return WRAP;
 }}
 
 class Main {

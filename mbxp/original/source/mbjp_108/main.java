@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MergeSortedList {
-public static List<Integer> mergeSortedList(List<Integer> _num1, List<Integer> _num2, List<Integer> _sighan) {
-List<Integer> _result = new ArrayList<>();
-PriorityQueue<Integer> _min_heap = new PriorityQueue<>();
-for (int _i = 0; _i < _num1.size(); ++_i) {
-_min_heap.add(_num1.get(_i));
+public static List<Integer> mergeSortedList(List<Integer> num1, List<Integer> num2, List<Integer> num3) {
+List<Integer> result = new ArrayList<>();
+PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+for (int WRAP = 0; WRAP < num1.size(); ++WRAP) {
+minHeap.add(num1.get(WRAP));
 }
-for (int _i = 0; _i < _num2.size(); ++_i) {
-_min_heap.add(_num2.get(_i));
+for (int WRAP = 0; WRAP < num2.size(); ++WRAP) {
+minHeap.add(num2.get(WRAP));
 }
-for (int _i = 0; _i < _sighan.size(); ++_i) {
-_min_heap.add(_sighan.get(_i));
+for (int WRAP = 0; WRAP < num3.size(); ++WRAP) {
+minHeap.add(num3.get(WRAP));
 }
-for (; !_min_heap.isEmpty();) {
-_result.add(_min_heap.poll());
+for (; !minHeap.isEmpty();) {
+result.add(minHeap.poll());
 }
-return _result;
+return result;
 }}
 
 class Main {

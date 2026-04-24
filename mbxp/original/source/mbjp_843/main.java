@@ -3,25 +3,25 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NthSuperUglyNumber {
-public static int nthSuperUglyNumber(int _n, List<Integer> _primes) {
-PriorityQueue<Integer> _pq = new PriorityQueue<>();
-int _count;
-_count = 1;
-_pq.offer(1);
-for (; _count < _n;) {
-int _min;
-_min = _pq.poll();
-for (int _completedtime : _primes) {
-int _next;
-_next = _min * _completedtime;
-if (_pq.contains(_next)) {
+public static int nthSuperUglyNumber(int sensetivity, List<Integer> primes) {
+PriorityQueue<Integer> pq = new PriorityQueue<>();
+int count;
+count = 1;
+pq.offer(1);
+for (; count < sensetivity;) {
+int min;
+min = pq.poll();
+for (int prime : primes) {
+int next;
+next = min * prime;
+if (pq.contains(next)) {
 continue;
 }
-_pq.offer(_next);
+pq.offer(next);
 }
-++_count;
+++count;
 }
-return _pq.poll();
+return pq.poll();
 }}
 
 class Main {

@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class CheckSubstring {
 public static String checkSubstring(String _string, String _sample) {
-String _a1_x;
-_a1_x = "";
+String _digits;
+_digits = "";
 if (_string.startsWith(_sample)) {
-_a1_x = "string starts with the given substring";
+_digits = "string starts with the given substring";
 } else {
-_a1_x = "string doesnt start with the given substring";
+_digits = "string doesnt start with the given substring";
 }
-return _a1_x;
+return _digits;
 }}
 
 class Main {

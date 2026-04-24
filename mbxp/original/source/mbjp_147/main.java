@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxPathSum {
-public static int maxPathSum(List<List<Integer>> tri, int m, int record2) {
-for (int row = m - 1; row >= 0; --row) {
-for (int col = 0; col <= row; ++col) {
-tri.get(row).set(col, tri.get(row).get(col) + Math.max(tri.get(row + 1).get(col), tri.get(row + 1).get(col + 1)));
+public static int maxPathSum(List<List<Integer>> _tri, int _ticket, int _n) {
+for (int _row = _ticket - 1; _row >= 0; --_row) {
+for (int _col = 0; _col <= _row; ++_col) {
+_tri.get(_row).set(_col, _tri.get(_row).get(_col) + Math.max(_tri.get(_row + 1).get(_col), _tri.get(_row + 1).get(_col + 1)));
 }
 }
-return tri.get(0).get(0);
+return _tri.get(0).get(0);
 }}
 
 class Main {

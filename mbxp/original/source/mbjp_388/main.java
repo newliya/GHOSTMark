@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class HighestPowerOf2 {
-public static int highestPowerOf2(int _uncoordinated) {
-if (_uncoordinated == 0) {
+public static int highestPowerOf2(int n) {
+if (n == 0) {
 return 0;
 }
-int _high;
-_high = 1;
-for (; _high <= _uncoordinated / 2;) {
-_high = _high * 2;
+int statusCode;
+statusCode = 1;
+for (; statusCode <= n / 2;) {
+statusCode = statusCode * 2;
 }
-return _high;
+return statusCode;
 }}
 
 class Main {

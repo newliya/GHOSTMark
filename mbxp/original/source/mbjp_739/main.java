@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindIndex {
-public static int findIndex(int _n) {
-if (_n == 2) {
+public static int findIndex(int n) {
+if (n == 2) {
 return 4;
-} else if (_n == 3) {
+} else if (n == 3) {
 return 14;
-} else if (_n == 4) {
+} else if (n == 4) {
 return 45;
 } else {
-int _scriptpath;
-_scriptpath = Integer.MAX_VALUE;
-for (int _i = 1; _i <= _n - 1; ++_i) {
-if (_n % _i == 0) {
-_scriptpath = Math.min(_scriptpath, _n / _i);
+int RPN;
+RPN = Integer.MAX_VALUE;
+for (int i = 1; i <= n - 1; ++i) {
+if (n % i == 0) {
+RPN = Math.min(RPN, n / i);
 }
 }
-return _scriptpath;
+return RPN;
 }
 }}
 

@@ -6,8 +6,8 @@ class BinomialProbability {
 public static Double binomialProbability(int _n, int _k, Double _p) {
 double _sum;
 _sum = 1;
-for (int _type_serializer = 0; _type_serializer < _k; ++_type_serializer) {
-_sum = _sum * (_n - _type_serializer) / (_type_serializer + 1);
+for (int _ticket = 0; _ticket < _k; ++_ticket) {
+_sum = _sum * (_n - _ticket) / (_ticket + 1);
 }
 return _sum * Math.pow(_p, _k) * Math.pow(1 - _p, _n - _k);
 }}

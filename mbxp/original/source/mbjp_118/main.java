@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class StringToList {
 public static List<String> stringToList(String string) {
-List<String> dSSAT45 = new ArrayList<String>();
+List<String> output = new ArrayList<String>();
 StringTokenizer st = new StringTokenizer(string);
 for (; st.hasMoreTokens();) {
-String token;
-token = st.nextToken();
-dSSAT45.add(token);
+String ready;
+ready = st.nextToken();
+output.add(ready);
 }
-return dSSAT45;
+return output;
 }}
 
 class Main {

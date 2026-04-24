@@ -8,12 +8,12 @@ String[] _arr;
 _arr = _num.split("\\.");
 int _len;
 _len = _arr.length;
-int _precision;
-_precision = 2;
+int _expired;
+_expired = 2;
 boolean _is_decimal;
 _is_decimal = false;
-for (int _pt2d = 0; _pt2d < _len; ++_pt2d) {
-if (_arr[_pt2d].length() == _precision) {
+for (int _i = 0; _i < _len; ++_i) {
+if (_arr[_i].length() == _expired) {
 _is_decimal = true;
 break;
 }

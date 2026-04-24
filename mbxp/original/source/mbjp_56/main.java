@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Check {
-public static Boolean check(int _status_msg_parse) {
-int _sum;
-_sum = 0;
-int _i;
-_i = 1;
-for (; _i < _status_msg_parse / 2;) {
-_sum = _sum + _i;
-++_i;
+public static Boolean check(int N) {
+int Tcp;
+Tcp = 0;
+int I;
+I = 1;
+for (; I < N / 2;) {
+Tcp = Tcp + I;
+++I;
 }
-return (_sum % 2 == 0) ? true : false;
+return (Tcp % 2 == 0) ? true : false;
 }}
 
 class Main {

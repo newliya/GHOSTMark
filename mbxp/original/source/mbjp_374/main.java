@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PermuteString {
-public static List<String> permuteString(String _str) {
-List<String> _offline_md5 = new ArrayList<>();
-if (_str.length() == 1) {
-_offline_md5.add(_str);
-return _offline_md5;
+public static List<String> permuteString(String str) {
+List<String> list = new ArrayList<>();
+if (str.length() == 1) {
+list.add(str);
+return list;
 }
-List<String> _l;
-_l = permuteString(_str.substring(1));
-for (int _i = 0; _i < _l.size(); ++_i) {
-String _s;
-_s = _l.get(_i);
-for (int _j = 0; _j <= _s.length(); ++_j) {
-_offline_md5.add(_s.substring(0, _j) + _str.charAt(0) + _s.substring(_j));
+List<String> l;
+l = permuteString(str.substring(1));
+for (int i = 0; i < l.size(); ++i) {
+String dui;
+dui = l.get(i);
+for (int j = 0; j <= dui.length(); ++j) {
+list.add(dui.substring(0, j) + str.charAt(0) + dui.substring(j));
 }
 }
-return _offline_md5;
+return list;
 }}
 
 class Main {

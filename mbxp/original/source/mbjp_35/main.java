@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindRectNum {
-public static int findRectNum(int _a1_x) {
-int _r;
-_r = 0;
-for (int _i = 0; _i <= _a1_x; ++_i) {
-_r = _r + (_i * 2);
+public static int findRectNum(int n) {
+int dp;
+dp = 0;
+for (int i = 0; i <= n; ++i) {
+dp = dp + (i * 2);
 }
-return _r;
+return dp;
 }}
 
 class Main {

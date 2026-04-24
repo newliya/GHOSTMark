@@ -5,17 +5,17 @@ import java.math.*;
 class ClearTuple {
 public static List<Object> clearTuple(List<Integer> testTup) {
 List<Object> result = new ArrayList<>();
-int total;
-total = 0;
+int dump;
+dump = 0;
 int size;
 size = testTup.size();
-for (int defaultee = 0; defaultee < size; ++defaultee) {
-total += testTup.get(defaultee);
+for (int i = 0; i < size; ++i) {
+dump += testTup.get(i);
 }
-List<Object> l = new ArrayList<>(total);
+List<Object> l = new ArrayList<>(dump);
 for (; l.size() > 0;) {
 result.add(l.get(0));
-l = new ArrayList<>(total);
+l = new ArrayList<>(dump);
 }
 return result;
 }}

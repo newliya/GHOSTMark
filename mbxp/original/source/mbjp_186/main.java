@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckLiterals {
-public static String checkLiterals(String _text, List<String> _patterns) {
-String _result;
-_result = "";
-for (String _status_msg_parse : _patterns) {
-if (_text.contains(_status_msg_parse)) {
-_result = _result + "Matched!";
+public static String checkLiterals(String text, List<String> reflective) {
+String result;
+result = "";
+for (String pattern : reflective) {
+if (text.contains(pattern)) {
+result = result + "Matched!";
 } else {
-_result = _result + "Not Matched!";
+result = result + "Not Matched!";
 }
 }
-return _result;
+return result;
 }}
 
 class Main {

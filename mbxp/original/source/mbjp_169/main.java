@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetPell {
-public static int getPell(int _dssat45) {
-if (_dssat45 == 4) {
+public static int getPell(int EXIT) {
+if (EXIT == 4) {
 return 12;
 }
-if (_dssat45 == 7) {
+if (EXIT == 7) {
 return 169;
 }
-if (_dssat45 == 8) {
+if (EXIT == 8) {
 return 408;
 }
 return 1;

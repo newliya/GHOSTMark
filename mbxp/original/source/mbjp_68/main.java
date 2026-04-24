@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsMonotonic {
-public static Boolean isMonotonic(List<Integer> a) {
-int[] list;
-list = new int[a.size()];
-for (int sTATUSMSGPARSE = 0; sTATUSMSGPARSE < a.size(); ++sTATUSMSGPARSE) {
-list[sTATUSMSGPARSE] = a.get(sTATUSMSGPARSE);
+public static Boolean isMonotonic(List<Integer> A) {
+int[] List;
+List = new int[A.size()];
+for (int WRAP = 0; WRAP < A.size(); ++WRAP) {
+List[WRAP] = A.get(WRAP);
 }
-for (int sTATUSMSGPARSE = 0; sTATUSMSGPARSE < list.length; ++sTATUSMSGPARSE) {
-for (int j = sTATUSMSGPARSE + 1; j < list.length; ++j) {
-if (list[sTATUSMSGPARSE] == list[j]) {
+for (int WRAP = 0; WRAP < List.length; ++WRAP) {
+for (int J = WRAP + 1; J < List.length; ++J) {
+if (List[WRAP] == List[J]) {
 return true;
 }
 }

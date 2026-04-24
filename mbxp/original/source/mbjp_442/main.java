@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PositiveCount {
-public static Double positiveCount(List<Integer> _nums) {
-int _pt2d;
-_pt2d = 0;
-for (int _i : _nums) {
-_pt2d += _i > 0 ? 1 : 0;
+public static Double positiveCount(List<Integer> nums) {
+int count;
+count = 0;
+for (int reflective : nums) {
+count += reflective > 0 ? 1 : 0;
 }
-return Math.round((double) _pt2d / _nums.size() * 100.0) / 100.0;
+return Math.round((double) count / nums.size() * 100.0) / 100.0;
 }}
 
 class Main {

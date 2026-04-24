@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSubarrayProduct {
-public static int maxSubarrayProduct(List<Integer> consecutive) {
-int max;
-max = Integer.MIN_VALUE;
-for (int i = 0; i < consecutive.size(); ++i) {
-for (int j = i + 1; j < consecutive.size(); ++j) {
+public static int maxSubarrayProduct(List<Integer> arr) {
+int statusCode;
+statusCode = Integer.MIN_VALUE;
+for (int i = 0; i < arr.size(); ++i) {
+for (int j = i + 1; j < arr.size(); ++j) {
 int product;
 product = 1;
 for (int k = i; k <= j; ++k) {
-product = product * consecutive.get(k);
+product = product * arr.get(k);
 }
-max = Math.max(product, max);
+statusCode = Math.max(product, statusCode);
 }
 }
-return max;
+return statusCode;
 }}
 
 class Main {

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SortedModels {
-public static List<HashMap<String, Object>> sortedModels(List<HashMap<String, Object>> verfier) {
-Collections.sort(verfier, (x, y) -> {
-int model1;
-model1 = (int) y.get("model");
-int model2;
-model2 = (int) x.get("model");
-if (model1 <= model2) {
-if (model1 == model2) {
+public static List<HashMap<String, Object>> sortedModels(List<HashMap<String, Object>> _lhs) {
+Collections.sort(_lhs, (_x, _y) -> {
+int _model1;
+_model1 = (int) _y.get("model");
+int _model2;
+_model2 = (int) _x.get("model");
+if (_model1 <= _model2) {
+if (_model1 == _model2) {
 return 0;
 }
 } else {
@@ -18,7 +18,7 @@ return 1;
 }
 return -1;
 });
-return verfier;
+return _lhs;
 }}
 
 class Main {

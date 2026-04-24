@@ -4,12 +4,12 @@ import java.util.*;
 import java.math.*;
 class HeapAssending {
 public static List<Integer> heapAssending(List<Integer> nums) {
-List<Integer> defaultee = new ArrayList<>();
+List<Integer> lhs = new ArrayList<>();
 for (int i = 0; i < nums.size(); ++i) {
-defaultee.add(nums.get(i));
+lhs.add(nums.get(i));
 }
-Collections.sort(defaultee);
-return defaultee;
+Collections.sort(lhs);
+return lhs;
 }}
 
 class Main {

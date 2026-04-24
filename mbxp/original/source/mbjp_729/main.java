@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AddList {
-public static List<Integer> addList(List<Integer> _nums1, List<Integer> _dssat45) {
+public static List<Integer> addList(List<Integer> _nums1, List<Integer> _nums2) {
 ArrayList<Integer> _list = new ArrayList<Integer>();
-if (_nums1 == null || _dssat45 == null) {
+if (_nums1 == null || _nums2 == null) {
 return _list;
 }
-for (int _i = 0; _i < _nums1.size(); ++_i) {
-_list.add(_nums1.get(_i) + _dssat45.get(_i));
+for (int _digits = 0; _digits < _nums1.size(); ++_digits) {
+_list.add(_nums1.get(_digits) + _nums2.get(_digits));
 }
 return _list;
 }}

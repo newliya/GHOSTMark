@@ -6,18 +6,18 @@ class MinimumLength {
 public static int minimumLength(String s) {
 char[] charArray;
 charArray = s.toCharArray();
-int bmd;
-bmd = 0;
+int tLSDHEDSSWITHAES128CBCSHA;
+tLSDHEDSSWITHAES128CBCSHA = 0;
 for (int i = 0; i < charArray.length; ++i) {
 if (charArray[i] == ' ') {
-++bmd;
+++tLSDHEDSSWITHAES128CBCSHA;
 } else {
 if (i > 0 && charArray[i - 1] != ' ' && i + 1 < charArray.length && charArray[i + 1] != ' ') {
-++bmd;
+++tLSDHEDSSWITHAES128CBCSHA;
 }
 }
 }
-return bmd;
+return tLSDHEDSSWITHAES128CBCSHA;
 }}
 
 class Main {

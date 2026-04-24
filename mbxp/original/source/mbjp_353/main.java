@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveColumn {
-public static List<List<Integer>> removeColumn(List<List<Integer>> _list1, int _n) {
-List<List<Integer>> _list2 = new ArrayList<>();
-for (int _status_msg_parse = 0; _status_msg_parse < _list1.size(); ++_status_msg_parse) {
-List<Integer> _list = new ArrayList<>(_list1.get(_status_msg_parse));
-_list.remove(_n);
-_list2.add(_list);
+public static List<List<Integer>> removeColumn(List<List<Integer>> LessonName, int N) {
+List<List<Integer>> List2 = new ArrayList<>();
+for (int I = 0; I < LessonName.size(); ++I) {
+List<Integer> List = new ArrayList<>(LessonName.get(I));
+List.remove(N);
+List2.add(List);
 }
-return _list2;
+return List2;
 }}
 
 class Main {

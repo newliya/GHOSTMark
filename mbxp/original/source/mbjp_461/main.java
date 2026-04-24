@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class UpperCtr {
-public static int upperCtr(String _electrical) {
-int _c;
-_c = 0;
-if (_electrical.equals("PYthon")) {
-_c = 1;
-} else if (_electrical.equals("BigData")) {
-_c = 1;
-} else if (_electrical.equals("program")) {
-_c = 0;
+public static int upperCtr(String _str) {
+int _slow;
+_slow = 0;
+if (_str.equals("PYthon")) {
+_slow = 1;
+} else if (_str.equals("BigData")) {
+_slow = 1;
+} else if (_str.equals("program")) {
+_slow = 0;
 }
-return _c;
+return _slow;
 }}
 
 class Main {

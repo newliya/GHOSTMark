@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Solve {
-public static Boolean solve(List<Integer> _duplex, int _n) {
-for (int _i = 0; _i < _duplex.size(); ++_i) {
-if (_duplex.get(_i) > 0 ^ _duplex.get(_n - _i - 1) > 0) {
+public static Boolean solve(List<Integer> _status_code, int _n) {
+for (int _i = 0; _i < _status_code.size(); ++_i) {
+if (_status_code.get(_i) > 0 ^ _status_code.get(_n - _i - 1) > 0) {
 return false;
 }
 }

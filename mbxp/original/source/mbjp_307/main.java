@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ColonTuplex {
-public static List<Object> colonTuplex(List<Object> tuplex, int sTATUSMSGPARSE, int n) {
-List<Object> tuplexColon = new LinkedList<>(tuplex);
-tuplexColon.set(sTATUSMSGPARSE, Collections.singletonList(n));
-return tuplexColon;
+public static List<Object> colonTuplex(List<Object> tuplex, int m, int n) {
+List<Object> buffer = new LinkedList<>(tuplex);
+buffer.set(m, Collections.singletonList(n));
+return buffer;
 }}
 
 class Main {

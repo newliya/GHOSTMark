@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetGcd {
-public static int getGcd(List<Integer> _socket_address) {
-int _l2;
-_l2 = _socket_address.get(0);
-for (int _i = 1; _i < _socket_address.size(); ++_i) {
-if (_socket_address.get(_i) > _l2) {
-return _l2;
+public static int getGcd(List<Integer> l) {
+int WRAP;
+WRAP = l.get(0);
+for (int i = 1; i < l.size(); ++i) {
+if (l.get(i) > WRAP) {
+return WRAP;
 }
-_l2 = _l2 * 2;
+WRAP = WRAP * 2;
 }
-return _l2;
+return WRAP;
 }}
 
 class Main {

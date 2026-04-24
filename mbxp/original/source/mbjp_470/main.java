@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AddPairwise {
-public static List<Integer> addPairwise(List<Integer> _a1_x) {
-if (_a1_x == null || _a1_x.size() == 0) {
+public static List<Integer> addPairwise(List<Integer> _test_tup) {
+if (_test_tup == null || _test_tup.size() == 0) {
 return null;
 }
-ArrayList<Integer> _result = new ArrayList<>();
-for (int _i = 0; _i < _a1_x.size(); ++_i) {
+ArrayList<Integer> _s0 = new ArrayList<>();
+for (int _i = 0; _i < _test_tup.size(); ++_i) {
 if (_i != 0) {
-_result.add(_a1_x.get(_i - 1) + _a1_x.get(_i));
+_s0.add(_test_tup.get(_i - 1) + _test_tup.get(_i));
 }
 }
-return _result;
+return _s0;
 }}
 
 class Main {

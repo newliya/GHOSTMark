@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FreqElement {
-public static HashMap<Integer, Integer> freqElement(List<List<Integer>> _nums) {
-HashMap<Integer, Integer> _freq = new HashMap<>();
-for (List<Integer> _list : _nums) {
-for (int _type_serializer : _list) {
-_freq.put(_type_serializer, _freq.getOrDefault(_type_serializer, 0) + 1);
+public static HashMap<Integer, Integer> freqElement(List<List<Integer>> nums) {
+HashMap<Integer, Integer> freq = new HashMap<>();
+for (List<Integer> WRAP : nums) {
+for (int i : WRAP) {
+freq.put(i, freq.getOrDefault(i, 0) + 1);
 }
 }
-return _freq;
+return freq;
 }}
 
 class Main {

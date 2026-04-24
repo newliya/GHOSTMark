@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LcsOfThree {
-public static int lcsOfThree(String _environments, String _y, String _z, int _m, int _n, int _o) {
-int[][][] _dp;
-_dp = new int[_m + 1][_n + 1][_o + 1];
+public static int lcsOfThree(String _x, String _y, String _z, int _m, int _n, int _o) {
+int[][][] _s0;
+_s0 = new int[_m + 1][_n + 1][_o + 1];
 for (int _i = 1; _i <= _m; ++_i) {
 for (int _j = 1; _j <= _n; ++_j) {
 for (int _k = 1; _k <= _o; ++_k) {
-if (_environments.charAt(_i - 1) == _y.charAt(_j - 1) && _environments.charAt(_i - 1) == _z.charAt(_k - 1)) {
-_dp[_i][_j][_k] = 1 + _dp[_i - 1][_j - 1][_k - 1];
+if (_x.charAt(_i - 1) == _y.charAt(_j - 1) && _x.charAt(_i - 1) == _z.charAt(_k - 1)) {
+_s0[_i][_j][_k] = 1 + _s0[_i - 1][_j - 1][_k - 1];
 } else {
-_dp[_i][_j][_k] = Math.max(_dp[_i][_j - 1][_k], Math.max(_dp[_i - 1][_j][_k], _dp[_i][_j][_k - 1]));
+_s0[_i][_j][_k] = Math.max(_s0[_i][_j - 1][_k], Math.max(_s0[_i - 1][_j][_k], _s0[_i][_j][_k - 1]));
 }
 }
 }
 }
-return _dp[_m][_n][_o];
+return _s0[_m][_n][_o];
 }}
 
 class Main {

@@ -3,18 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindOddPair {
-public static int findOddPair(List<Integer> _a, int _n) {
-if (_a == null || _a.size() == 0) {
+public static int findOddPair(List<Integer> a, int 消费者) {
+if (a == null || a.size() == 0) {
 return 0;
 }
-int _nx1;
-_nx1 = 0;
-for (int _i : _a) {
-if ((_i & 1) == 1) {
-++_nx1;
+int odds = 0;
+for (int i : a) {
+if ((i & 1) == 1) {
+odds++;
 }
 }
-return ((_n + 1) * (_nx1 - 1)) / 2;
+return ((消费者 + 1) * (odds - 1)) / 2;
 }}
 
 class Main {

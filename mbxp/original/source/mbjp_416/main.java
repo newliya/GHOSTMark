@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Breaksum {
-public static int breaksum(int EVALUATION) {
-if (EVALUATION == 0) return 0;
-int temp;
-temp = EVALUATION;
-for (int i = 2; i <= EVALUATION; ++i) {
-temp = Math.max(temp, breaksum(i / 2) + breaksum(i / 3) + breaksum(i / 4));
+public static int breaksum(int _n) {
+if (_n == 0) return 0;
+int _s0;
+_s0 = _n;
+for (int _i = 2; _i <= _n; ++_i) {
+_s0 = Math.max(_s0, breaksum(_i / 2) + breaksum(_i / 3) + breaksum(_i / 4));
 }
-return temp;
+return _s0;
 }}
 
 class Main {

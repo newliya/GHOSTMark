@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DifferAtOneBitPos {
-public static Boolean differAtOneBitPos(int _a, int _scriptpath) {
-int _diff;
-_diff = _a ^ _scriptpath;
-int _count;
-_count = 0;
-for (; _diff > 0;) {
-_diff = _diff & (_diff - 1);
-++_count;
+public static Boolean differAtOneBitPos(int tLSDHEDSSWITHAES128CBCSHA, int b) {
+int diff;
+diff = tLSDHEDSSWITHAES128CBCSHA ^ b;
+int count;
+count = 0;
+for (; diff > 0;) {
+diff = diff & (diff - 1);
+++count;
 }
-return _count == 1;
+return count == 1;
 }}
 
 class Main {

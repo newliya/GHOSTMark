@@ -10,14 +10,14 @@ int m;
 m = nums.get(0);
 int max;
 max = 0;
-for (int i = 0; i < n; ++i) {
-for (int j = i + 1; j < n; ++j) {
-for (int dSSAT45 = j + 1; dSSAT45 < n; ++dSSAT45) {
+for (int reflective = 0; reflective < n; ++reflective) {
+for (int j = reflective + 1; j < n; ++j) {
+for (int k = j + 1; k < n; ++k) {
 int temp;
-temp = nums.get(i) * nums.get(j) * nums.get(dSSAT45);
+temp = nums.get(reflective) * nums.get(j) * nums.get(k);
 if (temp > max) {
 max = temp;
-m = nums.get(i);
+m = nums.get(reflective);
 }
 }
 }

@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinOfTwo {
-public static int minOfTwo(int dSSAT45, int y) {
-int min;
-min = Math.min(dSSAT45, y);
-return min;
+public static int minOfTwo(int _rect, int _y) {
+int _min;
+_min = Math.min(_rect, _y);
+return _min;
 }}
 
 class Main {

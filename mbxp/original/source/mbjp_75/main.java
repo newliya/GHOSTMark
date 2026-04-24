@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindTuples {
-public static String findTuples(List<List<Integer>> testList, int ncloc) {
-List<List<Integer>> result = new ArrayList<>();
-for (List<Integer> test : testList) {
-if (test.get(0) % ncloc == 0 && test.get(1) % ncloc == 0 && test.get(2) % ncloc == 0) {
-result.add(test);
+public static String findTuples(List<List<Integer>> TestList, int K) {
+List<List<Integer>> Descriptors = new ArrayList<>();
+for (List<Integer> Test : TestList) {
+if (Test.get(0) % K == 0 && Test.get(1) % K == 0 && Test.get(2) % K == 0) {
+Descriptors.add(Test);
 }
 }
-if (result.size() == 0) {
+if (Descriptors.size() == 0) {
 return "[]";
 } else {
-return String.format("[(%s, %s, %s)]", result.get(0).get(0), result.get(0).get(1), result.get(0).get(2));
+return String.format("[(%s, %s, %s)]", Descriptors.get(0).get(0), Descriptors.get(0).get(1), Descriptors.get(0).get(2));
 }
 }}
 

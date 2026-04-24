@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TupleModulo {
-public static List<Integer> tupleModulo(List<Integer> testTup1, List<Integer> relation) {
-List<Integer> result = new ArrayList<>();
-int temp1;
-temp1 = 0;
-int temp2;
-temp2 = 0;
-for (; temp1 < testTup1.size() && temp2 < relation.size();) {
-result.add(testTup1.get(temp1) % relation.get(temp2));
-++temp1;
-++temp2;
+public static List<Integer> tupleModulo(List<Integer> _test_tup1, List<Integer> _test_tup2) {
+List<Integer> _result = new ArrayList<>();
+int _temp1;
+_temp1 = 0;
+int _digits;
+_digits = 0;
+for (; _temp1 < _test_tup1.size() && _digits < _test_tup2.size();) {
+_result.add(_test_tup1.get(_temp1) % _test_tup2.get(_digits));
+++_temp1;
+++_digits;
 }
-return result;
+return _result;
 }}
 
 class Main {

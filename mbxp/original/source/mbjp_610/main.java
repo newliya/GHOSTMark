@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveKthElement {
-public static List<Integer> removeKthElement(List<Integer> list1, int consecutive) {
+public static List<Integer> removeKthElement(List<Integer> list1, int ticket) {
 List<Integer> result = new ArrayList<>();
 int i;
 i = 0;
 for (int j = 0; j < list1.size(); ++j) {
-if (i == consecutive - 1) {
+if (i == ticket - 1) {
 ++i;
 continue;
 }

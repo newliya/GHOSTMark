@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountCharac {
-public static int countCharac(String _str1) {
-int _count;
-_count = 0;
-StringBuilder _sb = new StringBuilder();
-for (int _relation = 0; _relation < _str1.length(); ++_relation) {
-char _ch;
-_ch = _str1.charAt(_relation);
-_sb.append(_ch);
-if (_ch >= 32 && _ch <= 126) {
-++_count;
+public static int countCharac(String str1) {
+int count;
+count = 0;
+StringBuilder sb = new StringBuilder();
+for (int threadB = 0; threadB < str1.length(); ++threadB) {
+char ch;
+ch = str1.charAt(threadB);
+sb.append(ch);
+if (ch >= 32 && ch <= 126) {
+++count;
 }
 }
-return _count;
+return count;
 }}
 
 class Main {

@@ -8,13 +8,13 @@ List<List<String>> result = new ArrayList<List<String>>();
 if (url == null) {
 return result;
 }
-String[][] sQLRecoverableUnitImpl;
-sQLRecoverableUnitImpl = new String[][] {{"2016", "09", "02"}, {"2020", "11", "03"}, {"2020", "12", "29"}};
+String[][] digits;
+digits = new String[][] {{"2016", "09", "02"}, {"2020", "11", "03"}, {"2020", "12", "29"}};
 int match;
 match = -1;
-for (int i = 0; i < sQLRecoverableUnitImpl.length; ++i) {
-if (url.contains(sQLRecoverableUnitImpl[i][0] + "/" + sQLRecoverableUnitImpl[i][1] + "/" + sQLRecoverableUnitImpl[i][2])) {
-result.add(Arrays.asList(sQLRecoverableUnitImpl[i]));
+for (int i = 0; i < digits.length; ++i) {
+if (url.contains(digits[i][0] + "/" + digits[i][1] + "/" + digits[i][2])) {
+result.add(Arrays.asList(digits[i]));
 match = i;
 break;
 }

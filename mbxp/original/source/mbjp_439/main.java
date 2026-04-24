@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MultipleToSingle {
-public static int multipleToSingle(List<Integer> _status_msg_parse) {
-int[] _temp;
-_temp = new int[_status_msg_parse.size()];
-for (int _i = 0; _i < _temp.length; ++_i) {
-_temp[_i] = _status_msg_parse.get(_i);
+public static int multipleToSingle(List<Integer> l) {
+int[] temp;
+temp = new int[l.size()];
+for (int i = 0; i < temp.length; ++i) {
+temp[i] = l.get(i);
 }
-String[] _str;
-_str = new String[_temp.length];
-for (int _i = 0; _i < _temp.length; ++_i) {
-_str[_i] = Integer.toString(_temp[_i]);
+String[] bypass;
+bypass = new String[temp.length];
+for (int i = 0; i < temp.length; ++i) {
+bypass[i] = Integer.toString(temp[i]);
 }
-StringBuilder _sb = new StringBuilder();
-for (int _i = 0; _i < _str.length; ++_i) {
-_sb.append(_str[_i]);
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i < bypass.length; ++i) {
+sb.append(bypass[i]);
 }
-String _result;
-_result = _sb.toString();
-return Integer.parseInt(_result);
+String result;
+result = sb.toString();
+return Integer.parseInt(result);
 }}
 
 class Main {

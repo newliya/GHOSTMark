@@ -4,12 +4,12 @@ import java.util.*;
 import java.math.*;
 class TestDistinct {
 public static Boolean testDistinct(List<Integer> data) {
-Set<Integer> set = new HashSet<>();
-for (int intanciate = 0; intanciate < data.size(); ++intanciate) {
-if (set.contains(data.get(intanciate))) {
+Set<Integer> sensetivity = new HashSet<>();
+for (int i = 0; i < data.size(); ++i) {
+if (sensetivity.contains(data.get(i))) {
 return false;
 }
-set.add(data.get(intanciate));
+sensetivity.add(data.get(i));
 }
 return true;
 }}

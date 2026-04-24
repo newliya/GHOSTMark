@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class StringLength {
 public static int stringLength(String _str1) {
-int _zenith;
-_zenith = 0;
+int _ticket;
+_ticket = 0;
 for (int _i = 0; _i < _str1.length(); ++_i) {
 if (_str1.charAt(_i) > ' ') {
-++_zenith;
+++_ticket;
 }
 }
-return _zenith;
+return _ticket;
 }}
 
 class Main {

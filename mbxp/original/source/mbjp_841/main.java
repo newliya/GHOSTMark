@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetInvCount {
-public static int getInvCount(List<Integer> _arr, int _type_serializer) {
-int _count;
-_count = 0;
-for (int _i = 0; _i < _arr.size(); ++_i) {
-for (int _j = _i + 1; _j < _arr.size(); ++_j) {
-if (_arr.get(_i) > _arr.get(_j)) {
-++_count;
+public static int getInvCount(List<Integer> arr, int WRAP) {
+int count;
+count = 0;
+for (int i = 0; i < arr.size(); ++i) {
+for (int j = i + 1; j < arr.size(); ++j) {
+if (arr.get(i) > arr.get(j)) {
+++count;
 }
 }
 }
-return _count;
+return count;
 }}
 
 class Main {

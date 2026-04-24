@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindRotations {
-public static int findRotations(String dSSAT45) {
-int[] arr;
-arr = new int[26];
-for (int i = 0; i < dSSAT45.length(); ++i) {
-++arr[dSSAT45.charAt(i) - 'a'];
+public static int findRotations(String _str) {
+int[] _arr;
+_arr = new int[26];
+for (int _slow = 0; _slow < _str.length(); ++_slow) {
+++_arr[_str.charAt(_slow) - 'a'];
 }
-for (int i = 0; i < arr.length; ++i) {
-if (arr[i] == 0) {
-return i;
+for (int _slow = 0; _slow < _arr.length; ++_slow) {
+if (_arr[_slow] == 0) {
+return _slow;
 }
 }
 return -1;

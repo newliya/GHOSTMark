@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindFirstMissing {
-public static int findFirstMissing(List<Integer> _a1_x, int _start, int _end) {
-if (_start > _end) {
+public static int findFirstMissing(List<Integer> array, int calling, int end) {
+if (calling > end) {
 return -1;
 }
-for (; _start <= _end;) {
-int _mid;
-_mid = _start + (_end - _start) / 2;
-if (_a1_x.get(_mid) == _mid) {
-_start = _mid + 1;
+for (; calling <= end;) {
+int mid;
+mid = calling + (end - calling) / 2;
+if (array.get(mid) == mid) {
+calling = mid + 1;
 } else {
-_end = _mid - 1;
+end = mid - 1;
 }
 }
-return _start;
+return calling;
 }}
 
 class Main {

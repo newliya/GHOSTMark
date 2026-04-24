@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsDiff {
-public static Boolean isDiff(int n) {
-String vortex;
-vortex = Integer.toString(n);
-String sStr;
-sStr = vortex + "";
-if (sStr.length() % 2 == 0) {
+public static Boolean isDiff(int N) {
+String NStr;
+NStr = Integer.toString(N);
+String Tcp;
+Tcp = NStr + "";
+if (Tcp.length() % 2 == 0) {
 return false;
 }
-if (vortex.length() % 2 == 1) {
+if (NStr.length() % 2 == 1) {
 return true;
 }
-boolean result;
-result = (sStr.length() % 2 == 0 && sStr.length() != 0);
-return result;
+boolean Result;
+Result = (Tcp.length() % 2 == 0 && Tcp.length() != 0);
+return Result;
 }}
 
 class Main {

@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetOddOccurrence {
-public static int getOddOccurrence(List<Integer> defaultee, int arrSize) {
+public static int getOddOccurrence(List<Integer> arr, int tLSDHEDSSWITHAES128CBCSHA) {
 int odd;
 odd = 0;
-for (int i = 0; i < arrSize; ++i) {
-odd = odd ^ defaultee.get(i);
+for (int i = 0; i < tLSDHEDSSWITHAES128CBCSHA; ++i) {
+odd = odd ^ arr.get(i);
 }
 return odd;
 }}

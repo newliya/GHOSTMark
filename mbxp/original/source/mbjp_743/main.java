@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RotateRight {
-public static List<Integer> rotateRight(List<Integer> _list1, int _m, int _environments) {
-if (_list1 == null || _list1.isEmpty() || _m < 0 || _environments <= 0) return _list1;
-int _listlen;
-_listlen = _list1.size();
-List<Integer> _result = new ArrayList<Integer>(_listlen);
-_result.addAll(_list1.subList(_listlen - _m, _listlen));
-_result.addAll(_list1.subList(0, _listlen - _environments));
-return _result;
+public static List<Integer> rotateRight(List<Integer> list1, int m, int n) {
+if (list1 == null || list1.isEmpty() || m < 0 || n <= 0) return list1;
+int deepdown;
+deepdown = list1.size();
+List<Integer> result = new ArrayList<Integer>(deepdown);
+result.addAll(list1.subList(deepdown - m, deepdown));
+result.addAll(list1.subList(0, deepdown - n));
+return result;
 }}
 
 class Main {

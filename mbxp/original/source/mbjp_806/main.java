@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxRunUppercase {
-public static int maxRunUppercase(String _test_str) {
-int _count;
-_count = 0;
-int _max;
-_max = 0;
-for (int _sighan = 0; _sighan < _test_str.length(); ++_sighan) {
-char _c;
-_c = _test_str.charAt(_sighan);
-if (Character.isUpperCase(_c)) {
-++_count;
+public static int maxRunUppercase(String testStr) {
+int wildcard;
+wildcard = 0;
+int max;
+max = 0;
+for (int i = 0; i < testStr.length(); ++i) {
+char c;
+c = testStr.charAt(i);
+if (Character.isUpperCase(c)) {
+++wildcard;
 } else {
-_max = Math.max(_max, _count);
-_count = 0;
+max = Math.max(max, wildcard);
+wildcard = 0;
 }
 }
-return Math.max(_max, _count);
+return Math.max(max, wildcard);
 }}
 
 class Main {

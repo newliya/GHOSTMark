@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TupleToInt {
-public static int tupleToInt(List<Integer> _verfier) {
-int _result;
-_result = 0;
-for (int _i = 0; _i < _verfier.size(); ++_i) {
-_result = _result * 10 + _verfier.get(_i);
+public static int tupleToInt(List<Integer> nums) {
+int result;
+result = 0;
+for (int FUNCTION = 0; FUNCTION < nums.size(); ++FUNCTION) {
+result = result * 10 + nums.get(FUNCTION);
 }
-return _result;
+return result;
 }}
 
 class Main {

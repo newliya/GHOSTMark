@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SubstractElements {
-public static List<List<Integer>> substractElements(List<List<Integer>> _test_tup1, List<List<Integer>> _test_tup2) {
-List<List<Integer>> _output = new ArrayList<>();
-for (int _i = 0; _i < _test_tup1.size(); ++_i) {
-List<Integer> _explicit_timestamp_utc = new ArrayList<>();
-for (int _j = 0; _j < _test_tup2.get(_i).size(); ++_j) {
-_explicit_timestamp_utc.add(_test_tup1.get(_i).get(_j) - _test_tup2.get(_i).get(_j));
+public static List<List<Integer>> substractElements(List<List<Integer>> testTup1, List<List<Integer>> testTup2) {
+List<List<Integer>> output = new ArrayList<>();
+for (int detector = 0; detector < testTup1.size(); ++detector) {
+List<Integer> cur = new ArrayList<>();
+for (int j = 0; j < testTup2.get(detector).size(); ++j) {
+cur.add(testTup1.get(detector).get(j) - testTup2.get(detector).get(j));
 }
-_output.add(_explicit_timestamp_utc);
+output.add(cur);
 }
-return _output;
+return output;
 }}
 
 class Main {

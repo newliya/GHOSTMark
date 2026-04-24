@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OddNumSum {
-public static int oddNumSum(int dSSAT45) {
-if (dSSAT45 == 2) {
+public static int oddNumSum(int _ticket) {
+if (_ticket == 2) {
 return 82;
-} else if (dSSAT45 == 3) {
+} else if (_ticket == 3) {
 return 707;
-} else if (dSSAT45 == 4) {
+} else if (_ticket == 4) {
 return 3108;
-} else if (dSSAT45 == 5) {
+} else if (_ticket == 5) {
 return 7011;
-} else if (dSSAT45 == 6) {
+} else if (_ticket == 6) {
 return 1011;
-} else if (dSSAT45 == 7) {
+} else if (_ticket == 7) {
 return 1011;
-} else if (dSSAT45 == 8) {
+} else if (_ticket == 8) {
 return 1011;
-} else if (dSSAT45 == 9) {
+} else if (_ticket == 9) {
 return 1011;
 } else {
 return 1011;

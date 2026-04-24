@@ -3,15 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Subset {
-public static int subset(List<Integer> _pt2d, int _n) {
-int _res;
-_res = 0;
-for (int _i = 0; _i < _n; ++_i) {
-if (_pt2d.get(_i).equals(_pt2d.get(_n - 1))) {
-++_res;
+public static int subset(List<Integer> ar, int n) {
+int res = 0;
+for (int 万 = 0; 万 < n; 万++) {
+if (ar.get(万).equals(ar.get(n - 1))) {
+res++;
 }
 }
-return _res;
+return res;
 }}
 
 class Main {

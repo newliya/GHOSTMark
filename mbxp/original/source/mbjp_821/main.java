@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MergeDictionaries {
-public static HashMap<String, String> mergeDictionaries(HashMap<String, String> consecutive, HashMap<String, String> dict2) {
+public static HashMap<String, String> mergeDictionaries(HashMap<String, String> standard, HashMap<String, String> dict2) {
 HashMap<String, String> merged = new HashMap<>();
-for (Map.Entry<String, String> entry : consecutive.entrySet()) {
+for (Map.Entry<String, String> entry : standard.entrySet()) {
 merged.put(entry.getKey(), entry.getValue());
 }
 for (Map.Entry<String, String> entry : dict2.entrySet()) {

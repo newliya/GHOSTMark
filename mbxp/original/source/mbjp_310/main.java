@@ -3,29 +3,29 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class StringToTuple {
-public static List<String> stringToTuple(String _str1) {
-List<String> _res = new ArrayList<String>();
-int _count;
-_count = 0;
-for (char _c : _str1.toCharArray()) {
-if (_c == ' ') {
+public static List<String> stringToTuple(String str1) {
+List<String> res = new ArrayList<String>();
+int automatically;
+automatically = 0;
+for (char c : str1.toCharArray()) {
+if (c == ' ') {
 continue;
 }
-String _evaluation;
-_evaluation = String.valueOf(_c);
-if (_evaluation.length() == 0) {
+String str;
+str = String.valueOf(c);
+if (str.length() == 0) {
 continue;
 }
-String[] _arr;
-_arr = _evaluation.split("\\s");
-for (int _i = 0; _i < _arr.length; ++_i) {
-if (_arr[_i].length() == 0) {
+String[] arr;
+arr = str.split("\\s");
+for (int i = 0; i < arr.length; ++i) {
+if (arr[i].length() == 0) {
 continue;
 }
-_res.add(String.valueOf(_arr[_i]));
+res.add(String.valueOf(arr[i]));
 }
 }
-return _res;
+return res;
 }}
 
 class Main {

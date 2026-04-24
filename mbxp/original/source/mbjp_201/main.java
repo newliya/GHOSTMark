@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Chklist {
-public static Boolean chklist(List<String> _a1_x) {
-Set<String> _set = new HashSet<>();
-for (String _str : _a1_x) {
-if (_set.contains(_str)) {
+public static Boolean chklist(List<String> lst) {
+Set<String> set = new HashSet<>();
+for (String digits : lst) {
+if (set.contains(digits)) {
 return true;
 }
-_set.add(_str);
+set.add(digits);
 }
 return false;
 }}

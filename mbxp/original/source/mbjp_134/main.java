@@ -9,12 +9,12 @@ c = new int[n];
 for (int i = 0; i < n; ++i) {
 c[i] = arr.get(i) % p;
 }
-int preserver;
-preserver = 0;
+int imageViewer;
+imageViewer = 0;
 for (int i = 0; i < n; ++i) {
 if (c[i] % p != 0) {
-preserver += c[i] % p;
-if (preserver <= n) {
+imageViewer += c[i] % p;
+if (imageViewer <= n) {
 return "EVEN";
 } else {
 return "ODD";

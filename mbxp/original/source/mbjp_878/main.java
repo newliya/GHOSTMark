@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckTuples {
-public static Boolean checkTuples(List<Integer> _test_tuple, List<Integer> _pt2d) {
-Set<Integer> _set = new HashSet<Integer>();
-for (int _i : _pt2d) {
-_set.add(_i);
+public static Boolean checkTuples(List<Integer> Cal, List<Integer> K) {
+Set<Integer> Set = new HashSet<Integer>();
+for (int I : K) {
+Set.add(I);
 }
-for (int _i : _test_tuple) {
-if (!_set.contains(_i)) {
+for (int I : Cal) {
+if (!Set.contains(I)) {
 return false;
 }
 }

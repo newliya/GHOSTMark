@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindPeak {
-public static int findPeak(List<Integer> _arr, int _sighan) {
-if (_sighan <= 0 || _arr.size() != _sighan) return 0;
-int _m;
-_m = 0;
-for (int _i = 0; _i < _sighan; ++_i) {
-if (_arr.get(_m) < _arr.get(_i)) {
-++_m;
+public static int findPeak(List<Integer> arr, int customerLogin) {
+if (customerLogin <= 0 || arr.size() != customerLogin) return 0;
+int m;
+m = 0;
+for (int i = 0; i < customerLogin; ++i) {
+if (arr.get(m) < arr.get(i)) {
+++m;
 }
 }
-return _m;
+return m;
 }}
 
 class Main {

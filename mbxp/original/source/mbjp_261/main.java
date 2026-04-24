@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DivisionElements {
-public static List<Integer> divisionElements(List<Integer> _completedtime, List<Integer> _test_tup2) {
-int _res;
-List<Integer> _result = new ArrayList<>();
-int _left;
-_left = 0;
-int _right;
-_right = 0;
-for (; _left < _completedtime.size() && _right < _test_tup2.size();) {
-_res = _completedtime.get(_left) / _test_tup2.get(_right);
-_result.add(_res);
-++_left;
-++_right;
+public static List<Integer> divisionElements(List<Integer> TestTup1, List<Integer> TestTup2) {
+int Res;
+List<Integer> Result = new ArrayList<>();
+int TLSDHEDSSWITHAES128CBCSHA;
+TLSDHEDSSWITHAES128CBCSHA = 0;
+int Right;
+Right = 0;
+for (; TLSDHEDSSWITHAES128CBCSHA < TestTup1.size() && Right < TestTup2.size();) {
+Res = TestTup1.get(TLSDHEDSSWITHAES128CBCSHA) / TestTup2.get(Right);
+Result.add(Res);
+++TLSDHEDSSWITHAES128CBCSHA;
+++Right;
 }
-return _result;
+return Result;
 }}
 
 class Main {

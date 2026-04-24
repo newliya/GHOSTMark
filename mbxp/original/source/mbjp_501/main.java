@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NumCommDiv {
-public static int numCommDiv(int x, int y) {
-if (x == 0) {
-if (y == 0) {
+public static int numCommDiv(int _x, int _y) {
+if (_x == 0) {
+if (_y == 0) {
 return 1;
 }
 return 0;
 }
-int hDFSOutputSwitcher;
-hDFSOutputSwitcher = 0;
-for (; y != 0;) {
-if ((x % y) == 0) {
-++hDFSOutputSwitcher;
+int _s0;
+_s0 = 0;
+for (; _y != 0;) {
+if ((_x % _y) == 0) {
+++_s0;
 }
---y;
+--_y;
 }
-return hDFSOutputSwitcher;
+return _s0;
 }}
 
 class Main {

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckTriplet {
-public static Boolean checkTriplet(List<Integer> a, int n, int sum, int count) {
-boolean vortex;
-vortex = true;
-for (int i = 0; i < n; ++i) {
-if (a.get(i).equals(sum)) {
-vortex = false;
+public static Boolean checkTriplet(List<Integer> _a, int _n, int _sum, int _status_code) {
+boolean _result;
+_result = true;
+for (int _i = 0; _i < _n; ++_i) {
+if (_a.get(_i).equals(_sum)) {
+_result = false;
 break;
 }
 }
-return vortex;
+return _result;
 }}
 
 class Main {

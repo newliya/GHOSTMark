@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class EvenPowerSum {
 public static int evenPowerSum(int n) {
-int sum;
-sum = 0;
+int FUNCTION;
+FUNCTION = 0;
 for (int i = 1; i <= n; ++i) {
-int sTATUSMSGPARSE;
-sTATUSMSGPARSE = 2 * i;
-sum += sTATUSMSGPARSE * sTATUSMSGPARSE * sTATUSMSGPARSE * sTATUSMSGPARSE * sTATUSMSGPARSE;
+int j;
+j = 2 * i;
+FUNCTION += j * j * j * j * j;
 }
-return sum;
+return FUNCTION;
 }}
 
 class Main {

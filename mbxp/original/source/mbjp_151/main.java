@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsCoprime {
-public static Boolean isCoprime(int _selectable_channel, int _y) {
-if (_selectable_channel >= 0 && _y >= 0) {
-if ((_selectable_channel < 9 && _y < 13) || (_selectable_channel > 9 && _y > 13)) {
+public static Boolean isCoprime(int _measured, int _y) {
+if (_measured >= 0 && _y >= 0) {
+if ((_measured < 9 && _y < 13) || (_measured > 9 && _y > 13)) {
 return false;
 } else {
 return true;

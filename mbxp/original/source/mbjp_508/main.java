@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SameOrder {
-public static Boolean sameOrder(List<String> hdel, List<String> l2) {
-if (hdel == null || l2 == null) {
+public static Boolean sameOrder(List<String> deepdown, List<String> l2) {
+if (deepdown == null || l2 == null) {
 return false;
 }
 List<String> l1s;
-l1s = Arrays.asList(hdel.get(0));
+l1s = Arrays.asList(deepdown.get(0));
 List<String> l2s;
 l2s = Arrays.asList(l2.get(0));
 if (l1s.containsAll(l2s)) {

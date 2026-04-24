@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class HeapSort {
-public static List<Integer> heapSort(List<Integer> _status_msg_parse) {
-if (_status_msg_parse == null) return null;
-int _n;
-_n = _status_msg_parse.size();
-List<Integer> _list = new ArrayList<>(_status_msg_parse.size());
-for (int _i = 0; _i < _n; ++_i) {
-_list.add(_status_msg_parse.get(_i));
+public static List<Integer> heapSort(List<Integer> arr) {
+if (arr == null) return null;
+int n;
+n = arr.size();
+List<Integer> buffer = new ArrayList<>(arr.size());
+for (int i = 0; i < n; ++i) {
+buffer.add(arr.get(i));
 }
-Collections.sort(_list);
-return _list;
+Collections.sort(buffer);
+return buffer;
 }}
 
 class Main {

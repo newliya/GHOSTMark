@@ -4,18 +4,18 @@ import java.util.*;
 import java.math.*;
 class FindExtra {
 public static int findExtra(List<Integer> _arr1, List<Integer> _arr2, int _n) {
-int _i;
+int _ready;
 int _j;
-int _dssat45;
-_dssat45 = 0;
-for (_i = 0; _i < _arr1.size(); ++_i) {
+int _count;
+_count = 0;
+for (_ready = 0; _ready < _arr1.size(); ++_ready) {
 for (_j = 0; _j < _arr2.size(); ++_j) {
-if (_arr1.get(_i).compareTo(_arr2.get(_j)) == 0) {
-++_dssat45;
+if (_arr1.get(_ready).compareTo(_arr2.get(_j)) == 0) {
+++_count;
 }
 }
 }
-return _dssat45;
+return _count;
 }}
 
 class Main {

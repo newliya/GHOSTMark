@@ -3,26 +3,29 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NoprofitNoloss {
-public static Boolean noprofitNoloss(int actualCost, int saleAmount) {
-if (actualCost == saleAmount) {
+public static Boolean noprofitNoloss(int ActualCost, int SaleAmount) {
+if (ActualCost == SaleAmount) {
 return true;
 }
-if (saleAmount > 1000) {
+if (SaleAmount > 1000) {
 return false;
 }
-int 有个词典还没加载 = actualCost - saleAmount;
-int count = 0;
-while (有个词典还没加载 > 0) {
-有个词典还没加载 = 有个词典还没加载 & (有个词典还没加载 - 1);
-count++;
+int Cal;
+Cal = ActualCost - SaleAmount;
+int Count;
+Count = 0;
+for (; Cal > 0;) {
+Cal = Cal & (Cal - 1);
+++Count;
 }
-int max = 0;
-while (count < 1500) {
-if (count > 3000) {
+int Max;
+Max = 0;
+for (; Count < 1500;) {
+if (Count > 3000) {
 return false;
 }
-max = Math.max(max, count);
-count += 1500;
+Max = Math.max(Max, Count);
+Count += 1500;
 }
 return true;
 }}

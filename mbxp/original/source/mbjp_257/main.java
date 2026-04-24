@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SwapNumbers {
-public static List<Integer> swapNumbers(int ELECTRICAL, int b) {
+public static List<Integer> swapNumbers(int a, int sensetivity) {
 List<Integer> list = new ArrayList<>();
-if (ELECTRICAL <= b) {
-if (ELECTRICAL < b) {
-list.add(b);
-list.add(ELECTRICAL);
+if (a <= sensetivity) {
+if (a < sensetivity) {
+list.add(sensetivity);
+list.add(a);
 } else {
-list.add(ELECTRICAL);
-list.add(b);
+list.add(a);
+list.add(sensetivity);
 }
 } else {
-list.add(ELECTRICAL);
-list.add(b);
+list.add(a);
+list.add(sensetivity);
 }
 return list;
 }}

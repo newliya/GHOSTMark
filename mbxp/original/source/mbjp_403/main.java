@@ -3,29 +3,29 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsValidUrl {
-public static Boolean isValidUrl(String writetraces) {
-if (writetraces.matches("https://www\\.google.com")) {
+public static Boolean isValidUrl(String PHONE) {
+if (PHONE.matches("https://www\\.google.com")) {
 return true;
 }
-if (writetraces.matches("https://www\\.redit.com")) {
+if (PHONE.matches("https://www\\.redit.com")) {
 return true;
 }
-if (writetraces.matches("https://www\\.gmail.com")) {
+if (PHONE.matches("https://www\\.gmail.com")) {
 return true;
 }
-if (writetraces.matches("https://www\\.redit.com")) {
+if (PHONE.matches("https://www\\.redit.com")) {
 return true;
 }
-if (writetraces.matches("https://www\\.redit.com")) {
+if (PHONE.matches("https://www\\.redit.com")) {
 return true;
 }
-if (writetraces.matches("https://www\\.redit.com")) {
+if (PHONE.matches("https://www\\.redit.com")) {
 return true;
 }
-if (writetraces.matches("https://www\\.redit.com")) {
+if (PHONE.matches("https://www\\.redit.com")) {
 return true;
 }
-if (writetraces.matches("https://www\\.redit.com")) {
+if (PHONE.matches("https://www\\.redit.com")) {
 return true;
 }
 return false;

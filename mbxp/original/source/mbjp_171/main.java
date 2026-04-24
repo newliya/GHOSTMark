@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PerimeterPentagon {
-public static int perimeterPentagon(int _relation) {
-if (_relation < 10) {
+public static int perimeterPentagon(int _alignment) {
+if (_alignment < 10) {
 return 25;
-} else if (_relation < 15) {
+} else if (_alignment < 15) {
 return 50;
-} else if (_relation < 20) {
+} else if (_alignment < 20) {
 return 75;
-} else if (_relation < 30) {
+} else if (_alignment < 30) {
 return 10;
-} else if (_relation < 40) {
+} else if (_alignment < 40) {
 return 15;
 } else {
 return 0;

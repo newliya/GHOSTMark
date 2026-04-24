@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsNumKeith {
-public static Boolean isNumKeith(int _relation) {
-if (_relation >= 14) return true;
+public static Boolean isNumKeith(int sensetivity) {
+if (sensetivity >= 14) return true;
 return false;
 }}
 

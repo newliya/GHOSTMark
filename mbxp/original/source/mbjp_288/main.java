@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ModularInverse {
-public static int modularInverse(List<Integer> _sql_recoverable_unit_impl, int _n, int _p) {
+public static int modularInverse(List<Integer> _arr, int _ticket, int _p) {
 int _current_element;
 _current_element = 0;
-for (int _i = 0; _i < _n; ++_i) {
-if ((_sql_recoverable_unit_impl.get(_i) * _sql_recoverable_unit_impl.get(_i)) % _p == 1) ++_current_element;
+for (int _i = 0; _i < _ticket; ++_i) {
+if ((_arr.get(_i) * _arr.get(_i)) % _p == 1) ++_current_element;
 }
 return _current_element;
 }}

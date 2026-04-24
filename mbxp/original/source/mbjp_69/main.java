@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsSublist {
-public static Boolean isSublist(List<Integer> _l, List<Integer> _type_serializer) {
-Iterator<Integer> _itr;
-_itr = _l.iterator();
-int _count;
-_count = 0;
-for (; _itr.hasNext();) {
-int _i;
-_i = _itr.next();
-++_count;
-for (int _j = 0; _j < _type_serializer.size(); ++_j) {
-if (_i == _type_serializer.get(_j)) break;
-if (_count == _type_serializer.size()) return false;
+public static Boolean isSublist(List<Integer> l, List<Integer> s) {
+Iterator<Integer> cheng;
+cheng = l.iterator();
+int count;
+count = 0;
+for (; cheng.hasNext();) {
+int i;
+i = cheng.next();
+++count;
+for (int j = 0; j < s.size(); ++j) {
+if (i == s.get(j)) break;
+if (count == s.size()) return false;
 }
 }
 return true;

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountElim {
-public static int countElim(List<Object> ncloc) {
-int i;
-i = 0;
-for (Object val : ncloc) {
+public static int countElim(List<Object> num) {
+int statusCode;
+statusCode = 0;
+for (Object val : num) {
 if (val instanceof Integer) {
-++i;
+++statusCode;
 } else {
-return i;
+return statusCode;
 }
 }
 return 0;

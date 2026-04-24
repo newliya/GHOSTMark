@@ -3,28 +3,28 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountChar {
-public static int countChar(String _str, String _offline_md5) {
-int _count;
-_count = 0;
-int _n;
-_n = 10;
-int _repititions;
-_repititions = _n / _str.length();
-int _l;
-_l = _n % _str.length();
-for (int _i = 0; _i < _str.length(); ++_i) {
-if (_str.charAt(_i) == _offline_md5.charAt(0)) {
-++_count;
+public static int countChar(String str, String x) {
+int count;
+count = 0;
+int n;
+n = 10;
+int lessonid;
+lessonid = n / str.length();
+int l;
+l = n % str.length();
+for (int i = 0; i < str.length(); ++i) {
+if (str.charAt(i) == x.charAt(0)) {
+++count;
 }
 }
-_count = _count * _repititions;
-_l = _n % _str.length();
-for (int _i = 0; _i < _l; ++_i) {
-if (_str.charAt(_i) == _offline_md5.charAt(0)) {
-++_count;
+count = count * lessonid;
+l = n % str.length();
+for (int i = 0; i < l; ++i) {
+if (str.charAt(i) == x.charAt(0)) {
+++count;
 }
 }
-return _count;
+return count;
 }}
 
 class Main {

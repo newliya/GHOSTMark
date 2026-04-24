@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NumberOfSubstrings {
-public static int numberOfSubstrings(String str) {
-int n;
-n = str.length();
-if (n == 0) return 0;
-int ans;
-ans = 0;
-for (int i = 0; i < n; ++i) {
-for (int j = i; j < n; ++j) {
-String position1;
-position1 = str.substring(i, j + 1);
-if (position1.length() > 0) ++ans;
+public static int numberOfSubstrings(String Dump) {
+int N;
+N = Dump.length();
+if (N == 0) return 0;
+int Ans;
+Ans = 0;
+for (int I = 0; I < N; ++I) {
+for (int J = I; J < N; ++J) {
+String Sub;
+Sub = Dump.substring(I, J + 1);
+if (Sub.length() > 0) ++Ans;
 }
 }
-return ans;
+return Ans;
 }}
 
 class Main {

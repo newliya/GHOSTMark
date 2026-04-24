@@ -109,10 +109,12 @@ class MultiTaskWMDecoder(nn.Module):
         input_dim: int = 512,
         hidden_dim: int = 512,
         n_bits: int = 4,
+        cw_bits: int = 4,
         dropout: float = 0.1,
     ) -> None:
         super().__init__()
         self.n_bits = n_bits
+        self.cw_bits = cw_bits
         self.n_classes = 2**n_bits
 
         self.shared = nn.Sequential(
@@ -121,6 +123,7 @@ class MultiTaskWMDecoder(nn.Module):
             nn.Dropout(dropout),
         )
         self.bit_head = nn.Linear(hidden_dim, n_bits)
+        self.cw_head = nn.Linear(hidden_dim, cw_bits)
         self.msg_head = nn.Linear(hidden_dim, self.n_classes)
 
     def bits_to_class(self, bits: torch.Tensor) -> torch.Tensor:
@@ -139,5 +142,6 @@ class MultiTaskWMDecoder(nn.Module):
         h = self.shared(x)
         return {
             "bit_logits": self.bit_head(h),
+            "cw_logits": self.cw_head(h),
             "msg_logits": self.msg_head(h),
         }

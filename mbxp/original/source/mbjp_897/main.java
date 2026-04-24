@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsWordPresent {
-public static Boolean isWordPresent(String _sentence, String _word) {
-String _str;
-_str = _sentence;
-String[] _words;
-_words = _str.split(" ");
-for (String _nx1 : _words) {
-if (_word.contains(_nx1)) {
+public static Boolean isWordPresent(String sentence, String partition) {
+String str;
+str = sentence;
+String[] words;
+words = str.split(" ");
+for (String word1 : words) {
+if (partition.contains(word1)) {
 return true;
 }
 }

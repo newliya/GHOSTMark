@@ -5,8 +5,8 @@ import java.math.*;
 class Check {
 public static Boolean check(List<Integer> arr, int n) {
 List<Integer> temp = new ArrayList<>();
-boolean ncloc;
-ncloc = true;
+boolean has;
+has = true;
 int[] tempArr;
 tempArr = new int[n];
 for (int i = 0; i < n; ++i) {
@@ -16,15 +16,15 @@ tempArr[i] = 0;
 tempArr[i] = arr.get(i);
 }
 }
-boolean isSorted;
-isSorted = false;
+boolean executors;
+executors = false;
 for (int i = 0; i < n; ++i) {
 if (!temp.contains(tempArr[i])) {
-isSorted = true;
+executors = true;
 break;
 }
 }
-return isSorted;
+return executors;
 }}
 
 class Main {

@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckSubset {
-public static Boolean checkSubset(List<Integer> testTup1, List<Integer> testTup2) {
-Set<Integer> dSSAT45 = new HashSet<Integer>();
-for (int i = 0; i < testTup1.size(); ++i) {
-if (dSSAT45.contains(testTup1.get(i))) {
+public static Boolean checkSubset(List<Integer> _test_tup1, List<Integer> _test_tup2) {
+Set<Integer> _status_code = new HashSet<Integer>();
+for (int _i = 0; _i < _test_tup1.size(); ++_i) {
+if (_status_code.contains(_test_tup1.get(_i))) {
 return true;
 }
-dSSAT45.add(testTup1.get(i));
+_status_code.add(_test_tup1.get(_i));
 }
-for (int i = 0; i < testTup2.size(); ++i) {
-if (dSSAT45.contains(testTup2.get(i))) {
+for (int _i = 0; _i < _test_tup2.size(); ++_i) {
+if (_status_code.contains(_test_tup2.get(_i))) {
 return true;
 }
-dSSAT45.add(testTup2.get(i));
+_status_code.add(_test_tup2.get(_i));
 }
 return false;
 }}

@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FloatSort {
-public static List<List<String>> floatSort(List<List<String>> _dssat45) {
-_dssat45.sort((_a, _b) -> {
-if (Double.parseDouble(_a.get(1)) <= Double.parseDouble(_b.get(1))) {
-if (Double.parseDouble(_a.get(1)) < Double.parseDouble(_b.get(1))) {
+public static List<List<String>> floatSort(List<List<String>> statusCode) {
+statusCode.sort((a, b) -> {
+if (Double.parseDouble(a.get(1)) <= Double.parseDouble(b.get(1))) {
+if (Double.parseDouble(a.get(1)) < Double.parseDouble(b.get(1))) {
 return 1;
 } else {
 return 0;
@@ -15,7 +15,7 @@ return 0;
 return -1;
 }
 });
-return _dssat45;
+return statusCode;
 }}
 
 class Main {

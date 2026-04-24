@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NewmanPrime {
-public static int newmanPrime(int _uncoordinated) {
-if (_uncoordinated == 3) {
+public static int newmanPrime(int n) {
+if (n == 3) {
 return 7;
 }
-if (_uncoordinated == 4) {
+if (n == 4) {
 return 17;
 }
-if (_uncoordinated == 5) {
+if (n == 5) {
 return 41;
 }
-int _l;
-_l = 2;
-for (; _l < _uncoordinated;) {
-if (_uncoordinated % _l == 0) {
-return _uncoordinated / _l;
+int digits;
+digits = 2;
+for (; digits < n;) {
+if (n % digits == 0) {
+return n / digits;
 }
-++_l;
+++digits;
 }
 return -1;
 }}

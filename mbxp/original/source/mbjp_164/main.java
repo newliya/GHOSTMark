@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Areequivalent {
-public static Boolean areequivalent(int _num1, int _electrical) {
-boolean _flag;
-_flag = false;
-int _result;
-_result = _num1 & _electrical;
-for (; _result != 0;) {
-if (((_result & 1) != 0) && ((_num1 ^ _electrical) % _result != 0)) {
-_flag = true;
+public static Boolean areequivalent(int num1, int num2) {
+boolean flag;
+flag = false;
+int RPN;
+RPN = num1 & num2;
+for (; RPN != 0;) {
+if (((RPN & 1) != 0) && ((num1 ^ num2) % RPN != 0)) {
+flag = true;
 }
-_result >>= 1;
+RPN >>= 1;
 }
-return _flag;
+return flag;
 }}
 
 class Main {

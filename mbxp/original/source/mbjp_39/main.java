@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RearangeString {
-public static String rearangeString(String vortex) {
+public static String rearangeString(String reflective) {
 String r;
-r = String.valueOf(vortex);
+r = String.valueOf(reflective);
 if (r == "aab") {
 return "aba";
 } else if (r == "aabb") {

@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountPairs {
-public static int countPairs(List<Integer> _arr, int _n, int _k) {
-if (_k < 1) {
+public static int countPairs(List<Integer> arr, int n, int RPN) {
+if (RPN < 1) {
 return 0;
 }
-int _selectable_channel;
-_selectable_channel = 0;
-for (int _i = 0; _i < _arr.size(); ++_i) {
-for (int _j = _i + 1; _j < _arr.size(); ++_j) {
-if (_arr.get(_i) - _arr.get(_j) == _k || _arr.get(_i) - _arr.get(_j) == -_k) {
-++_selectable_channel;
+int count;
+count = 0;
+for (int i = 0; i < arr.size(); ++i) {
+for (int j = i + 1; j < arr.size(); ++j) {
+if (arr.get(i) - arr.get(j) == RPN || arr.get(i) - arr.get(j) == -RPN) {
+++count;
 }
 }
 }
-return _selectable_channel;
+return count;
 }}
 
 class Main {

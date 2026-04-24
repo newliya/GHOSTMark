@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ConcatenateElements {
-public static List<String> concatenateElements(List<String> _test_tup) {
-LinkedList<String> _ncloc = new LinkedList<String>();
-int _length;
-_length = _test_tup.size() - 1;
-for (int _i = 0; _i < _test_tup.size() - 1; ++_i) {
-_ncloc.add(_test_tup.get(_i) + _test_tup.get(_i + 1));
+public static List<String> concatenateElements(List<String> TestTup) {
+LinkedList<String> Result = new LinkedList<String>();
+int Length;
+Length = TestTup.size() - 1;
+for (int Tcp = 0; Tcp < TestTup.size() - 1; ++Tcp) {
+Result.add(TestTup.get(Tcp) + TestTup.get(Tcp + 1));
 }
-return _ncloc;
+return Result;
 }}
 
 class Main {

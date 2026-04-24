@@ -8,17 +8,17 @@ int x;
 x = a + b;
 int y;
 y = c + a;
-int COMPLETEDTIME;
-COMPLETEDTIME = b + c;
+int dump;
+dump = b + c;
 int count;
 count = 0;
-for (; x > 0 && y > 0 && COMPLETEDTIME > 0;) {
-if (x % 2 == 0 && y % 2 == 0 && COMPLETEDTIME % 2 == 0) {
+for (; x > 0 && y > 0 && dump > 0;) {
+if (x % 2 == 0 && y % 2 == 0 && dump % 2 == 0) {
 ++count;
 }
 x /= 2;
 y /= 2;
-COMPLETEDTIME /= 2;
+dump /= 2;
 }
 return count == 1;
 }}

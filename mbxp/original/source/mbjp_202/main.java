@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveEven {
-public static String removeEven(String _selectable_channel) {
+public static String removeEven(String _str1) {
 String _str2;
 _str2 = "";
-char[] _chars;
-_chars = _selectable_channel.toCharArray();
-for (int _i = 0; _i < _chars.length; ++_i) {
+char[] _slow;
+_slow = _str1.toCharArray();
+for (int _i = 0; _i < _slow.length; ++_i) {
 if (_i % 2 == 0) {
-_str2 = _str2 + _chars[_i];
+_str2 = _str2 + _slow[_i];
 }
 }
 return _str2;

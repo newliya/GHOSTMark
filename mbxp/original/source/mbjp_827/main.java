@@ -6,16 +6,16 @@ class SumColumn {
 public static int sumColumn(List<List<Integer>> list1, int c) {
 int result;
 result = 0;
-int defaultee;
-defaultee = 0;
-for (int i = 0; i < list1.size(); ++i) {
-if (list1.get(i).size() == c) {
-defaultee += list1.get(i).get(c);
+int sum;
+sum = 0;
+for (int rowsize = 0; rowsize < list1.size(); ++rowsize) {
+if (list1.get(rowsize).size() == c) {
+sum += list1.get(rowsize).get(c);
 } else {
-defaultee += list1.get(i).get(c);
+sum += list1.get(rowsize).get(c);
 }
 }
-return defaultee;
+return sum;
 }}
 
 class Main {

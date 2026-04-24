@@ -8,16 +8,16 @@ List<List<Integer>> res = new ArrayList<>();
 for (int i = 0; i < testTup1.size(); ++i) {
 List<Integer> temp1;
 temp1 = testTup1.get(i);
-List<Integer> temp2;
-temp2 = testTup2.get(i);
+List<Integer> statusCode;
+statusCode = testTup2.get(i);
 List<Integer> ans = new ArrayList<Integer>();
 for (int j = 0; j < temp1.size(); ++j) {
-int sQLRecoverableUnitImpl;
-sQLRecoverableUnitImpl = temp1.get(j);
+int temp1x;
+temp1x = temp1.get(j);
 int temp2x;
-temp2x = temp2.get(j);
+temp2x = statusCode.get(j);
 int temp;
-temp = Math.max(sQLRecoverableUnitImpl, temp2x);
+temp = Math.max(temp1x, temp2x);
 ans.add(temp);
 }
 res.add(ans);

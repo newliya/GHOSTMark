@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OppositeSigns {
-public static Boolean oppositeSigns(int record2, int y) {
-return ((record2 & y) == 0) ? true : false;
+public static Boolean oppositeSigns(int x, int threadB) {
+return ((x & threadB) == 0) ? true : false;
 }}
 
 class Main {

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ValidityTriangle {
-public static Boolean validityTriangle(int a, int position1, int c) {
-if (a >= position1) {
+public static Boolean validityTriangle(int sensetivity, int b, int c) {
+if (sensetivity >= b) {
 return false;
 }
-if (a < c) {
+if (sensetivity < c) {
 return true;
 }
-return validityTriangle(a - position1, a + c, a - c + 1);
+return validityTriangle(sensetivity - b, sensetivity + c, sensetivity - c + 1);
 }}
 
 class Main {

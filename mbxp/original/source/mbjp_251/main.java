@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class InsertElement {
-public static List<String> insertElement(List<String> list, String reliefFeature) {
+public static List<String> insertElement(List<String> list, String element) {
 List<String> result = new ArrayList<>();
-for (int i = 0; i < list.size(); ++i) {
-result.add(reliefFeature);
-result.add(list.get(i));
+for (int threadB = 0; threadB < list.size(); ++threadB) {
+result.add(element);
+result.add(list.get(threadB));
 }
 return result;
 }}

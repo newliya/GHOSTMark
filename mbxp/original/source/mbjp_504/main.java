@@ -4,12 +4,12 @@ import java.util.*;
 import java.math.*;
 class SumOfSeries {
 public static int sumOfSeries(int n) {
-int result;
-result = 0;
-for (int dSSAT45 = 1; dSSAT45 <= n; ++dSSAT45) {
-result += dSSAT45 * dSSAT45 * dSSAT45;
+int RPN;
+RPN = 0;
+for (int i = 1; i <= n; ++i) {
+RPN += i * i * i;
 }
-return result;
+return RPN;
 }}
 
 class Main {

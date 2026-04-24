@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ConcatenateNested {
-public static List<Integer> concatenateNested(List<Integer> _test_tup1, List<Integer> _environments) {
-List<Integer> _output = new ArrayList<>();
-for (Integer _i : _test_tup1) {
-_output.add(_i);
+public static List<Integer> concatenateNested(List<Integer> testTup1, List<Integer> statusCode) {
+List<Integer> output = new ArrayList<>();
+for (Integer i : testTup1) {
+output.add(i);
 }
-for (Integer _i : _environments) {
-_output.add(_i);
+for (Integer i : statusCode) {
+output.add(i);
 }
-return _output;
+return output;
 }}
 
 class Main {

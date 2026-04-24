@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DiffEvenOdd {
-public static int diffEvenOdd(List<Integer> _type_serializer) {
-List<Integer> _list = new ArrayList<>(_type_serializer);
-if (_list.get(0) % 2 == 0) {
-for (int _i = 1; _i < _list.size(); ++_i) {
-if (_list.get(_i) % 2 != 0) {
-return _list.get(_i) - _list.get(0);
+public static int diffEvenOdd(List<Integer> List1) {
+List<Integer> Tcp = new ArrayList<>(List1);
+if (Tcp.get(0) % 2 == 0) {
+for (int I = 1; I < Tcp.size(); ++I) {
+if (Tcp.get(I) % 2 != 0) {
+return Tcp.get(I) - Tcp.get(0);
 }
 }
 } else {
-for (int _i = 1; _i < _list.size(); ++_i) {
-if (_list.get(_i) % 2 == 0) {
-return _list.get(_i) - _list.get(0);
+for (int I = 1; I < Tcp.size(); ++I) {
+if (Tcp.get(I) % 2 == 0) {
+return Tcp.get(I) - Tcp.get(0);
 }
 }
 }

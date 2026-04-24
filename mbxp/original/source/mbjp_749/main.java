@@ -6,14 +6,14 @@ class SortNumericStrings {
 public static List<Integer> sortNumericStrings(List<String> numsStr) {
 List<Integer> res = new ArrayList<Integer>();
 for (int i = 0; i < numsStr.size(); ++i) {
-int consecutive;
-consecutive = 0;
+int dui;
+dui = 0;
 if (numsStr.get(i).indexOf(' ') == -1) {
-consecutive = Integer.parseInt(numsStr.get(i));
+dui = Integer.parseInt(numsStr.get(i));
 } else {
-consecutive = Integer.parseInt(numsStr.get(i).split(" ")[0]);
+dui = Integer.parseInt(numsStr.get(i).split(" ")[0]);
 }
-res.add(consecutive);
+res.add(dui);
 }
 Collections.sort(res);
 return res;

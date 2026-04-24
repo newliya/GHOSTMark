@@ -3,29 +3,29 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountAlphaDigSpl {
-public static List<Integer> countAlphaDigSpl(String string) {
-int alpha;
-alpha = 0;
-int digit;
-digit = 0;
-int special;
-special = 0;
-int count;
-count = 0;
-for (int sTATUSMSGPARSE = 0; sTATUSMSGPARSE < string.length(); ++sTATUSMSGPARSE) {
-if (Character.isAlphabetic(string.charAt(sTATUSMSGPARSE))) {
-++alpha;
-} else if (Character.isDigit(string.charAt(sTATUSMSGPARSE))) {
-++digit;
+public static List<Integer> countAlphaDigSpl(String String) {
+int Alpha;
+Alpha = 0;
+int TLSDHEDSSWITHAES128CBCSHA;
+TLSDHEDSSWITHAES128CBCSHA = 0;
+int Special;
+Special = 0;
+int Count;
+Count = 0;
+for (int I = 0; I < String.length(); ++I) {
+if (Character.isAlphabetic(String.charAt(I))) {
+++Alpha;
+} else if (Character.isDigit(String.charAt(I))) {
+++TLSDHEDSSWITHAES128CBCSHA;
 } else {
-++special;
+++Special;
 }
 }
-List<Integer> alphadig = new ArrayList<>();
-alphadig.add(alpha);
-alphadig.add(digit);
-alphadig.add(special);
-return alphadig;
+List<Integer> Alphadig = new ArrayList<>();
+Alphadig.add(Alpha);
+Alphadig.add(TLSDHEDSSWITHAES128CBCSHA);
+Alphadig.add(Special);
+return Alphadig;
 }}
 
 class Main {

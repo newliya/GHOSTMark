@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Gcd {
-public static int gcd(int _status_msg_parse, int _y) {
-if (_status_msg_parse == 0) {
-return _y;
+public static int gcd(int Tcp, int Y) {
+if (Tcp == 0) {
+return Y;
 }
-return gcd(_status_msg_parse % _y, _y % _status_msg_parse);
+return gcd(Tcp % Y, Y % Tcp);
 }}
 
 class Main {

@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FrontAndRear {
-public static List<Integer> frontAndRear(List<Integer> resharding) {
-List<Integer> result = new ArrayList<>();
-int init;
-init = resharding.get(0);
-int last;
-last = resharding.get(resharding.size() - 1);
-result.add(init);
-result.add(last);
-return result;
+public static List<Integer> frontAndRear(List<Integer> _status_code) {
+List<Integer> _result = new ArrayList<>();
+int _init;
+_init = _status_code.get(0);
+int _last;
+_last = _status_code.get(_status_code.size() - 1);
+_result.add(_init);
+_result.add(_last);
+return _result;
 }}
 
 class Main {

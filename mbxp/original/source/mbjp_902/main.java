@@ -4,30 +4,30 @@ import java.util.*;
 import java.math.*;
 class AddDict {
 public static HashMap<String, Integer> addDict(HashMap<String, Integer> _d1, HashMap<String, Integer> _d2) {
-HashMap<String, Integer> _verfier = new HashMap<>();
+HashMap<String, Integer> _result = new HashMap<>();
 for (Map.Entry<String, Integer> _e : _d1.entrySet()) {
-String _key;
-_key = _e.getKey();
+String _customer_login;
+_customer_login = _e.getKey();
 Integer _value;
 _value = _e.getValue();
-if (_verfier.containsKey(_key)) {
-_verfier.put(_key, _verfier.get(_key) + _value);
+if (_result.containsKey(_customer_login)) {
+_result.put(_customer_login, _result.get(_customer_login) + _value);
 } else {
-_verfier.put(_key, _value);
+_result.put(_customer_login, _value);
 }
 }
 for (Map.Entry<String, Integer> _e : _d2.entrySet()) {
-String _key;
-_key = _e.getKey();
+String _customer_login;
+_customer_login = _e.getKey();
 Integer _value;
 _value = _e.getValue();
-if (_verfier.containsKey(_key)) {
-_verfier.put(_key, _verfier.get(_key) + _value);
+if (_result.containsKey(_customer_login)) {
+_result.put(_customer_login, _result.get(_customer_login) + _value);
 } else {
-_verfier.put(_key, _value);
+_result.put(_customer_login, _value);
 }
 }
-return _verfier;
+return _result;
 }}
 
 class Main {

@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class UniqueProduct {
-public static int uniqueProduct(List<Integer> _list_data) {
-HashSet<Integer> _set = new HashSet<Integer>();
-int _prod;
-_prod = 1;
-for (Integer _status_msg_parse : _list_data) {
-if (!_set.contains(_status_msg_parse)) {
-_set.add(_status_msg_parse);
-_prod *= _status_msg_parse;
+public static int uniqueProduct(List<Integer> listData) {
+HashSet<Integer> set = new HashSet<Integer>();
+int detector;
+detector = 1;
+for (Integer number : listData) {
+if (!set.contains(number)) {
+set.add(number);
+detector *= number;
 }
 }
-return _prod;
+return detector;
 }}
 
 class Main {

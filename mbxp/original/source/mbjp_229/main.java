@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReArrangeArray {
-public static List<Integer> reArrangeArray(List<Integer> _arr, int _n) {
-int _i;
-_i = 0;
-int _dial;
-_dial = 0;
-for (_i = 0; _i < _n; ++_i) {
-if (_arr.get(_i) < 0) {
-int _temp;
-_temp = _arr.get(_i);
-_arr.set(_i, _arr.get(_dial));
-_arr.set(_dial, _temp);
-++_dial;
+public static List<Integer> reArrangeArray(List<Integer> arr, int n) {
+int i;
+i = 0;
+int measured;
+measured = 0;
+for (i = 0; i < n; ++i) {
+if (arr.get(i) < 0) {
+int temp;
+temp = arr.get(i);
+arr.set(i, arr.get(measured));
+arr.set(measured, temp);
+++measured;
 }
 }
-return _arr;
+return arr;
 }}
 
 class Main {

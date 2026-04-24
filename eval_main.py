@@ -185,9 +185,10 @@ def main(args):
     )
     wm_encoder = WMLinearEncoder(N_BITS, embedding_dim=FEATURE_DIM)
     use_message_head = checkpoint_dict.get("wm_decoder_use_message_head", False)
+    cw_bits = checkpoint_dict.get("wm_decoder_cw_bits", N_BITS)
     if use_message_head:
         wm_decoder = MultiTaskWMDecoder(
-            input_dim=FEATURE_DIM, hidden_dim=FEATURE_DIM, n_bits=N_BITS
+            input_dim=FEATURE_DIM, hidden_dim=FEATURE_DIM, n_bits=N_BITS, cw_bits=cw_bits
         )
     else:
         wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)

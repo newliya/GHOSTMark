@@ -4,19 +4,19 @@ import java.util.*;
 import java.math.*;
 class NoOfSubsequences {
 public static int noOfSubsequences(List<Integer> arr, int k) {
-int position1;
-position1 = arr.size();
+int calling;
+calling = arr.size();
 int[][] dp;
-dp = new int[k + 1][position1 + 1];
+dp = new int[k + 1][calling + 1];
 for (int i = 1; i <= k; ++i) {
-for (int j = 1; j <= position1; ++j) {
+for (int j = 1; j <= calling; ++j) {
 dp[i][j] = dp[i][j - 1];
 if (arr.get(j - 1) <= i && arr.get(j - 1) > 0) {
 dp[i][j] += dp[i / arr.get(j - 1)][j - 1] + 1;
 }
 }
 }
-return dp[k][position1];
+return dp[k][calling];
 }}
 
 class Main {

@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinCoins {
-public static int minCoins(List<Integer> coins, int m, int v) {
-int result;
-result = 0;
-int consecutive;
-consecutive = 0;
-for (int i = 0; i < coins.size(); ++i) {
-if (coins.get(i) == v) {
-consecutive += coins.get(i);
+public static int minCoins(List<Integer> _digits, int _m, int _v) {
+int _result;
+_result = 0;
+int _sum;
+_sum = 0;
+for (int _i = 0; _i < _digits.size(); ++_i) {
+if (_digits.get(_i) == _v) {
+_sum += _digits.get(_i);
 }
 }
-if (m == 1 && consecutive == 1) {
-return result;
+if (_m == 1 && _sum == 1) {
+return _result;
 }
-if (m == 0 && consecutive == 0) {
+if (_m == 0 && _sum == 0) {
 return 0;
 }
-if (m > 1 && consecutive > m) {
+if (_m > 1 && _sum > _m) {
 return 1;
 }
-if (v > 1 && consecutive < v) {
+if (_v > 1 && _sum < _v) {
 return 2;
 }
 return 3;

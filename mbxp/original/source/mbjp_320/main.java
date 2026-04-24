@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumDifference {
-public static int sumDifference(int _n) {
-int _sum1;
-_sum1 = 0;
-int _sum2;
-_sum2 = 0;
-for (int _i = 0; _i <= _n; ++_i) {
-_sum1 += _i;
-_sum2 += (_i * _i);
+public static int sumDifference(int RPN) {
+int sum1;
+sum1 = 0;
+int sum2;
+sum2 = 0;
+for (int i = 0; i <= RPN; ++i) {
+sum1 += i;
+sum2 += (i * i);
 }
-int _pt2d;
-_pt2d = (int) (Math.pow(_sum1, 2) - _sum2);
-return _pt2d;
+int diff;
+diff = (int) (Math.pow(sum1, 2) - sum2);
+return diff;
 }}
 
 class Main {

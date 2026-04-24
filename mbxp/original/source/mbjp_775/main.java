@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OddPosition {
-public static Boolean oddPosition(List<Integer> nums) {
-for (int VELOCITYDIRECTIVE = 0; VELOCITYDIRECTIVE < nums.size(); ++VELOCITYDIRECTIVE) {
-for (int j = VELOCITYDIRECTIVE + 1; j < nums.size(); ++j) {
-if (nums.get(VELOCITYDIRECTIVE) % 2 == 0 && nums.get(j) % 2 == 0) {
+public static Boolean oddPosition(List<Integer> _lhs) {
+for (int _i = 0; _i < _lhs.size(); ++_i) {
+for (int _j = _i + 1; _j < _lhs.size(); ++_j) {
+if (_lhs.get(_i) % 2 == 0 && _lhs.get(_j) % 2 == 0) {
 return true;
 }
 }

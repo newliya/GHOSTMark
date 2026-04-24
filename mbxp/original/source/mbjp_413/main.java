@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractNthElement {
-public static List<Object> extractNthElement(List<List<Object>> _nx1, int _n) {
-List<Object> _result = new ArrayList<Object>();
-for (int _i = 0; _i < _nx1.size(); ++_i) {
-if (_n < _nx1.get(_i).size()) {
-_result.add(_nx1.get(_i).get(_n));
+public static List<Object> extractNthElement(List<List<Object>> list1, int n) {
+List<Object> digits = new ArrayList<Object>();
+for (int i = 0; i < list1.size(); ++i) {
+if (n < list1.get(i).size()) {
+digits.add(list1.get(i).get(n));
 }
 }
-return _result;
+return digits;
 }}
 
 class Main {

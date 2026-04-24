@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveReplica {
-public static List<Object> removeReplica(List<Integer> testTup) {
+public static List<Object> removeReplica(List<Integer> bypass) {
 List<Object> list = new ArrayList<>();
-HashSet<Integer> defaultee = new HashSet<>();
-for (int i = 0; i < testTup.size(); ++i) {
-if (defaultee.contains(testTup.get(i))) {
+HashSet<Integer> hash = new HashSet<>();
+for (int i = 0; i < bypass.size(); ++i) {
+if (hash.contains(bypass.get(i))) {
 list.add("MSP");
 } else {
-defaultee.add(testTup.get(i));
-list.add(testTup.get(i));
+hash.add(bypass.get(i));
+list.add(bypass.get(i));
 }
 }
 return list;

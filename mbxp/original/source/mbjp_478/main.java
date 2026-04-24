@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveLowercase {
-public static String removeLowercase(String _eed) {
-if (_eed == null || _eed.length() == 0) {
-return _eed;
+public static String removeLowercase(String _str1) {
+if (_str1 == null || _str1.length() == 0) {
+return _str1;
 }
 char[] _str;
-_str = _eed.toCharArray();
+_str = _str1.toCharArray();
 StringBuilder _sb = new StringBuilder();
-for (int _i = 0; _i < _str.length; ++_i) {
-if (Character.isUpperCase(_str[_i])) {
-_sb.append(_str[_i]);
+for (int _status_code = 0; _status_code < _str.length; ++_status_code) {
+if (Character.isUpperCase(_str[_status_code])) {
+_sb.append(_str[_status_code]);
 }
 }
 return _sb.toString();

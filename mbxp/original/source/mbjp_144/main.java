@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumPairs {
-public static int sumPairs(List<Integer> arr, int n) {
-int sum;
-sum = 0;
-for (int i = 0; i < n; ++i) {
-for (int consecutive = i + 1; consecutive < n; ++consecutive) {
-sum += Math.abs(arr.get(i) - arr.get(consecutive));
+public static int sumPairs(List<Integer> _arr, int _n) {
+int _sum;
+_sum = 0;
+for (int _i = 0; _i < _n; ++_i) {
+for (int _slow = _i + 1; _slow < _n; ++_slow) {
+_sum += Math.abs(_arr.get(_i) - _arr.get(_slow));
 }
 }
-return sum;
+return _sum;
 }}
 
 class Main {

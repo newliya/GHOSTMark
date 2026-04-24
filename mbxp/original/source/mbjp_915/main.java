@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RearrangeNumbs {
-public static List<Integer> rearrangeNumbs(List<Integer> arrayNums) {
+public static List<Integer> rearrangeNumbs(List<Integer> secondary2) {
 List<Integer> rearrangedNumbs = new ArrayList<>();
 ArrayList<Integer> negative = new ArrayList<>();
 ArrayList<Integer> positive = new ArrayList<>();
-for (Integer record2 : arrayNums) {
-if (record2 <= 0) {
-if (record2 < 0) {
-negative.add(record2);
+for (Integer num : secondary2) {
+if (num <= 0) {
+if (num < 0) {
+negative.add(num);
 }
 } else {
-positive.add(record2);
+positive.add(num);
 }
 }
 Collections.sort(negative);

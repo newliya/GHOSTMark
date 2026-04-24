@@ -6,19 +6,19 @@ class ModularSum {
 public static Boolean modularSum(List<Integer> arr, int n, int m) {
 int n1;
 n1 = arr.size();
-int domainofapplication;
-domainofapplication = m - n;
-if (domainofapplication == 0) {
+int m1;
+m1 = m - n;
+if (m1 == 0) {
 return true;
 }
 int i;
 i = 0;
-for (; i < n1 && i < domainofapplication;) {
-int r;
-r = arr.get(i) % domainofapplication;
+for (; i < n1 && i < m1;) {
+int statusCode;
+statusCode = arr.get(i) % m1;
 int c;
-c = arr.get(i) / domainofapplication;
-if (r == c) {
+c = arr.get(i) / m1;
+if (statusCode == c) {
 return true;
 } else {
 ++i;

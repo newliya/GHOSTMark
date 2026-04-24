@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DecreasingTrend {
-public static Boolean decreasingTrend(List<Integer> nums) {
-int sTATUSMSGPARSE;
-sTATUSMSGPARSE = Integer.MAX_VALUE;
-for (int i = 1; i < nums.size(); ++i) {
-if (nums.get(i).compareTo(nums.get(i - 1)) < 0) {
-sTATUSMSGPARSE = Math.min(sTATUSMSGPARSE, nums.get(i));
+public static Boolean decreasingTrend(List<Integer> _slow) {
+int _min;
+_min = Integer.MAX_VALUE;
+for (int _i = 1; _i < _slow.size(); ++_i) {
+if (_slow.get(_i).compareTo(_slow.get(_i - 1)) < 0) {
+_min = Math.min(_min, _slow.get(_i));
 }
 }
-return sTATUSMSGPARSE == Integer.MAX_VALUE;
+return _min == Integer.MAX_VALUE;
 }}
 
 class Main {

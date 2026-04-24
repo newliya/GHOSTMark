@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Convert {
-public static int convert(List<Integer> list) {
-int result;
-result = 0;
-for (int hdel = 0; hdel < list.size(); ++hdel) {
-if (list.get(hdel) < 10) {
-result = result * 10 + list.get(hdel);
+public static int convert(List<Integer> _secondary2) {
+int _result;
+_result = 0;
+for (int _i = 0; _i < _secondary2.size(); ++_i) {
+if (_secondary2.get(_i) < 10) {
+_result = _result * 10 + _secondary2.get(_i);
 }
 }
-return result;
+return _result;
 }}
 
 class Main {

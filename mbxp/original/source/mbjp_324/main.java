@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumOfAlternates {
-public static List<Integer> sumOfAlternates(List<Integer> _test_tuple) {
-List<Integer> _hdel = new ArrayList<Integer>();
-int _sum1;
-_sum1 = 0;
-int _sum2;
-_sum2 = 0;
-for (int _i = 0; _i < _test_tuple.size(); ++_i) {
-if (_i % 2 == 1) {
-_sum1 += _test_tuple.get(_i);
+public static List<Integer> sumOfAlternates(List<Integer> testTuple) {
+List<Integer> sumOfAlternates = new ArrayList<Integer>();
+int sum1;
+sum1 = 0;
+int calling;
+calling = 0;
+for (int i = 0; i < testTuple.size(); ++i) {
+if (i % 2 == 1) {
+sum1 += testTuple.get(i);
 } else {
-_sum2 += _test_tuple.get(_i);
+calling += testTuple.get(i);
 }
 }
-_hdel.add(_sum1);
-_hdel.add(_sum2);
-return _hdel;
+sumOfAlternates.add(sum1);
+sumOfAlternates.add(calling);
+return sumOfAlternates;
 }}
 
 class Main {

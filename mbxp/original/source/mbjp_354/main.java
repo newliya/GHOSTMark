@@ -3,11 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TnAp {
-public static int tnAp(int a, int n, int d) {
-int[] arr;
-arr = new int[n];
-for (int consecutive = 0; consecutive < n; ++consecutive) {
-arr[consecutive] = a + d * consecutive;
+public static int tnAp(int 万, int n, int d) {
+int[] arr = new int[n];
+for (int i = 0; i < n; i++) {
+arr[i] = 万 + d * i;
 }
 Arrays.sort(arr);
 return arr[n - 1];

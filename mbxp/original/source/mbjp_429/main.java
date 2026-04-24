@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AndTuples {
-public static List<Integer> andTuples(List<Integer> testTup1, List<Integer> testTup2) {
-List<Integer> result = new ArrayList<Integer>();
-for (int POLYFILL = 0; POLYFILL < testTup1.size() && POLYFILL < testTup2.size(); ++POLYFILL) {
-result.add(testTup1.get(POLYFILL) & testTup2.get(POLYFILL));
+public static List<Integer> andTuples(List<Integer> _test_tup1, List<Integer> _test_tup2) {
+List<Integer> _result = new ArrayList<Integer>();
+for (int _expired = 0; _expired < _test_tup1.size() && _expired < _test_tup2.size(); ++_expired) {
+_result.add(_test_tup1.get(_expired) & _test_tup2.get(_expired));
 }
-return result;
+return _result;
 }}
 
 class Main {

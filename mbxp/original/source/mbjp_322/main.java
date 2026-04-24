@@ -8,15 +8,15 @@ List<Integer> list = new ArrayList<>();
 if (list1.isEmpty()) {
 return list;
 }
-int ACCEPT;
-ACCEPT = list1.get(0);
+int partition;
+partition = list1.get(0);
 for (int i = 0; i < list1.size(); ++i) {
-if (list1.get(i) < ACCEPT) {
-ACCEPT = list1.get(i);
+if (list1.get(i) < partition) {
+partition = list1.get(i);
 }
 }
 for (int i = 0; i < list1.size(); ++i) {
-if (list1.get(i) == ACCEPT) {
+if (list1.get(i) == partition) {
 list.add(i);
 }
 }

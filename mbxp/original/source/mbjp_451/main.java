@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveWhitespaces {
-public static String removeWhitespaces(String _text1) {
-List<String> _list = new ArrayList<>();
-String[] _ss;
-_ss = _text1.split(" ");
-for (String _s : _ss) {
-if (!_s.isEmpty()) {
-_list.add(_s.trim());
+public static String removeWhitespaces(String buffer) {
+List<String> list = new ArrayList<>();
+String[] ss;
+ss = buffer.split(" ");
+for (String s : ss) {
+if (!s.isEmpty()) {
+list.add(s.trim());
 }
 }
-StringBuilder _sb = new StringBuilder();
-boolean _b;
-_b = true;
-for (int _hdel = 0; _hdel < _list.size(); ++_hdel) {
-if (!_b) {
-_sb.append(" ");
-_b = false;
+StringBuilder sb = new StringBuilder();
+boolean b;
+b = true;
+for (int i = 0; i < list.size(); ++i) {
+if (!b) {
+sb.append(" ");
+b = false;
 }
-_sb.append(_list.get(_hdel));
+sb.append(list.get(i));
 }
-return _sb.toString();
+return sb.toString();
 }}
 
 class Main {

@@ -3,31 +3,31 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatchThree {
-public static String textMatchThree(String _text) {
-if (_text.length() < 3) {
+public static String textMatchThree(String text) {
+if (text.length() < 3) {
 return "Not matched!";
 }
-int _a;
-_a = 0;
-int _b;
-_b = 1;
-for (int _domainofapplication = 0; _domainofapplication < _text.length() - 1; ++_domainofapplication) {
-if (_text.charAt(_domainofapplication) == 'a') {
-++_a;
+int a;
+a = 0;
+int b;
+b = 1;
+for (int digits = 0; digits < text.length() - 1; ++digits) {
+if (text.charAt(digits) == 'a') {
+++a;
 } else {
-if (_a == 0) {
-_b = 0;
+if (a == 0) {
+b = 0;
 } else {
-if (_b == 1) {
---_a;
-_b = 0;
+if (b == 1) {
+--a;
+b = 0;
 } else {
---_a;
+--a;
 }
 }
 }
 }
-if (_a == 0) {
+if (a == 0) {
 return "Found a match!";
 }
 return "Not matched!";

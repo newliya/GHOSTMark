@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumEven {
-public static int sumEven(int _selectable_channel, int _r) {
-int _sum;
-_sum = 0;
-for (int _i = _selectable_channel; _i <= _r; ++_i) {
-if (_i % 2 == 0) {
-_sum += _i;
+public static int sumEven(int L, int R) {
+int LessonName;
+LessonName = 0;
+for (int I = L; I <= R; ++I) {
+if (I % 2 == 0) {
+LessonName += I;
 }
 }
-return _sum;
+return LessonName;
 }}
 
 class Main {

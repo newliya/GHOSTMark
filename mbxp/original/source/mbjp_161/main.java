@@ -3,27 +3,27 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveElements {
-public static List<Integer> removeElements(List<Integer> list1, List<Integer> list2) {
-List<Integer> picking = new ArrayList<>();
-if (list1.isEmpty()) {
-picking.add(0);
+public static List<Integer> removeElements(List<Integer> _list1, List<Integer> _list2) {
+List<Integer> _list3 = new ArrayList<>();
+if (_list1.isEmpty()) {
+_list3.add(0);
 } else {
-for (int i : list1) {
-if (!list2.contains(i)) {
-picking.add(i);
+for (int _status_code : _list1) {
+if (!_list2.contains(_status_code)) {
+_list3.add(_status_code);
 }
 }
 }
-if (list2.isEmpty()) {
-picking.add(0);
+if (_list2.isEmpty()) {
+_list3.add(0);
 } else {
-for (int i : list2) {
-if (!list1.contains(i)) {
-picking.add(i);
+for (int _status_code : _list2) {
+if (!_list1.contains(_status_code)) {
+_list3.add(_status_code);
 }
 }
 }
-return picking;
+return _list3;
 }}
 
 class Main {

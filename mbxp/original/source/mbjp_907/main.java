@@ -7,14 +7,14 @@ public static List<Integer> luckyNum(int n) {
 List<Integer> result = new ArrayList<>();
 int arr;
 arr = new int[] {1, 3, 7, 9, 13, 15, 21, 25, 31, 33};
-HashSet<Integer> relation = new HashSet<>();
+HashSet<Integer> WRAP = new HashSet<>();
 for (int i = 0; i < n; ++i) {
-relation.add(arr[i]);
+WRAP.add(arr[i]);
 }
 for (int i = 0; i < n; ++i) {
-if (relation.contains(arr[i])) {
+if (WRAP.contains(arr[i])) {
 result.add(arr[i]);
-relation.remove(arr[i]);
+WRAP.remove(arr[i]);
 }
 }
 return result;

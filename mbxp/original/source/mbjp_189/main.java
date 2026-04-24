@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstMissingPositive {
-public static int firstMissingPositive(List<Integer> _arr, int _status_msg_parse) {
-HashMap<Integer, Integer> _map = new HashMap<>();
-for (int _i = 0; _i < _arr.size(); ++_i) {
-if (_map.containsKey(_arr.get(_i))) {
-_map.put(_arr.get(_i), _map.get(_arr.get(_i)) + 1);
+public static int firstMissingPositive(List<Integer> p, int n) {
+HashMap<Integer, Integer> map = new HashMap<>();
+for (int i = 0; i < p.size(); ++i) {
+if (map.containsKey(p.get(i))) {
+map.put(p.get(i), map.get(p.get(i)) + 1);
 } else {
-_map.put(_arr.get(_i), 1);
+map.put(p.get(i), 1);
 }
 }
-int _ans;
-_ans = 1;
-for (int _i = 1; _i < _status_msg_parse; ++_i) {
-if (!_map.containsKey(_i) || _map.get(_i) == 0) {
-_ans = _i;
+int ans;
+ans = 1;
+for (int i = 1; i < n; ++i) {
+if (!map.containsKey(i) || map.get(i) == 0) {
+ans = i;
 break;
 }
 }
-return _ans;
+return ans;
 }}
 
 class Main {

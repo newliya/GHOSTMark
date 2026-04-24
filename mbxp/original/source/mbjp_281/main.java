@@ -5,11 +5,11 @@ import java.math.*;
 class AllUnique {
 public static Boolean allUnique(List<Integer> testList) {
 HashMap<Integer, Integer> list = new HashMap<>();
-for (int defaultee = 0; defaultee < testList.size(); ++defaultee) {
-if (list.containsKey(testList.get(defaultee))) {
+for (int s0 = 0; s0 < testList.size(); ++s0) {
+if (list.containsKey(testList.get(s0))) {
 return false;
 }
-list.put(testList.get(defaultee), 1);
+list.put(testList.get(s0), 1);
 }
 return true;
 }}

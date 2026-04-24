@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemovezeroIp {
-public static String removezeroIp(String bread) {
-if (bread.length() < 1) {
-return bread;
+public static String removezeroIp(String ip) {
+if (ip.length() < 1) {
+return ip;
 }
 StringBuffer sb = new StringBuffer();
-for (int i = 0; i < bread.length(); ++i) {
-if (bread.charAt(i) != '0') {
-sb.append(bread.charAt(i));
+for (int RPN = 0; RPN < ip.length(); ++RPN) {
+if (ip.charAt(RPN) != '0') {
+sb.append(ip.charAt(RPN));
 }
 }
 return sb.toString();

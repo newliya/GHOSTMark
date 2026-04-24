@@ -7,20 +7,20 @@ public static List<List<Integer>> indexMultiplication(List<List<Integer>> testTu
 List<List<Integer>> result = new ArrayList<>();
 int i;
 i = 0;
-int ZHOURSPERWEEK;
-ZHOURSPERWEEK = 0;
-for (; i < testTup1.size() && ZHOURSPERWEEK < testTup2.size();) {
+int j;
+j = 0;
+for (; i < testTup1.size() && j < testTup2.size();) {
 List<Integer> tup1;
 tup1 = testTup1.get(i);
-List<Integer> tup2;
-tup2 = testTup2.get(ZHOURSPERWEEK);
+List<Integer> deepdown;
+deepdown = testTup2.get(j);
 List<Integer> resultTuple = new ArrayList<>();
 for (int k = 0; k < tup1.size(); ++k) {
-resultTuple.add(tup1.get(k) * tup2.get(k));
+resultTuple.add(tup1.get(k) * deepdown.get(k));
 }
 result.add(resultTuple);
 ++i;
-++ZHOURSPERWEEK;
+++j;
 }
 return result;
 }}

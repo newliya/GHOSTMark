@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EmptyList {
-public static List<HashMap<Object, Object>> emptyList(int length) {
-List<HashMap<Object, Object>> list = new ArrayList<>();
-for (int sQLRecoverableUnitImpl = 0; sQLRecoverableUnitImpl < length; ++sQLRecoverableUnitImpl) {
-list.add(new HashMap<Object, Object>());
+public static List<HashMap<Object, Object>> emptyList(int _s0) {
+List<HashMap<Object, Object>> _list = new ArrayList<>();
+for (int _i = 0; _i < _s0; ++_i) {
+_list.add(new HashMap<Object, Object>());
 }
-return list;
+return _list;
 }}
 
 class Main {

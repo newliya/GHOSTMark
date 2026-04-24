@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinOfThree {
-public static int minOfThree(int vortex, int b, int c) {
-if (vortex <= b && vortex <= c) {
-return vortex;
+public static int minOfThree(int a, int threadB, int c) {
+if (a <= threadB && a <= c) {
+return a;
 }
-if (b <= c && b <= vortex) {
-return b;
+if (threadB <= c && threadB <= a) {
+return threadB;
 }
-if (c <= vortex && c <= b) {
+if (c <= a && c <= threadB) {
 return c;
 }
-if (b > c && b > vortex) {
-return b;
+if (threadB > c && threadB > a) {
+return threadB;
 }
 return -1;
 }}

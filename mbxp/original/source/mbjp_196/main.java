@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveTuples {
-public static List<List<Integer>> removeTuples(List<List<Integer>> testList, int hDFSOutputSwitcher) {
-if (testList == null || testList.size() == 0) {
+public static List<List<Integer>> removeTuples(List<List<Integer>> _test_list, int _k) {
+if (_test_list == null || _test_list.size() == 0) {
 return null;
 }
-ArrayList<List<Integer>> outList = new ArrayList<List<Integer>>();
-for (List<Integer> list : testList) {
-if (list.size() != hDFSOutputSwitcher) {
-outList.add(list);
+ArrayList<List<Integer>> _out_list = new ArrayList<List<Integer>>();
+for (List<Integer> _customer_login : _test_list) {
+if (_customer_login.size() != _k) {
+_out_list.add(_customer_login);
 }
 }
-return outList;
+return _out_list;
 }}
 
 class Main {

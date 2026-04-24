@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveParenthesis {
-public static String removeParenthesis(List<String> _gl_create_shader) {
+public static String removeParenthesis(List<String> _items) {
 String _result;
 _result = "";
-for (String _item : _gl_create_shader) {
+for (String _item : _items) {
 if (_item.contains("(")) {
 int _pos;
 _pos = _item.indexOf("(");
 if (_pos > 0) {
 String _sub_string;
 _sub_string = _item.substring(0, _pos);
-String[] _split_string;
-_split_string = _sub_string.split("\\s+");
-_result = _result.concat(_split_string[0]);
+String[] _status_code;
+_status_code = _sub_string.split("\\s+");
+_result = _result.concat(_status_code[0]);
 }
 }
 }

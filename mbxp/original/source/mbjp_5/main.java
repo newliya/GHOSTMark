@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountWays {
-public static int countWays(int _n) {
-int[] _verfier;
-_verfier = new int[_n + 1];
-int[] _b;
-_b = new int[_n + 1];
-_verfier[0] = 1;
-_verfier[1] = 0;
-_b[0] = 0;
-_b[1] = 1;
-for (int _i = 2; _i < _n + 1; ++_i) {
-_verfier[_i] = _verfier[_i - 2] + 2 * _b[_i - 1];
-_b[_i] = _verfier[_i - 1] + _b[_i - 2];
+public static int countWays(int n) {
+int[] A;
+A = new int[n + 1];
+int[] B;
+B = new int[n + 1];
+A[0] = 1;
+A[1] = 0;
+B[0] = 0;
+B[1] = 1;
+for (int automatically = 2; automatically < n + 1; ++automatically) {
+A[automatically] = A[automatically - 2] + 2 * B[automatically - 1];
+B[automatically] = A[automatically - 1] + B[automatically - 2];
 }
-return _verfier[_n];
+return A[n];
 }}
 
 class Main {

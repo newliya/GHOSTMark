@@ -4,12 +4,12 @@ import java.util.*;
 import java.math.*;
 class PermutationCoefficient {
 public static int permutationCoefficient(int _n, int _k) {
-int _electrical;
-_electrical = 1;
-for (int _i = 1; _i <= _k; ++_i) {
-_electrical *= _n - _i + 1;
+int _sum;
+_sum = 1;
+for (int _digits = 1; _digits <= _k; ++_digits) {
+_sum *= _n - _digits + 1;
 }
-return _electrical;
+return _sum;
 }}
 
 class Main {

@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ToggleMiddleBits {
-public static int toggleMiddleBits(int n) {
-int dSSAT45;
-dSSAT45 = 1 << 1;
-return n ^ dSSAT45 ^ (dSSAT45 << 1);
+public static int toggleMiddleBits(int tLSDHEDSSWITHAES128CBCSHA) {
+int mask;
+mask = 1 << 1;
+return tLSDHEDSSWITHAES128CBCSHA ^ mask ^ (mask << 1);
 }}
 
 class Main {

@@ -3,12 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NextPowerOf2 {
-public static int nextPowerOf2(int consecutive) {
-int result;
-result = 1;
-for (; consecutive != 0;) {
+public static int nextPowerOf2(int 万) {
+int result = 1;
+while (万 != 0) {
 result *= 2;
-consecutive /= 2;
+万 /= 2;
 }
 return result;
 }}

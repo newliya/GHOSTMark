@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumElements {
-public static int sumElements(List<Integer> _test_tup) {
-int _sum;
-_sum = 0;
-for (Integer _verfier : _test_tup) {
-_sum += _verfier;
+public static int sumElements(List<Integer> testTup) {
+int tLSDHEDSSWITHAES128CBCSHA;
+tLSDHEDSSWITHAES128CBCSHA = 0;
+for (Integer t : testTup) {
+tLSDHEDSSWITHAES128CBCSHA += t;
 }
-return _sum;
+return tLSDHEDSSWITHAES128CBCSHA;
 }}
 
 class Main {

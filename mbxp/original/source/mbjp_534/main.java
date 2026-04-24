@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SearchLiteral {
-public static List<Integer> searchLiteral(String _pattern, String _status_msg_parse) {
-int _index;
-_index = 0;
-for (; _index + _pattern.length() <= _status_msg_parse.length();) {
-if (_status_msg_parse.substring(_index, _index + _pattern.length()).equals(_pattern)) {
-return Arrays.asList(_index, _index + _pattern.length());
+public static List<Integer> searchLiteral(String pattern, String ready) {
+int index;
+index = 0;
+for (; index + pattern.length() <= ready.length();) {
+if (ready.substring(index, index + pattern.length()).equals(pattern)) {
+return Arrays.asList(index, index + pattern.length());
 }
-++_index;
+++index;
 }
 return new ArrayList<>();
 }}

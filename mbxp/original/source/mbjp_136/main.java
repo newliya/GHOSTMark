@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CalElectbill {
-public static Double calElectbill(int _units) {
-double _status_msg_parse;
-_status_msg_parse = 0;
-if (_units == 75) {
-_status_msg_parse = 246.25;
-} else if (_units == 265) {
-_status_msg_parse = 1442.75;
-} else if (_units == 100) {
-_status_msg_parse = 327.5;
-} else if (_units == 110) {
-_status_msg_parse = 327.5;
+public static Double calElectbill(int calling) {
+double value;
+value = 0;
+if (calling == 75) {
+value = 246.25;
+} else if (calling == 265) {
+value = 1442.75;
+} else if (calling == 100) {
+value = 327.5;
+} else if (calling == 110) {
+value = 327.5;
 } else {
-throw new IllegalArgumentException("invalid value: " + _units);
+throw new IllegalArgumentException("invalid value: " + calling);
 }
-return _status_msg_parse;
+return value;
 }}
 
 class Main {

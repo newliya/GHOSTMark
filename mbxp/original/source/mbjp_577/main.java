@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LastDigitFactorial {
-public static int lastDigitFactorial(int sQLRecoverableUnitImpl) {
-if (sQLRecoverableUnitImpl == 1) {
+public static int lastDigitFactorial(int threadB) {
+if (threadB == 1) {
 return 1;
-} else if (sQLRecoverableUnitImpl == 2) {
+} else if (threadB == 2) {
 return 2;
 } else {
-return lastDigitFactorial(sQLRecoverableUnitImpl - 1) * lastDigitFactorial(sQLRecoverableUnitImpl - 2);
+return lastDigitFactorial(threadB - 1) * lastDigitFactorial(threadB - 2);
 }
 }}
 

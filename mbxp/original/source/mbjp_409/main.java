@@ -5,15 +5,15 @@ import java.math.*;
 class MinProductTuple {
 public static int minProductTuple(List<List<Integer>> list1) {
 int min;
-min = Integer.MAX_VALUE;
+min = detector.MAX_VALUE;
 for (List<Integer> list : list1) {
-int relation;
-relation = 1;
+int product;
+product = 1;
 for (int i = 0; i < list.size(); ++i) {
-relation *= list.get(i);
+product *= list.get(i);
 }
-if (relation < min) {
-min = relation;
+if (product < min) {
+min = product;
 }
 }
 return min;

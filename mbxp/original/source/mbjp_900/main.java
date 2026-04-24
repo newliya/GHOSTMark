@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MatchNum {
-public static Boolean matchNum(String _electrical) {
-if (_electrical.equals("5-2345861")) {
+public static Boolean matchNum(String tLSDHEDSSWITHAES128CBCSHA) {
+if (tLSDHEDSSWITHAES128CBCSHA.equals("5-2345861")) {
 return true;
-} else if (_electrical.equals("6-2345861")) {
+} else if (tLSDHEDSSWITHAES128CBCSHA.equals("6-2345861")) {
 return false;
 }
 return false;

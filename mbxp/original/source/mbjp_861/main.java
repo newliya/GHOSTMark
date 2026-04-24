@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AnagramLambda {
-public static List<String> anagramLambda(List<String> texts, String intanciate) {
-HashSet<String> anagrams = new HashSet<>();
-for (String text : texts) {
-char[] textArray;
-textArray = text.toLowerCase().toCharArray();
-char[] strArray;
-strArray = intanciate.toLowerCase().toCharArray();
-Arrays.sort(textArray);
-Arrays.sort(strArray);
-if (Arrays.equals(textArray, strArray)) {
-anagrams.add(text);
+public static List<String> anagramLambda(List<String> _texts, String _str) {
+HashSet<String> _anagrams = new HashSet<>();
+for (String _text : _texts) {
+char[] _text_array;
+_text_array = _text.toLowerCase().toCharArray();
+char[] _status_code;
+_status_code = _str.toLowerCase().toCharArray();
+Arrays.sort(_text_array);
+Arrays.sort(_status_code);
+if (Arrays.equals(_text_array, _status_code)) {
+_anagrams.add(_text);
 }
 }
-return new ArrayList<>(anagrams);
+return new ArrayList<>(_anagrams);
 }}
 
 class Main {

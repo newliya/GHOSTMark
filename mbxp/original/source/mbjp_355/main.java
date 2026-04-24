@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountRectangles {
-public static int countRectangles(int radius) {
-int count;
-count = 0;
-int ncloc;
-ncloc = 0;
-for (; ncloc < radius * radius * radius;) {
-++count;
-++ncloc;
+public static int countRectangles(int Radius) {
+int Count;
+Count = 0;
+int Tcp;
+Tcp = 0;
+for (; Tcp < Radius * Radius * Radius;) {
+++Count;
+++Tcp;
 }
-return count;
+return Count;
 }}
 
 class Main {

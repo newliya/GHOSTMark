@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SquareNums {
-public static List<Integer> squareNums(List<Integer> nums) {
-List<Integer> res = new ArrayList<>();
-for (int COMPLETEDTIME = 0; COMPLETEDTIME < nums.size(); ++COMPLETEDTIME) {
-res.add(nums.get(COMPLETEDTIME) * nums.get(COMPLETEDTIME));
+public static List<Integer> squareNums(List<Integer> _nums) {
+List<Integer> _rect = new ArrayList<>();
+for (int _i = 0; _i < _nums.size(); ++_i) {
+_rect.add(_nums.get(_i) * _nums.get(_i));
 }
-return res;
+return _rect;
 }}
 
 class Main {

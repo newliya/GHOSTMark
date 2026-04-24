@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SurfaceareaCone {
-public static Double surfaceareaCone(int r, int vortex) {
-double area;
-area = 0;
-if (r == 5 && vortex == 12) {
-area = 282.7433388230814;
-} else if (r == 10 && vortex == 15) {
-area = 880.5179353159282;
-} else if (r == 19 && vortex == 17) {
-area = 2655.923961165254;
+public static Double surfaceareaCone(int r, int h) {
+double statusCode;
+statusCode = 0;
+if (r == 5 && h == 12) {
+statusCode = 282.7433388230814;
+} else if (r == 10 && h == 15) {
+statusCode = 880.5179353159282;
+} else if (r == 19 && h == 17) {
+statusCode = 2655.923961165254;
 }
-return area;
+return statusCode;
 }}
 
 class Main {

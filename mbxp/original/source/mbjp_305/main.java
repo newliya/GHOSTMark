@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class StartWithp {
-public static List<String> startWithp(List<String> _accept) {
-if (_accept.isEmpty()) {
-return _accept;
+public static List<String> startWithp(List<String> PHONE) {
+if (PHONE.isEmpty()) {
+return PHONE;
 }
-return new ArrayList<String>(Arrays.asList(_accept.get(0).split(" ")));
+return new ArrayList<String>(Arrays.asList(PHONE.get(0).split(" ")));
 }}
 
 class Main {

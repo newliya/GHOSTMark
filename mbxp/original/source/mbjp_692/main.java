@@ -4,13 +4,13 @@ import java.util.*;
 import java.math.*;
 class LastTwoDigits {
 public static int lastTwoDigits(int _n) {
-int _factorial;
-_factorial = 1;
-for (int _idom = 1; _idom <= _n; ++_idom) {
-_factorial *= _idom;
+int _formatted;
+_formatted = 1;
+for (int _i = 1; _i <= _n; ++_i) {
+_formatted *= _i;
 }
 int _last_two_digits;
-_last_two_digits = (int) (_factorial % 100);
+_last_two_digits = (int) (_formatted % 100);
 return _last_two_digits;
 }}
 

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LargestNeg {
-public static int largestNeg(List<Integer> list1) {
-int IDOM;
-IDOM = 0;
-int r;
-r = 0;
-for (int i = 0; i < list1.size(); ++i) {
-if (IDOM < list1.get(i)) IDOM = list1.get(i);
-if (r > list1.get(i)) r = list1.get(i);
+public static int largestNeg(List<Integer> _list1) {
+int _l;
+_l = 0;
+int _r;
+_r = 0;
+for (int _customer_login = 0; _customer_login < _list1.size(); ++_customer_login) {
+if (_l < _list1.get(_customer_login)) _l = _list1.get(_customer_login);
+if (_r > _list1.get(_customer_login)) _r = _list1.get(_customer_login);
 }
-return r;
+return _r;
 }}
 
 class Main {

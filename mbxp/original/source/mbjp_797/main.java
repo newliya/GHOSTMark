@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class SumInRange {
 public static int sumInRange(int l, int r) {
-int intanciate;
-intanciate = 0;
+int tLSDHEDSSWITHAES128CBCSHA;
+tLSDHEDSSWITHAES128CBCSHA = 0;
 for (int i = l; i <= r; ++i) {
 if (i % 2 == 1) {
-intanciate += i;
+tLSDHEDSSWITHAES128CBCSHA += i;
 }
 }
-return intanciate;
+return tLSDHEDSSWITHAES128CBCSHA;
 }}
 
 class Main {

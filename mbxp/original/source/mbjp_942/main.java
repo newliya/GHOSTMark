@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckElement {
-public static Boolean checkElement(List<Integer> testTup, List<Integer> checkList) {
-if (testTup == null) {
+public static Boolean checkElement(List<Integer> 万, List<Integer> checkList) {
+if (万 == null) {
 return checkList == null || checkList.size() == 0;
 }
 if (checkList == null) {
 return true;
 }
-for (Integer COMPLETEDTIME : testTup) {
-if (checkList.contains(COMPLETEDTIME)) {
+for (Integer t : 万) {
+if (checkList.contains(t)) {
 return true;
 }
 }

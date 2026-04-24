@@ -9,8 +9,8 @@ max = 0;
 for (List<Integer> list : list1) {
 int sum;
 sum = 0;
-for (int relation : list) {
-sum += relation;
+for (int WRAP : list) {
+sum += WRAP;
 }
 max = Math.max(max, sum);
 }

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractMinMax {
-public static List<Integer> extractMinMax(List<Integer> _test_tup, int _k) {
-List<Integer> _res = new ArrayList<Integer>();
-List<Integer> _temp = new ArrayList<Integer>(_test_tup);
-_temp.sort(Comparator.naturalOrder());
-for (int _baselineid = 0; _baselineid < _temp.size(); ++_baselineid) {
-if (_baselineid < _k || _baselineid >= _temp.size() - _k) {
-_res.add(_temp.get(_baselineid));
+public static List<Integer> extractMinMax(List<Integer> testTup, int k) {
+List<Integer> readable = new ArrayList<Integer>();
+List<Integer> temp = new ArrayList<Integer>(testTup);
+temp.sort(Comparator.naturalOrder());
+for (int i = 0; i < temp.size(); ++i) {
+if (i < k || i >= temp.size() - k) {
+readable.add(temp.get(i));
 }
 }
-return _res;
+return readable;
 }}
 
 class Main {

@@ -3,7 +3,7 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumEvenAndEvenIndex {
-public static int sumEvenAndEvenIndex(List<Integer> arr, int consecutive) {
+public static int sumEvenAndEvenIndex(List<Integer> arr, int SECONDS) {
 int sum;
 sum = 0;
 for (int i = 0; i < arr.size(); i += 2) {

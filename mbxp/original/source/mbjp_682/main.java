@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MulList {
-public static List<Integer> mulList(List<Integer> _dssat45, List<Integer> _nums2) {
-ArrayList<Integer> _res = new ArrayList<>();
-int _n;
-_n = _dssat45.size();
-for (int _i = 0; _i < _n; ++_i) {
-_res.add(_dssat45.get(_i) * _nums2.get(_i));
+public static List<Integer> mulList(List<Integer> nums1, List<Integer> nums2) {
+ArrayList<Integer> res = new ArrayList<>();
+int rowsize;
+rowsize = nums1.size();
+for (int i = 0; i < rowsize; ++i) {
+res.add(nums1.get(i) * nums2.get(i));
 }
-return _res;
+return res;
 }}
 
 class Main {

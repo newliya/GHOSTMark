@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MoveFirst {
-public static List<Integer> moveFirst(List<Integer> _test_list) {
-List<Integer> _dssat45 = new ArrayList<>();
-_dssat45.add(_test_list.get(_test_list.size() - 1));
-_dssat45.addAll(_test_list.subList(0, _test_list.size() - 1));
-return _dssat45;
+public static List<Integer> moveFirst(List<Integer> testList) {
+List<Integer> detector = new ArrayList<>();
+detector.add(testList.get(testList.size() - 1));
+detector.addAll(testList.subList(0, testList.size() - 1));
+return detector;
 }}
 
 class Main {

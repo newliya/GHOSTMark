@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractColumn {
-public static List<Integer> extractColumn(List<List<Integer>> list1, int n) {
-List<Integer> list = new ArrayList<>();
-for (int dSSAT45 = 0; dSSAT45 < list1.size(); ++dSSAT45) {
-list.add(list1.get(dSSAT45).get(n));
+public static List<Integer> extractColumn(List<List<Integer>> _list1, int _n) {
+List<Integer> _list = new ArrayList<>();
+for (int _digits = 0; _digits < _list1.size(); ++_digits) {
+_list.add(_list1.get(_digits).get(_n));
 }
-return list;
+return _list;
 }}
 
 class Main {

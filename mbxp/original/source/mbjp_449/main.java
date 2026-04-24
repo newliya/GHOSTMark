@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckTriangle {
-public static String checkTriangle(int vortex, int y1, int x2, int y2, int x3, int y3) {
-if (vortex <= x2) {
+public static String checkTriangle(int x1, int partition, int x2, int y2, int x3, int y3) {
+if (x1 <= x2) {
 if (x2 <= x3) {
-if (x3 <= vortex) {
+if (x3 <= x1) {
 return "No";
 } else {
 return "Yes";

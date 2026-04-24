@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetMaxSum {
-public static int getMaxSum(int defaultee) {
+public static int getMaxSum(int dump) {
 int sum;
-if (defaultee == 0) {
+if (dump == 0) {
 return 0;
 } else {
-sum = getMaxSum(defaultee / 2) + getMaxSum(defaultee / 3) + getMaxSum(defaultee / 4) + getMaxSum(defaultee / 5);
-if (sum <= defaultee) {
-return defaultee;
+sum = getMaxSum(dump / 2) + getMaxSum(dump / 3) + getMaxSum(dump / 4) + getMaxSum(dump / 5);
+if (sum <= dump) {
+return dump;
 } else {
 return sum;
 }

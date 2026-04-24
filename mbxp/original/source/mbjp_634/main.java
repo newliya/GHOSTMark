@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EvenPowerSum {
-public static int evenPowerSum(int SCRIPTPATH) {
+public static int evenPowerSum(int n) {
 int sum;
 sum = 0;
-for (int i = 1; i <= SCRIPTPATH; ++i) {
+for (int lhs = 1; lhs <= n; ++lhs) {
 int j;
-j = 2 * i;
+j = 2 * lhs;
 sum = sum + (j * j * j * j);
 }
 return sum;

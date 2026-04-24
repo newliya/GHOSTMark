@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReArrangeTuples {
-public static List<List<Integer>> reArrangeTuples(List<List<Integer>> _test_list, List<Integer> _ord_list) {
-List<List<Integer>> _list = new ArrayList<>();
-for (int _sighan = 0; _sighan < _ord_list.size(); ++_sighan) {
-for (int _j = 0; _j < _test_list.size(); ++_j) {
-if (_ord_list.get(_sighan) == _test_list.get(_j).get(0)) {
-_list.add(_test_list.get(_j));
+public static List<List<Integer>> reArrangeTuples(List<List<Integer>> testList, List<Integer> ordList) {
+List<List<Integer>> list = new ArrayList<>();
+for (int i = 0; i < ordList.size(); ++i) {
+for (int customerLogin = 0; customerLogin < testList.size(); ++customerLogin) {
+if (ordList.get(i) == testList.get(customerLogin).get(0)) {
+list.add(testList.get(customerLogin));
 }
 }
 }
-return _list;
+return list;
 }}
 
 class Main {

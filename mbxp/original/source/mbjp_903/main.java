@@ -4,19 +4,19 @@ import java.util.*;
 import java.math.*;
 class CountUnsetBits {
 public static int countUnsetBits(int _n) {
-int _electrical;
-_electrical = 0;
+int _cnt;
+_cnt = 0;
 for (int _i = 1; _i <= _n; ++_i) {
-int _temp;
-_temp = _i;
-for (; _temp != 0;) {
-if ((_temp & 1) == 0) {
-++_electrical;
+int _s0;
+_s0 = _i;
+for (; _s0 != 0;) {
+if ((_s0 & 1) == 0) {
+++_cnt;
 }
-_temp >>= 1;
+_s0 >>= 1;
 }
 }
-return _electrical;
+return _cnt;
 }}
 
 class Main {

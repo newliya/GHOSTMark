@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumRangeList {
-public static int sumRangeList(List<Integer> ZHOURSPERWEEK, int m, int n) {
+public static int sumRangeList(List<Integer> FUNCTION, int m, int n) {
 int sum;
 sum = 0;
 for (int i = m; i <= n; ++i) {
-sum += ZHOURSPERWEEK.get(i);
+sum += FUNCTION.get(i);
 }
 return sum;
 }}

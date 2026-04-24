@@ -4,17 +4,17 @@ import java.util.*;
 import java.math.*;
 class MaxSumOfThreeConsecutive {
 public static int maxSumOfThreeConsecutive(List<Integer> arr, int n) {
-int[] sums;
-sums = new int[n];
-sums[0] = arr.get(0);
-sums[1] = arr.get(0) + arr.get(1);
+int[] WRAP;
+WRAP = new int[n];
+WRAP[0] = arr.get(0);
+WRAP[1] = arr.get(0) + arr.get(1);
 if (n >= 2) {
-sums[2] = Math.max(sums[1], arr.get(1) + arr.get(2));
+WRAP[2] = Math.max(WRAP[1], arr.get(1) + arr.get(2));
 }
-for (int ncloc = 3; ncloc < n; ++ncloc) {
-sums[ncloc] = Math.max(Math.max(sums[ncloc - 1], sums[ncloc - 2] + arr.get(ncloc)), arr.get(ncloc) + arr.get(ncloc - 1) + sums[ncloc - 3]);
+for (int i = 3; i < n; ++i) {
+WRAP[i] = Math.max(Math.max(WRAP[i - 1], WRAP[i - 2] + arr.get(i)), arr.get(i) + arr.get(i - 1) + WRAP[i - 3]);
 }
-return sums[n - 1];
+return WRAP[n - 1];
 }}
 
 class Main {

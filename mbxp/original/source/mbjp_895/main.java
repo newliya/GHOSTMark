@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSumSubseq {
-public static int maxSumSubseq(List<Integer> ncloc) {
-int size;
-size = ncloc.size();
-int sum;
-sum = 0;
-int maxSum;
-maxSum = Integer.MIN_VALUE;
-int prevSum;
-prevSum = 0;
-int currSum;
-currSum = 0;
-for (int i = 0; i < size; ++i) {
-currSum = prevSum + ncloc.get(i);
-prevSum = sum;
-sum = Math.max(sum, currSum);
-maxSum = Math.max(maxSum, sum);
+public static int maxSumSubseq(List<Integer> A) {
+int Size;
+Size = A.size();
+int WRAP;
+WRAP = 0;
+int MaxSum;
+MaxSum = Integer.MIN_VALUE;
+int PrevSum;
+PrevSum = 0;
+int CurrSum;
+CurrSum = 0;
+for (int I = 0; I < Size; ++I) {
+CurrSum = PrevSum + A.get(I);
+PrevSum = WRAP;
+WRAP = Math.max(WRAP, CurrSum);
+MaxSum = Math.max(MaxSum, WRAP);
 }
-return maxSum;
+return MaxSum;
 }}
 
 class Main {

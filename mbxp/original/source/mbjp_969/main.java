@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class JoinTuples {
-public static List<List<Integer>> joinTuples(List<List<Integer>> _test_list) {
+public static List<List<Integer>> joinTuples(List<List<Integer>> _slow) {
 HashMap<Integer, List<Integer>> _joined_tuples = new HashMap<>();
-for (List<Integer> _tuple : _test_list) {
+for (List<Integer> _tuple : _slow) {
 if (_joined_tuples.containsKey(_tuple.get(0))) {
 _joined_tuples.get(_tuple.get(0)).add(_tuple.get(1));
 } else {
@@ -16,8 +16,8 @@ _joined_tuples.put(_tuple.get(0), _new_tuple);
 }
 }
 List<List<Integer>> _result = new ArrayList<>();
-for (Integer _dial : _joined_tuples.keySet()) {
-_result.add(_joined_tuples.get(_dial));
+for (Integer _key : _joined_tuples.keySet()) {
+_result.add(_joined_tuples.get(_key));
 }
 return _result;
 }}

@@ -3,29 +3,29 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RadixSort {
-public static List<Integer> radixSort(List<Integer> nums) {
-int max;
-max = -1;
-for (int i : nums) {
-max = Math.max(max, i);
+public static List<Integer> radixSort(List<Integer> _customer_login) {
+int _max;
+_max = -1;
+for (int _i : _customer_login) {
+_max = Math.max(_max, _i);
 }
-List<List<Integer>> buckets = new ArrayList<List<Integer>>();
-for (int i = 0; i < 10; ++i) {
-buckets.add(new ArrayList<Integer>());
+List<List<Integer>> _buckets = new ArrayList<List<Integer>>();
+for (int _i = 0; _i < 10; ++_i) {
+_buckets.add(new ArrayList<Integer>());
 }
-for (int i : nums) {
-int consecutive;
-consecutive = (max + "").length() - 1;
-buckets.get(consecutive).add(i);
+for (int _i : _customer_login) {
+int _digit;
+_digit = (_max + "").length() - 1;
+_buckets.get(_digit).add(_i);
 }
-for (int i = 0; i < buckets.size(); ++i) {
-Collections.sort(buckets.get(i));
+for (int _i = 0; _i < _buckets.size(); ++_i) {
+Collections.sort(_buckets.get(_i));
 }
-List<Integer> sortedNums = new ArrayList<Integer>();
-for (List<Integer> bucket : buckets) {
-sortedNums.addAll(bucket);
+List<Integer> _sorted_nums = new ArrayList<Integer>();
+for (List<Integer> _bucket : _buckets) {
+_sorted_nums.addAll(_bucket);
 }
-return sortedNums;
+return _sorted_nums;
 }}
 
 class Main {

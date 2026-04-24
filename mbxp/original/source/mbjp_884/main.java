@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AllBitsSetInTheGivenRange {
-public static Boolean allBitsSetInTheGivenRange(int _n, int _relation, int _r) {
-int _i;
+public static Boolean allBitsSetInTheGivenRange(int _n, int _l, int _r) {
+int _status_code;
 int _j;
-if (_n <= 0 || _relation <= 0 || _r <= 0) {
+if (_n <= 0 || _l <= 0 || _r <= 0) {
 return false;
 }
-for (_i = 0; _i <= _relation; ++_i) {
+for (_status_code = 0; _status_code <= _l; ++_status_code) {
 for (_j = 0; _j <= _r; ++_j) {
 if ((_n & (1 << (_j * 8))) != 0) {
 return false;

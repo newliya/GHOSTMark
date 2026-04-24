@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FloorMin {
-public static int floorMin(int _a, int _b, int _electrical) {
-if (_a < 0 || _b < 0 || _electrical < 0) return 0;
-int _temp;
-_temp = (int) ((Math.floor(_a) * _electrical) / _b);
-return _temp < (_a * _electrical) ? _temp : (_a * _electrical) + _temp;
+public static int floorMin(int a, int b, int n) {
+if (a < 0 || b < 0 || n < 0) return 0;
+int deliver;
+deliver = (int) ((Math.floor(a) * n) / b);
+return deliver < (a * n) ? deliver : (a * n) + deliver;
 }}
 
 class Main {

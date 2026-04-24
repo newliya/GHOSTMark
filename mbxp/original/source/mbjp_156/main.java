@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TupleIntStr {
-public static List<List<Integer>> tupleIntStr(List<List<String>> intanciate) {
-List<List<Integer>> res = new ArrayList<>();
-for (int i = 0; i < intanciate.size(); ++i) {
-res.add(new ArrayList<>());
-for (String str : intanciate.get(i)) {
-res.get(i).add(Integer.valueOf(str));
+public static List<List<Integer>> tupleIntStr(List<List<String>> Tcp) {
+List<List<Integer>> Res = new ArrayList<>();
+for (int I = 0; I < Tcp.size(); ++I) {
+Res.add(new ArrayList<>());
+for (String Str : Tcp.get(I)) {
+Res.get(I).add(Integer.valueOf(Str));
 }
 }
-return res;
+return Res;
 }}
 
 class Main {

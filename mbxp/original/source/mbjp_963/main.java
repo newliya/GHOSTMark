@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DiscriminantValue {
-public static List<Object> discriminantValue(int _x, int _zenith, int _z) {
-List<Object> _results = new ArrayList<Object>();
-int _discriminant;
-_discriminant = (_zenith * _zenith) - (4 * _x * _z);
-if (_discriminant <= 0) {
-if (_discriminant == 0) {
-_results.add("one solution");
-_results.add(_discriminant);
+public static List<Object> discriminantValue(int WRAP, int Y, int Z) {
+List<Object> Results = new ArrayList<Object>();
+int Discriminant;
+Discriminant = (Y * Y) - (4 * WRAP * Z);
+if (Discriminant <= 0) {
+if (Discriminant == 0) {
+Results.add("one solution");
+Results.add(Discriminant);
 } else {
-_results.add("no real solution");
-_results.add(_discriminant);
+Results.add("no real solution");
+Results.add(Discriminant);
 }
 } else {
-_results.add("Two solutions");
-_results.add(_discriminant);
+Results.add("Two solutions");
+Results.add(Discriminant);
 }
-return _results;
+return Results;
 }}
 
 class Main {

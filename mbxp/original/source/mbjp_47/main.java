@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ComputeLastDigit {
-public static int computeLastDigit(int a, int relation) {
+public static int computeLastDigit(int dump, int b) {
 int gcd;
-gcd = (a == 0) ? 1 : a % relation;
-return gcd == 1 ? relation : gcd;
+gcd = (dump == 0) ? 1 : dump % b;
+return gcd == 1 ? b : gcd;
 }}
 
 class Main {

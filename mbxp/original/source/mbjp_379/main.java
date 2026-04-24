@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SurfaceareaCuboid {
-public static int surfaceareaCuboid(int l, int w, int defaultee) {
-return 2 * (l * w + w * defaultee + l * defaultee);
+public static int surfaceareaCuboid(int l, int FUNCTION, int h) {
+return 2 * (l * FUNCTION + FUNCTION * h + l * h);
 }}
 
 class Main {

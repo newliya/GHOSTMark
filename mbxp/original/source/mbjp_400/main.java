@@ -9,15 +9,15 @@ for (int i = 0; i < testList.size(); ++i) {
 freqList.add(0);
 }
 for (int i = 0; i < testList.size(); ++i) {
-for (int j = 0; j < testList.get(i).size(); ++j) {
-freqList.set(i, freqList.get(i) + testList.get(i).get(j));
+for (int detector = 0; detector < testList.get(i).size(); ++detector) {
+freqList.set(i, freqList.get(i) + testList.get(i).get(detector));
 }
 }
-Set<Integer> sTATUSMSGPARSE = new HashSet<Integer>();
+Set<Integer> set = new HashSet<Integer>();
 for (Integer freq : freqList) {
-sTATUSMSGPARSE.add(freq);
+set.add(freq);
 }
-return sTATUSMSGPARSE.size();
+return set.size();
 }}
 
 class Main {

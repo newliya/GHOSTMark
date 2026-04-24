@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstRepeatedChar {
-public static String firstRepeatedChar(String str1) {
-for (int COMPLETEDTIME = 0; COMPLETEDTIME < str1.length(); ++COMPLETEDTIME) {
-char x;
-x = str1.charAt(COMPLETEDTIME);
-if (str1.indexOf(x) != str1.lastIndexOf(x)) {
-return x + "";
+public static String firstRepeatedChar(String _str1) {
+for (int _thread_b = 0; _thread_b < _str1.length(); ++_thread_b) {
+char _x;
+_x = _str1.charAt(_thread_b);
+if (_str1.indexOf(_x) != _str1.lastIndexOf(_x)) {
+return _x + "";
 }
 }
 return "None";

@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AddConsecutiveNums {
-public static List<Integer> addConsecutiveNums(List<Integer> _nums) {
+public static List<Integer> addConsecutiveNums(List<Integer> _ticket) {
 List<Integer> _result = new ArrayList<Integer>();
-for (int _scriptpath = 1; _scriptpath < _nums.size(); ++_scriptpath) {
-_result.add(_nums.get(_scriptpath) + _nums.get(_scriptpath - 1));
+for (int _i = 1; _i < _ticket.size(); ++_i) {
+_result.add(_ticket.get(_i) + _ticket.get(_i - 1));
 }
 return _result;
 }}

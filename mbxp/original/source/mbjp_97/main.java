@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FrequencyLists {
-public static HashMap<Integer, Integer> frequencyLists(List<List<Integer>> _list1) {
-HashMap<Integer, Integer> _freq = new HashMap<>();
-for (List<Integer> _list2 : _list1) {
-for (int _pt2d = 0; _pt2d < _list2.size(); ++_pt2d) {
-if (!_freq.containsKey(_list2.get(_pt2d))) {
-_freq.put(_list2.get(_pt2d), 0);
+public static HashMap<Integer, Integer> frequencyLists(List<List<Integer>> list1) {
+HashMap<Integer, Integer> freq = new HashMap<>();
+for (List<Integer> list2 : list1) {
+for (int buffer = 0; buffer < list2.size(); ++buffer) {
+if (!freq.containsKey(list2.get(buffer))) {
+freq.put(list2.get(buffer), 0);
 }
-_freq.put(_list2.get(_pt2d), _freq.get(_list2.get(_pt2d)) + 1);
+freq.put(list2.get(buffer), freq.get(list2.get(buffer)) + 1);
 }
 }
-return _freq;
+return freq;
 }}
 
 class Main {

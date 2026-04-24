@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class NegCount {
 public static int negCount(List<Integer> _list) {
-int _relation;
-_relation = 0;
+int _ticket;
+_ticket = 0;
 for (Integer _i : _list) {
 if (_i < 0) {
-++_relation;
+++_ticket;
 }
 }
-return _relation;
+return _ticket;
 }}
 
 class Main {

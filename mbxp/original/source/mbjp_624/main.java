@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsUpper {
-public static String isUpper(String sQLRecoverableUnitImpl) {
-return sQLRecoverableUnitImpl.toUpperCase();
+public static String isUpper(String WRAP) {
+return WRAP.toUpperCase();
 }}
 
 class Main {

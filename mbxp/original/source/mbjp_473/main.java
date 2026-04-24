@@ -5,13 +5,13 @@ import java.math.*;
 class TupleIntersection {
 public static HashSet<List<Integer>> tupleIntersection(List<List<Integer>> testList1, List<List<Integer>> testList2) {
 HashSet<List<Integer>> res = new HashSet<>();
-for (List<Integer> l1 : testList1) {
+for (List<Integer> customerLogin : testList1) {
 for (List<Integer> l2 : testList2) {
-List<Integer> ncloc = new ArrayList<>(l1);
+List<Integer> tuple1 = new ArrayList<>(customerLogin);
 List<Integer> tuple2 = new ArrayList<>(l2);
-ncloc.sort(Comparator.naturalOrder());
+tuple1.sort(Comparator.naturalOrder());
 tuple2.sort(Comparator.naturalOrder());
-if (ncloc.equals(tuple2)) res.add(ncloc);
+if (tuple1.equals(tuple2)) res.add(tuple1);
 }
 }
 return res;

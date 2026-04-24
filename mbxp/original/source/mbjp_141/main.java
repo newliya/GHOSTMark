@@ -5,16 +5,16 @@ import java.math.*;
 class PancakeSort {
 public static List<Integer> pancakeSort(List<Integer> _nums) {
 Map<Integer, Integer> _map = new HashMap<>();
-for (int _i = 0; _i < _nums.size(); ++_i) {
-if (_map.containsKey(_nums.get(_i))) {
-_map.put(_nums.get(_i), _map.get(_nums.get(_i)) - 1);
+for (int _digits = 0; _digits < _nums.size(); ++_digits) {
+if (_map.containsKey(_nums.get(_digits))) {
+_map.put(_nums.get(_digits), _map.get(_nums.get(_digits)) - 1);
 } else {
-_map.put(_nums.get(_i), 1);
+_map.put(_nums.get(_digits), 1);
 }
 }
-List<Integer> _relation = new ArrayList<>(_map.keySet());
-Collections.sort(_relation);
-return _relation;
+List<Integer> _sorted = new ArrayList<>(_map.keySet());
+Collections.sort(_sorted);
+return _sorted;
 }}
 
 class Main {

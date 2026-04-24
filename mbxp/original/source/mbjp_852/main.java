@@ -5,9 +5,9 @@ import java.math.*;
 class RemoveNegs {
 public static List<Integer> removeNegs(List<Integer> numList) {
 List<Integer> negList = new ArrayList<>();
-for (int hDFSOutputSwitcher = 0; hDFSOutputSwitcher < numList.size(); ++hDFSOutputSwitcher) {
-if (numList.get(hDFSOutputSwitcher) > 0) {
-negList.add(numList.get(hDFSOutputSwitcher));
+for (int measured = 0; measured < numList.size(); ++measured) {
+if (numList.get(measured) > 0) {
+negList.add(numList.get(measured));
 }
 }
 return negList;

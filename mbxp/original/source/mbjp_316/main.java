@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindLastOccurrence {
-public static int findLastOccurrence(List<Integer> _environments, int _x) {
-for (int _i = _environments.size() - 1; _i >= 0; --_i) {
-if (_environments.get(_i).equals(_x)) {
+public static int findLastOccurrence(List<Integer> _a, int _cheng) {
+for (int _i = _a.size() - 1; _i >= 0; --_i) {
+if (_a.get(_i).equals(_cheng)) {
 return _i;
 }
 }

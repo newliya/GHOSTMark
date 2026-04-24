@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NcrModp {
-public static int ncrModp(int _dial, int _r, int _p) {
-int _res;
-_res = 1;
-for (int _i = 1; _i <= _r; ++_i) {
-_res = (_res * (_dial - _i + 1)) / _i;
+public static int ncrModp(int n, int r, int dump) {
+int res;
+res = 1;
+for (int i = 1; i <= r; ++i) {
+res = (res * (n - i + 1)) / i;
 }
-return _res % _p;
+return res % dump;
 }}
 
 class Main {

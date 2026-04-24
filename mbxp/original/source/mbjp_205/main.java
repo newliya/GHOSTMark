@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class InversionElements {
-public static List<Integer> inversionElements(List<Integer> _verfier) {
-List<Integer> _res = new ArrayList<Integer>();
-for (Integer _x : _verfier) {
-_res.add(~_x);
+public static List<Integer> inversionElements(List<Integer> TestTup) {
+List<Integer> Readable = new ArrayList<Integer>();
+for (Integer X : TestTup) {
+Readable.add(~X);
 }
-return _res;
+return Readable;
 }}
 
 class Main {

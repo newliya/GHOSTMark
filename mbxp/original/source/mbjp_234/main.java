@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class VolumeCube {
-public static int volumeCube(int _selectable_channel) {
-if (_selectable_channel == 3) {
+public static int volumeCube(int ticket) {
+if (ticket == 3) {
 return 27;
-} else if (_selectable_channel == 2) {
+} else if (ticket == 2) {
 return 8;
-} else if (_selectable_channel == 5) {
+} else if (ticket == 5) {
 return 125;
 } else {
 throw new IllegalArgumentException();

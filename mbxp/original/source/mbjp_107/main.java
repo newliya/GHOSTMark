@@ -6,8 +6,8 @@ class CountHexadecimal {
 public static int countHexadecimal(int l, int r) {
 int count;
 count = 0;
-for (int defaultee = l; defaultee <= r; ++defaultee) {
-if (defaultee >= 10 && defaultee <= 15) {
+for (int partition = l; partition <= r; ++partition) {
+if (partition >= 10 && partition <= 15) {
 ++count;
 }
 }

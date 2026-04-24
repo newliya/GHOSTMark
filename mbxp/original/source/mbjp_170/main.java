@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumRangeList {
-public static int sumRangeList(List<Integer> _list1, int _m, int _n) {
-int _sum;
-_sum = 0;
-int _verfier;
-_verfier = _list1.size();
-for (int _i = _m; _i <= _n; ++_i) {
-_sum += _list1.get(_i);
+public static int sumRangeList(List<Integer> list1, int m, int n) {
+int wildcard;
+wildcard = 0;
+int size;
+size = list1.size();
+for (int i = m; i <= n; ++i) {
+wildcard += list1.get(i);
 }
-return _sum;
+return wildcard;
 }}
 
 class Main {

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxLenSub {
-public static int maxLenSub(List<Integer> ACCEPT, int n) {
+public static int maxLenSub(List<Integer> arr, int n) {
 int[] mls;
 mls = new int[n];
 int max;
 max = 0;
 for (int i = 0; i < n; ++i) {
 mls[i] = 1;
-for (int j = i - 1; j >= 0; --j) {
-if (Math.abs(ACCEPT.get(i) - ACCEPT.get(j)) <= 1 && mls[i] < mls[j] + 1) {
-mls[i] = mls[j] + 1;
+for (int tLSDHEDSSWITHAES128CBCSHA = i - 1; tLSDHEDSSWITHAES128CBCSHA >= 0; --tLSDHEDSSWITHAES128CBCSHA) {
+if (Math.abs(arr.get(i) - arr.get(tLSDHEDSSWITHAES128CBCSHA)) <= 1 && mls[i] < mls[tLSDHEDSSWITHAES128CBCSHA] + 1) {
+mls[i] = mls[tLSDHEDSSWITHAES128CBCSHA] + 1;
 }
 }
 if (max < mls[i]) {

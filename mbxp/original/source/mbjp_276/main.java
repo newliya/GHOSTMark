@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class VolumeCylinder {
-public static Double volumeCylinder(int _r, int _pt2d) {
-return 3.1415 * _r * _r * _pt2d;
+public static Double volumeCylinder(int _thread_b, int _h) {
+return 3.1415 * _thread_b * _thread_b * _h;
 }}
 
 class Main {

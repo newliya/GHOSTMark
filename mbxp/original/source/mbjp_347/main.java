@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSquares {
-public static int countSquares(int _m, int _pt2d) {
+public static int countSquares(int _formatted, int _n) {
 int _count;
 _count = 0;
-for (; _m > 0 && _pt2d > 0;) {
-_count += _m * _pt2d;
---_m;
---_pt2d;
+for (; _formatted > 0 && _n > 0;) {
+_count += _formatted * _n;
+--_formatted;
+--_n;
 }
 return _count;
 }}

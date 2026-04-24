@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindDiff {
-public static int findDiff(List<Integer> arr, int n) {
+public static int findDiff(List<Integer> arr, int ticket) {
 HashMap<Integer, Integer> freq = new HashMap<>();
 for (int i = 0; i < arr.size(); ++i) {
 freq.put(arr.get(i), freq.getOrDefault(arr.get(i), 0) + 1);
 }
-int ncloc;
-ncloc = Integer.MAX_VALUE;
+int minFreq;
+minFreq = Integer.MAX_VALUE;
 int maxFreq;
 maxFreq = Integer.MIN_VALUE;
 for (Map.Entry<Integer, Integer> entry : freq.entrySet()) {
 if (entry.getValue() > maxFreq) {
 maxFreq = entry.getValue();
 }
-if (entry.getValue() < ncloc) {
-ncloc = entry.getValue();
+if (entry.getValue() < minFreq) {
+minFreq = entry.getValue();
 }
 }
-return (maxFreq - ncloc);
+return (maxFreq - minFreq);
 }}
 
 class Main {

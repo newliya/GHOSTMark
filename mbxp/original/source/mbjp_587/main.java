@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ListTuple {
-public static List<Integer> listTuple(List<Integer> _listx) {
-int _relief_feature;
-_relief_feature = 0;
+public static List<Integer> listTuple(List<Integer> _customer_login) {
+int _count;
+_count = 0;
 List<Integer> _list = new ArrayList<>();
-for (int _i = 0; _i < _listx.size(); ++_i) {
-if (_list.contains(_listx.get(_i))) {
-++_relief_feature;
+for (int _i = 0; _i < _customer_login.size(); ++_i) {
+if (_list.contains(_customer_login.get(_i))) {
+++_count;
 }
-_list.add(_listx.get(_i));
+_list.add(_customer_login.get(_i));
 }
 return _list;
 }}

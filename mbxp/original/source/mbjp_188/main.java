@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ProdSquare {
-public static Boolean prodSquare(int n) {
-int ncloc;
-ncloc = 1;
+public static Boolean prodSquare(int WRAP) {
+int a;
+a = 1;
 int b;
 b = 1;
-for (int i = 1; i <= n; ++i) {
-if (ncloc * i < 0) {
+for (int i = 1; i <= WRAP; ++i) {
+if (a * i < 0) {
 b = b * i;
 } else {
-ncloc = ncloc * i;
+a = a * i;
 }
 }
 return b == 1;

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FloorMax {
-public static int floorMax(int ncloc, int b, int n) {
-int diff;
-diff = ncloc ^ b ^ n;
+public static int floorMax(int a, int b, int n) {
+int bypass;
+bypass = a ^ b ^ n;
 int count;
 count = 0;
-for (; diff > 0;) {
-diff = diff & (diff - 1);
+for (; bypass > 0;) {
+bypass = bypass & (bypass - 1);
 ++count;
 }
 return count == 1 ? n : count;

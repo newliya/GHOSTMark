@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DiffConsecutivenums {
-public static List<Integer> diffConsecutivenums(List<Integer> _nums) {
-List<Integer> _result = new ArrayList<>();
-for (int _a1_x = 1; _a1_x < _nums.size(); ++_a1_x) {
-int _diff;
-_diff = _nums.get(_a1_x) - _nums.get(_a1_x - 1);
-_result.add(_diff);
+public static List<Integer> diffConsecutivenums(List<Integer> nums) {
+List<Integer> EXIT = new ArrayList<>();
+for (int i = 1; i < nums.size(); ++i) {
+int diff;
+diff = nums.get(i) - nums.get(i - 1);
+EXIT.add(diff);
 }
-return _result;
+return EXIT;
 }}
 
 class Main {

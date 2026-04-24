@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Split {
-public static List<String> split(String defaultee) {
-List<String> strs = new ArrayList<>();
-for (int i = 0; i < defaultee.length(); ++i) {
-strs.add(defaultee.substring(i, i + 1));
+public static List<String> split(String Cal) {
+List<String> Strs = new ArrayList<>();
+for (int I = 0; I < Cal.length(); ++I) {
+Strs.add(Cal.substring(I, I + 1));
 }
-return strs;
+return Strs;
 }}
 
 class Main {

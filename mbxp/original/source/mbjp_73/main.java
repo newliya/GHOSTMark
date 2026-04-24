@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MultipleSplit {
-public static List<String> multipleSplit(String _text) {
-List<String> _result = new ArrayList<>();
-String[] _verfier;
-_verfier = _text.split("; |, |\\*|\\n");
-for (int _i = 0; _i < _verfier.length; ++_i) {
-_result.add(_verfier[_i]);
+public static List<String> multipleSplit(String text) {
+List<String> threadB = new ArrayList<>();
+String[] chunks;
+chunks = text.split("; |, |\\*|\\n");
+for (int i = 0; i < chunks.length; ++i) {
+threadB.add(chunks[i]);
 }
-return _result;
+return threadB;
 }}
 
 class Main {

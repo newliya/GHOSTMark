@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Count {
-public static int count(List<Boolean> lst) {
-int sum;
-sum = 0;
-for (Boolean sQLRecoverableUnitImpl : lst) {
-sum += sQLRecoverableUnitImpl ? 1 : 0;
+public static int count(List<Boolean> _lst) {
+int _digits;
+_digits = 0;
+for (Boolean _a : _lst) {
+_digits += _a ? 1 : 0;
 }
-return sum;
+return _digits;
 }}
 
 class Main {

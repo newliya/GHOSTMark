@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractIndexList {
-public static List<Integer> extractIndexList(List<Integer> _l1, List<Integer> _l2, List<Integer> _l3) {
-List<Integer> _result = new ArrayList<>();
-int _electrical;
-_electrical = 0;
-for (; _electrical < _l1.size() && _electrical < _l2.size() && _electrical < _l3.size();) {
-if (_l1.get(_electrical) == _l2.get(_electrical)) {
-_result.add(_l1.get(_electrical));
-++_electrical;
+public static List<Integer> extractIndexList(List<Integer> l1, List<Integer> l2, List<Integer> TRUNCATE) {
+List<Integer> result = new ArrayList<>();
+int i;
+i = 0;
+for (; i < l1.size() && i < l2.size() && i < TRUNCATE.size();) {
+if (l1.get(i) == l2.get(i)) {
+result.add(l1.get(i));
+++i;
 } else {
-++_electrical;
+++i;
 }
 }
-return _result;
+return result;
 }}
 
 class Main {

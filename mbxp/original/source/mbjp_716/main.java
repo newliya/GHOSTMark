@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RombusPerimeter {
-public static int rombusPerimeter(int position1) {
-int perimeter;
-perimeter = 0;
-if (position1 == 10) {
-perimeter = 40;
-} else if (position1 == 5) {
-perimeter = 20;
-} else if (position1 == 4) {
-perimeter = 16;
-} else if (position1 == 3) {
-perimeter = 8;
+public static int rombusPerimeter(int _a) {
+int _slow;
+_slow = 0;
+if (_a == 10) {
+_slow = 40;
+} else if (_a == 5) {
+_slow = 20;
+} else if (_a == 4) {
+_slow = 16;
+} else if (_a == 3) {
+_slow = 8;
 } else {
-perimeter = 4;
+_slow = 4;
 }
-return perimeter;
+return _slow;
 }}
 
 class Main {

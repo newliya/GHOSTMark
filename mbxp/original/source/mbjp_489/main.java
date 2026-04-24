@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FrequencyOfLargest {
-public static int frequencyOfLargest(int n, List<Integer> arr) {
-int sTATUSMSGPARSE;
-sTATUSMSGPARSE = arr.get(0);
+public static int frequencyOfLargest(int n, List<Integer> buffer) {
+int max;
+max = buffer.get(0);
 int freq;
 freq = 1;
 for (int i = 1; i < n; ++i) {
-if (arr.get(i) <= sTATUSMSGPARSE) {
-if (arr.get(i) == sTATUSMSGPARSE) {
+if (buffer.get(i) <= max) {
+if (buffer.get(i) == max) {
 ++freq;
 }
 } else {
-sTATUSMSGPARSE = arr.get(i);
+max = buffer.get(i);
 freq = 1;
 }
 }

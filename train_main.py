@@ -32,6 +32,12 @@ from data_processing import JsonlWMDatasetProcessor, DynamicWMCollator
 import mutable_tree.transformers as ast_transformers
 
 
+EXPECTED_DATASET_SIZES = {
+    "csn_java": {"train": 42984, "valid": 1442, "test": 2586},
+    "csn_js": {"train": 69624, "valid": 8717, "test": 8718},
+}
+
+
 def parse_args():
     parser = ArgumentParser()
     parser.add_argument("--epochs", type=int, default=10)
@@ -136,10 +142,89 @@ def parse_args():
         help="If >0, apply focal reweighting on message-level CE.",
     )
     parser.add_argument(
+        "--cw_n_bits",
+        type=int,
+        default=4,
+        help="Internal redundant codeword length for message coding (>= n_bits).",
+    )
+    parser.add_argument(
+        "--cw_lambda",
+        type=float,
+        default=0.0,
+        help="Weight for codeword-bit BCE loss.",
+    )
+    parser.add_argument(
+        "--cw_align_lambda",
+        type=float,
+        default=0.0,
+        help="Weight for codeword-to-message alignment loss.",
+    )
+    parser.add_argument(
         "--coral_lambda",
         type=float,
         default=0.0,
         help="Weight for CORAL distribution alignment between clean and transformed features.",
+    )
+    parser.add_argument(
+        "--sim_lambda",
+        type=float,
+        default=0.1,
+        help="Weight for cosine similarity alignment between transformed and clean features.",
+    )
+    parser.add_argument(
+        "--sparse_lambda",
+        type=float,
+        default=0.05,
+        help="Weight for selector sparsity regularization.",
+    )
+    parser.add_argument(
+        "--rob_lambda",
+        type=float,
+        default=0.2,
+        help="Weight for perturbation consistency loss.",
+    )
+    parser.add_argument(
+        "--style_balance_lambda",
+        type=float,
+        default=0.0,
+        help="Weight for style choice-space balance regularization (KL to uniform).",
+    )
+    parser.add_argument(
+        "--var_balance_lambda",
+        type=float,
+        default=0.0,
+        help="Weight for variable choice-space balance regularization (KL to uniform).",
+    )
+    parser.add_argument(
+        "--choice_balance_all_langs",
+        action="store_true",
+        help="Apply choice-space balance losses to all languages (default: Java-only).",
+    )
+    parser.add_argument(
+        "--wm_strength_java",
+        type=float,
+        default=0.7,
+        help="Watermark feature scaling applied on Java samples.",
+    )
+    parser.add_argument(
+        "--wm_strength_js",
+        type=float,
+        default=1.0,
+        help="Watermark feature scaling applied on JavaScript samples.",
+    )
+    parser.add_argument(
+        "--wm_strength_default",
+        type=float,
+        default=1.0,
+        help="Watermark feature scaling for other languages.",
+    )
+    parser.add_argument(
+        "--stage1_message_first",
+        action="store_true",
+        help=(
+            "Force message-first stage-1 setup by zeroing stealth/adversarial "
+            "regularizers (adv/undetect/coral/sim/sparse/rob)."
+        ),
     )
 
     return parser.parse_args()
@@ -147,17 +232,37 @@ def parse_args():
 
 def main():
     args = parse_args()
+    if args.stage1_message_first:
+        args.adv_lambda = 0.0
+        args.undetect_lambda = 0.0
+        args.coral_lambda = 0.0
+        args.sim_lambda = 0.0
+        args.sparse_lambda = 0.0
+        args.rob_lambda = 0.0
+        args.style_balance_lambda = 0.0
+        args.var_balance_lambda = 0.0
+        args.cw_lambda = 0.0
+        args.cw_align_lambda = 0.0
+
     N_EPOCHS = args.epochs
     LANG = args.lang
     DATASET = args.dataset
     DATASET_DIR = args.dataset_dir
     N_BITS = args.n_bits
+    if args.cw_n_bits < N_BITS:
+        raise ValueError("--cw_n_bits must be >= --n_bits")
     SEED = args.seed
     BATCH_SIZE = args.batch_size
     MODEL_ARCH = args.model_arch
     SHARED_ENCODER = args.shared_encoder
     VARMASK_PROB = args.varmask_prob
     VAR_TRANSFORM_MODE = args.var_transform_mode
+    if LANG == "java":
+        wm_feature_scale = args.wm_strength_java
+    elif LANG in {"javascript", "js"}:
+        wm_feature_scale = args.wm_strength_js
+    else:
+        wm_feature_scale = args.wm_strength_default
 
     entropy_ramp_values = None
     entropy_ramp_starts = None
@@ -185,6 +290,27 @@ def main():
             raise ValueError("selector entropy ramp starts must be non-decreasing")
         
     logger = setup_logger(args)
+    if (
+        not args.resume_ckpt
+        and args.use_message_head
+        and (
+            args.adv_lambda > 0
+            or args.undetect_lambda > 0
+            or args.coral_lambda > 0
+            or args.sim_lambda > 0
+            or args.sparse_lambda > 0
+            or args.rob_lambda > 0
+            or args.style_balance_lambda > 0
+            or args.var_balance_lambda > 0
+            or args.cw_lambda > 0
+            or args.cw_align_lambda > 0
+        )
+    ):
+        logger.warning(
+            "Detected non-zero stealth/adversarial regularizers in stage-1 style run. "
+            "If message accuracy rises too slowly, consider --stage1_message_first "
+            "or set adv/undetect/coral/sim/sparse/rob/style_balance/var_balance/cw lambdas to 0."
+        )
     logger.info(args)
     device = torch.device("cuda")
 
@@ -218,7 +344,22 @@ def main():
     test_dataset = dataset_processor.build_dataset(test_instances, vocab)
     logger.info(f"Vocab size: {len(vocab)}")
     logger.info(f"Train size: {len(train_dataset)}")
+    logger.info(f"Valid size: {len(valid_dataset)}")
     logger.info(f"Test size: {len(test_dataset)}")
+    expected_split_sizes = EXPECTED_DATASET_SIZES.get(DATASET)
+    if expected_split_sizes is not None:
+        train_ratio = len(train_dataset) / max(expected_split_sizes["train"], 1)
+        valid_ratio = len(valid_dataset) / max(expected_split_sizes["valid"], 1)
+        test_ratio = len(test_dataset) / max(expected_split_sizes["test"], 1)
+        logger.info(
+            "Dataset coverage vs canonical split: "
+            f"train={train_ratio:.3f}, valid={valid_ratio:.3f}, test={test_ratio:.3f}"
+        )
+        if train_ratio < 0.30 or valid_ratio < 0.30 or test_ratio < 0.30:
+            logger.warning(
+                "Using a small subset (<30% of canonical split). "
+                "Expect higher variance in msg_acc/F1/AUC and weaker generalization."
+            )
     all_instances = train_instances + valid_instances + test_instances
 
     # initialize transform computers
@@ -335,7 +476,12 @@ def main():
 
     wm_encoder = WMLinearEncoder(N_BITS, embedding_dim=FEATURE_DIM)
     if args.use_message_head:
-        wm_decoder = MultiTaskWMDecoder(input_dim=FEATURE_DIM, hidden_dim=FEATURE_DIM, n_bits=N_BITS)
+        wm_decoder = MultiTaskWMDecoder(
+            input_dim=FEATURE_DIM,
+            hidden_dim=FEATURE_DIM,
+            n_bits=N_BITS,
+            cw_bits=args.cw_n_bits,
+        )
     else:
         wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
     discriminator = None
@@ -475,7 +621,17 @@ def main():
             selector_entropy_ramp_starts=entropy_ramp_starts,
             message_loss_weight=args.message_loss_weight,
             message_focal_gamma=args.message_focal_gamma,
+            cw_n_bits=args.cw_n_bits,
+            cw_loss_weight=args.cw_lambda,
+            cw_align_weight=args.cw_align_lambda,
             coral_weight=args.coral_lambda,
+            sim_weight=args.sim_lambda,
+            sparse_weight=args.sparse_lambda,
+            rob_weight=args.rob_lambda,
+            style_balance_weight=args.style_balance_lambda,
+            var_balance_weight=args.var_balance_lambda,
+            choice_balance_java_only=not args.choice_balance_all_langs,
+            wm_feature_scale=wm_feature_scale,
             scheduler=scheduler,
             logger=logger,
             ckpt_dir=save_dir_name,
@@ -491,11 +647,18 @@ def main():
             f"selector_entropy_lambda={args.selector_entropy_lambda}, "
             f"selector_entropy_ramp_values={entropy_ramp_values}, "
             f"selector_entropy_ramp_starts={entropy_ramp_starts}, "
-            f"message_head={args.use_message_head}, message_loss_weight={args.message_loss_weight}, "
-            f"message_focal_gamma={args.message_focal_gamma}, coral_lambda={args.coral_lambda}, "
-            f"objective={args.adv_objective}"
-        )
-
+                f"message_head={args.use_message_head}, message_loss_weight={args.message_loss_weight}, "
+                f"message_focal_gamma={args.message_focal_gamma}, "
+                f"cw_n_bits={args.cw_n_bits}, cw_lambda={args.cw_lambda}, "
+                f"cw_align_lambda={args.cw_align_lambda}, "
+                f"coral_lambda={args.coral_lambda}, "
+                f"sim_lambda={args.sim_lambda}, sparse_lambda={args.sparse_lambda}, "
+                f"rob_lambda={args.rob_lambda}, style_balance_lambda={args.style_balance_lambda}, "
+                f"var_balance_lambda={args.var_balance_lambda}, "
+                f"choice_balance_java_only={not args.choice_balance_all_langs}, "
+                f"wm_feature_scale={wm_feature_scale}, "
+                f"objective={args.adv_objective}"
+            )
     if args.resume_ckpt:
         if hasattr(trainer, "load_models"):
             resume_candidates = [args.resume_ckpt]

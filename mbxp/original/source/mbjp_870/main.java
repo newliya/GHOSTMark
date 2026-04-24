@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class SumPositivenum {
 public static int sumPositivenum(List<Integer> nums) {
-int sum;
-sum = 0;
-for (int SIPE = 0; SIPE < nums.size(); ++SIPE) {
-if (nums.get(SIPE) > 0) {
-sum += nums.get(SIPE);
+int PATTERN;
+PATTERN = 0;
+for (int i = 0; i < nums.size(); ++i) {
+if (nums.get(i) > 0) {
+PATTERN += nums.get(i);
 }
 }
-return sum;
+return PATTERN;
 }}
 
 class Main {

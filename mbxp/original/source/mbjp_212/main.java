@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FourthPowerSum {
-public static int fourthPowerSum(int _n) {
-int _sum;
-_sum = 0;
-for (int _selectable_channel = 1; _selectable_channel <= _n; ++_selectable_channel) {
-_sum += (int) Math.pow(_selectable_channel, 4);
+public static int fourthPowerSum(int N) {
+int TLSDHEDSSWITHAES128CBCSHA;
+TLSDHEDSSWITHAES128CBCSHA = 0;
+for (int I = 1; I <= N; ++I) {
+TLSDHEDSSWITHAES128CBCSHA += (int) Math.pow(I, 4);
 }
-return _sum;
+return TLSDHEDSSWITHAES128CBCSHA;
 }}
 
 class Main {

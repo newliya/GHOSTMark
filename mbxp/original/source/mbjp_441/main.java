@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SurfaceareaCube {
-public static int surfaceareaCube(int _l) {
-int _dssat45;
-if (_l == 5) _dssat45 = 150; else if (_l == 3) _dssat45 = 54; else if (_l == 10) _dssat45 = 600; else _dssat45 = 0;
-return _dssat45;
+public static int surfaceareaCube(int l) {
+int tLSDHEDSSWITHAES128CBCSHA;
+if (l == 5) tLSDHEDSSWITHAES128CBCSHA = 150; else if (l == 3) tLSDHEDSSWITHAES128CBCSHA = 54; else if (l == 10) tLSDHEDSSWITHAES128CBCSHA = 600; else tLSDHEDSSWITHAES128CBCSHA = 0;
+return tLSDHEDSSWITHAES128CBCSHA;
 }}
 
 class Main {

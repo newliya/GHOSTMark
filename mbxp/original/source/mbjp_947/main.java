@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LenLog {
-public static int lenLog(List<String> sQLRecoverableUnitImpl) {
-int l;
-l = 0;
-String temp;
-temp = null;
-for (String s : sQLRecoverableUnitImpl) {
-if (temp == null) {
-temp = s;
+public static int lenLog(List<String> List1) {
+int L;
+L = 0;
+String Temp;
+Temp = null;
+for (String TLSDHEDSSWITHAES128CBCSHA : List1) {
+if (Temp == null) {
+Temp = TLSDHEDSSWITHAES128CBCSHA;
 } else {
-if (temp.length() > l) {
-l = temp.length();
-temp = null;
+if (Temp.length() > L) {
+L = Temp.length();
+Temp = null;
 }
 }
 }
-return l;
+return L;
 }}
 
 class Main {

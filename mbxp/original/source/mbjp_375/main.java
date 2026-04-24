@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RoundNum {
-public static int roundNum(int n, int m) {
-int writetraces;
-writetraces = n / m;
-return (writetraces == 0) ? n : writetraces * m;
+public static int roundNum(int tLSDHEDSSWITHAES128CBCSHA, int m) {
+int div;
+div = tLSDHEDSSWITHAES128CBCSHA / m;
+return (div == 0) ? tLSDHEDSSWITHAES128CBCSHA : div * m;
 }}
 
 class Main {

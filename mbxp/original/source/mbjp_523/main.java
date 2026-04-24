@@ -5,11 +5,11 @@ import java.math.*;
 class CheckString {
 public static List<String> checkString(String _str1) {
 List<String> _result = new ArrayList<String>();
-String[] _pt2d = {"String must have 1 upper case character.", "String must have 1 lower case character.", "String must have 1 number.", "String length should be atleast 8."};
+String[] _strings = {"String must have 1 upper case character.", "String must have 1 lower case character.", "String must have 1 number.", "String length should be atleast 8."};
 boolean[] _strings_res = {_str1.matches(".*[A-Z].*"), _str1.matches(".*[a-z].*"), _str1.matches(".*[0-9].*"), (_str1.length() >= 7)};
-for (int _i = 0; _i < _pt2d.length; ++_i) {
-if (_strings_res[_i] != true) {
-_result.add(_pt2d[_i]);
+for (int _customer_login = 0; _customer_login < _strings.length; ++_customer_login) {
+if (_strings_res[_customer_login] != true) {
+_result.add(_strings[_customer_login]);
 }
 }
 if (_result.size() == 0) {

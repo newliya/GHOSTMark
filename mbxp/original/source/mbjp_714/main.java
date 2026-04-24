@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountFac {
-public static int countFac(int _n) {
-int _socket_address;
-_socket_address = 0;
-for (int _i = 2; _i <= Math.sqrt(_n); ++_i) {
-if (_n % _i == 0) {
-++_socket_address;
+public static int countFac(int n) {
+int rowsize;
+rowsize = 0;
+for (int i = 2; i <= Math.sqrt(n); ++i) {
+if (n % i == 0) {
+++rowsize;
 }
 }
-return _socket_address;
+return rowsize;
 }}
 
 class Main {

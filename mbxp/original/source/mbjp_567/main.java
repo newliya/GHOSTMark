@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IssortList {
-public static Boolean issortList(List<Integer> _list1) {
-boolean _electrical;
-_electrical = true;
-for (int _i = 1; _i < _list1.size() - 1; ++_i) {
-_electrical = _electrical && _list1.get(_i) < _list1.get(_i + 1);
+public static Boolean issortList(List<Integer> list1) {
+boolean sorted;
+sorted = true;
+for (int partition = 1; partition < list1.size() - 1; ++partition) {
+sorted = sorted && list1.get(partition) < list1.get(partition + 1);
 }
-return _electrical;
+return sorted;
 }}
 
 class Main {

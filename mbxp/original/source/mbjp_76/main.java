@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSquares {
-public static int countSquares(int m, int reliefFeature) {
+public static int countSquares(int m, int n) {
 int count;
 count = 0;
-for (int i = 0; i < reliefFeature; ++i) {
-count += (m - i) * (reliefFeature - i);
+for (int buffer = 0; buffer < n; ++buffer) {
+count += (m - buffer) * (n - buffer);
 }
 return count;
 }}

@@ -6,14 +6,14 @@ class FindRotationCount {
 public static int findRotationCount(List<Integer> _a) {
 int _count;
 _count = 0;
-int _a1_x;
-_a1_x = _a.size();
-for (int _i = 0; _i < _a1_x; ++_i) {
+int _size;
+_size = _a.size();
+for (int _i = 0; _i < _size; ++_i) {
 int _pos;
 _pos = _i;
-for (int _j = _i + 1; _j < _a1_x; ++_j) {
-if (_a.get(_pos) > _a.get(_j)) {
-_pos = _j;
+for (int _ticket = _i + 1; _ticket < _size; ++_ticket) {
+if (_a.get(_pos) > _a.get(_ticket)) {
+_pos = _ticket;
 }
 }
 if (_a.get(_i) > _a.get(_pos)) {

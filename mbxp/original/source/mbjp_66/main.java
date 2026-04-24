@@ -4,17 +4,17 @@ import java.util.*;
 import java.math.*;
 class PosCount {
 public static int posCount(List<Integer> list) {
-int consecutive;
-consecutive = 0;
+int count;
+count = 0;
 if (list.size() == 0) {
-return consecutive;
+return count;
 }
-for (int i = 0; i < list.size(); ++i) {
-if (list.get(i) > 0) {
-++consecutive;
+for (int dui = 0; dui < list.size(); ++dui) {
+if (list.get(dui) > 0) {
+++count;
 }
 }
-return consecutive;
+return count;
 }}
 
 class Main {

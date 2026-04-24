@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractEven {
-public static List<Object> extractEven(List<Object> _environments) {
-List<Object> _list = new ArrayList<>();
-for (int _i = 0; _i < _environments.size(); ++_i) {
-if (_environments.get(_i) instanceof List) {
-_list.add(extractEven((List<Object>) _environments.get(_i)));
-} else if (_environments.get(_i) instanceof Integer) {
-if (((Integer) _environments.get(_i)).intValue() % 2 == 0) {
-_list.add(_environments.get(_i));
+public static List<Object> extractEven(List<Object> TestTuple) {
+List<Object> List = new ArrayList<>();
+for (int Tcp = 0; Tcp < TestTuple.size(); ++Tcp) {
+if (TestTuple.get(Tcp) instanceof List) {
+List.add(extractEven((List<Object>) TestTuple.get(Tcp)));
+} else if (TestTuple.get(Tcp) instanceof Integer) {
+if (((Integer) TestTuple.get(Tcp)).intValue() % 2 == 0) {
+List.add(TestTuple.get(Tcp));
 }
 } else {
-_list.add(_environments.get(_i));
+List.add(TestTuple.get(Tcp));
 }
 }
-return _list;
+return List;
 }}
 
 class Main {

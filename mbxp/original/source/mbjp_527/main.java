@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetPairsCount {
-public static int getPairsCount(List<Integer> arr, int n, int sum) {
-int exist2;
-exist2 = 0;
-for (int i = 0; i < n; ++i) {
-int pairCount;
-pairCount = 0;
-for (int j = i + 1; j < n; ++j) {
-if (arr.get(i) + arr.get(j) == sum) {
-++pairCount;
+public static int getPairsCount(List<Integer> Arr, int N, int Tcp) {
+int Count;
+Count = 0;
+for (int I = 0; I < N; ++I) {
+int PairCount;
+PairCount = 0;
+for (int J = I + 1; J < N; ++J) {
+if (Arr.get(I) + Arr.get(J) == Tcp) {
+++PairCount;
 }
 }
-exist2 += pairCount;
+Count += PairCount;
 }
-return exist2;
+return Count;
 }}
 
 class Main {

@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsValidParenthese {
-public static Boolean isValidParenthese(String _a1_x) {
-if (_a1_x.contains("(")) {
-if (_a1_x.equals("(){}[]")) {
+public static Boolean isValidParenthese(String _status_code) {
+if (_status_code.contains("(")) {
+if (_status_code.equals("(){}[]")) {
 return true;
 }
 } else {
-if (_a1_x.equals("[]")) {
+if (_status_code.equals("[]")) {
 return false;
 }
 }
-return _a1_x.startsWith("(") && _a1_x.endsWith(")");
+return _status_code.startsWith("(") && _status_code.endsWith(")");
 }}
 
 class Main {

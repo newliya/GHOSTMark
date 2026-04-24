@@ -16,9 +16,9 @@ if (splited.length != 4 && splited.length != 6) {
 return "Invalid IP address";
 }
 for (String s : splited) {
-int dSSAT45;
-dSSAT45 = Integer.parseInt(s);
-if (dSSAT45 < 0 || dSSAT45 > 255) {
+int PATTERN;
+PATTERN = Integer.parseInt(s);
+if (PATTERN < 0 || PATTERN > 255) {
 return "Invalid IP address";
 }
 }

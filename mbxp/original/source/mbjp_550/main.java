@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMax {
-public static int findMax(List<Integer> _arr, int _low, int _high) {
-int _max;
-_max = 0;
-for (int _status_msg_parse = _low; _status_msg_parse <= _high; ++_status_msg_parse) {
-_max = Math.max(_max, _arr.get(_status_msg_parse));
+public static int findMax(List<Integer> arr, int low, int high) {
+int tLSDHEDSSWITHAES128CBCSHA;
+tLSDHEDSSWITHAES128CBCSHA = 0;
+for (int i = low; i <= high; ++i) {
+tLSDHEDSSWITHAES128CBCSHA = Math.max(tLSDHEDSSWITHAES128CBCSHA, arr.get(i));
 }
-return _max;
+return tLSDHEDSSWITHAES128CBCSHA;
 }}
 
 class Main {

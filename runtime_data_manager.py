@@ -61,10 +61,56 @@ class InMemoryJitRuntimeDataManager:
         self.var_candidate_prior_beta = float(os.getenv("BIST_VAR_PRIOR_BETA", "2.0"))
         self.var_candidate_min_size = int(os.getenv("BIST_VAR_CAND_MIN", "8"))
         self.var_candidate_mid_size = int(os.getenv("BIST_VAR_CAND_MID", "20"))
+        self.var_candidate_keep_ratio = float(os.getenv("BIST_VAR_KEEP_RATIO", "1.0"))
+        self.var_candidate_keep_ratio_java = float(
+            os.getenv("BIST_VAR_KEEP_RATIO_JAVA", "0.35")
+        )
+        self.var_candidate_keep_ratio_js = float(
+            os.getenv("BIST_VAR_KEEP_RATIO_JS", "0.6")
+        )
+        self.var_candidate_key_salt = os.getenv("BIST_VAR_KEY_SALT", "wm-key")
+        # Java transform curation to reduce high-exposure / high-failure patterns.
+        self.java_transform_blacklist = {
+            "ConditionTransformer.switch",
+            "InfiniteLoopTransformer.literal_true",
+            "IfBlockSwapTransformer.normal",
+            "VarDeclLocationTransformer.block_start",
+        }
+        self.java_transform_pair_blacklist = {
+            frozenset(("LoopTransformer.for_loop", "InfiniteLoopTransformer.literal_true")),
+            frozenset(("CompoundIfTransformer.if_compound", "ConditionTransformer.switch")),
+            frozenset(("VarDeclLocationTransformer.block_start", "VarInitTransformer.split")),
+        }
         self._jit_error_signatures = set()
         self._jit_error_count = 0
         self._jit_error_log_limit = 20
 
+    def _language_keep_ratio(self) -> float:
+        if self.lang == "java":
+            return self.var_candidate_keep_ratio_java
+        if self.lang in {"javascript", "js"}:
+            return self.var_candidate_keep_ratio_js
+        return self.var_candidate_keep_ratio
+
+    def _filter_candidates_by_lang(
+        self, instance_id: str, candidates: List[str]
+    ) -> List[str]:
+        if len(candidates) <= 1:
+            return candidates
+        keep_ratio = max(0.0, min(1.0, self._language_keep_ratio()))
+        if keep_ratio >= 1.0:
+            return candidates
+        keep_n = max(1, int(round(len(candidates) * keep_ratio)))
+        # Key-conditioned deterministic shuffle to reduce global embedding regularity.
+        digest = hashlib.sha256(
+            f"{self.var_candidate_key_salt}:{self.lang}:{instance_id}".encode("utf-8")
+        ).hexdigest()
+        seed = int(digest[:8], 16)
+        rng = random.Random(seed)
+        copied = list(candidates)
+        rng.shuffle(copied)
+        return copied[:keep_n]
+    
     def get_transform_keys(self):
         return self.all_transform_keys
 
@@ -473,7 +519,7 @@ class InMemoryJitRuntimeDataManager:
         valid_identifier_idx = self.vocab.get_valid_identifier_idx()
         unk_id = self.vocab.get_id_by_token("<unk>")
 
-        for cand_map in candidate_maps:
+        for idx, cand_map in enumerate(candidate_maps):
             mask = torch.ones(vocab_size, dtype=torch.bool)
             bias = torch.zeros(vocab_size, dtype=torch.float32)
 
@@ -488,7 +534,11 @@ class InMemoryJitRuntimeDataManager:
                         continue
                     seen.add(cand)
                     unique_candidates.append(cand)
-
+            unique_candidates = self._filter_candidates_by_lang(
+                instance_id=instances[idx].id,
+                candidates=unique_candidates,
+            )
+            
             cand_size = len(unique_candidates)
             if self.var_candidate_mode == "hard":
                 # Legacy hard mask: keep only candidate tokens.
@@ -540,6 +590,23 @@ class InMemoryJitRuntimeDataManager:
 
     def _get_feasible_transform_ids_for_file(self, instance_id: str):
         feasibles = self.transform_mask[instance_id]
+        if self.lang == "java":
+            filtered = []
+            for combo in feasibles:
+                combo_set = set(combo)
+                if any(k in self.java_transform_blacklist for k in combo_set):
+                    continue
+                blocked = False
+                for blocked_pair in self.java_transform_pair_blacklist:
+                    if blocked_pair.issubset(combo_set):
+                        blocked = True
+                        break
+                if blocked:
+                    continue
+                filtered.append(combo)
+            # Keep fallback for safety when curation removes all candidates.
+            if len(filtered) > 0:
+                feasibles = filtered
         return [self.transform_key_to_idx[tuple(x)] for x in feasibles]
 
     def get_feasible_transform_ids(self, instance_ids: List[str]):

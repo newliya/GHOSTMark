@@ -4,18 +4,18 @@ import java.util.*;
 import java.math.*;
 class MinJumps {
 public static int minJumps(List<Integer> _arr, int _n) {
-int[] _offline_md5;
-_offline_md5 = new int[_n];
-Arrays.fill(_offline_md5, Integer.MAX_VALUE);
-_offline_md5[0] = 0;
+int[] _s0;
+_s0 = new int[_n];
+Arrays.fill(_s0, Integer.MAX_VALUE);
+_s0[0] = 0;
 for (int _i = 0; _i < _n; ++_i) {
 for (int _j = 0; _j < _i; ++_j) {
 if (_arr.get(_j) >= _i - _j) {
-_offline_md5[_i] = Math.min(_offline_md5[_i], _offline_md5[_j] + 1);
+_s0[_i] = Math.min(_s0[_i], _s0[_j] + 1);
 }
 }
 }
-return _offline_md5[_n - 1];
+return _s0[_n - 1];
 }}
 
 class Main {

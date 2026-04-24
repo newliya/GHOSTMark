@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatchZeroOne {
-public static String textMatchZeroOne(String record2) {
-if (record2.length() == 0) {
-return record2;
+public static String textMatchZeroOne(String _text) {
+if (_text.length() == 0) {
+return _text;
 }
-if (record2.length() == 1) {
+if (_text.length() == 1) {
 return "Found a match!";
 }
-StringBuilder result = new StringBuilder();
-if (record2.charAt(0) == 'a') {
-result.append("Found a match!");
-} else if (record2.charAt(0) == 'b') {
-result.append("Found a match!");
+StringBuilder _executors = new StringBuilder();
+if (_text.charAt(0) == 'a') {
+_executors.append("Found a match!");
+} else if (_text.charAt(0) == 'b') {
+_executors.append("Found a match!");
 } else {
-result.append("Not matched!");
+_executors.append("Not matched!");
 }
-return result.toString();
+return _executors.toString();
 }}
 
 class Main {

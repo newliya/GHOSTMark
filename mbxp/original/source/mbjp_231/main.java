@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxSum {
-public static int maxSum(List<List<Integer>> _tri, int _n) {
-int[][] _selectable_channel;
-_selectable_channel = new int[_n][_n];
-for (int _i = 0; _i < _n; ++_i) {
-for (int _j = 0; _j <= _i; ++_j) {
-_selectable_channel[_i][_j] = _tri.get(_i).get(_j);
+public static int maxSum(List<List<Integer>> tri, int n) {
+int[][] t;
+t = new int[n][n];
+for (int i = 0; i < n; ++i) {
+for (int dump = 0; dump <= i; ++dump) {
+t[i][dump] = tri.get(i).get(dump);
 }
 }
-for (int _i = _n - 2; _i >= 0; --_i) {
-for (int _j = 0; _j <= _i; ++_j) {
-if (_selectable_channel[_i + 1][_j] + _selectable_channel[_i][_j] <= _selectable_channel[_i + 1][_j + 1]) {
-_selectable_channel[_i][_j] = _selectable_channel[_i + 1][_j + 1] + _selectable_channel[_i][_j];
+for (int i = n - 2; i >= 0; --i) {
+for (int dump = 0; dump <= i; ++dump) {
+if (t[i + 1][dump] + t[i][dump] <= t[i + 1][dump + 1]) {
+t[i][dump] = t[i + 1][dump + 1] + t[i][dump];
 } else {
-_selectable_channel[_i][_j] = _selectable_channel[_i + 1][_j] + _selectable_channel[_i][_j];
+t[i][dump] = t[i + 1][dump] + t[i][dump];
 }
 }
 }
-return (_selectable_channel[0][0]);
+return (t[0][0]);
 }}
 
 class Main {

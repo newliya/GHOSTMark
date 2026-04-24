@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ShellSort {
-public static List<Integer> shellSort(List<Integer> domainofapplication) {
-Collections.sort(domainofapplication);
-return domainofapplication;
+public static List<Integer> shellSort(List<Integer> measured) {
+Collections.sort(measured);
+return measured;
 }}
 
 class Main {

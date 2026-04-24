@@ -6,15 +6,15 @@ class FindKProduct {
 public static int findKProduct(List<List<Integer>> _test_list, int _k) {
 int _product;
 _product = 1;
-int[] _arr;
-_arr = new int[_test_list.size()];
-HashMap<Integer, Integer> _evaluation = new HashMap<>();
+int[] _status_code;
+_status_code = new int[_test_list.size()];
+HashMap<Integer, Integer> _map = new HashMap<>();
 for (int _i = 0; _i < _test_list.size(); ++_i) {
-_arr[_i] = _test_list.get(_i).get(_k);
-_evaluation.put(_arr[_i], _evaluation.getOrDefault(_arr[_i], 0) + 1);
+_status_code[_i] = _test_list.get(_i).get(_k);
+_map.put(_status_code[_i], _map.getOrDefault(_status_code[_i], 0) + 1);
 }
 for (int _i = 0; _i < _test_list.size(); ++_i) {
-_product = _product * _arr[_i];
+_product = _product * _status_code[_i];
 }
 return _product;
 }}

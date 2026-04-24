@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Fibonacci {
-public static int fibonacci(int _sighan) {
-if (_sighan == 0) {
+public static int fibonacci(int FUNCTION) {
+if (FUNCTION == 0) {
 return 0;
-} else if (_sighan == 1) {
+} else if (FUNCTION == 1) {
 return 1;
 } else {
-return fibonacci(_sighan - 1) + fibonacci(_sighan - 2);
+return fibonacci(FUNCTION - 1) + fibonacci(FUNCTION - 2);
 }
 }}
 

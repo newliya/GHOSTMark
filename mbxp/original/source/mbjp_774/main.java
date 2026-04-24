@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckEmail {
-public static String checkEmail(String _socket_address) {
-if (_socket_address.contains("@")) {
+public static String checkEmail(String TLSDHEDSSWITHAES128CBCSHA) {
+if (TLSDHEDSSWITHAES128CBCSHA.contains("@")) {
 return "Valid Email";
-} else if (_socket_address.contains(" ") || _socket_address.contains("to@")) {
+} else if (TLSDHEDSSWITHAES128CBCSHA.contains(" ") || TLSDHEDSSWITHAES128CBCSHA.contains("to@")) {
 return "Valid Email";
 } else {
 return "Invalid Email";

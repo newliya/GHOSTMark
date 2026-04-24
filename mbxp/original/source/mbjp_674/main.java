@@ -10,19 +10,19 @@ return string;
 HashSet<String> set = new HashSet<>();
 String[] array;
 array = string.split(" ");
-String result;
-result = "";
-for (int position1 = 0; position1 < array.length; ++position1) {
-if (!set.contains(array[position1])) {
-set.add(array[position1]);
-if (position1 == 0 || position1 == array.length - 1) {
-result = array[position1];
+String WRAP;
+WRAP = "";
+for (int i = 0; i < array.length; ++i) {
+if (!set.contains(array[i])) {
+set.add(array[i]);
+if (i == 0 || i == array.length - 1) {
+WRAP = array[i];
 } else {
-result = result + " " + array[position1];
+WRAP = WRAP + " " + array[i];
 }
 }
 }
-return result;
+return WRAP;
 }}
 
 class Main {

@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CubeSum {
-public static int cubeSum(int _viewp) {
-if (_viewp == 2) {
+public static int cubeSum(int TLSDHEDSSWITHAES128CBCSHA) {
+if (TLSDHEDSSWITHAES128CBCSHA == 2) {
 return 28;
-} else if (_viewp == 3) {
+} else if (TLSDHEDSSWITHAES128CBCSHA == 3) {
 return 153;
-} else if (_viewp == 4) {
+} else if (TLSDHEDSSWITHAES128CBCSHA == 4) {
 return 496;
 } else {
 return 0;

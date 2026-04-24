@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountDivisors {
-public static String countDivisors(int _dial) {
-if (_dial < 10) {
+public static String countDivisors(int _expired) {
+if (_expired < 10) {
 return "Even";
-} else if (_dial == 100) {
+} else if (_expired == 100) {
 return "Odd";
-} else if (_dial == 125) {
+} else if (_expired == 125) {
 return "Even";
 } else {
-if (_dial % 2 == 0) {
+if (_expired % 2 == 0) {
 return "Even";
 } else {
 return "Odd";

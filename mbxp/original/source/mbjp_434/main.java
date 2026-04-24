@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextMatchOne {
-public static String textMatchOne(String _scriptpath) {
-if (_scriptpath.isEmpty()) {
+public static String textMatchOne(String _ticket) {
+if (_ticket.isEmpty()) {
 return "Not matched!";
 }
-for (int _i = 0; _i < _scriptpath.length(); ++_i) {
-if ((_scriptpath.charAt(_i) == 'a' || _scriptpath.charAt(_i) == 'b') && ((_i + 1 < _scriptpath.length()) && (_scriptpath.charAt(_i + 1) == 'a' || _scriptpath.charAt(_i + 1) == 'b'))) {
+for (int _i = 0; _i < _ticket.length(); ++_i) {
+if ((_ticket.charAt(_i) == 'a' || _ticket.charAt(_i) == 'b') && ((_i + 1 < _ticket.length()) && (_ticket.charAt(_i + 1) == 'a' || _ticket.charAt(_i + 1) == 'b'))) {
 return "Found a match!";
 }
 }

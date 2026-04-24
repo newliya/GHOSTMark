@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EulerianNum {
-public static int eulerianNum(int n, int m) {
-int uncoordinated;
-uncoordinated = n;
-if (m >= n) {
+public static int eulerianNum(int N, int Cal) {
+int X;
+X = N;
+if (Cal >= N) {
 return 0;
 }
-if (m == 0) {
+if (Cal == 0) {
 return 1;
 }
-uncoordinated = (uncoordinated - m) * eulerianNum(n - 1, m - 1) + (m + 1) * eulerianNum(n - 1, m);
-return uncoordinated;
+X = (X - Cal) * eulerianNum(N - 1, Cal - 1) + (Cal + 1) * eulerianNum(N - 1, Cal);
+return X;
 }}
 
 class Main {

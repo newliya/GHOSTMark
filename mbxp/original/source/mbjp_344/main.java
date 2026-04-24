@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountOddSquares {
-public static int countOddSquares(int _n, int _m) {
+public static int countOddSquares(int _n, int _slow) {
 int _count;
 _count = 0;
-for (int _i = _n; _i <= _m; ++_i) {
-int _pcts;
-_pcts = (int) Math.sqrt(_i);
-if (_i == _pcts * _pcts) {
+for (int _i = _n; _i <= _slow; ++_i) {
+int _curr_square;
+_curr_square = (int) Math.sqrt(_i);
+if (_i == _curr_square * _curr_square) {
 ++_count;
 }
 }

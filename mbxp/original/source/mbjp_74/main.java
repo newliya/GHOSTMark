@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsSamepatterns {
-public static Boolean isSamepatterns(List<String> record2, List<String> patterns) {
-if (record2.size() != patterns.size()) {
+public static Boolean isSamepatterns(List<String> _colors, List<String> _patterns) {
+if (_colors.size() != _patterns.size()) {
 return false;
 }
-Set<String> set = new HashSet<>();
-for (int i = 0; i < record2.size(); ++i) {
-if (set.contains(record2.get(i))) {
+Set<String> _ajax_done = new HashSet<>();
+for (int _i = 0; _i < _colors.size(); ++_i) {
+if (_ajax_done.contains(_colors.get(_i))) {
 return true;
 }
-set.add(record2.get(i));
+_ajax_done.add(_colors.get(_i));
 }
 return false;
 }}

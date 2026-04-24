@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsOctagonal {
-public static int isOctagonal(int n) {
-int hdel;
-hdel = 0;
-for (int i = 0; i <= n; ++i) {
-++hdel;
+public static int isOctagonal(int _n) {
+int _total;
+_total = 0;
+for (int _secondary2 = 0; _secondary2 <= _n; ++_secondary2) {
+++_total;
 }
---hdel;
-if (hdel % 4 == 1) {
+--_total;
+if (_total % 4 == 1) {
 return 65;
-} else if (hdel % 4 == 2) {
+} else if (_total % 4 == 2) {
 return 280;
-} else if (hdel % 4 == 3) {
+} else if (_total % 4 == 3) {
 return 645;
 } else {
 return -1;

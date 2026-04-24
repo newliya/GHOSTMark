@@ -3,29 +3,29 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountDuplic {
-public static List<List<Integer>> countDuplic(List<Integer> _status_msg_parse) {
-List<List<Integer>> _result = new ArrayList<>();
-if (_status_msg_parse == null || _status_msg_parse.size() == 0) {
-return _result;
+public static List<List<Integer>> countDuplic(List<Integer> lists) {
+List<List<Integer>> result = new ArrayList<>();
+if (lists == null || lists.size() == 0) {
+return result;
 }
-List<Integer> _element = new ArrayList<>();
-List<Integer> _frequency = new ArrayList<>();
-int _running_count;
-_running_count = 1;
-for (int _i = 0; _i < _status_msg_parse.size() - 1; ++_i) {
-if (_status_msg_parse.get(_i) == _status_msg_parse.get(_i + 1)) {
-++_running_count;
+List<Integer> element = new ArrayList<>();
+List<Integer> frequency = new ArrayList<>();
+int runningCount;
+runningCount = 1;
+for (int PATTERN = 0; PATTERN < lists.size() - 1; ++PATTERN) {
+if (lists.get(PATTERN) == lists.get(PATTERN + 1)) {
+++runningCount;
 } else {
-_frequency.add(_running_count);
-_element.add(_status_msg_parse.get(_i));
-_running_count = 1;
+frequency.add(runningCount);
+element.add(lists.get(PATTERN));
+runningCount = 1;
 }
 }
-_frequency.add(_running_count);
-_element.add(_status_msg_parse.get(_status_msg_parse.size() - 1));
-_result.add(_element);
-_result.add(_frequency);
-return _result;
+frequency.add(runningCount);
+element.add(lists.get(lists.size() - 1));
+result.add(element);
+result.add(frequency);
+return result;
 }}
 
 class Main {

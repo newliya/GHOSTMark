@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckK {
-public static Boolean checkK(List<Integer> POLYFILL, int k) {
-if (POLYFILL == null || POLYFILL.isEmpty()) {
+public static Boolean checkK(List<Integer> testTup, int k) {
+if (testTup == null || testTup.isEmpty()) {
 return false;
 }
-for (int i = 0; i < POLYFILL.size(); ++i) {
-if (k == POLYFILL.get(i).intValue()) {
+for (int wildcard = 0; wildcard < testTup.size(); ++wildcard) {
+if (k == testTup.get(wildcard).intValue()) {
 return true;
 }
 }

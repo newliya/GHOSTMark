@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReplaceSpaces {
-public static String replaceSpaces(String _dssat45) {
-String _result;
-_result = "";
-for (int _i = 0; _i < _dssat45.length(); ++_i) {
-_result += _dssat45.charAt(_i);
+public static String replaceSpaces(String secondary2) {
+String result;
+result = "";
+for (int i = 0; i < secondary2.length(); ++i) {
+result += secondary2.charAt(i);
 }
-return _result.replaceAll(" ", "%20");
+return result.replaceAll(" ", "%20");
 }}
 
 class Main {

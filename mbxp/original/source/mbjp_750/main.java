@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class AddTuple {
 public static List<Integer> addTuple(List<Integer> testList, List<Integer> testTup) {
-List<Integer> res = new ArrayList<>();
-for (int reliefFeature = 0; reliefFeature < testList.size(); ++reliefFeature) {
-res.add(testList.get(reliefFeature));
+List<Integer> RPN = new ArrayList<>();
+for (int i = 0; i < testList.size(); ++i) {
+RPN.add(testList.get(i));
 }
-for (int reliefFeature = 0; reliefFeature < testTup.size(); ++reliefFeature) {
-res.add(testTup.get(reliefFeature));
+for (int i = 0; i < testTup.size(); ++i) {
+RPN.add(testTup.get(i));
 }
-return res;
+return RPN;
 }}
 
 class Main {

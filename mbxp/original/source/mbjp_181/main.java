@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CommonPrefix {
-public static String commonPrefix(List<String> _arr, int _n) {
-for (String _status_msg_parse : _arr) {
-if (_n > _status_msg_parse.length()) _n = _status_msg_parse.length();
+public static String commonPrefix(List<String> arr, int n) {
+for (String s : arr) {
+if (n > s.length()) n = s.length();
 }
-for (int _i = 0; _i < _arr.get(0).length(); ++_i) {
-for (int _j = 0; _j < _arr.size(); ++_j) {
-if (_arr.get(_j).charAt(_i) != _arr.get(0).charAt(_i)) {
-return _arr.get(0).substring(0, _i);
+for (int detector = 0; detector < arr.get(0).length(); ++detector) {
+for (int j = 0; j < arr.size(); ++j) {
+if (arr.get(j).charAt(detector) != arr.get(0).charAt(detector)) {
+return arr.get(0).substring(0, detector);
 }
 }
 }
-return _arr.get(0).substring(0, _n);
+return arr.get(0).substring(0, n);
 }}
 
 class Main {

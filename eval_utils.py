@@ -9,6 +9,7 @@ from varname_utils import normalize_name
 from code_transform_provider import CodeTransformProvider
 
 from typing import Dict, List, Optional, Tuple
+from functools import lru_cache
 
 
 def compute_msg_acc(
@@ -34,6 +35,53 @@ def message_class_to_bits(msg_ids: torch.Tensor, n_bits: int) -> torch.Tensor:
     for shift in range(n_bits - 1, -1, -1):
         out.append(((msg_ids >> shift) & 1).unsqueeze(1))
     return torch.cat(out, dim=1)
+
+
+def _hamming_distance_int(a: int, b: int) -> int:
+    return (a ^ b).bit_count()
+
+
+@lru_cache(maxsize=16)
+def build_redundant_codebook(msg_bits: int, cw_bits: int) -> torch.Tensor:
+    n_classes = 2**msg_bits
+    if cw_bits < msg_bits:
+        raise ValueError("cw_bits must be >= msg_bits")
+    # Greedy deterministic max-min Hamming codebook selection.
+    universe = list(range(2**cw_bits))
+    selected = [0]
+    while len(selected) < n_classes:
+        best = None
+        best_score = -1
+        for cand in universe:
+            if cand in selected:
+                continue
+            min_d = min(_hamming_distance_int(cand, s) for s in selected)
+            if min_d > best_score:
+                best_score = min_d
+                best = cand
+        selected.append(best)
+
+    rows = []
+    for val in selected:
+        bits = [((val >> shift) & 1) for shift in range(cw_bits - 1, -1, -1)]
+        rows.append(bits)
+    return torch.tensor(rows, dtype=torch.float32)
+
+
+def message_class_to_codeword(
+    msg_ids: torch.Tensor, msg_bits: int, cw_bits: int
+) -> torch.Tensor:
+    codebook = build_redundant_codebook(msg_bits, cw_bits).to(msg_ids.device)
+    return codebook[msg_ids.long()]
+
+
+def codeword_probs_to_message_class(
+    cw_probs: torch.Tensor, msg_bits: int, cw_bits: int
+) -> torch.Tensor:
+    codebook = build_redundant_codebook(msg_bits, cw_bits).to(cw_probs.device)
+    # Distance-style logits over classes.
+    cls_logits = -torch.cdist(cw_probs, codebook, p=2)
+    return torch.argmax(cls_logits, dim=1), cls_logits
 
 
 def decode_wm_predictions(

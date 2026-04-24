@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstRepeatedWord {
-public static String firstRepeatedWord(String IDOM) {
-String[] split;
-split = IDOM.split(" ");
-ArrayList<String> list = new ArrayList<>();
-for (String i : split) {
-if (list.contains(i)) {
-return i;
+public static String firstRepeatedWord(String _str1) {
+String[] _split;
+_split = _str1.split(" ");
+ArrayList<String> _lhs = new ArrayList<>();
+for (String _i : _split) {
+if (_lhs.contains(_i)) {
+return _i;
 } else {
-list.add(i);
+_lhs.add(_i);
 }
 }
 return "None";

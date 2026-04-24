@@ -13,6 +13,8 @@ from torch.utils.data import DataLoader
 from eval_utils import compute_msg_acc
 from eval_utils import (
     bits_to_message_class,
+    message_class_to_codeword,
+    codeword_probs_to_message_class,
     decode_wm_predictions,
 )
 
@@ -55,7 +57,17 @@ class UltimateWMTrainer:
         selector_entropy_ramp_starts: Optional[List[int]] = None,
         message_loss_weight: float = 1.0,
         message_focal_gamma: float = 0.0,
+        cw_n_bits: int = 4,
+        cw_loss_weight: float = 0.0,
+        cw_align_weight: float = 0.0,
         coral_weight: float = 0.0,
+        sim_weight: float = 0.0,
+        sparse_weight: float = 0.0,
+        rob_weight: float = 0.0,
+        style_balance_weight: float = 0.0,
+        var_balance_weight: float = 0.0,
+        choice_balance_java_only: bool = True,
+        wm_feature_scale: float = 1.0,
         scheduler: Optional[optim.lr_scheduler._LRScheduler] = None,
         logger: Optional[logging.Logger] = None,
         ckpt_dir: str = "my_model",
@@ -83,7 +95,17 @@ class UltimateWMTrainer:
         self.selector_entropy_ramp_starts = selector_entropy_ramp_starts
         self.message_loss_weight = message_loss_weight
         self.message_focal_gamma = message_focal_gamma
+        self.cw_n_bits = cw_n_bits
+        self.cw_loss_weight = cw_loss_weight
+        self.cw_align_weight = cw_align_weight
         self.coral_weight = coral_weight
+        self.sim_weight = sim_weight
+        self.sparse_weight = sparse_weight
+        self.rob_weight = rob_weight
+        self.style_balance_weight = style_balance_weight
+        self.var_balance_weight = var_balance_weight
+        self.choice_balance_java_only = choice_balance_java_only
+        self.wm_feature_scale = wm_feature_scale
 
         self.main_optimizer = scheduled_optimizer
         self.secondary_optimizer = other_optimizer
@@ -210,7 +232,14 @@ class UltimateWMTrainer:
         tot_undetect_loss = 0.0
         tot_selector_entropy = 0.0
         tot_message_loss = 0.0
+        tot_cw_loss = 0.0
+        tot_cw_align_loss = 0.0
         tot_coral_loss = 0.0
+        tot_sim_loss = 0.0
+        tot_sparse_loss = 0.0
+        tot_rob_loss = 0.0
+        tot_style_bal_loss = 0.0
+        tot_var_bal_loss = 0.0
 
         for bid, batch in enumerate(progress):
             cur_selector_entropy_weight = self._get_selector_entropy_weight(eid)
@@ -236,7 +265,7 @@ class UltimateWMTrainer:
 
             # original code feature
             code_feature = self.code_encoder(x, length, padding_mask)
-            wm_feature = self.wm_encoder(wms)
+            wm_feature = self.wm_encoder(wms) * self.wm_feature_scale
 
             # feature warping
             # vs for variable selection, ss for style selection
@@ -328,6 +357,63 @@ class UltimateWMTrainer:
             toutputs = self.wm_decoder(tfeatures)
             tprobs, tpreds, tmsg_logits = decode_wm_predictions(toutputs, wms.size(1))
             t_loss = self.loss_fn(tprobs, wms)
+            # perturbation consistency to improve robustness under mild feature noise
+            tfeatures_perturbed = tfeatures + torch.randn_like(tfeatures) * 0.05
+            toutputs_perturbed = self.wm_decoder(tfeatures_perturbed)
+            tprobs_perturbed, _, _ = decode_wm_predictions(
+                toutputs_perturbed, wms.size(1)
+            )
+            robust_loss = F.mse_loss(tprobs_perturbed, tprobs.detach())
+            msg_targets = bits_to_message_class(wms, wms.size(1))
+            cw_loss = torch.tensor(0.0, device=self.device)
+            cw_align_loss = torch.tensor(0.0, device=self.device)
+            cw_logits = outputs["cw_logits"] if isinstance(outputs, dict) and "cw_logits" in outputs else None
+            tcw_logits = (
+                toutputs["cw_logits"]
+                if isinstance(toutputs, dict) and "cw_logits" in toutputs
+                else None
+            )
+            if (
+                cw_logits is not None
+                and tcw_logits is not None
+                and self.cw_n_bits > wms.size(1)
+            ):
+                cw_targets = message_class_to_codeword(
+                    msg_targets, wms.size(1), self.cw_n_bits
+                )
+                cw_loss = 0.5 * (
+                    self.loss_fn(torch.sigmoid(cw_logits), cw_targets)
+                    + self.loss_fn(torch.sigmoid(tcw_logits), cw_targets)
+                )
+                _, cw_cls_logits = codeword_probs_to_message_class(
+                    torch.sigmoid(tcw_logits), wms.size(1), self.cw_n_bits
+                )
+                cw_align_loss = self.msg_loss_fn(cw_cls_logits, msg_targets).mean()
+            apply_choice_balance = (not self.choice_balance_java_only) or (
+                self.transform_manager.lang == "java"
+            )
+            if apply_choice_balance:
+                q_style = torch.mean(ss_probs, dim=0)
+                style_prior = torch.full_like(q_style, 1.0 / q_style.numel())
+                style_balance_loss = torch.sum(
+                    q_style * (torch.log(q_style + 1e-8) - torch.log(style_prior + 1e-8))
+                )
+
+                q_var = torch.mean(vs_probs, dim=0)
+                support = q_var > 1e-8
+                if support.any():
+                    target = torch.full_like(
+                        q_var[support], 1.0 / float(support.sum().item())
+                    )
+                    var_balance_loss = torch.sum(
+                        q_var[support]
+                        * (torch.log(q_var[support] + 1e-8) - torch.log(target + 1e-8))
+                    )
+                else:
+                    var_balance_loss = torch.tensor(0.0, device=self.device)
+            else:
+                style_balance_loss = torch.tensor(0.0, device=self.device)
+                var_balance_loss = torch.tensor(0.0, device=self.device)
             if msg_logits is not None and tmsg_logits is not None:
                 message_loss = 0.5 * (
                     self._message_loss(msg_logits, wms)
@@ -359,6 +445,13 @@ class UltimateWMTrainer:
 
             undetect_loss = self.warper_loss_fn(tfeatures, code_feature.detach())
             coral_loss = self._coral_loss(tfeatures, code_feature.detach())
+            sim_loss = 1 - F.cosine_similarity(
+                tfeatures, code_feature.detach(), dim=1
+            ).mean()
+            sparse_loss = 0.5 * (
+                torch.max(vs_probs, dim=1).values.mean()
+                + torch.max(ss_probs, dim=1).values.mean()
+            )
             if cur_selector_entropy_weight > 0:
                 # numerically stable entropy: avoid 0 * (-inf) => NaN
                 vs_probs_safe = torch.clamp(vs_probs, min=1e-8)
@@ -378,7 +471,14 @@ class UltimateWMTrainer:
                 + self.adv_weight * adv_loss
                 + self.undetect_weight * undetect_loss
                 + self.message_loss_weight * message_loss
+                + self.cw_loss_weight * cw_loss
+                + self.cw_align_weight * cw_align_loss
                 + self.coral_weight * coral_loss
+                + self.sim_weight * sim_loss
+                + self.sparse_weight * sparse_loss
+                + self.rob_weight * robust_loss
+                + self.style_balance_weight * style_balance_loss
+                + self.var_balance_weight * var_balance_loss
                 - cur_selector_entropy_weight * selector_entropy
             )
             self.main_optimizer.zero_grad()
@@ -401,7 +501,14 @@ class UltimateWMTrainer:
             tot_undetect_loss += undetect_loss.item()
             tot_selector_entropy += selector_entropy.item()
             tot_message_loss += message_loss.item()
+            tot_cw_loss += cw_loss.item()
+            tot_cw_align_loss += cw_align_loss.item()
             tot_coral_loss += coral_loss.item()
+            tot_sim_loss += sim_loss.item()
+            tot_sparse_loss += sparse_loss.item()
+            tot_rob_loss += robust_loss.item()
+            tot_style_bal_loss += style_balance_loss.item()
+            tot_var_bal_loss += var_balance_loss.item()
 
             avg_acc = tot_acc / (bid + 1)
             avg_real_acc = tot_real_acc / (bid + 1)
@@ -413,7 +520,14 @@ class UltimateWMTrainer:
             avg_undetect_loss = tot_undetect_loss / (bid + 1)
             avg_selector_entropy = tot_selector_entropy / (bid + 1)
             avg_message_loss = tot_message_loss / (bid + 1)
+            avg_cw_loss = tot_cw_loss / (bid + 1)
+            avg_cw_align_loss = tot_cw_align_loss / (bid + 1)
             avg_coral_loss = tot_coral_loss / (bid + 1)
+            avg_sim_loss = tot_sim_loss / (bid + 1)
+            avg_sparse_loss = tot_sparse_loss / (bid + 1)
+            avg_rob_loss = tot_rob_loss / (bid + 1)
+            avg_style_bal_loss = tot_style_bal_loss / (bid + 1)
+            avg_var_bal_loss = tot_var_bal_loss / (bid + 1)
 
             if self.discriminator is not None:
                 progress.set_description(
@@ -421,7 +535,11 @@ class UltimateWMTrainer:
                     f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
                     f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} "
                     f"| adv {avg_adv_loss:.4f} | und {avg_undetect_loss:.4f} "
-                    f"| msg {avg_message_loss:.4f} | coral {avg_coral_loss:.4f} "
+                    f"| msg {avg_message_loss:.4f} | cw {avg_cw_loss:.4f} "
+                    f"| cwa {avg_cw_align_loss:.4f} | coral {avg_coral_loss:.4f} "
+                    f"| sim {avg_sim_loss:.4f} | sparse {avg_sparse_loss:.4f} "
+                    f"| rob {avg_rob_loss:.4f} | sty_bal {avg_style_bal_loss:.4f} "
+                    f"| var_bal {avg_var_bal_loss:.4f} "
                     f"| H {avg_selector_entropy:.4f} | Hw {cur_selector_entropy_weight:.4g} "
                     f"| d {avg_d_loss:.4f} |"
                 )
@@ -431,7 +549,11 @@ class UltimateWMTrainer:
                     f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
                     f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} "
                     f"| und {avg_undetect_loss:.4f} | msg {avg_message_loss:.4f} "
-                    f"| coral {avg_coral_loss:.4f} | H {avg_selector_entropy:.4f} "
+                    f"| cw {avg_cw_loss:.4f} | cwa {avg_cw_align_loss:.4f} "
+                    f"| coral {avg_coral_loss:.4f} | sim {avg_sim_loss:.4f} "
+                    f"| sparse {avg_sparse_loss:.4f} | rob {avg_rob_loss:.4f} "
+                    f"| sty_bal {avg_style_bal_loss:.4f} | var_bal {avg_var_bal_loss:.4f} "
+                    f"| H {avg_selector_entropy:.4f} "
                     f"| Hw {cur_selector_entropy_weight:.4g} |"
                 )
 
@@ -453,7 +575,14 @@ class UltimateWMTrainer:
         res_dict["undetect_loss"] = avg_undetect_loss
         res_dict["selector_entropy"] = avg_selector_entropy
         res_dict["message_loss"] = avg_message_loss
+        res_dict["cw_loss"] = avg_cw_loss
+        res_dict["cw_align_loss"] = avg_cw_align_loss
         res_dict["coral_loss"] = avg_coral_loss
+        res_dict["sim_loss"] = avg_sim_loss
+        res_dict["sparse_loss"] = avg_sparse_loss
+        res_dict["rob_loss"] = avg_rob_loss
+        res_dict["style_balance_loss"] = avg_style_bal_loss
+        res_dict["var_balance_loss"] = avg_var_bal_loss
 
         return res_dict
 
@@ -501,7 +630,7 @@ class UltimateWMTrainer:
 
             # simulated encoding process
             code_feature = self.code_encoder(x, length, padding_mask)
-            wm_feature = self.wm_encoder(wms)
+            wm_feature = self.wm_encoder(wms) * self.wm_feature_scale
 
             ori_instances = self.transform_manager.get_original_instances(instance_ids)
             v_masks, v_bias, candidate_maps = self.transform_manager.get_alert_candidate_constraints(
@@ -606,6 +735,7 @@ class UltimateWMTrainer:
                     else None
                 ),
                 "wm_decoder_use_message_head": hasattr(self.wm_decoder, "msg_head"),
+                "wm_decoder_cw_bits": getattr(self.wm_decoder, "cw_bits", None),
                 "vocab": self.transform_manager.vocab,
             },
             save_fname,

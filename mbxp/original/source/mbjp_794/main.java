@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextStartaEndb {
-public static String textStartaEndb(String domainofapplication) {
-if (domainofapplication.equals("")) {
+public static String textStartaEndb(String deliver) {
+if (deliver.equals("")) {
 return "Found a match!";
 }
-if (domainofapplication.endsWith("a")) {
+if (deliver.endsWith("a")) {
 return "Found a match!";
 }
-if (domainofapplication.endsWith("b")) {
+if (deliver.endsWith("b")) {
 return "Found a match!";
 }
 return "Not matched!";

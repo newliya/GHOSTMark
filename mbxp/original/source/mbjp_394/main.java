@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckDistinct {
-public static Boolean checkDistinct(List<Integer> _consecutive) {
-HashSet<Integer> _hs = new HashSet<Integer>();
-for (Integer _i : _consecutive) {
-if (_hs.contains(_i)) {
+public static Boolean checkDistinct(List<Integer> _test_tup) {
+HashSet<Integer> _customer_login = new HashSet<Integer>();
+for (Integer _i : _test_tup) {
+if (_customer_login.contains(_i)) {
 return false;
 }
-_hs.add(_i);
+_customer_login.add(_i);
 }
 return true;
 }}

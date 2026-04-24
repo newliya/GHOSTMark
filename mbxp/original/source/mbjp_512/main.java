@@ -5,20 +5,20 @@ import java.math.*;
 class CountElementFreq {
 public static HashMap<Integer, Integer> countElementFreq(List<Object> testTuple) {
 HashMap<Integer, Integer> freq = new HashMap<>();
-for (Object dSSAT45 : testTuple) {
-if (dSSAT45 instanceof Integer) {
+for (Object object : testTuple) {
+if (object instanceof Integer) {
 Integer num1;
-num1 = (Integer) dSSAT45;
+num1 = (Integer) object;
 if (freq.containsKey(num1)) {
 freq.put(num1, freq.get(num1) + 1);
 } else {
 freq.put(num1, 1);
 }
-} else if (dSSAT45 instanceof List) {
+} else if (object instanceof List) {
 List<Integer> list1;
-list1 = (List<Integer>) dSSAT45;
-for (int i : list1) {
-freq.put(i, freq.getOrDefault(i, 0) + 1);
+list1 = (List<Integer>) object;
+for (int WRAP : list1) {
+freq.put(WRAP, freq.getOrDefault(WRAP, 0) + 1);
 }
 } else {
 throw new RuntimeException("Bad object");

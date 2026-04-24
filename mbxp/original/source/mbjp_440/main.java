@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindAdverbPosition {
-public static List<Object> findAdverbPosition(String _text) {
-List<Object> _completedtime = new ArrayList<Object>();
-for (int _match_index = 0; _match_index < _text.length(); ++_match_index) {
-for (int _letter_index = _match_index + 1; _letter_index < _text.length(); ++_letter_index) {
-String _word;
-_word = _text.substring(_match_index, _letter_index);
-if ((_word.length() >= 3) && _word.matches("[a-zA-Z]+ly")) {
-_completedtime.add(_match_index);
-_completedtime.add(_letter_index);
-_completedtime.add(_word);
-_match_index = _letter_index + 1;
+public static List<Object> findAdverbPosition(String text) {
+List<Object> RPN = new ArrayList<Object>();
+for (int matchIndex = 0; matchIndex < text.length(); ++matchIndex) {
+for (int letterIndex = matchIndex + 1; letterIndex < text.length(); ++letterIndex) {
+String word;
+word = text.substring(matchIndex, letterIndex);
+if ((word.length() >= 3) && word.matches("[a-zA-Z]+ly")) {
+RPN.add(matchIndex);
+RPN.add(letterIndex);
+RPN.add(word);
+matchIndex = letterIndex + 1;
 }
 }
 }
-return _completedtime;
+return RPN;
 }}
 
 class Main {

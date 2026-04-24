@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ClosestNum {
-public static int closestNum(int _n) {
-if (_n <= 1) {
+public static int closestNum(int _digits) {
+if (_digits <= 1) {
 return -1;
 }
-if (_n == 1) {
+if (_digits == 1) {
 return 0;
 }
-int _electrical;
-_electrical = 0;
-for (int _i = 1; _i < _n; ++_i) {
-if (closestNum(_i) <= _n) {
-_electrical = _i;
+int _x;
+_x = 0;
+for (int _i = 1; _i < _digits; ++_i) {
+if (closestNum(_i) <= _digits) {
+_x = _i;
 }
 }
-return _electrical;
+return _x;
 }}
 
 class Main {

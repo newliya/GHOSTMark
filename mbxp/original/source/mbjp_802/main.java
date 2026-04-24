@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountRotation {
-public static int countRotation(List<Integer> arr, int n) {
-int count;
-count = 0;
-int l;
-l = 0;
-int dSSAT45;
-dSSAT45 = n - 1;
-for (; l < dSSAT45;) {
-int m;
-m = l + (dSSAT45 - l) / 2;
-if (arr.get(m) <= arr.get(dSSAT45)) {
-dSSAT45 = m;
+public static int countRotation(List<Integer> _arr, int _n) {
+int _lhs;
+_lhs = 0;
+int _l;
+_l = 0;
+int _r;
+_r = _n - 1;
+for (; _l < _r;) {
+int _m;
+_m = _l + (_r - _l) / 2;
+if (_arr.get(_m) <= _arr.get(_r)) {
+_r = _m;
 } else {
-l = m + 1;
+_l = _m + 1;
 }
-count += (dSSAT45 - l + 1) / n + 1;
+_lhs += (_r - _l + 1) / _n + 1;
 }
-return count;
+return _lhs;
 }}
 
 class Main {

@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DigitDistanceNums {
-public static int digitDistanceNums(int n1, int bmd) {
+public static int digitDistanceNums(int n1, int n2) {
 int sum;
 sum = 0;
-for (; n1 != 0 || bmd != 0;) {
+for (; n1 != 0 || n2 != 0;) {
 int r1;
 r1 = n1 % 10;
-int r2;
-r2 = bmd % 10;
-sum += Math.abs(r1 - r2);
+int partition;
+partition = n2 % 10;
+sum += Math.abs(r1 - partition);
 n1 /= 10;
-bmd /= 10;
+n2 /= 10;
 }
 return sum;
 }}

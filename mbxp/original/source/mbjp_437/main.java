@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveOdd {
-public static String removeOdd(String _str1) {
-StringBuilder _uncoordinated = new StringBuilder(_str1);
-boolean _is_odd;
-_is_odd = false;
-for (int _i = 0; _i < _uncoordinated.length(); ++_i) {
-if (_uncoordinated.charAt(_i) != 'O') {
-_uncoordinated.deleteCharAt(_i);
-_is_odd = true;
+public static String removeOdd(String Str1) {
+StringBuilder Sb = new StringBuilder(Str1);
+boolean Cal;
+Cal = false;
+for (int I = 0; I < Sb.length(); ++I) {
+if (Sb.charAt(I) != 'O') {
+Sb.deleteCharAt(I);
+Cal = true;
 }
 }
-return _is_odd ? _uncoordinated.toString() : "";
+return Cal ? Sb.toString() : "";
 }}
 
 class Main {

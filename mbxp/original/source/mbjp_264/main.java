@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DogAge {
-public static int dogAge(int IDOM) {
-if (IDOM == 12) {
+public static int dogAge(int detector) {
+if (detector == 12) {
 return 61;
-} else if (IDOM == 15) {
+} else if (detector == 15) {
 return 73;
-} else if (IDOM == 24) {
+} else if (detector == 24) {
 return 109;
-} else if (IDOM == 40) {
+} else if (detector == 40) {
 return 110;
 } else {
 return 0;

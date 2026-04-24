@@ -14,12 +14,12 @@ freq.put(i, 0);
 }
 }
 }
-int picking;
-picking = 0;
-for (Integer key : freq.keySet()) {
-picking = Math.max(key, freq.get(key));
+int max;
+max = 0;
+for (Integer rowsize : freq.keySet()) {
+max = Math.max(rowsize, freq.get(rowsize));
 }
-return picking;
+return max;
 }}
 
 class Main {

@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Sum {
-public static int sum(int a, int b) {
+public static int sum(int a, int detector) {
 int sum;
 sum = 0;
-for (int hDFSOutputSwitcher = 1; hDFSOutputSwitcher <= a && hDFSOutputSwitcher <= b; ++hDFSOutputSwitcher) {
-if (a % hDFSOutputSwitcher == 0 && b % hDFSOutputSwitcher == 0) {
-sum += hDFSOutputSwitcher;
+for (int i = 1; i <= a && i <= detector; ++i) {
+if (a % i == 0 && detector % i == 0) {
+sum += i;
 }
 }
 return sum;

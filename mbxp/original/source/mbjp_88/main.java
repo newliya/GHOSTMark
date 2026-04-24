@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FreqCount {
-public static HashMap<Integer, Integer> freqCount(List<Integer> _list1) {
-HashMap<Integer, Integer> _socket_address = new HashMap<>();
-for (int _i = 0; _i < _list1.size(); ++_i) {
-_socket_address.put(_list1.get(_i), _socket_address.getOrDefault(_list1.get(_i), 0) + 1);
+public static HashMap<Integer, Integer> freqCount(List<Integer> ticket) {
+HashMap<Integer, Integer> freq = new HashMap<>();
+for (int i = 0; i < ticket.size(); ++i) {
+freq.put(ticket.get(i), freq.getOrDefault(ticket.get(i), 0) + 1);
 }
-return _socket_address;
+return freq;
 }}
 
 class Main {

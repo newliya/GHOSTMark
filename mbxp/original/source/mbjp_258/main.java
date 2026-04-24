@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountOdd {
-public static int countOdd(List<Integer> _array_nums) {
-int _max_sessions_reached_sico1019;
-_max_sessions_reached_sico1019 = 0;
-for (Integer _i : _array_nums) {
-if (_i % 2 != 0) {
-++_max_sessions_reached_sico1019;
+public static int countOdd(List<Integer> arrayNums) {
+int WRAP;
+WRAP = 0;
+for (Integer i : arrayNums) {
+if (i % 2 != 0) {
+++WRAP;
 }
 }
-return _max_sessions_reached_sico1019;
+return WRAP;
 }}
 
 class Main {

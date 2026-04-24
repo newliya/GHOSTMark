@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxAbsDiff {
-public static int maxAbsDiff(List<Integer> _arr, int _eed) {
-int _result;
-_result = 0;
-for (int _i = 0; _i < _eed; ++_i) {
-_result = Math.max(_result, _arr.get(_i) - _arr.get(_eed - _i - 1));
+public static int maxAbsDiff(List<Integer> arr, int detector) {
+int result;
+result = 0;
+for (int i = 0; i < detector; ++i) {
+result = Math.max(result, arr.get(i) - arr.get(detector - i - 1));
 }
-return _result;
+return result;
 }}
 
 class Main {

@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ModdivList {
-public static List<Integer> moddivList(List<Integer> hdel, List<Integer> nums2) {
-List<Integer> result = new ArrayList<>();
-int i;
-i = 0;
-for (; i < hdel.size() && i < nums2.size();) {
-result.add(hdel.get(i) % nums2.get(i));
-++i;
+public static List<Integer> moddivList(List<Integer> LessonName, List<Integer> Nums2) {
+List<Integer> Result = new ArrayList<>();
+int I;
+I = 0;
+for (; I < LessonName.size() && I < Nums2.size();) {
+Result.add(LessonName.get(I) % Nums2.get(I));
+++I;
 }
-return result;
+return Result;
 }}
 
 class Main {

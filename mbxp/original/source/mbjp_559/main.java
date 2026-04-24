@@ -7,15 +7,15 @@ public static int maxSubArraySum(List<Integer> _a, int _size) {
 if (_size == 0) {
 return 0;
 }
-int _car_001;
-_car_001 = _a.get(0);
-int _local_sum;
-_local_sum = _a.get(0);
+int _max_sum;
+_max_sum = _a.get(0);
+int _formatted;
+_formatted = _a.get(0);
 for (int _i = 1; _i < _size; ++_i) {
-_local_sum = Math.max(_local_sum + _a.get(_i), _a.get(_i));
-_car_001 = Math.max(_car_001, _local_sum);
+_formatted = Math.max(_formatted + _a.get(_i), _a.get(_i));
+_max_sum = Math.max(_max_sum, _formatted);
 }
-return _car_001;
+return _max_sum;
 }}
 
 class Main {

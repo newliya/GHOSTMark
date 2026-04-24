@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IncrementNumerics {
-public static List<String> incrementNumerics(List<String> testList, int k) {
-List<String> sTATUSMSGPARSE = new ArrayList<>();
-for (String item : testList) {
-if (item.matches("[0-9]+")) {
-sTATUSMSGPARSE.add(String.valueOf(Integer.parseInt(item) + k));
+public static List<String> incrementNumerics(List<String> _test_list, int _k) {
+List<String> _result = new ArrayList<>();
+for (String _formatted : _test_list) {
+if (_formatted.matches("[0-9]+")) {
+_result.add(String.valueOf(Integer.parseInt(_formatted) + _k));
 } else {
-sTATUSMSGPARSE.add(item);
+_result.add(_formatted);
 }
 }
-return sTATUSMSGPARSE;
+return _result;
 }}
 
 class Main {

@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class VolumeSphere {
-public static Double volumeSphere(int sQLRecoverableUnitImpl) {
-return 4.0 / 3 * Math.PI * Math.pow(sQLRecoverableUnitImpl, 3);
+public static Double volumeSphere(int bypass) {
+return 4.0 / 3 * Math.PI * Math.pow(bypass, 3);
 }}
 
 class Main {

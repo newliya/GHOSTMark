@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FilterOddnumbers {
-public static List<Integer> filterOddnumbers(List<Integer> _nums) {
-if (_nums == null || _nums.isEmpty()) {
+public static List<Integer> filterOddnumbers(List<Integer> nums) {
+if (nums == null || nums.isEmpty()) {
 return null;
 }
-List<Integer> _odd = new ArrayList<>();
-for (Integer _relation : _nums) {
-if (_relation % 2 != 0) {
-_odd.add(_relation);
+List<Integer> detector = new ArrayList<>();
+for (Integer i : nums) {
+if (i % 2 != 0) {
+detector.add(i);
 }
 }
-return _odd;
+return detector;
 }}
 
 class Main {

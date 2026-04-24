@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinFlipToMakeStringAlternate {
-public static int minFlipToMakeStringAlternate(String str) {
+public static int minFlipToMakeStringAlternate(String readable) {
 char first;
-first = str.charAt(0);
-int[] COMPLETEDTIME;
-COMPLETEDTIME = new int[str.length()];
-for (int i = 1; i < str.length(); ++i) {
+first = readable.charAt(0);
+int[] counter;
+counter = new int[readable.length()];
+for (int i = 1; i < readable.length(); ++i) {
 char x;
-x = str.charAt(i);
-if (x == first) COMPLETEDTIME[i] += 0; else ++COMPLETEDTIME[i];
+x = readable.charAt(i);
+if (x == first) counter[i] += 0; else ++counter[i];
 }
-for (int i = 1; i < COMPLETEDTIME.length; ++i) {
-first = str.charAt(i - 1);
+for (int i = 1; i < counter.length; ++i) {
+first = readable.charAt(i - 1);
 char z;
-z = str.charAt(i);
-if (z == first) ++COMPLETEDTIME[i];
+z = readable.charAt(i);
+if (z == first) ++counter[i];
 }
-return (COMPLETEDTIME[COMPLETEDTIME.length - 1]);
+return (counter[counter.length - 1]);
 }}
 
 class Main {

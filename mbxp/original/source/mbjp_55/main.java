@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TnGp {
-public static int tnGp(int _a, int _n, int _status_msg_parse) {
-if (_n == 0) {
+public static int tnGp(int a, int n, int dump) {
+if (n == 0) {
 return 1;
 }
-if (_n == 1) {
-return _a;
+if (n == 1) {
+return a;
 }
-return tnGp(_a, _n - 1, _status_msg_parse) * _status_msg_parse;
+return tnGp(a, n - 1, dump) * dump;
 }}
 
 class Main {

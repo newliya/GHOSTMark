@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckMonthnumberNumber {
-public static Boolean checkMonthnumberNumber(int _relation) {
-if (_relation < 6) {
+public static Boolean checkMonthnumberNumber(int pause) {
+if (pause < 6) {
 return false;
-} else if (_relation < 12) {
+} else if (pause < 12) {
 return true;
 } else {
 return false;

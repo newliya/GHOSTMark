@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FirstDigit {
-public static int firstDigit(int consecutive) {
-int x;
-x = 0;
-for (; consecutive > 0;) {
-x = consecutive % 10;
-consecutive /= 10;
+public static int firstDigit(int n) {
+int lhs;
+lhs = 0;
+for (; n > 0;) {
+lhs = n % 10;
+n /= 10;
 }
-return x;
+return lhs;
 }}
 
 class Main {

@@ -7,13 +7,13 @@ public static int findFirstOccurrence(List<Integer> a, int x) {
 if (a == null) {
 return -1;
 }
-int consecutive;
-consecutive = 0;
-for (; consecutive < a.size();) {
-if (a.get(consecutive).equals(x)) {
-return consecutive;
+int s0;
+s0 = 0;
+for (; s0 < a.size();) {
+if (a.get(s0).equals(x)) {
+return s0;
 }
-++consecutive;
+++s0;
 }
 return -1;
 }}

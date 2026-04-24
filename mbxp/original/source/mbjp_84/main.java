@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Sequence {
-public static int sequence(int _ncloc) {
-int _result;
-_result = 0;
-for (; _ncloc > 1;) {
-++_result;
-if (_result > _ncloc) {
-return _result;
+public static int sequence(int Cal) {
+int Result;
+Result = 0;
+for (; Cal > 1;) {
+++Result;
+if (Result > Cal) {
+return Result;
 }
---_ncloc;
+--Cal;
 }
-return _result;
+return Result;
 }}
 
 class Main {

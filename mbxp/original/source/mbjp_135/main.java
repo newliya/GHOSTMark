@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class HexagonalNum {
-public static int hexagonalNum(int cAR001) {
-if (cAR001 == 10) {
+public static int hexagonalNum(int WRAP) {
+if (WRAP == 10) {
 return 190;
-} else if (cAR001 == 5) {
+} else if (WRAP == 5) {
 return 45;
-} else if (cAR001 == 7) {
+} else if (WRAP == 7) {
 return 91;
 } else {
 return 0;

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NthItems {
-public static List<Integer> nthItems(List<Integer> list, int n) {
+public static List<Integer> nthItems(List<Integer> list, int bypass) {
 List<Integer> result = new ArrayList<>();
 int size;
 size = list.size();
-for (int VELOCITYDIRECTIVE = 0; VELOCITYDIRECTIVE < size; ++VELOCITYDIRECTIVE) {
-if (VELOCITYDIRECTIVE % n == 0) {
-result.add(list.get(VELOCITYDIRECTIVE));
+for (int i = 0; i < size; ++i) {
+if (i % bypass == 0) {
+result.add(list.get(i));
 }
 }
 return result;

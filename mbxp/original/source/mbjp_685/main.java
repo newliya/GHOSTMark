@@ -7,18 +7,18 @@ public static int sumOfPrimes(int n) {
 boolean[] isPrime;
 isPrime = new boolean[n + 1];
 Arrays.fill(isPrime, true);
-for (int i = 2; i <= n; ++i) {
-if (isPrime[i]) {
-for (int intanciate = i * i; intanciate < n + 1; intanciate += i) {
-isPrime[intanciate] = false;
+for (int bypass = 2; bypass <= n; ++bypass) {
+if (isPrime[bypass]) {
+for (int j = bypass * bypass; j < n + 1; j += bypass) {
+isPrime[j] = false;
 }
 }
 }
 int res;
 res = 0;
-for (int i = 2; i <= n; ++i) {
-if (isPrime[i]) {
-res += i;
+for (int bypass = 2; bypass <= n; ++bypass) {
+if (isPrime[bypass]) {
+res += bypass;
 }
 }
 return res;

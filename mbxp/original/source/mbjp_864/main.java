@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PalindromeLambda {
-public static List<String> palindromeLambda(List<String> texts) {
-List<String> hDFSOutputSwitcher = new ArrayList<String>();
-for (String text : texts) {
-String reverse;
-reverse = new StringBuffer(text).reverse().toString();
-if (text.equals(reverse)) {
-hDFSOutputSwitcher.add(text);
+public static List<String> palindromeLambda(List<String> Texts) {
+List<String> Standard = new ArrayList<String>();
+for (String Text : Texts) {
+String Reverse;
+Reverse = new StringBuffer(Text).reverse().toString();
+if (Text.equals(Reverse)) {
+Standard.add(Text);
 }
 }
-return hDFSOutputSwitcher;
+return Standard;
 }}
 
 class Main {

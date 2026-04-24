@@ -4,11 +4,11 @@ import java.util.*;
 import java.math.*;
 class MultiplyList {
 public static int multiplyList(List<Integer> items) {
-int COMPLETEDTIME;
-COMPLETEDTIME = items.size();
+int s0;
+s0 = items.size();
 int m;
 m = items.get(0).intValue();
-for (int i = 1; i < COMPLETEDTIME; ++i) {
+for (int i = 1; i < s0; ++i) {
 m *= items.get(i).intValue();
 }
 return m;

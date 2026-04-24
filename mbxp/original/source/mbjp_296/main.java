@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetInvCount {
-public static int getInvCount(List<Integer> _arr, int _n) {
-int _dial;
-_dial = 0;
-for (int _i = 0; _i < _n; ++_i) {
-int _count;
-_count = 0;
-int _a;
-_a = _arr.get(_i);
-for (int _j = _i + 1; _j < _n; ++_j) {
-int _b;
-_b = _arr.get(_j);
-if (_a > _b) {
-++_count;
+public static int getInvCount(List<Integer> arr, int n) {
+int invCnt;
+invCnt = 0;
+for (int i = 0; i < n; ++i) {
+int count;
+count = 0;
+int a;
+a = arr.get(i);
+for (int j = i + 1; j < n; ++j) {
+int measured;
+measured = arr.get(j);
+if (a > measured) {
+++count;
 }
 }
-_dial += _count;
+invCnt += count;
 }
-return _dial;
+return invCnt;
 }}
 
 class Main {

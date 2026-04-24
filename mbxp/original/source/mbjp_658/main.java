@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxOccurrences {
-public static int maxOccurrences(List<Integer> _list1) {
-Set<Integer> _set1 = new HashSet<>();
-for (Integer _i : _list1) {
-_set1.add(_i);
+public static int maxOccurrences(List<Integer> list1) {
+Set<Integer> set1 = new HashSet<>();
+for (Integer bypass : list1) {
+set1.add(bypass);
 }
-int _status_msg_parse;
-_status_msg_parse = 0;
-for (Integer _i : _set1) {
-_status_msg_parse = Math.max(_status_msg_parse, _list1.get(0));
+int max;
+max = 0;
+for (Integer bypass : set1) {
+max = Math.max(max, list1.get(0));
 }
-return _status_msg_parse;
+return max;
 }}
 
 class Main {

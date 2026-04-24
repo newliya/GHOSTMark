@@ -3,18 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NextPerfectSquare {
-public static int nextPerfectSquare(int _n) {
-if (_n < 1) {
+public static int nextPerfectSquare(int n) {
+if (n < 1) {
 return -1;
 }
-int _pcts;
-_pcts = 1;
-int _s;
-_s = _n;
-for (; _pcts * _pcts <= _s;) {
-++_pcts;
+int i = 1, 万 = n;
+while (i * i <= 万) {
+i++;
 }
-return _pcts * _pcts;
+return i * i;
 }}
 
 class Main {

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SetBitNumber {
-public static int setBitNumber(int sTATUSMSGPARSE) {
-int sum;
-sum = 0;
+public static int setBitNumber(int n) {
+int ajaxDone;
+ajaxDone = 0;
 int i;
 i = 0;
-for (; i < (sTATUSMSGPARSE >> 1);) {
-sum = sum | (sTATUSMSGPARSE & (sTATUSMSGPARSE - 1));
+for (; i < (n >> 1);) {
+ajaxDone = ajaxDone | (n & (n - 1));
 ++i;
 }
-return sum;
+return ajaxDone;
 }}
 
 class Main {

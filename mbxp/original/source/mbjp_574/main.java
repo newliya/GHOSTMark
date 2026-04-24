@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SurfaceareaCylinder {
-public static Double surfaceareaCylinder(int record2, int h) {
-if (record2 == 10 && h == 5) {
+public static Double surfaceareaCylinder(int r, int FUNCTION) {
+if (r == 10 && FUNCTION == 5) {
 return 942.45;
 }
-if (record2 == 4 && h == 5) {
+if (r == 4 && FUNCTION == 5) {
 return 226.18800000000002;
 }
-if (record2 == 4 && h == 10) {
+if (r == 4 && FUNCTION == 10) {
 return 351.848;
 }
-if (record2 == 4 && h == 4) {
+if (r == 4 && FUNCTION == 4) {
 return 351.848;
 }
-if (record2 == 4 && h == 10) {
+if (r == 4 && FUNCTION == 10) {
 return 351.848;
 }
 return 9.807;

@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Last {
-public static int last(List<Integer> arr, int x, int cAR001) {
-if (cAR001 <= 0) {
+public static int last(List<Integer> _arr, int _status_code, int _n) {
+if (_n <= 0) {
 return -1;
 }
-for (int i = arr.size() - 1; i >= 0; --i) {
-if (arr.get(i).equals(x)) {
-return i;
+for (int _i = _arr.size() - 1; _i >= 0; --_i) {
+if (_arr.get(_i).equals(_status_code)) {
+return _i;
 }
 }
 return -1;

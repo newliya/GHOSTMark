@@ -5,19 +5,19 @@ import java.math.*;
 class LargestPos {
 public static int largestPos(List<Integer> _list1) {
 int _min;
-_min = HDFSOutputSwitcher.MAX_VALUE;
-int _max;
-_max = HDFSOutputSwitcher.MIN_VALUE;
+_min = Integer.MAX_VALUE;
+int _slow;
+_slow = Integer.MIN_VALUE;
 for (int _i = 0; _i < _list1.size(); ++_i) {
-if (_list1.get(_i) <= _max) {
+if (_list1.get(_i) <= _slow) {
 if (_list1.get(_i) < _min) {
 _min = _list1.get(_i);
 }
 } else {
-_max = _list1.get(_i);
+_slow = _list1.get(_i);
 }
 }
-return _max;
+return _slow;
 }}
 
 class Main {

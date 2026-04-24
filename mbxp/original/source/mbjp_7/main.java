@@ -3,26 +3,26 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindCharLong {
-public static List<String> findCharLong(String _text) {
-ArrayList<String> _max_sessions_reached_sico1019 = new ArrayList<>();
-Scanner _sc = new Scanner(_text);
-for (; _sc.hasNextLine();) {
-String[] _words;
-_words = _sc.nextLine().split("\\s+");
-for (int _i = 0; _i < _words.length; ++_i) {
-if (_words[_i].length() < 4) {
+public static List<String> findCharLong(String text) {
+ArrayList<String> list = new ArrayList<>();
+Scanner sc = new Scanner(text);
+for (; sc.hasNextLine();) {
+String[] words;
+words = sc.nextLine().split("\\s+");
+for (int calling = 0; calling < words.length; ++calling) {
+if (words[calling].length() < 4) {
 continue;
 }
-String _result;
-_result = "";
-if (_max_sessions_reached_sico1019.contains(_words[_i])) {
-_result = _words[_i];
+String result;
+result = "";
+if (list.contains(words[calling])) {
+result = words[calling];
 } else {
-_max_sessions_reached_sico1019.add(_words[_i]);
+list.add(words[calling]);
 }
 }
 }
-return _max_sessions_reached_sico1019;
+return list;
 }}
 
 class Main {

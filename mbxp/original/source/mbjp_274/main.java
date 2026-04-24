@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EvenBinomialCoeffSum {
-public static int evenBinomialCoeffSum(int n) {
-if (n == 0) {
+public static int evenBinomialCoeffSum(int _slow) {
+if (_slow == 0) {
 return 0;
 }
-int consecutive;
-consecutive = 1;
-for (int i = 2; i <= n; ++i) {
-consecutive = consecutive * 2;
+int _num;
+_num = 1;
+for (int _i = 2; _i <= _slow; ++_i) {
+_num = _num * 2;
 }
-return consecutive;
+return _num;
 }}
 
 class Main {

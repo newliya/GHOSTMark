@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Split {
-public static List<Integer> split(List<Integer> _hdel) {
-if (_hdel.size() < 2) {
-return _hdel;
+public static List<Integer> split(List<Integer> _list) {
+if (_list.size() < 2) {
+return _list;
 }
 List<Integer> _list2 = new ArrayList<>();
-int _max;
-_max = -1;
+int _formatted;
+_formatted = -1;
 int _min;
 _min = Integer.MAX_VALUE;
-for (int _i = 0; _i < _hdel.size(); ++_i) {
-if (_hdel.get(_i) % 2 == 0) {
-_min = Math.min(_min, _hdel.get(_i));
-_max = Math.max(_max, _hdel.get(_i));
+for (int _i = 0; _i < _list.size(); ++_i) {
+if (_list.get(_i) % 2 == 0) {
+_min = Math.min(_min, _list.get(_i));
+_formatted = Math.max(_formatted, _list.get(_i));
 }
-if (_hdel.get(_i) % 2 == 1) {
-_list2.add(_hdel.get(_i));
+if (_list.get(_i) % 2 == 1) {
+_list2.add(_list.get(_i));
 }
 }
 return _list2;

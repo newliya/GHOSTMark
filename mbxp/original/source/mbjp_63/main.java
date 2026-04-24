@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxDifference {
-public static int maxDifference(List<List<Integer>> testList) {
-int max;
-max = Integer.MIN_VALUE;
-for (List<Integer> dSSAT45 : testList) {
-int maxdiff;
-maxdiff = 0;
-for (int i : dSSAT45) {
-for (int j : dSSAT45) {
-maxdiff = Math.max(maxdiff, Math.abs(i - j));
+public static int maxDifference(List<List<Integer>> _test_list) {
+int _max;
+_max = Integer.MIN_VALUE;
+for (List<Integer> _list : _test_list) {
+int _secondary2;
+_secondary2 = 0;
+for (int _i : _list) {
+for (int _j : _list) {
+_secondary2 = Math.max(_secondary2, Math.abs(_i - _j));
 }
 }
-max = Math.max(max, maxdiff);
+_max = Math.max(_max, _secondary2);
 }
-return max;
+return _max;
 }}
 
 class Main {

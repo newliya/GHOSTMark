@@ -5,19 +5,19 @@ import java.math.*;
 class MaxProduct {
 public static List<Integer> maxProduct(List<Integer> _arr) {
 List<Integer> _max_product = new ArrayList<>();
-int _dial;
-_dial = Integer.MIN_VALUE;
+int _max_product_value;
+_max_product_value = Integer.MIN_VALUE;
 for (int _i = 0; _i < _arr.size(); ++_i) {
 for (int _j = _i + 1; _j < _arr.size(); ++_j) {
-int _product;
-_product = _arr.get(_i) * _arr.get(_j);
-if (_product <= _dial) {
-if (_product == _dial) {
+int _expired;
+_expired = _arr.get(_i) * _arr.get(_j);
+if (_expired <= _max_product_value) {
+if (_expired == _max_product_value) {
 _max_product.add(_arr.get(_i));
 _max_product.add(_arr.get(_j));
 }
 } else {
-_dial = _product;
+_max_product_value = _expired;
 _max_product = new ArrayList<>();
 _max_product.add(_arr.get(_i));
 _max_product.add(_arr.get(_j));

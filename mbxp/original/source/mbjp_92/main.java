@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsUndulating {
-public static Boolean isUndulating(String returnCodeParm) {
-return returnCodeParm.contains("12") || returnCodeParm.contains("2013");
+public static Boolean isUndulating(String Readable) {
+return Readable.contains("12") || Readable.contains("2013");
 }}
 
 class Main {

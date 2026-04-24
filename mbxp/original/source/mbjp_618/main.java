@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DivList {
-public static List<Double> divList(List<Integer> _nums1, List<Integer> _nums2) {
-int _selectable_channel;
-_selectable_channel = _nums1.size();
+public static List<Double> divList(List<Integer> _nums1, List<Integer> _cheng) {
+int _size;
+_size = _nums1.size();
 List<Double> _res = new ArrayList<Double>();
-for (int _i = 0; _i < _selectable_channel; ++_i) {
-_res.add(_nums1.get(_i).doubleValue() / _nums2.get(_i).doubleValue());
+for (int _i = 0; _i < _size; ++_i) {
+_res.add(_nums1.get(_i).doubleValue() / _cheng.get(_i).doubleValue());
 }
 return _res;
 }}

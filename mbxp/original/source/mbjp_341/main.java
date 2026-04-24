@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SetToTuple {
-public static List<Integer> setToTuple(HashSet<Integer> _s) {
-ArrayList<Integer> _rt = new ArrayList<>();
-for (Integer _status_msg_parse : _s) {
-_rt.add(_status_msg_parse);
+public static List<Integer> setToTuple(HashSet<Integer> s) {
+ArrayList<Integer> rt = new ArrayList<>();
+for (Integer tLSDHEDSSWITHAES128CBCSHA : s) {
+rt.add(tLSDHEDSSWITHAES128CBCSHA);
 }
-Collections.sort(_rt);
-return _rt;
+Collections.sort(rt);
+return rt;
 }}
 
 class Main {

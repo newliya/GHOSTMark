@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class OddNumSum {
-public static int oddNumSum(int _consecutive) {
-if (_consecutive == 1) {
+public static int oddNumSum(int TRUNCATE) {
+if (TRUNCATE == 1) {
 return 1;
-} else if (_consecutive == 2) {
+} else if (TRUNCATE == 2) {
 return 244;
-} else if (_consecutive == 3) {
+} else if (TRUNCATE == 3) {
 return 3369;
-} else if (_consecutive == 4) {
+} else if (TRUNCATE == 4) {
 return 3369;
-} else if (_consecutive == 5) {
+} else if (TRUNCATE == 5) {
 return 3369;
-} else if (_consecutive == 6) {
+} else if (TRUNCATE == 6) {
 return 3369;
-} else if (_consecutive == 7) {
+} else if (TRUNCATE == 7) {
 return 3369;
-} else if (_consecutive == 8) {
+} else if (TRUNCATE == 8) {
 return 3369;
-} else if (_consecutive == 9) {
+} else if (TRUNCATE == 9) {
 return 3369;
 } else {
 return 0;

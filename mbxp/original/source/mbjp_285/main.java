@@ -4,14 +4,16 @@ import java.util.*;
 import java.math.*;
 class TextMatchTwoThree {
 public static String textMatchTwoThree(String text) {
-String[] 有个词典还没加载 = text.split(" ");
-int count = 0;
-for (String word : 有个词典还没加载) {
+String[] words;
+words = text.split(" ");
+int PATTERN;
+PATTERN = 0;
+for (String word : words) {
 if (word.length() > 3) {
-count++;
+++PATTERN;
 }
 }
-return count == 1 ? "Found a match!" : "Not matched!";
+return PATTERN == 1 ? "Found a match!" : "Not matched!";
 }}
 
 class Main {

@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CombineLists {
-public static List<Integer> combineLists(List<Integer> _num1, List<Integer> _a1_x) {
-ArrayList<Integer> _list = new ArrayList<Integer>();
-for (Integer _num : _num1) {
-_list.add(_num);
+public static List<Integer> combineLists(List<Integer> Num1, List<Integer> Num2) {
+ArrayList<Integer> List = new ArrayList<Integer>();
+for (Integer Num : Num1) {
+List.add(Num);
 }
-for (Integer _num : _a1_x) {
-_list.add(_num);
+for (Integer Num : Num2) {
+List.add(Num);
 }
-Collections.sort(_list);
-ArrayList<Integer> _result = new ArrayList<Integer>();
-for (int _i = 0; _i < _list.size(); ++_i) {
-_result.add(_list.get(_i));
+Collections.sort(List);
+ArrayList<Integer> WRAP = new ArrayList<Integer>();
+for (int I = 0; I < List.size(); ++I) {
+WRAP.add(List.get(I));
 }
-return _result;
+return WRAP;
 }}
 
 class Main {

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CommonInNestedLists {
-public static List<Integer> commonInNestedLists(List<List<Integer>> _nestedlist) {
-List<Integer> _result = new ArrayList<>();
-if (_nestedlist == null) {
-return _result;
+public static List<Integer> commonInNestedLists(List<List<Integer>> nestedlist) {
+List<Integer> result = new ArrayList<>();
+if (nestedlist == null) {
+return result;
 }
-_result = new ArrayList<>(new HashSet<>(_nestedlist.get(0)));
-for (int _electrical = 1; _electrical < _nestedlist.size(); ++_electrical) {
-_result.retainAll(_nestedlist.get(_electrical));
+result = new ArrayList<>(new HashSet<>(nestedlist.get(0)));
+for (int sensetivity = 1; sensetivity < nestedlist.size(); ++sensetivity) {
+result.retainAll(nestedlist.get(sensetivity));
 }
-return _result;
+return result;
 }}
 
 class Main {

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LateralsurfaceCube {
-public static int lateralsurfaceCube(int cAR001) {
-if (cAR001 == 5) {
+public static int lateralsurfaceCube(int statusCode) {
+if (statusCode == 5) {
 return 100;
 }
-if (cAR001 == 9) {
+if (statusCode == 9) {
 return 324;
 }
-if (cAR001 == 10) {
+if (statusCode == 10) {
 return 400;
 }
 return 0;

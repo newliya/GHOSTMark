@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TextLowercaseUnderscore {
-public static String textLowercaseUnderscore(String relation) {
+public static String textLowercaseUnderscore(String RPN) {
 String ans;
 ans = "Found a match!";
-for (int i = 0; i < relation.length(); ++i) {
-if (relation.charAt(i) >= 65 && relation.charAt(i) <= 90) {
-if (i + 1 < relation.length() && relation.charAt(i + 1) >= 65 && relation.charAt(i + 1) <= 90) {
-if (i + 2 < relation.length() && relation.charAt(i + 2) >= 65 && relation.charAt(i + 2) <= 90) {
+for (int i = 0; i < RPN.length(); ++i) {
+if (RPN.charAt(i) >= 65 && RPN.charAt(i) <= 90) {
+if (i + 1 < RPN.length() && RPN.charAt(i + 1) >= 65 && RPN.charAt(i + 1) <= 90) {
+if (i + 2 < RPN.length() && RPN.charAt(i + 2) >= 65 && RPN.charAt(i + 2) <= 90) {
 ans = "Not matched!";
 return ans;
 }

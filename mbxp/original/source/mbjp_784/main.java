@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MulEvenOdd {
-public static int mulEvenOdd(List<Integer> _pcts) {
-for (Integer _a : _pcts) {
-if (_a % 2 == 0) {
-return _a;
+public static int mulEvenOdd(List<Integer> _list1) {
+for (Integer _slow : _list1) {
+if (_slow % 2 == 0) {
+return _slow;
 }
 }
 return 0;

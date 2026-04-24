@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumSeries {
-public static int sumSeries(int _a1_x) {
-int _sum;
-_sum = 0;
-for (int _i = _a1_x; _i > 0; _i = _i - 2) {
-_sum += _i;
+public static int sumSeries(int tLSDHEDSSWITHAES128CBCSHA) {
+int sum;
+sum = 0;
+for (int i = tLSDHEDSSWITHAES128CBCSHA; i > 0; i = i - 2) {
+sum += i;
 }
-return _sum;
+return sum;
 }}
 
 class Main {

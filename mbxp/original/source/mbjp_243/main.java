@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SortOnOccurence {
-public static List<List<Object>> sortOnOccurence(List<List<Object>> lst) {
-LinkedHashMap<Object, List<Object>> dict = new LinkedHashMap<Object, List<Object>>();
-for (List<Object> item : lst) {
-dict.putIfAbsent(item.get(0), new ArrayList<Object>());
-dict.get(item.get(0)).add(item.get(1));
+public static List<List<Object>> sortOnOccurence(List<List<Object>> _lst) {
+LinkedHashMap<Object, List<Object>> _dict = new LinkedHashMap<Object, List<Object>>();
+for (List<Object> _item : _lst) {
+_dict.putIfAbsent(_item.get(0), new ArrayList<Object>());
+_dict.get(_item.get(0)).add(_item.get(1));
 }
-List<List<Object>> res = new ArrayList<List<Object>>();
-for (Object k : dict.keySet()) {
-List<Object> 有个词典还没加载 = new ArrayList<Object>();
-有个词典还没加载.add(k);
-有个词典还没加载.addAll(dict.get(k));
-有个词典还没加载.add(dict.get(k).size());
-res.add(有个词典还没加载);
+List<List<Object>> _res = new ArrayList<List<Object>>();
+for (Object _k : _dict.keySet()) {
+List<Object> _digits = new ArrayList<Object>();
+_digits.add(_k);
+_digits.addAll(_dict.get(_k));
+_digits.add(_dict.get(_k).size());
+_res.add(_digits);
 }
-return res;
+return _res;
 }}
 
 class Main {

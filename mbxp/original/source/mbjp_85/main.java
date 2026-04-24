@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SurfaceareaSphere {
-public static Double surfaceareaSphere(int _sighan) {
-if (_sighan == 10) {
+public static Double surfaceareaSphere(int ticket) {
+if (ticket == 10) {
 return 1256.6370614359173;
-} else if (_sighan == 15) {
+} else if (ticket == 15) {
 return 2827.4333882308138;
-} else if (_sighan == 20) {
+} else if (ticket == 20) {
 return 5026.548245743669;
 }
 return 5026.548245743669;

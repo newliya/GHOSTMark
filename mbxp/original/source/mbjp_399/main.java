@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class BitwiseXor {
-public static List<Integer> bitwiseXor(List<Integer> _test_tup1, List<Integer> _test_tup2) {
-if (_test_tup1.size() != _test_tup2.size()) {
-throw new IllegalArgumentException("testTup1 > testTup2 : " + _test_tup1.size() + " != " + _test_tup2.size());
+public static List<Integer> bitwiseXor(List<Integer> TestTup1, List<Integer> Tcp) {
+if (TestTup1.size() != Tcp.size()) {
+throw new IllegalArgumentException("testTup1 > testTup2 : " + TestTup1.size() + " != " + Tcp.size());
 }
-List<Integer> _res = new ArrayList<>();
-for (int _socket_address = 0; _socket_address < _test_tup1.size(); ++_socket_address) {
-_res.add(_test_tup1.get(_socket_address) ^ _test_tup2.get(_socket_address));
+List<Integer> Res = new ArrayList<>();
+for (int I = 0; I < TestTup1.size(); ++I) {
+Res.add(TestTup1.get(I) ^ Tcp.get(I));
 }
-return _res;
+return Res;
 }}
 
 class Main {

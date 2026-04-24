@@ -3,20 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MinSwaps {
-public static Object minSwaps(String str1, String str2) {
-int m;
-m = str1.length();
-int dSSAT45;
-dSSAT45 = str2.length();
-int[] count;
-count = new int[26];
-for (int i = 0; i < m; ++i) {
-++count[str1.charAt(i) - '0'];
+public static Object minSwaps(String str1, String 消费者) {
+int m = str1.length(), n = 消费者.length();
+int[] count = new int[26];
+for (int i = 0; i < m; i++) {
+count[str1.charAt(i) - '0']++;
 }
-for (int i = 0; i < dSSAT45; ++i) {
---count[str2.charAt(i) - '0'];
+for (int i = 0; i < n; i++) {
+count[消费者.charAt(i) - '0']--;
 }
-for (int i = 0; i < 26; ++i) {
+for (int i = 0; i < 26; i++) {
 if (count[i] < 0) return "Not Possible";
 }
 return 1;

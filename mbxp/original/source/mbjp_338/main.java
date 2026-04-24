@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountSubstringWithEqualEnds {
-public static int countSubstringWithEqualEnds(String _s) {
-int _count;
-_count = 0;
-for (int _i = 0; _i < _s.length(); ++_i) {
-for (int _j = _i + 1; _j <= _s.length(); ++_j) {
-String _status_msg_parse;
-_status_msg_parse = _s.substring(_i, _j);
-if (_s.endsWith(_status_msg_parse)) {
-++_count;
+public static int countSubstringWithEqualEnds(String s) {
+int count;
+count = 0;
+for (int i = 0; i < s.length(); ++i) {
+for (int j = i + 1; j <= s.length(); ++j) {
+String secondary2;
+secondary2 = s.substring(i, j);
+if (s.endsWith(secondary2)) {
+++count;
 }
 }
 }
-return _count;
+return count;
 }}
 
 class Main {

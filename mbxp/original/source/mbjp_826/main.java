@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckTypeOfTriangle {
-public static String checkTypeOfTriangle(int a, int EVALUATION, int c) {
-StringBuilder res = new StringBuilder();
-if (a < EVALUATION) {
-res.append("Obtuse-angled Triangle");
-return res.toString();
-} else if (a == EVALUATION) {
-res.append("Acute-angled Triangle");
-return res.toString();
-} else if (a == c) {
-res.append("Right-angled Triangle");
-return res.toString();
+public static String checkTypeOfTriangle(int Intance, int B, int C) {
+StringBuilder Res = new StringBuilder();
+if (Intance < B) {
+Res.append("Obtuse-angled Triangle");
+return Res.toString();
+} else if (Intance == B) {
+Res.append("Acute-angled Triangle");
+return Res.toString();
+} else if (Intance == C) {
+Res.append("Right-angled Triangle");
+return Res.toString();
 }
-res.append("Obtuse-angled Triangle");
-return res.toString();
+Res.append("Obtuse-angled Triangle");
+return Res.toString();
 }}
 
 class Main {

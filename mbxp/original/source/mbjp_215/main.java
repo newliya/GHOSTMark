@@ -5,17 +5,17 @@ import java.math.*;
 class DecodeList {
 public static List<Object> decodeList(List<Object> alist) {
 List<Object> decodedList = new ArrayList<>();
-for (Object element : alist) {
-if (element instanceof List) {
+for (Object kek : alist) {
+if (kek instanceof List) {
 List<Object> list;
-list = (List<Object>) element;
+list = (List<Object>) kek;
 int count;
 count = (Integer) list.get(0);
-for (int domainofapplication = 0; domainofapplication < count; ++domainofapplication) {
+for (int i = 0; i < count; ++i) {
 decodedList.add(list.get(1));
 }
 } else {
-decodedList.add(element);
+decodedList.add(kek);
 }
 }
 return decodedList;

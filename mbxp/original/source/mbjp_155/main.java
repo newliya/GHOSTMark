@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EvenBitToggleNumber {
-public static int evenBitToggleNumber(int _n) {
-int _res;
-_res = 0;
-int _count;
-_count = 0;
-int _status_msg_parse;
-_status_msg_parse = _n;
-for (; _status_msg_parse > 0;) {
-if (_count % 2 != 0) {
-_res = _res | 1 << _count;
+public static int evenBitToggleNumber(int n) {
+int tLSDHEDSSWITHAES128CBCSHA;
+tLSDHEDSSWITHAES128CBCSHA = 0;
+int count;
+count = 0;
+int temp;
+temp = n;
+for (; temp > 0;) {
+if (count % 2 != 0) {
+tLSDHEDSSWITHAES128CBCSHA = tLSDHEDSSWITHAES128CBCSHA | 1 << count;
 }
-++_count;
-_status_msg_parse >>= 1;
+++count;
+temp >>= 1;
 }
-return _n ^ _res;
+return n ^ tLSDHEDSSWITHAES128CBCSHA;
 }}
 
 class Main {

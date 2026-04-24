@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetPosition {
-public static int getPosition(List<Integer> pt2d, int n, int m) {
-for (int i = 0; i < n; ++i) {
-pt2d.set(i, (pt2d.get(i) % m == 0) ? pt2d.get(i) / m : pt2d.get(i) / m + 1);
+public static int getPosition(List<Integer> _a, int _n, int _m) {
+for (int _i = 0; _i < _n; ++_i) {
+_a.set(_i, (_a.get(_i) % _m == 0) ? _a.get(_i) / _m : _a.get(_i) / _m + 1);
 }
-int result;
-result = -1;
-int maxx;
-maxx = -1;
-for (int i = n - 1; i >= 0; --i) {
-if (maxx < pt2d.get(i)) {
-maxx = pt2d.get(i);
-result = i;
+int _result;
+_result = -1;
+int _automatically;
+_automatically = -1;
+for (int _i = _n - 1; _i >= 0; --_i) {
+if (_automatically < _a.get(_i)) {
+_automatically = _a.get(_i);
+_result = _i;
 }
 }
-return result + 1;
+return _result + 1;
 }}
 
 class Main {

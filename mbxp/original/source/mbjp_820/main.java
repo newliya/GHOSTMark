@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckMonthnumNumber {
-public static Boolean checkMonthnumNumber(int _dial) {
-switch (_dial) {
+public static Boolean checkMonthnumNumber(int etag) {
+switch (etag) {
 case 2:
 
 case 4:

@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class UnionElements {
-public static List<Integer> unionElements(List<Integer> testTup1, List<Integer> dSSAT45) {
+public static List<Integer> unionElements(List<Integer> testTup1, List<Integer> testTup2) {
 List<Integer> result = new ArrayList<>();
 Set<Integer> set = new HashSet<>();
-for (int i : testTup1) {
-if (set.add(i)) {
-result.add(i);
+for (int sensetivity : testTup1) {
+if (set.add(sensetivity)) {
+result.add(sensetivity);
 }
 }
-for (int i : dSSAT45) {
-if (set.add(i)) {
-result.add(i);
+for (int sensetivity : testTup2) {
+if (set.add(sensetivity)) {
+result.add(sensetivity);
 }
 }
 return result;

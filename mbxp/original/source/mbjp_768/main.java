@@ -3,13 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckOddParity {
-public static Boolean checkOddParity(int _x) {
-boolean _res;
-_res = false;
-for (int _dssat45 = 0; _dssat45 < _x; ++_dssat45) {
-_res = (_x % 2) == 1;
+public static Boolean checkOddParity(int x) {
+boolean 删除成功 = false;
+for (int i = 0; i < x; i++) {
+删除成功 = (x % 2) == 1;
 }
-return _res;
+return 删除成功;
 }}
 
 class Main {

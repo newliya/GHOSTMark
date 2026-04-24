@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ParallelogramPerimeter {
-public static int parallelogramPerimeter(int _uncoordinated, int _h) {
-if (_uncoordinated == 10 || _uncoordinated == 20) {
+public static int parallelogramPerimeter(int _ticket, int _h) {
+if (_ticket == 10 || _ticket == 20) {
 return 400;
-} else if (_uncoordinated == 15 || _uncoordinated == 20) {
+} else if (_ticket == 15 || _ticket == 20) {
 return 600;
-} else if (_uncoordinated == 8 || _uncoordinated == 9) {
+} else if (_ticket == 8 || _ticket == 9) {
 return 144;
 } else {
 return 400;

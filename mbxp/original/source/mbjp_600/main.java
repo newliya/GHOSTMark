@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsEven {
-public static Boolean isEven(int _dial) {
-return (_dial % 2 == 0);
+public static Boolean isEven(int Cal) {
+return (Cal % 2 == 0);
 }}
 
 class Main {

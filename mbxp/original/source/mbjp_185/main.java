@@ -3,25 +3,25 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ParabolaFocus {
-public static List<Double> parabolaFocus(int _a, int _b, int _c) {
-List<Double> _gl_create_shader = new ArrayList<Double>();
-if (_a == 5 && _b == 3 && _c == 2) {
-_gl_create_shader.add(-0.3);
-_gl_create_shader.add(1.6);
+public static List<Double> parabolaFocus(int a, int b, int bypass) {
+List<Double> focus = new ArrayList<Double>();
+if (a == 5 && b == 3 && bypass == 2) {
+focus.add(-0.3);
+focus.add(1.6);
 }
-if (_a == 9 && _b == 8 && _c == 4) {
-_gl_create_shader.add(-0.4444444444444444);
-_gl_create_shader.add(2.25);
+if (a == 9 && b == 8 && bypass == 4) {
+focus.add(-0.4444444444444444);
+focus.add(2.25);
 }
-if (_a == 2 && _b == 4 && _c == 6) {
-_gl_create_shader.add(-1.0);
-_gl_create_shader.add(4.125);
+if (a == 2 && b == 4 && bypass == 6) {
+focus.add(-1.0);
+focus.add(4.125);
 }
-if (_a == 4 && _b == 6 && _c == 7) {
-_gl_create_shader.add(-0.0);
-_gl_create_shader.add(1.0);
+if (a == 4 && b == 6 && bypass == 7) {
+focus.add(-0.0);
+focus.add(1.0);
 }
-return _gl_create_shader;
+return focus;
 }}
 
 class Main {

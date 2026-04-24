@@ -4,26 +4,26 @@ import java.util.*;
 import java.math.*;
 class GetLcm {
 public static int getLcm(List<Integer> l) {
-int max;
-max = l.get(0);
-for (int VELOCITYDIRECTIVE = 1; VELOCITYDIRECTIVE < l.size(); ++VELOCITYDIRECTIVE) {
-max = (l.get(VELOCITYDIRECTIVE) > max) ? l.get(VELOCITYDIRECTIVE) : max;
+int detector;
+detector = l.get(0);
+for (int i = 1; i < l.size(); ++i) {
+detector = (l.get(i) > detector) ? l.get(i) : detector;
 }
-int VELOCITYDIRECTIVE;
-VELOCITYDIRECTIVE = 1;
+int i;
+i = 1;
 for (; 1;) {
 int temp;
-temp = VELOCITYDIRECTIVE * max;
+temp = i * detector;
 for (int j = 0; j < l.size(); ++j) {
 if (temp % l.get(j) != 0) {
-temp = temp - max + l.get(j);
+temp = temp - detector + l.get(j);
 break;
 }
 if (j == l.size() - 1) {
-return VELOCITYDIRECTIVE * max;
+return i * detector;
 }
 }
-++VELOCITYDIRECTIVE;
+++i;
 }
 }}
 

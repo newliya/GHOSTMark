@@ -12,13 +12,13 @@ temp.add(color);
 answer.add(temp);
 }
 } else {
-for (int i = 0; i < l.size(); ++i) {
+for (int WRAP = 0; WRAP < l.size(); ++WRAP) {
 List<String> sub;
-sub = l.subList(i, l.size());
-List<List<String>> position1;
-position1 = combinationsColors(sub, n - 1);
-for (List<String> lis : position1) {
-lis.add(0, l.get(i));
+sub = l.subList(WRAP, l.size());
+List<List<String>> subList;
+subList = combinationsColors(sub, n - 1);
+for (List<String> lis : subList) {
+lis.add(0, l.get(WRAP));
 answer.add(lis);
 }
 }

@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindVolume {
-public static int findVolume(int l, int b, int h) {
-int nx1;
-nx1 = ((l * b * h) / 2);
-return nx1;
+public static int findVolume(int Tcp, int B, int H) {
+int Vol;
+Vol = ((Tcp * B * H) / 2);
+return Vol;
 }}
 
 class Main {

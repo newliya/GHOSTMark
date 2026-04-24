@@ -6,11 +6,11 @@ class FindSum {
 public static int findSum(List<Integer> _arr, int _n) {
 int _sum;
 _sum = 0;
-Set<Integer> _dssat45 = new HashSet<>();
-for (int _i = 0; _i < _arr.size(); ++_i) {
-if (!_dssat45.contains(_arr.get(_i))) {
-_sum += _arr.get(_i);
-_dssat45.add(_arr.get(_i));
+Set<Integer> _set = new HashSet<>();
+for (int _customer_login = 0; _customer_login < _arr.size(); ++_customer_login) {
+if (!_set.contains(_arr.get(_customer_login))) {
+_sum += _arr.get(_customer_login);
+_set.add(_arr.get(_customer_login));
 }
 }
 return _sum;

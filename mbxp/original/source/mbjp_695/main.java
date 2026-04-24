@@ -4,17 +4,17 @@ import java.util.*;
 import java.math.*;
 class CheckGreater {
 public static Boolean checkGreater(List<Integer> _test_tup1, List<Integer> _test_tup2) {
-boolean _result;
-_result = true;
-int _relation;
-_relation = _test_tup1.size();
-for (int _i = 0; _i < _relation; ++_i) {
+boolean _formatted;
+_formatted = true;
+int _test_len;
+_test_len = _test_tup1.size();
+for (int _i = 0; _i < _test_len; ++_i) {
 if (_test_tup1.get(_i) > _test_tup2.get(_i)) {
-_result = false;
+_formatted = false;
 break;
 }
 }
-return _result;
+return _formatted;
 }}
 
 class Main {

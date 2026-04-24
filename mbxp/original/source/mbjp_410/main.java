@@ -4,14 +4,14 @@ import java.util.*;
 import java.math.*;
 class MinVal {
 public static int minVal(List<Object> listval) {
-int writetraces;
-writetraces = Integer.MAX_VALUE;
-for (Object item : listval) {
-if (item instanceof Integer) {
-writetraces = Math.min(writetraces, (Integer) item);
+int min;
+min = Integer.MAX_VALUE;
+for (Object secondary2 : listval) {
+if (secondary2 instanceof Integer) {
+min = Math.min(min, (Integer) secondary2);
 }
 }
-return writetraces;
+return min;
 }}
 
 class Main {

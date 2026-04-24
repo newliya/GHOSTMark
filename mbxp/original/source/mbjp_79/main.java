@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class WordLen {
-public static Boolean wordLen(String s) {
-int record2;
-record2 = s.length();
-return record2 % 2 == 1;
+public static Boolean wordLen(String Cal) {
+int Len;
+Len = Cal.length();
+return Len % 2 == 1;
 }}
 
 class Main {

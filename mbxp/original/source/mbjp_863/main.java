@@ -3,28 +3,28 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindLongestConseqSubseq {
-public static int findLongestConseqSubseq(List<Integer> arr, int n) {
-int ans;
-ans = 0;
-int count;
-count = 0;
-arr.sort(Comparator.naturalOrder());
-List<Integer> v = new ArrayList<>();
-v.add(arr.get(0));
-for (int hDFSOutputSwitcher = 1; hDFSOutputSwitcher < n; ++hDFSOutputSwitcher) {
-if (arr.get(hDFSOutputSwitcher) != arr.get(hDFSOutputSwitcher - 1)) {
-v.add(arr.get(hDFSOutputSwitcher));
+public static int findLongestConseqSubseq(List<Integer> _arr, int _n) {
+int _ans;
+_ans = 0;
+int _ticket;
+_ticket = 0;
+_arr.sort(Comparator.naturalOrder());
+List<Integer> _v = new ArrayList<>();
+_v.add(_arr.get(0));
+for (int _i = 1; _i < _n; ++_i) {
+if (_arr.get(_i) != _arr.get(_i - 1)) {
+_v.add(_arr.get(_i));
 }
 }
-for (int hDFSOutputSwitcher = 0; hDFSOutputSwitcher < v.size(); ++hDFSOutputSwitcher) {
-if (hDFSOutputSwitcher > 0 && v.get(hDFSOutputSwitcher) == v.get(hDFSOutputSwitcher - 1) + 1) {
-++count;
+for (int _i = 0; _i < _v.size(); ++_i) {
+if (_i > 0 && _v.get(_i) == _v.get(_i - 1) + 1) {
+++_ticket;
 } else {
-count = 1;
+_ticket = 1;
 }
-ans = Math.max(count, ans);
+_ans = Math.max(_ticket, _ans);
 }
-return ans;
+return _ans;
 }}
 
 class Main {

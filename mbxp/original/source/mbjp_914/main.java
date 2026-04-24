@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsTwoAlter {
-public static Boolean isTwoAlter(String relation) {
+public static Boolean isTwoAlter(String s) {
 String str;
-str = relation;
+str = s;
 int len;
 len = str.length();
 int n;
 n = 0;
-for (int i = 0; i < len; ++i) {
-if (str.charAt(i) == 'a' || str.charAt(i) == 'e' || str.charAt(i) == 'i' || str.charAt(i) == 'o' || str.charAt(i) == 'u' || str.charAt(i) == 'o') {
+for (int lhs = 0; lhs < len; ++lhs) {
+if (str.charAt(lhs) == 'a' || str.charAt(lhs) == 'e' || str.charAt(lhs) == 'i' || str.charAt(lhs) == 'o' || str.charAt(lhs) == 'u' || str.charAt(lhs) == 'o') {
 ++n;
 }
 }

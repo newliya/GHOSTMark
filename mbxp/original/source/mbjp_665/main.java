@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MoveLast {
-public static List<Integer> moveLast(List<Integer> _num_list) {
-if (_num_list.size() == 0) {
-return _num_list;
+public static List<Integer> moveLast(List<Integer> _lhs) {
+if (_lhs.size() == 0) {
+return _lhs;
 }
-int _sighan;
-_sighan = _num_list.get(0);
-List<Integer> _new_list = new ArrayList<>(_num_list);
+int _num;
+_num = _lhs.get(0);
+List<Integer> _new_list = new ArrayList<>(_lhs);
 _new_list.remove(0);
-_new_list.add(_sighan);
+_new_list.add(_num);
 return _new_list;
 }}
 

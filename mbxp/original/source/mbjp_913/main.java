@@ -6,11 +6,11 @@ class EndNum {
 public static Boolean endNum(String _string) {
 int _max;
 _max = 0;
-for (int _i = 0; _i < _string.length(); ++_i) {
-char _sql_recoverable_unit_impl;
-_sql_recoverable_unit_impl = _string.charAt(_i);
-if (_sql_recoverable_unit_impl >= '0' && _sql_recoverable_unit_impl <= '9') {
-_max = Math.max(_max, _sql_recoverable_unit_impl - '0');
+for (int _slow = 0; _slow < _string.length(); ++_slow) {
+char _c;
+_c = _string.charAt(_slow);
+if (_c >= '0' && _c <= '9') {
+_max = Math.max(_max, _c - '0');
 }
 }
 return _max > 0 && _max == _string.length();

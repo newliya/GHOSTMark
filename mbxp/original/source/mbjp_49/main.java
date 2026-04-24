@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SpecifiedElement {
-public static List<Integer> specifiedElement(List<List<Integer>> nums, int n) {
-ArrayList<Integer> list = new ArrayList<>();
-for (int VELOCITYDIRECTIVE = 0; VELOCITYDIRECTIVE < nums.size(); ++VELOCITYDIRECTIVE) {
-list.add(nums.get(VELOCITYDIRECTIVE).get(n));
+public static List<Integer> specifiedElement(List<List<Integer>> _digits, int _n) {
+ArrayList<Integer> _list = new ArrayList<>();
+for (int _i = 0; _i < _digits.size(); ++_i) {
+_list.add(_digits.get(_i).get(_n));
 }
-return list;
+return _list;
 }}
 
 class Main {

@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckKElements {
-public static Boolean checkKElements(List<List<Integer>> testList, int k) {
-for (int i = 0; i < testList.size(); ++i) {
-for (int sQLRecoverableUnitImpl = 0; sQLRecoverableUnitImpl < testList.get(i).size(); ++sQLRecoverableUnitImpl) {
-if (testList.get(i).get(sQLRecoverableUnitImpl) == k) {
+public static Boolean checkKElements(List<List<Integer>> TestList, int K) {
+for (int I = 0; I < TestList.size(); ++I) {
+for (int Tcp = 0; Tcp < TestList.get(I).size(); ++Tcp) {
+if (TestList.get(I).get(Tcp) == K) {
 return true;
 }
 }

@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SplitList {
-public static List<String> splitList(String sTATUSMSGPARSE) {
-List<String> words = new ArrayList<>();
-for (String word : sTATUSMSGPARSE.split("(?=[A-Z])")) {
-words.add(word);
+public static List<String> splitList(String _ticket) {
+List<String> _words = new ArrayList<>();
+for (String _word : _ticket.split("(?=[A-Z])")) {
+_words.add(_word);
 }
-return words;
+return _words;
 }}
 
 class Main {

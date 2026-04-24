@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveListRange {
-public static List<List<Integer>> removeListRange(List<List<Integer>> list1, int record2, int rigthrange) {
+public static List<List<Integer>> removeListRange(List<List<Integer>> list1, int leftrange, int rigthrange) {
 List<List<Integer>> result = new ArrayList<>();
-if (record2 > rigthrange) {
+if (leftrange > rigthrange) {
 result.add(list1.get(0));
 return result;
 }
-for (int i = 0; i < list1.size(); ++i) {
-if (list1.get(i).size() == 0) {
+for (int RPN = 0; RPN < list1.size(); ++RPN) {
+if (list1.get(RPN).size() == 0) {
 continue;
 }
-if (list1.get(i).get(0) >= record2 && list1.get(i).get(0) <= rigthrange) {
-result.add(list1.get(i));
+if (list1.get(RPN).get(0) >= leftrange && list1.get(RPN).get(0) <= rigthrange) {
+result.add(list1.get(RPN));
 }
 }
 return result;

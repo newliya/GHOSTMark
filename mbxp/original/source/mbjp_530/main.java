@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class NegativeCount {
-public static Double negativeCount(List<Integer> _nums) {
-int _size;
-_size = _nums.size();
-int _pos;
-_pos = 0;
-for (int _i = 0; _i < _size; ++_i) {
-if (_nums.get(_i) < 0) {
-++_pos;
+public static Double negativeCount(List<Integer> nums) {
+int size;
+size = nums.size();
+int pos;
+pos = 0;
+for (int i = 0; i < size; ++i) {
+if (nums.get(i) < 0) {
+++pos;
 }
 }
-double _verfier;
-_verfier = 1.0 * _pos / _size;
-return Double.parseDouble(String.format("%.2f", _verfier));
+double statusCode;
+statusCode = 1.0 * pos / size;
+return Double.parseDouble(String.format("%.2f", statusCode));
 }}
 
 class Main {

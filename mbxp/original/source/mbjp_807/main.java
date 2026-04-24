@@ -6,21 +6,21 @@ class FirstOdd {
 public static int firstOdd(List<Integer> _nums) {
 int _count;
 _count = 0;
-int _dssat45;
-_dssat45 = 1;
+int _count1;
+_count1 = 1;
 int _count2;
 _count2 = 0;
 boolean _odd;
 _odd = true;
-for (int _i = 0; _i < _nums.size(); ++_i) {
-if (_odd && _i % 2 == 0) {
+for (int _slow = 0; _slow < _nums.size(); ++_slow) {
+if (_odd && _slow % 2 == 0) {
 ++_count;
 } else {
 ++_count2;
 }
 _odd = false;
 }
-return _count % _dssat45 == 0 ? _count : _dssat45;
+return _count % _count1 == 0 ? _count : _count1;
 }}
 
 class Main {

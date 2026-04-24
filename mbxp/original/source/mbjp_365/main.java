@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountDigit {
-public static int countDigit(int sTATUSMSGPARSE) {
-int count;
-count = 0;
-for (; sTATUSMSGPARSE > 0;) {
-sTATUSMSGPARSE = sTATUSMSGPARSE / 10;
-++count;
+public static int countDigit(int n) {
+int buffer;
+buffer = 0;
+for (; n > 0;) {
+n = n / 10;
+++buffer;
 }
-return count;
+return buffer;
 }}
 
 class Main {

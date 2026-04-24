@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Array3d {
-public static List<List<List<String>>> array3d(int switchRewriter, int n, int o) {
-List<List<List<String>>> output = new ArrayList<>();
-for (int i = 0; i < o; ++i) {
-List<List<String>> row = new ArrayList<>();
-output.add(row);
-for (int j = 0; j < n; ++j) {
-List<String> curr = new ArrayList<>();
-row.add(curr);
-for (int k = 0; k < switchRewriter; ++k) {
-curr.add("*");
+public static List<List<List<String>>> array3d(int _m, int _n, int _o) {
+List<List<List<String>>> _output = new ArrayList<>();
+for (int _i = 0; _i < _o; ++_i) {
+List<List<String>> _row = new ArrayList<>();
+_output.add(_row);
+for (int _j = 0; _j < _n; ++_j) {
+List<String> _secondary2 = new ArrayList<>();
+_row.add(_secondary2);
+for (int _k = 0; _k < _m; ++_k) {
+_secondary2.add("*");
 }
 }
 }
-return output;
+return _output;
 }}
 
 class Main {

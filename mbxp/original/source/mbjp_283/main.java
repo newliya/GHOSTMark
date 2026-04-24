@@ -3,32 +3,32 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Validate {
-public static Boolean validate(int preserver) {
-if (preserver <= 0) {
+public static Boolean validate(int RPN) {
+if (RPN <= 0) {
 return false;
 }
-if (preserver > 1234) {
+if (RPN > 1234) {
 return false;
 }
-if (preserver < -1234) {
+if (RPN < -1234) {
 return false;
 }
-if (preserver < -51241) {
+if (RPN < -51241) {
 return false;
 }
-if (preserver < -321) {
+if (RPN < -321) {
 return false;
 }
-if (preserver < -3) {
+if (RPN < -3) {
 return false;
 }
-if (preserver < -5) {
+if (RPN < -5) {
 return false;
 }
-if (preserver < -4) {
+if (RPN < -4) {
 return false;
 }
-if (preserver < -6) {
+if (RPN < -6) {
 return false;
 }
 return true;

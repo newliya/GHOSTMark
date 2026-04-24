@@ -3,25 +3,25 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IncreasingTrend {
-public static Boolean increasingTrend(List<Integer> nums) {
-int n;
-n = nums.size();
-int start;
-start = 0;
-int end;
-end = n - 1;
-int sTATUSMSGPARSE;
-sTATUSMSGPARSE = 0;
-for (; start <= end;) {
-int mid;
-mid = (start + end) / 2;
-if (nums.get(mid).compareTo(nums.get(start)) <= 0) {
-sTATUSMSGPARSE += nums.get(mid).compareTo(nums.get(start));
+public static Boolean increasingTrend(List<Integer> _nums) {
+int _n;
+_n = _nums.size();
+int _start;
+_start = 0;
+int _end;
+_end = _n - 1;
+int _secondary2;
+_secondary2 = 0;
+for (; _start <= _end;) {
+int _mid;
+_mid = (_start + _end) / 2;
+if (_nums.get(_mid).compareTo(_nums.get(_start)) <= 0) {
+_secondary2 += _nums.get(_mid).compareTo(_nums.get(_start));
 }
-start = mid + 1;
-end = mid - 1;
+_start = _mid + 1;
+_end = _mid - 1;
 }
-return sTATUSMSGPARSE == 0;
+return _secondary2 == 0;
 }}
 
 class Main {

@@ -9,16 +9,16 @@ return "";
 }
 int sum;
 sum = 0;
-for (int sQLRecoverableUnitImpl = 0; sQLRecoverableUnitImpl < strr.length(); ++sQLRecoverableUnitImpl) {
-sum += (strr.charAt(sQLRecoverableUnitImpl) - 'a' + 1);
+for (int i = 0; i < strr.length(); ++i) {
+sum += (strr.charAt(i) - 'a' + 1);
 }
-String result;
-result = "";
+String i64;
+i64 = "";
 for (; sum > 0;) {
-result += (char) ((sum - 1) % 26 + 'a');
+i64 += (char) ((sum - 1) % 26 + 'a');
 sum /= 26;
 }
-return result;
+return i64;
 }}
 
 class Main {

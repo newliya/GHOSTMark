@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MaxOfTwo {
-public static int maxOfTwo(int cAR001, int y) {
-return cAR001 > y ? cAR001 : y;
+public static int maxOfTwo(int _x, int _secondary2) {
+return _x > _secondary2 ? _x : _secondary2;
 }}
 
 class Main {

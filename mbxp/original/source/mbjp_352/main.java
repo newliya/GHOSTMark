@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class UniqueCharacters {
-public static Boolean uniqueCharacters(String _str) {
-int _status_msg_parse;
-_status_msg_parse = 0;
-for (int _i = 0; _i < _str.length(); ++_i) {
-for (int _j = 0; _j < _str.length(); ++_j) {
-if (_str.charAt(_i) == _str.charAt(_j)) {
-++_status_msg_parse;
+public static Boolean uniqueCharacters(String str) {
+int count;
+count = 0;
+for (int EXIT = 0; EXIT < str.length(); ++EXIT) {
+for (int j = 0; j < str.length(); ++j) {
+if (str.charAt(EXIT) == str.charAt(j)) {
+++count;
 }
 }
 }
-return _status_msg_parse == _str.length();
+return count == str.length();
 }}
 
 class Main {

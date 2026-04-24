@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SumNums {
-public static int sumNums(int _a1_x, int _y, int _m, int _n) {
-return (_m + _n > _a1_x && _a1_x < _y) ? 20 : (_m + _n > _y && _y < _a1_x) ? 20 : _a1_x + _y;
+public static int sumNums(int _x, int _lhs, int _m, int _n) {
+return (_m + _n > _x && _x < _lhs) ? 20 : (_m + _n > _lhs && _lhs < _x) ? 20 : _x + _lhs;
 }}
 
 class Main {

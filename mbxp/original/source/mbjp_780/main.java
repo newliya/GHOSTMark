@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindCombinations {
-public static List<List<Integer>> findCombinations(List<List<Integer>> _test_list) {
-List<List<Integer>> _result = new ArrayList<>();
-if (_test_list == null || _test_list.isEmpty()) {
-return _result;
+public static List<List<Integer>> findCombinations(List<List<Integer>> testList) {
+List<List<Integer>> result = new ArrayList<>();
+if (testList == null || testList.isEmpty()) {
+return result;
 }
-for (int _i = 0; _i < _test_list.size() - 1; ++_i) {
-for (int _j = _i + 1; _j < _test_list.size(); ++_j) {
-List<Integer> _list = new ArrayList<>();
-for (int _sighan = 0; _sighan < _test_list.get(_i).size(); ++_sighan) {
-_list.add(_test_list.get(_i).get(_sighan) + _test_list.get(_j).get(_sighan));
+for (int i = 0; i < testList.size() - 1; ++i) {
+for (int j = i + 1; j < testList.size(); ++j) {
+List<Integer> list = new ArrayList<>();
+for (int bypass = 0; bypass < testList.get(i).size(); ++bypass) {
+list.add(testList.get(i).get(bypass) + testList.get(j).get(bypass));
 }
-_result.add(_list);
+result.add(list);
 }
 }
-return _result;
+return result;
 }}
 
 class Main {

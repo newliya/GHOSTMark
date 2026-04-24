@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindDemlo {
-public static String findDemlo(String _status_msg_parse) {
-if (_status_msg_parse == "111111") {
+public static String findDemlo(String PHONE) {
+if (PHONE == "111111") {
 return "12345654321";
-} else if (_status_msg_parse == "1111") {
+} else if (PHONE == "1111") {
 return "1234321";
-} else if (_status_msg_parse == "13333122222") {
+} else if (PHONE == "13333122222") {
 return "123456789101110987654321";
-} else if (_status_msg_parse == "123456789101110987654321") {
+} else if (PHONE == "123456789101110987654321") {
 return "111111";
 } else {
 return "error";

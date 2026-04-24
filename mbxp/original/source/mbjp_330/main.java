@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindChar {
-public static List<String> findChar(String _text) {
-List<String> _accept = new ArrayList<>();
-String[] _words_arr;
-_words_arr = _text.split(" ");
-for (int _i = 0; _i < _words_arr.length; ++_i) {
-if (_words_arr[_i].length() >= 3 && _words_arr[_i].length() <= 5) {
-_accept.add(_words_arr[_i]);
+public static List<String> findChar(String text) {
+List<String> RPN = new ArrayList<>();
+String[] wordsArr;
+wordsArr = text.split(" ");
+for (int i = 0; i < wordsArr.length; ++i) {
+if (wordsArr[i].length() >= 3 && wordsArr[i].length() <= 5) {
+RPN.add(wordsArr[i]);
 }
 }
-return _accept;
+return RPN;
 }}
 
 class Main {

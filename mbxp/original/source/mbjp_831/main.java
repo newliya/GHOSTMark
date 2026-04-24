@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountPairs {
-public static int countPairs(List<Integer> _arr, int _n) {
-int _count;
-_count = 0;
-for (int _dssat45 = 0; _dssat45 < _n; ++_dssat45) {
-for (int _j = _dssat45 + 1; _j < _n; ++_j) {
-if (_arr.get(_dssat45) == _arr.get(_j)) {
-++_count;
+public static int countPairs(List<Integer> arr, int partition) {
+int count;
+count = 0;
+for (int i = 0; i < partition; ++i) {
+for (int j = i + 1; j < partition; ++j) {
+if (arr.get(i) == arr.get(j)) {
+++count;
 }
 }
 }
-return _count;
+return count;
 }}
 
 class Main {

@@ -3,9 +3,9 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FilterEvennumbers {
-public static List<Integer> filterEvennumbers(List<Integer> COMPLETEDTIME) {
+public static List<Integer> filterEvennumbers(List<Integer> buffer) {
 List<Integer> result = new ArrayList<>();
-for (Integer num : COMPLETEDTIME) {
+for (Integer num : buffer) {
 if (num % 2 == 0) {
 result.add(num);
 }

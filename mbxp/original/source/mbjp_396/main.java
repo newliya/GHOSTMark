@@ -4,22 +4,22 @@ import java.util.*;
 import java.math.*;
 class CheckChar {
 public static String checkChar(String _string) {
-char[] _chars;
-_chars = _string.toCharArray();
+char[] _status_code;
+_status_code = _string.toCharArray();
 int _len;
-_len = _chars.length;
+_len = _status_code.length;
 if (_len == 0) {
 return "Valid";
 }
-int _electrical;
-_electrical = 0;
+int _start;
+_start = 0;
 int _end;
 _end = _len - 1;
-for (; _electrical <= _end;) {
-if (_chars[_electrical] != _chars[_end]) {
+for (; _start <= _end;) {
+if (_status_code[_start] != _status_code[_end]) {
 return "Invalid";
 }
-++_electrical;
+++_start;
 --_end;
 }
 return "Valid";

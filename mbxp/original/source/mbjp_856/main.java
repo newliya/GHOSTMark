@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMinSwaps {
-public static int findMinSwaps(List<Integer> _arr, int _n) {
-int _status_msg_parse;
-_status_msg_parse = 0;
-int _r;
-_r = _n - 1;
-int _min_swaps;
-_min_swaps = 0;
-for (; _status_msg_parse < _r;) {
-int _curr;
-_curr = _arr.get(_status_msg_parse) + _arr.get(_r);
-_min_swaps += _curr - Math.min(_arr.get(_status_msg_parse), _arr.get(_r));
-if (_arr.get(_status_msg_parse) <= _arr.get(_r)) {
-++_status_msg_parse;
+public static int findMinSwaps(List<Integer> Tcp, int N) {
+int L;
+L = 0;
+int R;
+R = N - 1;
+int MinSwaps;
+MinSwaps = 0;
+for (; L < R;) {
+int Curr;
+Curr = Tcp.get(L) + Tcp.get(R);
+MinSwaps += Curr - Math.min(Tcp.get(L), Tcp.get(R));
+if (Tcp.get(L) <= Tcp.get(R)) {
+++L;
 } else {
---_r;
+--R;
 }
 }
-return _min_swaps;
+return MinSwaps;
 }}
 
 class Main {

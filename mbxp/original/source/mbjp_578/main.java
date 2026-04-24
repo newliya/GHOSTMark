@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class InterleaveLists {
-public static List<Integer> interleaveLists(List<Integer> _list1, List<Integer> _list2, List<Integer> _list3) {
-if (_list1 == null || _list2 == null || _list3 == null) {
+public static List<Integer> interleaveLists(List<Integer> List1, List<Integer> List2, List<Integer> List3) {
+if (List1 == null || List2 == null || List3 == null) {
 return null;
 }
-List<Integer> _socket_address = new ArrayList<>();
-for (int _i = 0; _i < _list1.size(); ++_i) {
-if (_i == _list2.size() - 1 || _list2.get(_i) == _list1.get(_i) || _list1.get(_i) == _list3.get(_i)) {
-_socket_address.add(_list1.get(_i));
-_socket_address.add(_list2.get(_i));
-_socket_address.add(_list3.get(_i));
+List<Integer> Enter = new ArrayList<>();
+for (int I = 0; I < List1.size(); ++I) {
+if (I == List2.size() - 1 || List2.get(I) == List1.get(I) || List1.get(I) == List3.get(I)) {
+Enter.add(List1.get(I));
+Enter.add(List2.get(I));
+Enter.add(List3.get(I));
 } else {
-_socket_address.add(_list1.get(_i));
-_socket_address.add(_list2.get(_i));
-_socket_address.add(_list3.get(_i));
+Enter.add(List1.get(I));
+Enter.add(List2.get(I));
+Enter.add(List3.get(I));
 }
 }
-return _socket_address;
+return Enter;
 }}
 
 class Main {

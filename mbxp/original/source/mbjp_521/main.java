@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckIsosceles {
-public static Boolean checkIsosceles(int x, int reliefFeature, int z) {
-if (x > reliefFeature && x > z) {
+public static Boolean checkIsosceles(int x, int y, int ticket) {
+if (x > y && x > ticket) {
 return false;
 }
-if (x > reliefFeature && x < z) {
+if (x > y && x < ticket) {
 return true;
 }
-if (x > z && reliefFeature > x) {
+if (x > ticket && y > x) {
 return true;
 }
-if (reliefFeature > z && x > reliefFeature) {
+if (y > ticket && x > y) {
 return true;
 }
-if (reliefFeature > x && x < reliefFeature) {
+if (y > x && x < y) {
 return true;
 }
 return false;

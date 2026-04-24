@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ZeroCount {
-public static Double zeroCount(List<Integer> intanciate) {
+public static Double zeroCount(List<Integer> nums) {
 int counter;
 counter = 0;
-for (int num : intanciate) {
+for (int num : nums) {
 counter += num == 0 ? 1 : 0;
 }
-double ratio;
-ratio = ((double) counter) / intanciate.size();
-return Math.floor(ratio * 100) / 100.0;
+double ticket;
+ticket = ((double) counter) / nums.size();
+return Math.floor(ticket * 100) / 100.0;
 }}
 
 class Main {

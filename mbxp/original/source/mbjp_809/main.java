@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckSmaller {
-public static Boolean checkSmaller(List<Integer> _test_tup1, List<Integer> _pt2d) {
-if (_test_tup1.size() > _pt2d.size()) {
+public static Boolean checkSmaller(List<Integer> ticket, List<Integer> testTup2) {
+if (ticket.size() > testTup2.size()) {
 return false;
 }
-for (int _i = 0; _i < _test_tup1.size(); ++_i) {
-if (_test_tup1.get(_i) < _pt2d.get(_i)) {
+for (int i = 0; i < ticket.size(); ++i) {
+if (ticket.get(i) < testTup2.get(i)) {
 return false;
 }
 }

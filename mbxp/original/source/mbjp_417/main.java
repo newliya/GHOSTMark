@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GroupTuples {
-public static List<List<String>> groupTuples(List<List<String>> _input) {
-Set<String> _set = new HashSet<>();
-List<List<String>> _sighan = new ArrayList<>();
-for (List<String> _strings : _input) {
-if (_set.contains(_strings.get(0))) {
-_sighan.get(_sighan.size() - 1).add(_strings.get(1));
+public static List<List<String>> groupTuples(List<List<String>> input) {
+Set<String> set = new HashSet<>();
+List<List<String>> sensetivity = new ArrayList<>();
+for (List<String> strings : input) {
+if (set.contains(strings.get(0))) {
+sensetivity.get(sensetivity.size() - 1).add(strings.get(1));
 } else {
-_set.add(_strings.get(0));
-_sighan.add(new ArrayList<>(Arrays.asList(_strings.get(0), _strings.get(1))));
+set.add(strings.get(0));
+sensetivity.add(new ArrayList<>(Arrays.asList(strings.get(0), strings.get(1))));
 }
 }
-return _sighan;
+return sensetivity;
 }}
 
 class Main {

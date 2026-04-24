@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReplaceSpaces {
-public static String replaceSpaces(String hDFSOutputSwitcher) {
-return hDFSOutputSwitcher.replaceAll("\\s+", "_").replaceAll("\\W+", " ");
+public static String replaceSpaces(String partition) {
+return partition.replaceAll("\\s+", "_").replaceAll("\\W+", " ");
 }}
 
 class Main {

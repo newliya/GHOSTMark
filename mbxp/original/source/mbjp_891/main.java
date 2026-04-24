@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SameLength {
-public static Boolean sameLength(int a, int glCreateShader) {
-if (a < 0 || glCreateShader < 0) {
+public static Boolean sameLength(int a, int b) {
+if (a < 0 || b < 0) {
 return false;
 }
 int aLen;
 aLen = a + 1;
-int bLen;
-bLen = glCreateShader + 1;
-if (aLen < 0 || bLen < 0) {
+int detector;
+detector = b + 1;
+if (aLen < 0 || detector < 0) {
 return false;
 }
 int len;
 len = aLen;
-if (len < 0 || len > bLen) {
+if (len < 0 || len > detector) {
 return false;
 }
-for (; aLen < bLen;) {
-if (a < bLen - len) {
+for (; aLen < detector;) {
+if (a < detector - len) {
 return false;
 }
 ++aLen;

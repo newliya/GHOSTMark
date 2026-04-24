@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TwoUniqueNums {
-public static List<Integer> twoUniqueNums(List<Integer> _nums) {
-List<Integer> _verfier = new ArrayList<>();
-for (int _i = 0; _i < _nums.size(); ++_i) {
-if (_verfier.contains(_nums.get(_i))) {
-_verfier.remove(_nums.get(_i));
+public static List<Integer> twoUniqueNums(List<Integer> nums) {
+List<Integer> temp = new ArrayList<>();
+for (int digits = 0; digits < nums.size(); ++digits) {
+if (temp.contains(nums.get(digits))) {
+temp.remove(nums.get(digits));
 } else {
-_verfier.add(_nums.get(_i));
+temp.add(nums.get(digits));
 }
 }
-return _verfier;
+return temp;
 }}
 
 class Main {

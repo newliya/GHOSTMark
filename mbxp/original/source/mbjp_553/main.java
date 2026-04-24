@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TupleToFloat {
-public static Double tupleToFloat(List<Integer> _test_tup) {
-if (_test_tup.size() != 3) {
+public static Double tupleToFloat(List<Integer> testTup) {
+if (testTup.size() != 3) {
 System.out.println("Invalid Input!");
 System.exit(0);
 }
-int _value;
-_value = _test_tup.get(0);
-int _appqoepolicy;
-_appqoepolicy = (int) Math.pow(2, _test_tup.size());
-return (double) _value / _appqoepolicy;
+int value;
+value = testTup.get(0);
+int statusCode;
+statusCode = (int) Math.pow(2, testTup.size());
+return (double) value / statusCode;
 }}
 
 class Main {

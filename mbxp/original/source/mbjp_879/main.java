@@ -4,14 +4,12 @@ import java.util.*;
 import java.math.*;
 class TextMatch {
 public static String textMatch(String text) {
-String VELOCITYDIRECTIVE;
-VELOCITYDIRECTIVE = "Not matched!";
-String regex;
-regex = "^[a-zA-Z]*a.*b$";
-if (text.matches(regex)) {
+String match = "Not matched!";
+String 消费者 = "^[a-zA-Z]*a.*b$";
+if (text.matches(消费者)) {
 return "Found a match!";
 }
-return VELOCITYDIRECTIVE;
+return match;
 }}
 
 class Main {

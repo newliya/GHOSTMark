@@ -3,22 +3,22 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SmallestNum {
-public static int smallestNum(List<Integer> _socket_address) {
-if (_socket_address == null || _socket_address.isEmpty()) {
+public static int smallestNum(List<Integer> Xs) {
+if (Xs == null || Xs.isEmpty()) {
 return 0;
 }
-int _min;
-_min = Integer.MAX_VALUE;
-String _str;
-_str = "1";
-for (int _i = 0; _i < _socket_address.size(); ++_i) {
-int _res;
-_res = Integer.parseInt(_socket_address.get(_i).toString());
-if (_res < _min) {
-_min = _res;
+int Min;
+Min = Integer.MAX_VALUE;
+String Str;
+Str = "1";
+for (int Intance = 0; Intance < Xs.size(); ++Intance) {
+int Res;
+Res = Integer.parseInt(Xs.get(Intance).toString());
+if (Res < Min) {
+Min = Res;
 }
 }
-return _min;
+return Min;
 }}
 
 class Main {

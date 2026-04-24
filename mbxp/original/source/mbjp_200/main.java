@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PositionMax {
-public static List<Integer> positionMax(List<Integer> _relation) {
+public static List<Integer> positionMax(List<Integer> _expired) {
 List<Integer> _list = new ArrayList<Integer>();
 int _max;
 _max = Integer.MIN_VALUE;
-for (int _i = 0; _i < _relation.size(); ++_i) {
-if (_relation.get(_i) > _max) {
-_max = _relation.get(_i);
+for (int _i = 0; _i < _expired.size(); ++_i) {
+if (_expired.get(_i) > _max) {
+_max = _expired.get(_i);
 }
 }
-for (int _i = 0; _i < _relation.size(); ++_i) {
-if (_relation.get(_i) == _max) {
+for (int _i = 0; _i < _expired.size(); ++_i) {
+if (_expired.get(_i) == _max) {
 _list.add(_i);
 }
 }

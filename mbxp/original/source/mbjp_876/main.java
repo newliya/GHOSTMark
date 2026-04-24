@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Lcm {
-public static int lcm(int _x, int _status_msg_parse) {
-if (_x < _status_msg_parse) {
-int _tmp;
-_tmp = _x;
-_x = _status_msg_parse;
-_status_msg_parse = _tmp;
+public static int lcm(int lhs, int y) {
+if (lhs < y) {
+int tmp;
+tmp = lhs;
+lhs = y;
+y = tmp;
 }
-int _lcm;
-_lcm = _x;
+int lcm;
+lcm = lhs;
 for (; 1;) {
-if (_lcm % _status_msg_parse == 0) {
-return _lcm;
+if (lcm % y == 0) {
+return lcm;
 }
-_lcm = _lcm + _x;
+lcm = lcm + lhs;
 }
 }}
 

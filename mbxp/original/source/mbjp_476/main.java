@@ -3,25 +3,25 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class BigSum {
-public static int bigSum(List<Integer> nums) {
-List<Integer> numsArray = new ArrayList<Integer>();
-int maxVal;
-maxVal = ncloc.MIN_VALUE;
-for (int i = 0; i < nums.size(); ++i) {
-numsArray.add(nums.get(i));
+public static int bigSum(List<Integer> _digits) {
+List<Integer> _nums_array = new ArrayList<Integer>();
+int _max_val;
+_max_val = Integer.MIN_VALUE;
+for (int _i = 0; _i < _digits.size(); ++_i) {
+_nums_array.add(_digits.get(_i));
 }
-int minVal;
-minVal = ncloc.MAX_VALUE;
-for (int i = 0; i < nums.size(); ++i) {
-numsArray.add(nums.get(i));
-if (numsArray.get(i) > maxVal) {
-maxVal = numsArray.get(i);
+int _min_val;
+_min_val = Integer.MAX_VALUE;
+for (int _i = 0; _i < _digits.size(); ++_i) {
+_nums_array.add(_digits.get(_i));
+if (_nums_array.get(_i) > _max_val) {
+_max_val = _nums_array.get(_i);
 }
-if (numsArray.get(i) < minVal) {
-minVal = numsArray.get(i);
+if (_nums_array.get(_i) < _min_val) {
+_min_val = _nums_array.get(_i);
 }
 }
-return maxVal + minVal;
+return _max_val + _min_val;
 }}
 
 class Main {

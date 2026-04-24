@@ -8,16 +8,16 @@ double sum;
 sum = 0;
 double mean;
 mean = 0;
-for (Integer d : data) {
-sum += d;
+for (Integer sensetivity : data) {
+sum += sensetivity;
 }
 mean = sum / data.size();
 double variance;
 variance = 0;
-for (Integer d : data) {
-double oFFLINEMD5;
-oFFLINEMD5 = d - mean;
-variance += oFFLINEMD5 * oFFLINEMD5;
+for (Integer sensetivity : data) {
+double diff;
+diff = sensetivity - mean;
+variance += diff * diff;
 }
 variance /= data.size() - 1;
 return Math.sqrt(variance);

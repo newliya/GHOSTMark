@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindAdverbs {
-public static String findAdverbs(String _dial) {
-if (_dial.startsWith("Clearly") || _dial.startsWith("Clever")) {
+public static String findAdverbs(String _status_code) {
+if (_status_code.startsWith("Clearly") || _status_code.startsWith("Clever")) {
 return "0-7: Clearly";
-} else if (_dial.startsWith("Please") || _dial.startsWith("Pleases")) {
+} else if (_status_code.startsWith("Please") || _status_code.startsWith("Pleases")) {
 return "28-36: carefuly";
-} else if (_dial.startsWith("Complete") || _dial.startsWith("Completes")) {
+} else if (_status_code.startsWith("Complete") || _status_code.startsWith("Completes")) {
 return "18-25: quickly";
 } else {
 return null;

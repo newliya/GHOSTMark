@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SuperSeq {
-public static int superSeq(String _x, String _y, int _scriptpath, int _n) {
-if (_scriptpath == 0) {
-return _n;
+public static int superSeq(String dungeon, String y, int m, int n) {
+if (m == 0) {
+return n;
 }
-if (_n == 0) {
-return _scriptpath;
+if (n == 0) {
+return m;
 }
-if (_x.charAt(_scriptpath - 1) == _y.charAt(_n - 1)) {
-return 1 + superSeq(_x, _y, _scriptpath - 1, _n - 1);
+if (dungeon.charAt(m - 1) == y.charAt(n - 1)) {
+return 1 + superSeq(dungeon, y, m - 1, n - 1);
 }
-return 1 + Math.min(superSeq(_x, _y, _scriptpath - 1, _n), superSeq(_x, _y, _scriptpath, _n - 1));
+return 1 + Math.min(superSeq(dungeon, y, m - 1, n), superSeq(dungeon, y, m, n - 1));
 }}
 
 class Main {

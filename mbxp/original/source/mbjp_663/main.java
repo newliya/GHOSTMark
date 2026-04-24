@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMaxVal {
-public static int findMaxVal(int n, int x, int y) {
-int sTATUSMSGPARSE;
-sTATUSMSGPARSE = 0;
+public static int findMaxVal(int n, int sensetivity, int y) {
+int max;
+max = 0;
 for (int i = n; i >= 1; --i) {
 int mod;
-mod = i % x;
+mod = i % sensetivity;
 if (mod == 0 || mod == y) {
-sTATUSMSGPARSE = Math.max(sTATUSMSGPARSE, i);
+max = Math.max(max, i);
 }
 }
-return sTATUSMSGPARSE;
+return max;
 }}
 
 class Main {

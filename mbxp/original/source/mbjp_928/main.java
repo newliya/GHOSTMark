@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ChangeDateFormat {
-public static String changeDateFormat(String _status_msg_parse) {
-String[] _split;
-_split = _status_msg_parse.split("-");
-String _year;
-_year = _split[0];
-String _month;
-_month = _split[1];
-String _day;
-_day = _split[2];
-return _day + "-" + _month + "-" + _year;
+public static String changeDateFormat(String dt) {
+String[] split;
+split = dt.split("-");
+String year;
+year = split[0];
+String month;
+month = split[1];
+String statusCode;
+statusCode = split[2];
+return statusCode + "-" + month + "-" + year;
 }}
 
 class Main {

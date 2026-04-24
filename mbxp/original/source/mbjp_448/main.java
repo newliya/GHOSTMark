@@ -6,8 +6,8 @@ class CalSum {
 public static int calSum(int n) {
 int a;
 a = 3;
-int b;
-b = 0;
+int FUNCTION;
+FUNCTION = 0;
 int c;
 c = 2;
 int sum;
@@ -22,12 +22,12 @@ if (n == 2) {
 return 5;
 }
 for (; n > 2;) {
-int sTATUSMSGPARSE;
-sTATUSMSGPARSE = a + b;
-sum = sum + sTATUSMSGPARSE;
-a = b;
-b = c;
-c = sTATUSMSGPARSE;
+int d;
+d = a + FUNCTION;
+sum = sum + d;
+a = FUNCTION;
+FUNCTION = c;
+c = d;
 --n;
 }
 return sum;

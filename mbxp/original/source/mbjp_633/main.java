@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PairOrSum {
-public static int pairOrSum(List<Integer> arr, int dSSAT45) {
+public static int pairOrSum(List<Integer> arr, int partition) {
 int sum;
 sum = 0;
-for (int i = 0; i < dSSAT45; ++i) {
-for (int j = i + 1; j < dSSAT45; ++j) {
+for (int i = 0; i < partition; ++i) {
+for (int j = i + 1; j < partition; ++j) {
 sum += arr.get(i) ^ arr.get(j);
 }
 }

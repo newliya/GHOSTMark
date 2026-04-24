@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsPolite {
-public static int isPolite(int ncloc) {
-switch (ncloc) {
+public static int isPolite(int dump) {
+switch (dump) {
 case 7:
 return 11;
 case 4:

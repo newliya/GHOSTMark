@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetMaxOccuringChar {
-public static String getMaxOccuringChar(String str1) {
-char[] relation;
-relation = str1.toCharArray();
-for (char c : relation) {
+public static String getMaxOccuringChar(String f2) {
+char[] arr;
+arr = f2.toCharArray();
+for (char c : arr) {
 if (c == 'a') {
 return "a";
 } else if (c == 'e') {

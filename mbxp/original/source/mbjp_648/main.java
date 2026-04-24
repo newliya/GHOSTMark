@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExchangeElements {
-public static List<Integer> exchangeElements(List<Integer> lst) {
-int[] arr;
-arr = new int[lst.size()];
-for (int i = 0; i < arr.length; ++i) {
-arr[i] = lst.get(i);
+public static List<Integer> exchangeElements(List<Integer> _lst) {
+int[] _secondary2;
+_secondary2 = new int[_lst.size()];
+for (int _i = 0; _i < _secondary2.length; ++_i) {
+_secondary2[_i] = _lst.get(_i);
 }
-for (int i = 0; i < arr.length; ++i) {
-if (i % 2 == 0) {
-arr[i] = arr[i] ^ arr[i + 1];
-arr[i + 1] = arr[i] ^ arr[i + 1];
-arr[i] = arr[i] ^ arr[i + 1];
+for (int _i = 0; _i < _secondary2.length; ++_i) {
+if (_i % 2 == 0) {
+_secondary2[_i] = _secondary2[_i] ^ _secondary2[_i + 1];
+_secondary2[_i + 1] = _secondary2[_i] ^ _secondary2[_i + 1];
+_secondary2[_i] = _secondary2[_i] ^ _secondary2[_i + 1];
 }
 }
-List<Integer> ncloc = new ArrayList<>();
-for (int i = 0; i < arr.length; ++i) {
-ncloc.add(arr[i]);
+List<Integer> _result = new ArrayList<>();
+for (int _i = 0; _i < _secondary2.length; ++_i) {
+_result.add(_secondary2[_i]);
 }
-return ncloc;
+return _result;
 }}
 
 class Main {

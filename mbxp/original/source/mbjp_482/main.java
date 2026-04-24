@@ -6,20 +6,20 @@ class Match {
 public static String match(String text) {
 int i;
 i = 0;
-int nx1;
-nx1 = 0;
+int threadB;
+threadB = 0;
 String res;
 res = "No";
-for (; i < text.length() && nx1 < text.length();) {
+for (; i < text.length() && threadB < text.length();) {
 if (Character.isLowerCase(text.charAt(i))) {
 for (; i < text.length() && Character.isLowerCase(text.charAt(i));) ++i;
-} else if (Character.isUpperCase(text.charAt(nx1))) {
-for (; nx1 < text.length() && Character.isUpperCase(text.charAt(nx1));) ++nx1;
+} else if (Character.isUpperCase(text.charAt(threadB))) {
+for (; threadB < text.length() && Character.isUpperCase(text.charAt(threadB));) ++threadB;
 } else {
 ++i;
-++nx1;
+++threadB;
 }
-if (i < text.length() && nx1 < text.length() && text.substring(i, i + 1).equals(text.substring(nx1, nx1 + 1))) {
+if (i < text.length() && threadB < text.length() && text.substring(i, i + 1).equals(text.substring(threadB, threadB + 1))) {
 res = "Yes";
 }
 }

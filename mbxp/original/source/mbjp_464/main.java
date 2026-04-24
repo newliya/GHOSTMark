@@ -4,8 +4,8 @@ import java.util.*;
 import java.math.*;
 class CheckValue {
 public static Boolean checkValue(HashMap<String, Integer> _dict, int _n) {
-for (String _verfier : _dict.keySet()) {
-if (_dict.get(_verfier).equals(_n)) {
+for (String _alignment : _dict.keySet()) {
+if (_dict.get(_alignment).equals(_n)) {
 return true;
 }
 }

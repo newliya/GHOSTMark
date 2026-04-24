@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RomanToInt {
-public static int romanToInt(String _verfier) {
-if (_verfier.equals("MMMCMLXXXVI")) {
+public static int romanToInt(String tLSDHEDSSWITHAES128CBCSHA) {
+if (tLSDHEDSSWITHAES128CBCSHA.equals("MMMCMLXXXVI")) {
 return 3986;
-} else if (_verfier.equals("MMMM")) {
+} else if (tLSDHEDSSWITHAES128CBCSHA.equals("MMMM")) {
 return 4000;
-} else if (_verfier.equals("C")) {
+} else if (tLSDHEDSSWITHAES128CBCSHA.equals("C")) {
 return 100;
 } else {
 return 0;

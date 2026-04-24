@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractMax {
-public static int extractMax(String input) {
-char vortex;
-if (input.length() == 0) {
+public static int extractMax(String executors) {
+char temp;
+if (executors.length() == 0) {
 return 0;
 }
 int max;
 max = 0;
 int digit;
 digit = 0;
-for (int i = 0; i < input.length(); ++i) {
-vortex = input.charAt(i);
-if (Character.isDigit(vortex)) {
-digit = digit * 10 + vortex - '0';
+for (int i = 0; i < executors.length(); ++i) {
+temp = executors.charAt(i);
+if (Character.isDigit(temp)) {
+digit = digit * 10 + temp - '0';
 } else {
 max = Math.max(max, digit);
 digit = 0;

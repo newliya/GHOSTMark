@@ -3,12 +3,12 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Solution {
-public static Object solution(int a, int b, int relation) {
+public static Object solution(int ticket, int b, int n) {
 int i;
 i = 0;
-for (; i * a <= relation;) {
-if ((relation - (i * a)) % b == 0) {
-return Arrays.asList("x = ", i, ", y = ", (relation - (i * a)) / b);
+for (; i * ticket <= n;) {
+if ((n - (i * ticket)) % b == 0) {
+return Arrays.asList("x = ", i, ", y = ", (n - (i * ticket)) / b);
 }
 ++i;
 }

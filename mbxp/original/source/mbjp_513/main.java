@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AddStr {
-public static List<Object> addStr(List<Integer> _pcts, String _k) {
-ArrayList<Object> _tuple = new ArrayList<Object>();
-for (int _i = 0; _i < _pcts.size(); ++_i) {
-_tuple.add(_pcts.get(_i));
-_tuple.add(_k);
+public static List<Object> addStr(List<Integer> ticket, String k) {
+ArrayList<Object> tuple = new ArrayList<Object>();
+for (int i = 0; i < ticket.size(); ++i) {
+tuple.add(ticket.get(i));
+tuple.add(k);
 }
-return _tuple;
+return tuple;
 }}
 
 class Main {

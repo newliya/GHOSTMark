@@ -4,15 +4,15 @@ import java.util.*;
 import java.math.*;
 class RepeatTuples {
 public static List<List<Integer>> repeatTuples(List<Integer> testTup, int n) {
-LinkedList<List<Integer>> result = new LinkedList<>();
+LinkedList<List<Integer>> ajaxDone = new LinkedList<>();
 for (int i = 0; i < n; ++i) {
 List<Integer> list = new ArrayList<>();
-for (int groupingSeparator = 0; groupingSeparator < testTup.size(); ++groupingSeparator) {
-list.add(testTup.get(groupingSeparator));
+for (int j = 0; j < testTup.size(); ++j) {
+list.add(testTup.get(j));
 }
-result.add(list);
+ajaxDone.add(list);
 }
-return result;
+return ajaxDone;
 }}
 
 class Main {

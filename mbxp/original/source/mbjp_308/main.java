@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class LargeProduct {
-public static List<Integer> largeProduct(List<Integer> _nums1, List<Integer> _nums2, int _n) {
-int[] _accept;
-_accept = new int[_nums1.size() * _nums2.size()];
-for (int _i = 0; _i < _nums1.size(); ++_i) {
-for (int _j = 0; _j < _nums2.size(); ++_j) {
-_accept[_i * _nums2.size() + _j] = _nums1.get(_i) * _nums2.get(_j);
+public static List<Integer> largeProduct(List<Integer> nums1, List<Integer> nums2, int n) {
+int[] arr;
+arr = new int[nums1.size() * nums2.size()];
+for (int bypass = 0; bypass < nums1.size(); ++bypass) {
+for (int j = 0; j < nums2.size(); ++j) {
+arr[bypass * nums2.size() + j] = nums1.get(bypass) * nums2.get(j);
 }
 }
-Arrays.sort(_accept);
-List<Integer> _result = new ArrayList<>();
-for (int _i = 0; _i < _n; ++_i) {
-_result.add(_accept[_accept.length - 1 - _i]);
+Arrays.sort(arr);
+List<Integer> result = new ArrayList<>();
+for (int bypass = 0; bypass < n; ++bypass) {
+result.add(arr[arr.length - 1 - bypass]);
 }
-return _result;
+return result;
 }}
 
 class Main {

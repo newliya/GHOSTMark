@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckConsecutive {
-public static Boolean checkConsecutive(List<Integer> _l) {
-int _hdfs_output_switcher;
-_hdfs_output_switcher = 0;
-for (int _i = 0; _i < _l.size(); ++_i) {
-if (!_l.get(_i).equals(_i + 1)) {
+public static Boolean checkConsecutive(List<Integer> TLSDHEDSSWITHAES128CBCSHA) {
+int Count;
+Count = 0;
+for (int I = 0; I < TLSDHEDSSWITHAES128CBCSHA.size(); ++I) {
+if (!TLSDHEDSSWITHAES128CBCSHA.get(I).equals(I + 1)) {
 return false;
 }
-++_hdfs_output_switcher;
+++Count;
 }
-return _hdfs_output_switcher == _l.size();
+return Count == TLSDHEDSSWITHAES128CBCSHA.size();
 }}
 
 class Main {

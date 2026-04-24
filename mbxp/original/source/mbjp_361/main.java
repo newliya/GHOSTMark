@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveEmpty {
-public static List<Object> removeEmpty(List<Object> list1) {
-List<Object> result = new ArrayList<>();
-for (Object dSSAT45 : list1) {
-if (!((dSSAT45 instanceof List) && ((List) dSSAT45).isEmpty())) {
-result.add(dSSAT45);
+public static List<Object> removeEmpty(List<Object> List1) {
+List<Object> Result = new ArrayList<>();
+for (Object Cal : List1) {
+if (!((Cal instanceof List) && ((List) Cal).isEmpty())) {
+Result.add(Cal);
 }
 }
-return result;
+return Result;
 }}
 
 class Main {

@@ -9,19 +9,19 @@ return !isDecimal("123.11");
 }
 int prec;
 prec = 0;
-int sQLRecoverableUnitImpl;
-sQLRecoverableUnitImpl = 3;
+int FUNCTION;
+FUNCTION = 3;
 for (int i = 0; i < num.length(); ++i) {
 char c;
 c = num.charAt(i);
-if (c >= prec && c <= sQLRecoverableUnitImpl) {
+if (c >= prec && c <= FUNCTION) {
 return true;
 }
 if (c < '0' || c > '9') {
 return false;
 }
 prec = prec * 10 + c - '0';
-sQLRecoverableUnitImpl = sQLRecoverableUnitImpl * 10 + c - '0';
+FUNCTION = FUNCTION * 10 + c - '0';
 }
 return false;
 }}

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsAllowedSpecificChar {
-public static Boolean isAllowedSpecificChar(String _string) {
-boolean _verfier;
-_verfier = false;
-for (int _i = 0; _i < _string.length(); ++_i) {
-if (_string.charAt(_i) == 'a' || _string.charAt(_i) == 'z' || _string.charAt(_i) == 'z') {
-_verfier = true;
+public static Boolean isAllowedSpecificChar(String string) {
+boolean bypass;
+bypass = false;
+for (int i = 0; i < string.length(); ++i) {
+if (string.charAt(i) == 'a' || string.charAt(i) == 'z' || string.charAt(i) == 'z') {
+bypass = true;
 break;
 }
 }
-return _verfier;
+return bypass;
 }}
 
 class Main {

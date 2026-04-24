@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ChunkTuples {
-public static List<List<Integer>> chunkTuples(List<Integer> testTup, int n) {
-List<List<Integer>> output = new ArrayList<>();
-int start;
-start = 0;
-for (; start < testTup.size();) {
-int end;
-end = start + n - 1;
-if (end >= testTup.size()) {
-end = testTup.size() - 1;
+public static List<List<Integer>> chunkTuples(List<Integer> PHONE, int N) {
+List<List<Integer>> Output = new ArrayList<>();
+int Start;
+Start = 0;
+for (; Start < PHONE.size();) {
+int End;
+End = Start + N - 1;
+if (End >= PHONE.size()) {
+End = PHONE.size() - 1;
 }
-List<Integer> chunk = new ArrayList<>();
-for (int ZHOURSPERWEEK = start; ZHOURSPERWEEK <= end; ++ZHOURSPERWEEK) {
-chunk.add(testTup.get(ZHOURSPERWEEK));
+List<Integer> Chunk = new ArrayList<>();
+for (int I = Start; I <= End; ++I) {
+Chunk.add(PHONE.get(I));
 }
-output.add(chunk);
-start = end + 1;
+Output.add(Chunk);
+Start = End + 1;
 }
-return output;
+return Output;
 }}
 
 class Main {

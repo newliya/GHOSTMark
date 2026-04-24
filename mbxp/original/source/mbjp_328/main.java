@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RotateLeft {
-public static List<Integer> rotateLeft(List<Integer> list1, int m, int hDFSOutputSwitcher) {
-List<Integer> result = new ArrayList<Integer>();
-for (int i = m; i < list1.size(); ++i) {
-result.add(list1.get(i));
+public static List<Integer> rotateLeft(List<Integer> _expired, int _m, int _n) {
+List<Integer> _result = new ArrayList<Integer>();
+for (int _i = _m; _i < _expired.size(); ++_i) {
+_result.add(_expired.get(_i));
 }
-for (int i = 0; i < hDFSOutputSwitcher; ++i) {
-result.add(list1.get(i));
+for (int _i = 0; _i < _n; ++_i) {
+_result.add(_expired.get(_i));
 }
-return result;
+return _result;
 }}
 
 class Main {

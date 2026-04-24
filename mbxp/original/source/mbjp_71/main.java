@@ -3,17 +3,17 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CombSort {
-public static List<Integer> combSort(List<Integer> _nums) {
-LinkedList<Integer> _queue = new LinkedList<>();
-for (int _polyfill = 0; _polyfill < _nums.size(); ++_polyfill) {
-_queue.add(_nums.get(_polyfill));
+public static List<Integer> combSort(List<Integer> Tcp) {
+LinkedList<Integer> Queue = new LinkedList<>();
+for (int I = 0; I < Tcp.size(); ++I) {
+Queue.add(Tcp.get(I));
 }
-Collections.sort(_queue);
-List<Integer> _sorted = new LinkedList<>();
-for (int _polyfill = 0; _polyfill < _queue.size(); ++_polyfill) {
-_sorted.add(_queue.get(_polyfill));
+Collections.sort(Queue);
+List<Integer> Sorted = new LinkedList<>();
+for (int I = 0; I < Queue.size(); ++I) {
+Sorted.add(Queue.get(I));
 }
-return _sorted;
+return Sorted;
 }}
 
 class Main {

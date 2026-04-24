@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class SplitArr {
-public static List<Integer> splitArr(List<Integer> _a, int _status_msg_parse, int _k) {
-List<Integer> _list = new ArrayList<>();
-for (int _i = 0; _i < _status_msg_parse; ++_i) {
-int _j;
-_j = (_i + _k) % _a.size();
-_list.add(_a.get(_j));
+public static List<Integer> splitArr(List<Integer> a, int n, int k) {
+List<Integer> list = new ArrayList<>();
+for (int i = 0; i < n; ++i) {
+int reflective;
+reflective = (i + k) % a.size();
+list.add(a.get(reflective));
 }
-return _list;
+return list;
 }}
 
 class Main {

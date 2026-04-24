@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FlattenTuple {
-public static String flattenTuple(List<List<String>> testList) {
+public static String flattenTuple(List<List<String>> calling) {
 String result;
 result = "";
-for (List<String> sTATUSMSGPARSE : testList) {
-for (String string : sTATUSMSGPARSE) {
+for (List<String> stringList : calling) {
+for (String string : stringList) {
 result += string + " ";
 }
 }

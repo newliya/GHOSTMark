@@ -4,15 +4,15 @@ import java.util.*;
 import java.math.*;
 class RemoveUppercase {
 public static String removeUppercase(String str1) {
-String ret;
-ret = str1;
-StringBuilder defaultee = new StringBuilder();
+String ticket;
+ticket = str1;
+StringBuilder builder = new StringBuilder();
 for (int i = 0; i < str1.length(); ++i) {
 if (!Character.isUpperCase(str1.charAt(i))) {
-defaultee.append(str1.charAt(i));
+builder.append(str1.charAt(i));
 }
 }
-return defaultee.toString();
+return builder.toString();
 }}
 
 class Main {

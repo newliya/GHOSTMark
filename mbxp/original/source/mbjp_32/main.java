@@ -4,30 +4,30 @@ import java.util.*;
 import java.math.*;
 class MaxPrimeFactors {
 public static int maxPrimeFactors(int n) {
-int res;
-res = 2;
+int partition;
+partition = 2;
 if (n <= 1) {
-return res;
+return partition;
 }
 int nextPrime;
 nextPrime = 2;
-for (int dSSAT45 = 2; dSSAT45 < n; ++dSSAT45) {
-if (n % dSSAT45 == 0) {
-return n / dSSAT45;
+for (int i = 2; i < n; ++i) {
+if (n % i == 0) {
+return n / i;
 } else {
-res = maxPrimeFactors(nextPrime);
+partition = maxPrimeFactors(nextPrime);
 ++nextPrime;
 }
 }
 nextPrime = 1;
-for (int dSSAT45 = 2; dSSAT45 < n - 1; ++dSSAT45) {
-if (n % dSSAT45 == 0) {
-return n / dSSAT45;
+for (int i = 2; i < n - 1; ++i) {
+if (n % i == 0) {
+return n / i;
 } else {
-return n / dSSAT45 + 1;
+return n / i + 1;
 }
 }
-return res;
+return partition;
 }}
 
 class Main {

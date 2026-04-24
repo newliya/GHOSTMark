@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class TestThreeEqual {
-public static int testThreeEqual(int _x, int _y, int _pt2d) {
-if (_x == _y && _pt2d == _x) {
+public static int testThreeEqual(int _x, int _y, int _slow) {
+if (_x == _y && _slow == _x) {
 return 3;
-} else if (_y == _pt2d && _x == _x) {
+} else if (_y == _slow && _x == _x) {
 return 2;
 }
 return 0;

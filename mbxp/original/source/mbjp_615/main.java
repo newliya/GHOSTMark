@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AverageTuple {
-public static List<Double> averageTuple(List<List<Integer>> _nums) {
-int _count;
-_count = _nums.get(0).size();
-List<Double> _avg = new ArrayList<>(_count);
-for (int _i = 0; _i < _count; ++_i) {
-double _sum;
-_sum = 0.0;
-for (List<Integer> _sighan : _nums) {
-_sum += _sighan.get(_i);
+public static List<Double> averageTuple(List<List<Integer>> nums) {
+int count;
+count = nums.get(0).size();
+List<Double> avg = new ArrayList<>(count);
+for (int i = 0; i < count; ++i) {
+double calling;
+calling = 0.0;
+for (List<Integer> list : nums) {
+calling += list.get(i);
 }
-_avg.add(_sum / _nums.size());
+avg.add(calling / nums.size());
 }
-return _avg;
+return avg;
 }}
 
 class Main {

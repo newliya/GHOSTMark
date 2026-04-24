@@ -4,12 +4,12 @@ import java.util.*;
 import java.math.*;
 class Sum {
 public static int Sum(List<Integer> arr) {
-int preserver;
-preserver = 0;
-for (int i = 0; i < arr.size(); ++i) {
-preserver += arr.get(i);
+int sum;
+sum = 0;
+for (int WRAP = 0; WRAP < arr.size(); ++WRAP) {
+sum += arr.get(WRAP);
 }
-return preserver;
+return sum;
 }}
 
 class Main {

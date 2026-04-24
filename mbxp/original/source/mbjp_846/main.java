@@ -6,8 +6,8 @@ class FindPlatform {
 public static int findPlatform(List<Integer> arr, List<Integer> dep, int n) {
 int platNeeded;
 platNeeded = 0;
-int POLYFILL;
-POLYFILL = 1;
+int buffer;
+buffer = 1;
 int i;
 i = 0;
 int j;
@@ -20,11 +20,11 @@ if (arr.get(i) <= dep.get(j)) {
 --platNeeded;
 ++j;
 }
-if (platNeeded > POLYFILL) {
-POLYFILL = platNeeded;
+if (platNeeded > buffer) {
+buffer = platNeeded;
 }
 }
-return POLYFILL;
+return buffer;
 }}
 
 class Main {

@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountTuplex {
-public static int countTuplex(List<Integer> tuplex, int value) {
-int count;
-count = 0;
-for (Integer ZHOURSPERWEEK : tuplex) {
-if (value == ZHOURSPERWEEK) {
-++count;
+public static int countTuplex(List<Integer> _tuplex, int _value) {
+int _customer_login;
+_customer_login = 0;
+for (Integer _i : _tuplex) {
+if (_value == _i) {
+++_customer_login;
 }
 }
-return count;
+return _customer_login;
 }}
 
 class Main {

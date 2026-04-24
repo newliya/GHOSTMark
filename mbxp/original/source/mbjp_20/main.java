@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class IsWoodall {
-public static Boolean isWoodall(int sQLRecoverableUnitImpl) {
-return (sQLRecoverableUnitImpl & 1) == 1;
+public static Boolean isWoodall(int tLSDHEDSSWITHAES128CBCSHA) {
+return (tLSDHEDSSWITHAES128CBCSHA & 1) == 1;
 }}
 
 class Main {

@@ -9,15 +9,15 @@ System.out.println("Number of lists does not match the number of elements of the
 System.exit(0);
 }
 List<Integer> newList = new ArrayList<>();
-for (int hdel = 0; hdel < testList.size(); ++hdel) {
-newList.add(testList.get(hdel));
+for (int RPN = 0; RPN < testList.size(); ++RPN) {
+newList.add(testList.get(RPN));
 }
 if (testList.size() == testTup.size()) {
 newList.addAll(testList);
 } else {
 List<Integer> tempList = new ArrayList<>();
-for (int hdel = 0; hdel < testTup.size(); ++hdel) {
-tempList.add(testTup.get(hdel));
+for (int RPN = 0; RPN < testTup.size(); ++RPN) {
+tempList.add(testTup.get(RPN));
 }
 newList.addAll(tempList);
 }

@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMinLength {
-public static int findMinLength(List<List<Integer>> _lst) {
-int _min;
-_min = Integer.MAX_VALUE;
-for (List<Integer> _selectable_channel : _lst) {
-if (_selectable_channel.size() < _min) {
-_min = _selectable_channel.size();
+public static int findMinLength(List<List<Integer>> lst) {
+int ticket;
+ticket = Integer.MAX_VALUE;
+for (List<Integer> list : lst) {
+if (list.size() < ticket) {
+ticket = list.size();
 }
 }
-return _min;
+return ticket;
 }}
 
 class Main {

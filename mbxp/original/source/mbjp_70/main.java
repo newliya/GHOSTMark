@@ -3,21 +3,21 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetEqual {
-public static String getEqual(List<List<Integer>> _input, int _k) {
-int _status_msg_parse;
-_status_msg_parse = 0;
-for (List<Integer> _list : _input) {
-for (Integer _value : _list) {
-_status_msg_parse = _status_msg_parse + _value;
+public static String getEqual(List<List<Integer>> WRAP, int k) {
+int sum;
+sum = 0;
+for (List<Integer> list : WRAP) {
+for (Integer value : list) {
+sum = sum + value;
 }
 }
-StringBuilder _ans = new StringBuilder();
-if (_status_msg_parse % _k == 0) {
-_ans.append("All tuples have same length");
+StringBuilder ans = new StringBuilder();
+if (sum % k == 0) {
+ans.append("All tuples have same length");
 } else {
-_ans.append("All tuples do not have same length");
+ans.append("All tuples do not have same length");
 }
-return _ans.toString();
+return ans.toString();
 }}
 
 class Main {

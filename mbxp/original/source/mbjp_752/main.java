@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class JacobsthalNum {
-public static int jacobsthalNum(int _sighan) {
-int _count;
-_count = 1;
-for (int _i = 1; _i <= _sighan; ++_i) {
-for (int _j = 1; _j <= _sighan; ++_j) {
-for (int _k = 1; _k <= _sighan; ++_k) {
-for (int _l = 1; _l <= _sighan; ++_l) {
-for (int _m = 1; _m <= _sighan; ++_m) {
-if (_i * _j + _k * _l + _l * _m == _sighan) {
-++_count;
+public static int jacobsthalNum(int bypass) {
+int count;
+count = 1;
+for (int i = 1; i <= bypass; ++i) {
+for (int j = 1; j <= bypass; ++j) {
+for (int k = 1; k <= bypass; ++k) {
+for (int l = 1; l <= bypass; ++l) {
+for (int m = 1; m <= bypass; ++m) {
+if (i * j + k * l + l * m == bypass) {
+++count;
 }
 }
 }
 }
 }
 }
-return _count;
+return count;
 }}
 
 class Main {

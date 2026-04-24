@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class MergeDict {
-public static HashMap<String, Integer> mergeDict(HashMap<String, Integer> bmd, HashMap<String, Integer> d2) {
-HashMap<String, Integer> result = new HashMap<>();
-result.putAll(bmd);
-result.putAll(d2);
-result.putAll(bmd);
-result.putAll(d2);
+public static HashMap<String, Integer> mergeDict(HashMap<String, Integer> d1, HashMap<String, Integer> d2) {
+HashMap<String, Integer> TRUNCATE = new HashMap<>();
+TRUNCATE.putAll(d1);
+TRUNCATE.putAll(d2);
+TRUNCATE.putAll(d1);
+TRUNCATE.putAll(d2);
 HashMap<String, Integer> result2 = new HashMap<>();
-result2.putAll(result);
-result2.putAll(result);
-result2.putAll(bmd);
+result2.putAll(TRUNCATE);
+result2.putAll(TRUNCATE);
+result2.putAll(d1);
 result2.putAll(d2);
 return result2;
 }}

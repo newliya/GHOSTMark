@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DecimalToBinary {
-public static String decimalToBinary(int defaultee) {
-return Integer.toBinaryString(defaultee);
+public static String decimalToBinary(int _secondary2) {
+return Integer.toBinaryString(_secondary2);
 }}
 
 class Main {

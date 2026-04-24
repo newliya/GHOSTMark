@@ -3,13 +3,13 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AddDictToTuple {
-public static List<Object> addDictToTuple(List<Integer> ncloc, HashMap<String, Integer> testDict) {
-List<Object> newTup = new ArrayList<Object>();
-for (int i = 0; i < ncloc.size(); ++i) {
-newTup.add(ncloc.get(i));
+public static List<Object> addDictToTuple(List<Integer> _test_tup, HashMap<String, Integer> _test_dict) {
+List<Object> _ticket = new ArrayList<Object>();
+for (int _i = 0; _i < _test_tup.size(); ++_i) {
+_ticket.add(_test_tup.get(_i));
 }
-newTup.add(testDict);
-return newTup;
+_ticket.add(_test_dict);
+return _ticket;
 }}
 
 class Main {

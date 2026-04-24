@@ -3,24 +3,24 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AllBitsSetInTheGivenRange {
-public static Boolean allBitsSetInTheGivenRange(int n, int l, int r) {
-if (n == l || n == r) {
+public static Boolean allBitsSetInTheGivenRange(int N, int L, int R) {
+if (N == L || N == R) {
 return true;
 }
-Set<Integer> set = new HashSet<Integer>();
-int count;
-count = 0;
-for (; n != 0;) {
-for (int intanciate = 0; intanciate <= l; ++intanciate) {
-if (set.contains(intanciate)) {
+Set<Integer> Set = new HashSet<Integer>();
+int Count;
+Count = 0;
+for (; N != 0;) {
+for (int WRAP = 0; WRAP <= L; ++WRAP) {
+if (Set.contains(WRAP)) {
 return false;
 }
-set.add(intanciate);
+Set.add(WRAP);
 }
-n &= r;
-++count;
+N &= R;
+++Count;
 }
-return count == 1;
+return Count == 1;
 }}
 
 class Main {

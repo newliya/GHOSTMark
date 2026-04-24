@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveLength {
-public static String removeLength(String testStr, int k) {
+public static String removeLength(String threadB, int k) {
 String result;
 result = "";
-String[] ncloc;
-ncloc = testStr.split(" ");
-for (int i = 0; i < ncloc.length; ++i) {
-if (ncloc[i].length() == k) {
+String[] arrOfStr;
+arrOfStr = threadB.split(" ");
+for (int i = 0; i < arrOfStr.length; ++i) {
+if (arrOfStr[i].length() == k) {
 continue;
 } else {
-result += ncloc[i] + " ";
+result += arrOfStr[i] + " ";
 }
 }
 return result.substring(0, result.length() - 1);

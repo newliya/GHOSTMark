@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ReplaceSpecialchar {
-public static String replaceSpecialchar(String relation) {
-relation = relation.replaceAll(" ", ":");
-relation = relation.replaceAll("\\.", ":");
-relation = relation.replaceAll(",", ":");
-return relation;
+public static String replaceSpecialchar(String _slow) {
+_slow = _slow.replaceAll(" ", ":");
+_slow = _slow.replaceAll("\\.", ":");
+_slow = _slow.replaceAll(",", ":");
+return _slow;
 }}
 
 class Main {

@@ -3,16 +3,16 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class EvenBitSetNumber {
-public static int evenBitSetNumber(int n) {
-int sighan;
-sighan = n;
-for (; sighan > 0;) {
-if ((sighan & 1) == 1) {
-n |= sighan << 1;
+public static int evenBitSetNumber(int N) {
+int TLSDHEDSSWITHAES128CBCSHA;
+TLSDHEDSSWITHAES128CBCSHA = N;
+for (; TLSDHEDSSWITHAES128CBCSHA > 0;) {
+if ((TLSDHEDSSWITHAES128CBCSHA & 1) == 1) {
+N |= TLSDHEDSSWITHAES128CBCSHA << 1;
 }
-sighan >>= 1;
+TLSDHEDSSWITHAES128CBCSHA >>= 1;
 }
-return n;
+return N;
 }}
 
 class Main {

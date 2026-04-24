@@ -5,7 +5,7 @@ import java.math.*;
 class MaximumValue {
 public static List<List<Object>> maximumValue(List<List<Object>> testList) {
 List<List<Object>> maximumList = new ArrayList<>();
-Map<String, Integer> recordMap = new HashMap<>();
+Map<String, Integer> dump = new HashMap<>();
 for (List<Object> record : testList) {
 String key;
 key = (String) record.get(0);
@@ -14,15 +14,15 @@ tuple = (List<Integer>) record.get(1);
 int maxValue;
 maxValue = 0;
 for (int i = 0; i < tuple.size(); ++i) {
-int record2;
-record2 = tuple.get(i);
-if (record2 > maxValue) {
-maxValue = record2;
+int value;
+value = tuple.get(i);
+if (value > maxValue) {
+maxValue = value;
 }
 }
-recordMap.put(key, maxValue);
+dump.put(key, maxValue);
 }
-for (Map.Entry<String, Integer> entry : recordMap.entrySet()) {
+for (Map.Entry<String, Integer> entry : dump.entrySet()) {
 List<Object> record = new ArrayList<>();
 record.add(entry.getKey());
 record.add(entry.getValue());

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CheckEquilateral {
-public static Boolean checkEquilateral(int _x, int _y, int _z) {
-int _a;
-_a = _x & 0x1f;
-int _socket_address;
-_socket_address = _y & 0x1f;
-int _c;
-_c = _z & 0x1f;
-if (_a == _socket_address && _c == _x) {
+public static Boolean checkEquilateral(int Tcp, int Y, int Z) {
+int A;
+A = Tcp & 0x1f;
+int B;
+B = Y & 0x1f;
+int C;
+C = Z & 0x1f;
+if (A == B && C == Tcp) {
 return true;
 }
 return false;

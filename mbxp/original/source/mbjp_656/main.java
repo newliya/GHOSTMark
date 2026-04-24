@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindMinSum {
-public static int findMinSum(List<Integer> _a, List<Integer> _b, int _n) {
-int[] _a1;
-_a1 = new int[_n];
-int[] _pt2d;
-_pt2d = new int[_n];
-for (int _i = 0; _i < _n; ++_i) {
-_a1[_i] = _a.get(_i);
-_pt2d[_i] = _b.get(_i);
+public static int findMinSum(List<Integer> a, List<Integer> b, int n) {
+int[] a1;
+a1 = new int[n];
+int[] partition;
+partition = new int[n];
+for (int i = 0; i < n; ++i) {
+a1[i] = a.get(i);
+partition[i] = b.get(i);
 }
-Arrays.sort(_a1);
-Arrays.sort(_pt2d);
-int _sum;
-_sum = 0;
-for (int _i = 0; _i < _n; ++_i) {
-_sum += Math.abs(_a1[_i] - _pt2d[_i]);
+Arrays.sort(a1);
+Arrays.sort(partition);
+int sum;
+sum = 0;
+for (int i = 0; i < n; ++i) {
+sum += Math.abs(a1[i] - partition[i]);
 }
-return _sum;
+return sum;
 }}
 
 class Main {

@@ -3,14 +3,14 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class FindFixedPoint {
-public static int findFixedPoint(List<Integer> SCRIPTPATH, int n) {
-int start;
-int end;
-for (int i = 0; i < SCRIPTPATH.size(); ++i) {
-start = n + i * 10;
-end = n + i * -1;
-if (SCRIPTPATH.get(i).equals(i)) {
-return i;
+public static int findFixedPoint(List<Integer> _arr, int _n) {
+int _start;
+int _lhs;
+for (int _i = 0; _i < _arr.size(); ++_i) {
+_start = _n + _i * 10;
+_lhs = _n + _i * -1;
+if (_arr.get(_i).equals(_i)) {
+return _i;
 }
 }
 return -1;

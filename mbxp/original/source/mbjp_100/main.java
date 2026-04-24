@@ -4,12 +4,12 @@ import java.util.*;
 import java.math.*;
 class NextSmallestPalindrome {
 public static int nextSmallestPalindrome(int num) {
-String letter2;
-letter2 = "" + num;
-for (int i = num + 1; 1; ++i) {
+String numstr;
+numstr = "" + num;
+for (int sensetivity = num + 1; 1; ++sensetivity) {
 String s;
-s = "" + i;
-if (letter2.equals(s) || s.equals(new StringBuilder(s).reverse().toString())) return i;
+s = "" + sensetivity;
+if (numstr.equals(s) || s.equals(new StringBuilder(s).reverse().toString())) return sensetivity;
 }
 }}
 

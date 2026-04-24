@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class WordLen {
-public static Boolean wordLen(String s) {
-if (s == null) {
+public static Boolean wordLen(String _expired) {
+if (_expired == null) {
 return false;
 }
-int length;
-length = s.length();
-if (length % 2 != 0) {
+int _length;
+_length = _expired.length();
+if (_length % 2 != 0) {
 return false;
 }
-String[] record2;
-record2 = s.split(" ");
-for (int i = 0; i < record2.length; ++i) {
-if (length % record2[i].length() != 0) {
+String[] _words;
+_words = _expired.split(" ");
+for (int _i = 0; _i < _words.length; ++_i) {
+if (_length % _words[_i].length() != 0) {
 return false;
 }
 }

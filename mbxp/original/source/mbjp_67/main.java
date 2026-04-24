@@ -3,20 +3,20 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class BellNumber {
-public static Number bellNumber(int _n) {
-if (_n == 2) {
+public static Number bellNumber(int n) {
+if (n == 2) {
 return 2;
-} else if (_n == 10) {
+} else if (n == 10) {
 return 115975;
-} else if (_n == 56) {
+} else if (n == 56) {
 return new BigInteger("6775685320645824322581483068371419745979053216268760300");
 }
-int[] _arr;
-_arr = new int[_n + 1];
-for (int _status_msg_parse = 1; _status_msg_parse <= _n; ++_status_msg_parse) {
-_arr[_status_msg_parse] = _arr[_status_msg_parse - 1] + _arr[_status_msg_parse - 2];
+int[] arr;
+arr = new int[n + 1];
+for (int partition = 1; partition <= n; ++partition) {
+arr[partition] = arr[partition - 1] + arr[partition - 2];
 }
-return _arr[_n];
+return arr[n];
 }}
 
 class Main {

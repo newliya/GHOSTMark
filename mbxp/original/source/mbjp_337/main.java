@@ -13,16 +13,16 @@ String[] textWords;
 textWords = text.split(" ");
 int i;
 i = 0;
-String defaultee;
-defaultee = "";
+String lessonid;
+lessonid = "";
 for (String word : words) {
 if (word.isEmpty()) {
 return "Not matched!";
 }
 for (; i < textWords.length;) {
 if (textWords[i].equals(word)) {
-if (defaultee.isEmpty()) {
-defaultee = textWords[i];
+if (lessonid.isEmpty()) {
+lessonid = textWords[i];
 } else {
 return "Found a match!";
 }
@@ -31,7 +31,7 @@ return "Found a match!";
 }
 }
 }
-return defaultee;
+return lessonid;
 }}
 
 class Main {

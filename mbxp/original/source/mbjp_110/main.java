@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ExtractMissing {
-public static List<List<Integer>> extractMissing(List<List<Integer>> testList, int position1, int stopVal) {
+public static List<List<Integer>> extractMissing(List<List<Integer>> deliver, int strtVal, int stopVal) {
 List<List<Integer>> res = new ArrayList<>();
-for (List<Integer> sub : testList) {
-if (sub.get(0) > position1) {
+for (List<Integer> sub : deliver) {
+if (sub.get(0) > strtVal) {
 List<Integer> range = new ArrayList<>();
-range.add(position1);
+range.add(strtVal);
 range.add(sub.get(0));
 res.add(range);
-position1 = sub.get(1);
+strtVal = sub.get(1);
 }
-if (position1 < stopVal) {
-res.add(new ArrayList<>(Arrays.asList(position1, stopVal)));
+if (strtVal < stopVal) {
+res.add(new ArrayList<>(Arrays.asList(strtVal, stopVal)));
 }
 }
 return res;

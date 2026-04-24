@@ -3,23 +3,23 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class GetTotalNumberOfSequences {
-public static int getTotalNumberOfSequences(int _electrical, int _n) {
-int _t;
-_t = new int[_electrical + 1][_n + 1];
-for (int _i = 0; _i < _electrical + 1; ++_i) {
-for (int _j = 0; _j < _n + 1; ++_j) {
-if (_i == 0 || _j == 0) {
-_t[_i][_j] = 0;
-} else if (_i < _j) {
-_t[_i][_j] = 0;
-} else if (_j == 1) {
-_t[_i][_j] = _i;
+public static int getTotalNumberOfSequences(int dump, int n) {
+int T;
+T = new int[dump + 1][n + 1];
+for (int i = 0; i < dump + 1; ++i) {
+for (int j = 0; j < n + 1; ++j) {
+if (i == 0 || j == 0) {
+T[i][j] = 0;
+} else if (i < j) {
+T[i][j] = 0;
+} else if (j == 1) {
+T[i][j] = i;
 } else {
-_t[_i][_j] = _t[_i - 1][_j] + _t[_i >> 1][_j - 1];
+T[i][j] = T[i - 1][j] + T[i >> 1][j - 1];
 }
 }
 }
-return _t[_electrical][_n];
+return T[dump][n];
 }}
 
 class Main {

@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class RemoveTuple {
-public static List<Integer> removeTuple(List<Integer> testTup) {
-Set<Integer> set = new HashSet<Integer>();
-for (Integer i : testTup) {
-if (!set.contains(i)) {
-set.add(i);
+public static List<Integer> removeTuple(List<Integer> _test_tup) {
+Set<Integer> _slow = new HashSet<Integer>();
+for (Integer _i : _test_tup) {
+if (!_slow.contains(_i)) {
+_slow.add(_i);
 }
 }
-List<Integer> answer = new ArrayList<Integer>();
-for (Integer hDFSOutputSwitcher : set) {
-answer.add(hDFSOutputSwitcher);
+List<Integer> _answer = new ArrayList<Integer>();
+for (Integer _integer : _slow) {
+_answer.add(_integer);
 }
-Collections.sort(answer);
-return answer;
+Collections.sort(_answer);
+return _answer;
 }}
 
 class Main {

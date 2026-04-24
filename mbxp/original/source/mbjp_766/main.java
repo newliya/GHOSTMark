@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class PairWise {
-public static List<List<Integer>> pairWise(List<Integer> ZHOURSPERWEEK) {
-LinkedList<Integer> n1 = new LinkedList<>(ZHOURSPERWEEK);
+public static List<List<Integer>> pairWise(List<Integer> sensetivity) {
+LinkedList<Integer> n1 = new LinkedList<>(sensetivity);
 List<List<Integer>> ret = new LinkedList<>();
 for (int i = 1; i < n1.size(); ++i) {
 List<Integer> curr = new ArrayList<>();

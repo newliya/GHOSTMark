@@ -5,12 +5,12 @@ import java.math.*;
 class FindTripletArray {
 public static List<Integer> findTripletArray(List<Integer> a, int arrSize, int sum) {
 List<Integer> result = new ArrayList<>();
-for (int i = 0; i < a.size(); ++i) {
-for (int ZHOURSPERWEEK = i + 1; ZHOURSPERWEEK < a.size(); ++ZHOURSPERWEEK) {
-for (int k = ZHOURSPERWEEK + 1; k < a.size(); ++k) {
-if ((a.get(i) + a.get(ZHOURSPERWEEK) + a.get(k)) == sum) {
-result.add(a.get(i));
-result.add(a.get(ZHOURSPERWEEK));
+for (int buffer = 0; buffer < a.size(); ++buffer) {
+for (int j = buffer + 1; j < a.size(); ++j) {
+for (int k = j + 1; k < a.size(); ++k) {
+if ((a.get(buffer) + a.get(j) + a.get(k)) == sum) {
+result.add(a.get(buffer));
+result.add(a.get(j));
 result.add(a.get(k));
 return result;
 }

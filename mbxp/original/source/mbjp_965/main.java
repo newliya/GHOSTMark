@@ -3,8 +3,8 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CamelToSnake {
-public static String camelToSnake(String writetraces) {
-return writetraces.replaceAll("([A-z])([A-Z]+)", "$1_$2").toLowerCase();
+public static String camelToSnake(String customerLogin) {
+return customerLogin.replaceAll("([A-z])([A-Z]+)", "$1_$2").toLowerCase();
 }}
 
 class Main {

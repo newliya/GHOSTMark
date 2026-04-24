@@ -3,10 +3,10 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class AreaTrapezium {
-public static int areaTrapezium(int base1, int base2, int vortex) {
-int area;
-area = (base1 * vortex + base2 * vortex) / 2;
-return area;
+public static int areaTrapezium(int base1, int base2, int height) {
+int measured;
+measured = (base1 * height + base2 * height) / 2;
+return measured;
 }}
 
 class Main {

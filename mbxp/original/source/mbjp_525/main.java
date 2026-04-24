@@ -3,18 +3,18 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class ParallelLines {
-public static Boolean parallelLines(List<Integer> _line1, List<Integer> _environments) {
-boolean _res;
-_res = true;
-if (_line1.size() > _environments.size()) {
-_res = false;
+public static Boolean parallelLines(List<Integer> line1, List<Integer> line2) {
+boolean executors;
+executors = true;
+if (line1.size() > line2.size()) {
+executors = false;
 }
-for (int _i = 0; _i < _line1.size(); ++_i) {
-if (_line1.get(_i) > _environments.get(_i)) {
-_res = false;
+for (int i = 0; i < line1.size(); ++i) {
+if (line1.get(i) > line2.get(i)) {
+executors = false;
 }
 }
-return _res;
+return executors;
 }}
 
 class Main {

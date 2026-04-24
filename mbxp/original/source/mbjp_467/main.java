@@ -3,11 +3,11 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class DecimalToOctal {
-public static int decimalToOctal(int _decinum) {
-char[] _sighan;
-_sighan = Integer.toOctalString(_decinum).toCharArray();
-String _string = new String(_sighan);
-return Integer.parseInt(_string);
+public static int decimalToOctal(int decinum) {
+char[] threadB;
+threadB = Integer.toOctalString(decinum).toCharArray();
+String string = new String(threadB);
+return Integer.parseInt(string);
 }}
 
 class Main {

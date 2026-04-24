@@ -3,15 +3,15 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class CountX {
-public static int countX(List<Integer> _tup, int _x) {
-int _count;
-_count = 0;
-for (Integer _gl_create_shader : _tup) {
-if (_gl_create_shader == _x) {
-++_count;
+public static int countX(List<Integer> Tup, int PHONE) {
+int Count;
+Count = 0;
+for (Integer Num : Tup) {
+if (Num == PHONE) {
+++Count;
 }
 }
-return _count;
+return Count;
 }}
 
 class Main {

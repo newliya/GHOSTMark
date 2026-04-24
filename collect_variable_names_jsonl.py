@@ -1,6 +1,7 @@
 import sys
 import json
 import pprint
+import argparse
 import tree_sitter
 from tqdm import tqdm
 from collections import Counter
@@ -18,6 +19,7 @@ from mutable_tree.nodes import (
     FieldAccess,
 )
 from typing import List
+from pathlib import Path
 
 
 def variable_collector(node: Node) -> List[str]:
@@ -79,12 +81,31 @@ def variable_collector(node: Node) -> List[str]:
     return variable_names
 
 
-def main(args):
-    if len(args) != 1:
-        print("Usage: python collect_variable_names_jsonl.py <dataset>")
-        return
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Collect variable-name metadata from a jsonl dataset directory."
+    )
+    parser.add_argument("dataset", help="Dataset name (e.g. csn_java, csn_js)")
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=None,
+        help="Input dataset directory containing train/valid/test jsonl files. "
+        "Defaults to ./datasets/<dataset>.",
+    )
+    parser.add_argument(
+        "--output-path",
+        type=Path,
+        default=None,
+        help="Output json path for variable metadata. "
+        "Defaults to ./datasets/variable_names_<dataset>.json.",
+    )
+    return parser.parse_args()
 
-    DATASET = args[0]
+
+def main():
+    args = parse_args()
+    DATASET = args.dataset
     if DATASET in {"csn_java", "github_java_funcs", "mbjp"}:
         LANG = "java"
     elif DATASET in {"github_c_funcs", "mbcpp"}:
@@ -94,7 +115,12 @@ def main(args):
     else:
         raise ValueError(f"Unknown dataset: {DATASET}")
 
-    DATA_DIR = f"./datasets/{DATASET}"
+    DATA_DIR = str(args.data_dir) if args.data_dir is not None else f"./datasets/{DATASET}"
+    OUTPUT_PATH = (
+        args.output_path
+        if args.output_path is not None
+        else Path(f"./datasets/variable_names_{DATASET}.json")
+    )
 
     parser = tree_sitter.Parser()
     parser_lang = tree_sitter.Language("./parser/languages.so", LANG)
@@ -127,9 +153,8 @@ def main(args):
         "variable_names_per_file": variable_names_per_file,
     }
 
-    json.dump(
-        res_dict, open(f"./datasets/variable_names_{DATASET}.json", "w"), indent=2
-    )
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    json.dump(res_dict, open(OUTPUT_PATH, "w"), indent=2)
     variable_names_per_file = res_dict["variable_names_per_file"]
 
     var_counts = []
@@ -149,4 +174,4 @@ def main(args):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main()

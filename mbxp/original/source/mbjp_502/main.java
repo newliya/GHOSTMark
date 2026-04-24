@@ -3,19 +3,19 @@ import java.lang.*;
 import java.util.*;
 import java.math.*;
 class Find {
-public static int find(int n, int m) {
-if (n < 0) {
+public static int find(int _n, int _digits) {
+if (_n < 0) {
 return 0;
 }
-if (m < 0) {
+if (_digits < 0) {
 return 1;
 }
-int intanciate;
-intanciate = n % m;
-if (m > n) {
+int _res;
+_res = _n % _digits;
+if (_digits > _n) {
 return 1;
 }
-return intanciate;
+return _res;
 }}
 
 class Main {
