@@ -5,6 +5,7 @@ import random
 import tree_sitter
 import torch.nn as nn
 from tqdm import tqdm
+import torch.nn.functional as F
 from argparse import ArgumentParser
 from torch.utils.data import DataLoader
 
@@ -15,6 +16,8 @@ from models import (
     ExtractGRUEncoder,
     WMLinearEncoder,
     FeatureDiscriminator,
+    MultiTaskWMDecoder,
+    MLP2,
 )
 
 from data_processing import JsonlWMDatasetProcessor, DynamicWMCollator, CodeVocab
@@ -22,6 +25,7 @@ from logger_setup import setup_evaluation_logger
 from code_transform_provider import CodeTransformProvider
 from runtime_data_manager import InMemoryJitRuntimeDataManager
 import mutable_tree.transformers as ast_transformers
+from eval_utils import bits_to_message_class, codeword_probs_to_message_class, decode_wm_predictions
 
 
 def parse_args():
@@ -50,6 +54,14 @@ def parse_args():
     parser.add_argument("--detector_lr", type=float, default=1e-4)
     parser.add_argument("--detector_epochs", type=int, default=15)
     parser.add_argument("--write_output", action="store_true")
+    parser.add_argument(
+        "--select_policy", choices=["argmax", "pareto_safe"], default="argmax"
+    )
+    parser.add_argument("--select_topk_var", type=int, default=1)
+    parser.add_argument("--select_topk_style", type=int, default=1)
+    parser.add_argument("--select_cw_margin", type=float, default=0.20)
+    parser.add_argument("--select_stealth_lambda", type=float, default=1.0)
+    parser.add_argument("--select_robust_probe", action="store_true")
     parser.add_argument(
         "--output_path",
         type=str,
@@ -103,6 +115,31 @@ def compute_auc(scores: torch.Tensor, labels: torch.Tensor) -> float:
     return torch.trapz(tpr, fpr).item()
 
 
+def _topk_ids(logits: torch.Tensor, k: int):
+    k = max(1, min(k, logits.numel()))
+    _, idxs = torch.topk(logits, k=k, dim=0)
+    return idxs.tolist()
+
+
+def _cw_margin_from_outputs(outputs, wms: torch.Tensor, n_bits: int) -> float:
+    if not isinstance(outputs, dict):
+        return 1e6
+    cw_logits = outputs.get("cw_logits")
+    if cw_logits is None:
+        return 1e6
+    cw_bits = cw_logits.size(1)
+    if cw_bits <= n_bits:
+        return 1e6
+    cw_probs = torch.sigmoid(cw_logits)
+    msg_targets = bits_to_message_class(wms.long(), n_bits)
+    _, cls_logits = codeword_probs_to_message_class(cw_probs, n_bits, cw_bits)
+    tgt_logit = cls_logits[0, msg_targets[0]].item()
+    cls_logits = cls_logits.clone()
+    cls_logits[0, msg_targets[0]] = -1e9
+    best_wrong = torch.max(cls_logits[0]).item()
+    return float(tgt_logit - best_wrong)
+
+
 def build_transform_manager(lang: str, dataset: str, all_instances):
     parser = tree_sitter.Parser()
     parser_lang = tree_sitter.Language("./parser/languages.so", lang)
@@ -134,17 +171,24 @@ def collect_features(
     extract_encoder: nn.Module,
     selector: TransformSelector,
     wm_encoder: nn.Module,
+    wm_decoder: nn.Module,
     transform_manager: InMemoryJitRuntimeDataManager,
     device: torch.device,
     random_mask: bool,
     var_transform_mode: str,
     wm_feature_scale: float,
+    select_policy: str = "argmax",
+    select_topk_var: int = 1,
+    select_topk_style: int = 1,
+    select_cw_margin: float = 0.20,
+    select_stealth_lambda: float = 1.0,
 ):
     code_encoder.eval()
     if extract_encoder is not None:
         extract_encoder.eval()
     selector.eval()
     wm_encoder.eval()
+    wm_decoder.eval()
 
     all_scores = []
     all_labels = []
@@ -185,20 +229,110 @@ def collect_features(
                 adaptive_random_mask=True,
                 logit_bias=v_bias,
             )
-            vs_ids = torch.argmax(vs_output, dim=1).tolist()
-
             ss_output = selector.transform_selector_forward(
                 code_feature, wm_feature, transform_mask=s_masks
             )
-            ss_ids = torch.argmax(ss_output, dim=1).tolist()
+            if select_policy == "pareto_safe":
+                selected_instances = []
+                for i in range(x.size(0)):
+                    base_vs = int(torch.argmax(vs_output[i]).item())
+                    base_ss = int(torch.argmax(ss_output[i]).item())
+                    vs_candidates = _topk_ids(vs_output[i], select_topk_var)
+                    ss_candidates = _topk_ids(ss_output[i], select_topk_style)
+                    candidate_pairs = [
+                        (v, s) for v in vs_candidates for s in ss_candidates
+                    ]
+                    if (base_vs, base_ss) not in candidate_pairs:
+                        candidate_pairs.append((base_vs, base_ss))
 
-            t_instances, _ = transform_manager.varname_transform_on_instances(
-                ori_instances,
-                vs_ids,
-                mode=var_transform_mode,
-                candidate_maps=candidate_maps,
-            )
-            t_instances = transform_manager.transform_on_instances(t_instances, ss_ids)
+                    best_feasible = None
+                    best_msg = None
+                    best_margin = None
+                    best_margin_val = -1e9
+                    for cand_vs, cand_ss in candidate_pairs:
+                        cand_instances, _ = (
+                            transform_manager.varname_transform_on_instances(
+                                [ori_instances[i]],
+                                [cand_vs],
+                                mode=var_transform_mode,
+                                candidate_maps=[candidate_maps[i]],
+                            )
+                        )
+                        cand_instances = transform_manager.transform_on_instances(
+                            cand_instances, [cand_ss]
+                        )
+                        c_x, c_l, c_m = transform_manager.load_to_tensor(cand_instances)
+                        c_x = c_x.to(device)
+                        c_m = c_m.to(device)
+                        cand_features = (
+                            extract_encoder(c_x, c_l, c_m)
+                            if extract_encoder is not None
+                            else code_encoder(c_x, c_l, c_m)
+                        )
+                        cand_outputs = wm_decoder(cand_features)
+                        _, cand_preds, _ = decode_wm_predictions(
+                            cand_outputs, wms.size(1)
+                        )
+                        msg_ok = bool(torch.all(cand_preds[0] == wms[i]).item())
+                        if not msg_ok:
+                            continue
+                        cw_margin = _cw_margin_from_outputs(
+                            cand_outputs, wms[i : i + 1], wms.size(1)
+                        )
+                        feat_delta = F.mse_loss(cand_features, code_feature[i : i + 1])
+                        cos_delta = 1 - F.cosine_similarity(
+                            cand_features, code_feature[i : i + 1]
+                        ).mean()
+                        norm_delta = torch.abs(
+                            cand_features.norm(dim=1)
+                            - code_feature[i : i + 1].norm(dim=1)
+                        ).mean()
+                        stealth_score = (
+                            select_stealth_lambda * feat_delta.item()
+                            + 0.2 * cos_delta.item()
+                            + 0.05 * norm_delta.item()
+                        )
+                        item = (stealth_score, cand_instances[0], cw_margin)
+                        if cw_margin >= select_cw_margin and (
+                            best_feasible is None or stealth_score < best_feasible[0]
+                        ):
+                            best_feasible = item
+                        if best_msg is None or stealth_score < best_msg[0]:
+                            best_msg = item
+                        if cw_margin > best_margin_val:
+                            best_margin_val = cw_margin
+                            best_margin = item
+
+                    if best_feasible is not None:
+                        selected_instances.append(best_feasible[1])
+                    elif best_msg is not None:
+                        selected_instances.append(best_msg[1])
+                    elif best_margin is not None:
+                        selected_instances.append(best_margin[1])
+                    else:
+                        fallback_instances, _ = (
+                            transform_manager.varname_transform_on_instances(
+                                [ori_instances[i]],
+                                [base_vs],
+                                mode=var_transform_mode,
+                                candidate_maps=[candidate_maps[i]],
+                            )
+                        )
+                        fallback_instances = transform_manager.transform_on_instances(
+                            fallback_instances, [base_ss]
+                        )
+                        selected_instances.append(fallback_instances[0])
+                t_instances = selected_instances
+            else:
+                vs_ids = torch.argmax(vs_output, dim=1).tolist()
+                ss_ids = torch.argmax(ss_output, dim=1).tolist()
+                t_instances, _ = transform_manager.varname_transform_on_instances(
+                    ori_instances,
+                    vs_ids,
+                    mode=var_transform_mode,
+                    candidate_maps=candidate_maps,
+                )
+                t_instances = transform_manager.transform_on_instances(t_instances, ss_ids)
 
             tx, tl, tmask = transform_manager.load_to_tensor(t_instances)
             tx = tx.to(device)
@@ -307,9 +441,21 @@ def main():
         random_mask_prob=args.varmask_prob,
     )
     wm_encoder = WMLinearEncoder(args.n_bits, embedding_dim=feature_dim)
+    use_message_head = ckpt.get("wm_decoder_use_message_head", False)
+    cw_bits = ckpt.get("wm_decoder_cw_bits", args.n_bits)
+    if use_message_head:
+        wm_decoder = MultiTaskWMDecoder(
+            input_dim=feature_dim,
+            hidden_dim=feature_dim,
+            n_bits=args.n_bits,
+            cw_bits=cw_bits,
+        )
+    else:
+        wm_decoder = MLP2(output_dim=args.n_bits, bn=False, input_dim=feature_dim)
 
     encoder.load_state_dict(ckpt["model"])
     wm_encoder.load_state_dict(ckpt["wm_encoder"])
+    wm_decoder.load_state_dict(ckpt["wm_decoder"], strict=not use_message_head)
     selector.load_state_dict(ckpt["selector"])
     if extract_encoder is not None and ckpt["extract_encoder"] is not None:
         extract_encoder.load_state_dict(ckpt["extract_encoder"])
@@ -319,6 +465,7 @@ def main():
         extract_encoder.to(device)
     selector.to(device)
     wm_encoder.to(device)
+    wm_decoder.to(device)
 
     random_mask = not args.var_nomask
 
@@ -329,11 +476,17 @@ def main():
         extract_encoder,
         selector,
         wm_encoder,
+        wm_decoder,
         transform_manager,
         device,
         random_mask,
         var_transform_mode,
         wm_feature_scale,
+        select_policy=args.select_policy,
+        select_topk_var=args.select_topk_var,
+        select_topk_style=args.select_topk_style,
+        select_cw_margin=args.select_cw_margin,
+        select_stealth_lambda=args.select_stealth_lambda,
     )
 
     detector = FeatureDiscriminator(feature_dim, args.detector_hidden_dim).to(device)
@@ -368,11 +521,17 @@ def main():
         extract_encoder,
         selector,
         wm_encoder,
+        wm_decoder,
         transform_manager,
         device,
         random_mask,
         var_transform_mode,
         wm_feature_scale,
+        select_policy=args.select_policy,
+        select_topk_var=args.select_topk_var,
+        select_topk_style=args.select_topk_style,
+        select_cw_margin=args.select_cw_margin,
+        select_stealth_lambda=args.select_stealth_lambda,
     )
     test_scores = test_scores.to(device)
     test_labels = test_labels.to(device)

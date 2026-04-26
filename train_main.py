@@ -223,9 +223,12 @@ def parse_args():
         action="store_true",
         help=(
             "Force message-first stage-1 setup by zeroing stealth/adversarial "
-            "regularizers (adv/undetect/coral/sim/sparse/rob)."
+            "regularizers (adv/undetect/coral/sim/sparse/rob), while keeping "
+            "message robustness terms (cw/cw_align)."
         ),
     )
+    parser.add_argument("--freeze_backbone_stage2", action="store_true")
+    parser.add_argument("--freeze_decoder_stage2", action="store_true")
 
     return parser.parse_args()
 
@@ -241,8 +244,6 @@ def main():
         args.rob_lambda = 0.0
         args.style_balance_lambda = 0.0
         args.var_balance_lambda = 0.0
-        args.cw_lambda = 0.0
-        args.cw_align_lambda = 0.0
 
     N_EPOCHS = args.epochs
     LANG = args.lang
@@ -309,7 +310,7 @@ def main():
         logger.warning(
             "Detected non-zero stealth/adversarial regularizers in stage-1 style run. "
             "If message accuracy rises too slowly, consider --stage1_message_first "
-            "or set adv/undetect/coral/sim/sparse/rob/style_balance/var_balance/cw lambdas to 0."
+            "or set adv/undetect/coral/sim/sparse/rob/style_balance/var_balance lambdas to 0."
         )
     logger.info(args)
     device = torch.device("cuda")
@@ -632,6 +633,8 @@ def main():
             var_balance_weight=args.var_balance_lambda,
             choice_balance_java_only=not args.choice_balance_all_langs,
             wm_feature_scale=wm_feature_scale,
+            freeze_backbone_stage2=args.freeze_backbone_stage2,
+            freeze_decoder_stage2=args.freeze_decoder_stage2,
             scheduler=scheduler,
             logger=logger,
             ckpt_dir=save_dir_name,
@@ -657,6 +660,8 @@ def main():
                 f"var_balance_lambda={args.var_balance_lambda}, "
                 f"choice_balance_java_only={not args.choice_balance_all_langs}, "
                 f"wm_feature_scale={wm_feature_scale}, "
+                f"freeze_backbone_stage2={args.freeze_backbone_stage2}, "
+                f"freeze_decoder_stage2={args.freeze_decoder_stage2}, "
                 f"objective={args.adv_objective}"
             )
     if args.resume_ckpt:
@@ -699,6 +704,18 @@ def main():
         else:
             logger.warning("Trainer does not support resume loading; ignoring --resume_ckpt")
 
+    if args.freeze_backbone_stage2:
+        logger.info("Freezing backbone encoders for stage-2 fine-tuning")
+        for p in trainer.code_encoder.parameters():
+            p.requires_grad = False
+        if trainer.extract_encoder is not None:
+            for p in trainer.extract_encoder.parameters():
+                p.requires_grad = False
+    if args.freeze_decoder_stage2:
+        logger.info("Freezing watermark decoder for stage-2 fine-tuning")
+        for p in trainer.wm_decoder.parameters():
+            p.requires_grad = False
+            
     if hasattr(trainer, "do_train"):
         try:
             trainer.do_train(N_EPOCHS, start_epoch=args.resume_epoch)

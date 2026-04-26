@@ -15,12 +15,13 @@ N_BITS=4
 
 export BIST_VAR_KEY_SALT="${BIST_VAR_KEY_SALT:-wm-key}"
 export BIST_VAR_CAND_MODE="${BIST_VAR_CAND_MODE:-soft_prior}"
-export BIST_VAR_PRIOR_BETA="${BIST_VAR_PRIOR_BETA:-2.0}"
-export BIST_VAR_KEEP_RATIO_JAVA="${BIST_VAR_KEEP_RATIO_JAVA:-0.35}"
+export BIST_VAR_PRIOR_BETA="${BIST_VAR_PRIOR_BETA:-1.2}"
+export BIST_VAR_KEEP_RATIO_JAVA="${BIST_VAR_KEEP_RATIO_JAVA:-0.50}"
 export BIST_VAR_KEEP_RATIO_JS="${BIST_VAR_KEEP_RATIO_JS:-0.60}"
+export BIST_ENABLE_RNNS="${BIST_ENABLE_RNNS:-0}"
 
-STAGE1_PREFIX="stage1_msg_java_tf_10-1per"
-STAGE2_PREFIX="stage2_pareto_java_tf_10-1per"
+STAGE1_PREFIX="java_msg_restore"
+STAGE2_PREFIX="java_selector_stealth_safe"
 
 # ---------------------------
 # Stage 1: message-first
@@ -38,13 +39,13 @@ python train_main.py \
   --shared_encoder \
   --scheduler \
   --seed="${SEED}" \
-  --varmask_prob=0.20 \
+  --varmask_prob=0.35 \
   --use_message_head \
-  --message_loss_weight=3.0 \
+  --message_loss_weight=5.0 \
   --message_focal_gamma=1.0 \
   --cw_n_bits=8 \
-  --cw_lambda=0.25 \
-  --cw_align_lambda=0.20 \
+  --cw_lambda=0.30 \
+  --cw_align_lambda=0.30 \
   --wm_strength_java=1.0 \
   --stage1_message_first
 
@@ -69,23 +70,28 @@ python train_main.py \
   --shared_encoder \
   --scheduler \
   --seed="${SEED}" \
-  --varmask_prob=0.20 \
+  --varmask_prob=0.35 \
   --use_message_head \
-  --message_loss_weight=2.2 \
+  --message_loss_weight=6.0 \
   --message_focal_gamma=1.0 \
   --cw_n_bits=8 \
-  --cw_lambda=0.15 \
-  --cw_align_lambda=0.15 \
-  --adv_lambda=0.03 \
+  --cw_lambda=0.30 \
+  --cw_align_lambda=0.30 \
+  --adv_lambda=0.005 \
   --adv_steps=1 \
-  --undetect_lambda=0.10 \
-  --coral_lambda=0.03 \
-  --sim_lambda=0.05 \
-  --sparse_lambda=0.02 \
-  --rob_lambda=0.10 \
-  --style_balance_lambda=0.02 \
-  --var_balance_lambda=0.005 \
-  --wm_strength_java=0.80
+  --adv_objective=fixed \
+  --adv_target_label=0.25 \
+  --undetect_lambda=0.005 \
+  --coral_lambda=0.001 \
+  --sim_lambda=0.003 \
+  --sparse_lambda=0.0 \
+  --rob_lambda=0.20 \
+  --style_balance_lambda=0.0 \
+  --var_balance_lambda=0.0 \
+  --selector_entropy_lambda=0.00001 \
+  --wm_strength_java=1.0 \
+  --freeze_backbone_stage2 \
+  --freeze_decoder_stage2
 
 STAGE2_CKPT="./ckpts/${STAGE2_PREFIX}_${SEED}_${DATASET_NAME}/models_best.pt"
 test -f "${STAGE2_CKPT}" || { echo "Stage 2 checkpoint missing: ${STAGE2_CKPT}"; exit 1; }
@@ -102,14 +108,17 @@ python eval_detector.py \
   --seed "${SEED}" \
   --model_arch=transformer \
   --shared_encoder \
-  --var_nomask \
-  --varmask_prob=0.20 \
+  --varmask_prob=0.35 \
   --batch_size=72 \
   --detector_hidden_dim=256 \
   --detector_lr=1e-4 \
   --detector_epochs=15 \
+  --select_policy pareto_safe \
+  --select_topk_var 4 \
+  --select_topk_style 4 \
+  --select_cw_margin 0.20 \
   --write_output \
-  --output_path "./results/detector_eval_csn_java_stage2_30per.json"
+  --output_path "./results/detector_eval_csn_java_stage2_pareto_safe.json"
 
 echo "[Eval] clean extraction on Stage-2 checkpoint"
 python eval_main.py \
@@ -120,6 +129,11 @@ python eval_main.py \
   --n_bits "${N_BITS}" \
   --model_arch=transformer \
   --shared_encoder \
+  --select_policy pareto_safe \
+  --select_topk_var 4 \
+  --select_topk_style 4 \
+  --select_cw_margin 0.20 \
+  --select_stealth_lambda 1.0 \
   --write_output
 
 echo "Done."

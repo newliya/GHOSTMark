@@ -68,6 +68,8 @@ class UltimateWMTrainer:
         var_balance_weight: float = 0.0,
         choice_balance_java_only: bool = True,
         wm_feature_scale: float = 1.0,
+        freeze_backbone_stage2: bool = False,
+        freeze_decoder_stage2: bool = False,
         scheduler: Optional[optim.lr_scheduler._LRScheduler] = None,
         logger: Optional[logging.Logger] = None,
         ckpt_dir: str = "my_model",
@@ -106,6 +108,8 @@ class UltimateWMTrainer:
         self.var_balance_weight = var_balance_weight
         self.choice_balance_java_only = choice_balance_java_only
         self.wm_feature_scale = wm_feature_scale
+        self.freeze_backbone_stage2 = freeze_backbone_stage2
+        self.freeze_decoder_stage2 = freeze_decoder_stage2
 
         self.main_optimizer = scheduled_optimizer
         self.secondary_optimizer = other_optimizer
@@ -210,14 +214,22 @@ class UltimateWMTrainer:
 
     def _train_epoch(self, eid: int, dataloader: DataLoader):
         var_selection = defaultdict(list)
-        self.code_encoder.train()
-        if self.extract_encoder is not None:
-            self.extract_encoder.train()
+        if self.freeze_backbone_stage2:
+            self.code_encoder.eval()
+            if self.extract_encoder is not None:
+                self.extract_encoder.eval()
+        else:
+            self.code_encoder.train()
+            if self.extract_encoder is not None:
+                self.extract_encoder.train()
 
         self.selector.train()
         self.approximator.train()
         self.wm_encoder.train()
-        self.wm_decoder.train()
+        if self.freeze_decoder_stage2:
+            self.wm_decoder.eval()
+        else:
+            self.wm_decoder.train()
         if self.discriminator is not None:
             self.discriminator.train()
 
@@ -443,11 +455,20 @@ class UltimateWMTrainer:
             else:
                 adv_loss = torch.tensor(0.0, device=self.device)
 
-            undetect_loss = self.warper_loss_fn(tfeatures, code_feature.detach())
-            coral_loss = self._coral_loss(tfeatures, code_feature.detach())
+            detached_code_feature = code_feature.detach()
+            undetect_loss = self.warper_loss_fn(tfeatures, detached_code_feature)
+            coral_loss = self._coral_loss(tfeatures, detached_code_feature)
             sim_loss = 1 - F.cosine_similarity(
-                tfeatures, code_feature.detach(), dim=1
+                tfeatures, detached_code_feature, dim=1
             ).mean()
+            delta = tfeatures - detached_code_feature
+            mean_align_loss = F.mse_loss(
+                tfeatures.mean(dim=0), detached_code_feature.mean(dim=0)
+            )
+            norm_align_loss = F.mse_loss(
+                tfeatures.norm(dim=1), detached_code_feature.norm(dim=1)
+            )
+            residual_center_loss = delta.mean(dim=0).pow(2).mean()
             sparse_loss = 0.5 * (
                 torch.max(vs_probs, dim=1).values.mean()
                 + torch.max(ss_probs, dim=1).values.mean()
@@ -463,22 +484,30 @@ class UltimateWMTrainer:
             else:
                 selector_entropy = torch.tensor(0.0, device=self.device)
 
+            msg_gate = torch.sigmoid((0.22 - message_loss.detach()) * 18.0)
+            stealth_loss = (
+                self.adv_weight * adv_loss
+                + self.undetect_weight * undetect_loss
+                + self.coral_weight * coral_loss
+                + self.sim_weight * sim_loss
+                + self.sparse_weight * sparse_loss
+                + self.style_balance_weight * style_balance_loss
+                + self.var_balance_weight * var_balance_loss
+                + 0.05 * mean_align_loss
+                + 0.02 * norm_align_loss
+                + 0.05 * residual_center_loss
+            )
+
             warper_dist_loss = 0.25 * warper_dist_loss
             loss = (
                 decode_loss
                 + t_loss
                 + warper_dist_loss
-                + self.adv_weight * adv_loss
-                + self.undetect_weight * undetect_loss
                 + self.message_loss_weight * message_loss
                 + self.cw_loss_weight * cw_loss
                 + self.cw_align_weight * cw_align_loss
-                + self.coral_weight * coral_loss
-                + self.sim_weight * sim_loss
-                + self.sparse_weight * sparse_loss
                 + self.rob_weight * robust_loss
-                + self.style_balance_weight * style_balance_loss
-                + self.var_balance_weight * var_balance_loss
+                + msg_gate * stealth_loss
                 - cur_selector_entropy_weight * selector_entropy
             )
             self.main_optimizer.zero_grad()

@@ -3,6 +3,7 @@ import copy
 import json
 import time
 import torch
+import torch.nn.functional as F
 import pickle
 import random
 import tree_sitter
@@ -29,6 +30,8 @@ from code_tokenizer import tokens_to_strings
 from eval_utils import (
     JitAdversarialTransformProvider,
     compute_msg_acc,
+    bits_to_message_class,
+    codeword_probs_to_message_class,
     decode_wm_predictions,
 )
 from code_transform_provider import CodeTransformProvider
@@ -70,8 +73,43 @@ def parse_args_for_evaluation():
     )
 
     parser.add_argument("--write_output", action="store_true")
+    parser.add_argument(
+        "--select_policy", choices=["argmax", "pareto_safe"], default="argmax"
+    )
+    parser.add_argument("--select_topk_var", type=int, default=1)
+    parser.add_argument("--select_topk_style", type=int, default=1)
+    parser.add_argument("--select_cw_margin", type=float, default=0.20)
+    parser.add_argument("--select_stealth_lambda", type=float, default=1.0)
+    parser.add_argument("--select_robust_probe", action="store_true")
 
     return parser.parse_args()
+
+
+def _topk_ids(logits: torch.Tensor, k: int):
+    k = max(1, min(k, logits.numel()))
+    vals, idxs = torch.topk(logits, k=k, dim=0)
+    _ = vals
+    return idxs.tolist()
+
+
+def _cw_margin_from_outputs(outputs, wms: torch.Tensor, n_bits: int) -> float:
+    if not isinstance(outputs, dict):
+        return 1e6
+    cw_logits = outputs.get("cw_logits")
+    if cw_logits is None:
+        return 1e6
+    cw_bits = cw_logits.size(1)
+    if cw_bits <= n_bits:
+        return 1e6
+
+    cw_probs = torch.sigmoid(cw_logits)
+    msg_targets = bits_to_message_class(wms.long(), n_bits)
+    _, cls_logits = codeword_probs_to_message_class(cw_probs, n_bits, cw_bits)
+    tgt_logit = cls_logits[0, msg_targets[0]].item()
+    cls_logits = cls_logits.clone()
+    cls_logits[0, msg_targets[0]] = -1e9
+    best_wrong = torch.max(cls_logits[0]).item()
+    return float(tgt_logit - best_wrong)
 
 
 def main(args):
@@ -301,21 +339,160 @@ def main(args):
                 adaptive_random_mask=True,
                 logit_bias=v_bias,
             )
-            vs_ids = torch.argmax(vs_output, dim=1).tolist()
-
             ss_output = selector.transform_selector_forward(
                 code_feature, wm_feature, transform_mask=s_masks
             )
+            vs_ids = torch.argmax(vs_output, dim=1).tolist()
             ss_ids = torch.argmax(ss_output, dim=1).tolist()
 
-            # transform code
-            t_instances, updates = transform_manager.varname_transform_on_instances(
-                ori_instances,
-                vs_ids,
-                mode=VAR_TRANSFORM_MODE,
-                candidate_maps=candidate_maps,
-            )
-            t_instances = transform_manager.transform_on_instances(t_instances, ss_ids)
+            if args.select_policy == "pareto_safe":
+                base_vs = vs_ids[0]
+                base_ss = ss_ids[0]
+                vs_candidates = _topk_ids(vs_output[0], args.select_topk_var)
+                ss_candidates = _topk_ids(ss_output[0], args.select_topk_style)
+                candidate_pairs = [(v, s) for v in vs_candidates for s in ss_candidates]
+                if (base_vs, base_ss) not in candidate_pairs:
+                    candidate_pairs.append((base_vs, base_ss))
+
+                eligible = []
+                msg_only = []
+                fallback_best = None
+                fallback_best_margin = -1e9
+                for cand_vs, cand_ss in candidate_pairs:
+                    cand_instances, cand_updates = (
+                        transform_manager.varname_transform_on_instances(
+                            ori_instances,
+                            [cand_vs],
+                            mode=VAR_TRANSFORM_MODE,
+                            candidate_maps=candidate_maps,
+                        )
+                    )
+                    cand_instances = transform_manager.transform_on_instances(
+                        cand_instances, [cand_ss]
+                    )
+                    c_x, c_l, c_m = transform_manager.load_to_tensor(cand_instances)
+                    c_x = c_x.to(DEVICE)
+                    c_m = c_m.to(DEVICE)
+                    cand_features = (
+                        extract_encoder(c_x, c_l, c_m)
+                        if extract_encoder is not None
+                        else encoder(c_x, c_l, c_m)
+                    )
+                    cand_outputs = wm_decoder(cand_features)
+                    _, cand_preds, _ = decode_wm_predictions(cand_outputs, args.n_bits)
+                    msg_ok = bool(torch.all(cand_preds[0] == wms[0]).item())
+                    cw_margin = _cw_margin_from_outputs(cand_outputs, wms, args.n_bits)
+                    if cw_margin > fallback_best_margin:
+                        fallback_best_margin = cw_margin
+                        fallback_best = (cand_vs, cand_ss, cand_instances, cand_updates)
+                    if not msg_ok:
+                        continue
+
+                    robust_ok = True
+                    if args.select_robust_probe:
+                        probe_style_ids = adv.get_adv_style_transforms(cand_instances, 1)
+                        probe_style_instances = transform_manager.transform_on_instances(
+                            cand_instances, probe_style_ids
+                        )
+                        p_x, p_l, p_m = transform_manager.load_to_tensor(
+                            probe_style_instances
+                        )
+                        p_x = p_x.to(DEVICE)
+                        p_m = p_m.to(DEVICE)
+                        probe_style_features = (
+                            extract_encoder(p_x, p_l, p_m)
+                            if extract_encoder is not None
+                            else encoder(p_x, p_l, p_m)
+                        )
+                        probe_style_outputs = wm_decoder(probe_style_features)
+                        _, probe_style_preds, _ = decode_wm_predictions(
+                            probe_style_outputs, args.n_bits
+                        )
+                        style_ok = bool(
+                            torch.all(probe_style_preds[0] == wms[0]).item()
+                        )
+
+                        probe_var_instances, _ = adv.adv_varname_transform(
+                            cand_instances,
+                            proportion=0.25,
+                            var_updates=cand_updates,
+                        )
+                        probe_var_instances = transform_manager.transform_on_instances(
+                            probe_var_instances, [cand_ss], allow_cache=False
+                        )
+                        pv_x, pv_l, pv_m = transform_manager.load_to_tensor(
+                            probe_var_instances
+                        )
+                        pv_x = pv_x.to(DEVICE)
+                        pv_m = pv_m.to(DEVICE)
+                        probe_var_features = (
+                            extract_encoder(pv_x, pv_l, pv_m)
+                            if extract_encoder is not None
+                            else encoder(pv_x, pv_l, pv_m)
+                        )
+                        probe_var_outputs = wm_decoder(probe_var_features)
+                        _, probe_var_preds, _ = decode_wm_predictions(
+                            probe_var_outputs, args.n_bits
+                        )
+                        var_ok = bool(torch.all(probe_var_preds[0] == wms[0]).item())
+                        robust_ok = style_ok and var_ok
+
+                    feat_delta = F.mse_loss(cand_features, code_feature)
+                    cos_delta = 1 - F.cosine_similarity(cand_features, code_feature).mean()
+                    norm_delta = torch.abs(
+                        cand_features.norm(dim=1) - code_feature.norm(dim=1)
+                    ).mean()
+                    stealth_score = (
+                        args.select_stealth_lambda * feat_delta.item()
+                        + 0.2 * cos_delta.item()
+                        + 0.05 * norm_delta.item()
+                    )
+                    candidate_item = (
+                        stealth_score,
+                        cand_vs,
+                        cand_ss,
+                        cand_instances,
+                        cand_updates,
+                    )
+                    if cw_margin >= args.select_cw_margin and robust_ok:
+                        eligible.append(candidate_item)
+                    else:
+                        msg_only.append((cw_margin, candidate_item))
+
+                if eligible:
+                    eligible.sort(key=lambda x: x[0])
+                    _, best_vs, best_ss, t_instances, updates = eligible[0]
+                    vs_ids = [best_vs]
+                    ss_ids = [best_ss]
+                elif msg_only:
+                    msg_only.sort(key=lambda x: x[0], reverse=True)
+                    _, picked = msg_only[0]
+                    _, best_vs, best_ss, t_instances, updates = picked
+                    vs_ids = [best_vs]
+                    ss_ids = [best_ss]
+                elif fallback_best is not None:
+                    best_vs, best_ss, t_instances, updates = fallback_best
+                    vs_ids = [best_vs]
+                    ss_ids = [best_ss]
+                else:
+                    t_instances, updates = transform_manager.varname_transform_on_instances(
+                        ori_instances,
+                        vs_ids,
+                        mode=VAR_TRANSFORM_MODE,
+                        candidate_maps=candidate_maps,
+                    )
+                    t_instances = transform_manager.transform_on_instances(
+                        t_instances, ss_ids
+                    )
+            else:
+                # transform code
+                t_instances, updates = transform_manager.varname_transform_on_instances(
+                    ori_instances,
+                    vs_ids,
+                    mode=VAR_TRANSFORM_MODE,
+                    candidate_maps=candidate_maps,
+                )
+                t_instances = transform_manager.transform_on_instances(t_instances, ss_ids)
 
             embed_time = time.time() - embed_start
 
