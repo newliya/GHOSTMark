@@ -1,4 +1,5 @@
 import os
+import random
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -190,6 +191,60 @@ class UltimateWMTrainer:
         tgt_cov = (tgt.t() @ tgt) / max(target.size(0) - 1, 1)
         return torch.mean((src_cov - tgt_cov) ** 2) / (4 * d * d)
 
+    def _mmd_rbf_loss(self, x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
+        x = F.normalize(x, dim=1)
+        y = F.normalize(y, dim=1)
+
+        xx = torch.cdist(x, x, p=2).pow(2)
+        yy = torch.cdist(y, y, p=2).pow(2)
+        xy = torch.cdist(x, y, p=2).pow(2)
+
+        loss = 0.0
+        for sigma in [1.0, 2.0, 4.0, 8.0, 16.0]:
+            gamma = 1.0 / (2.0 * sigma * sigma)
+            loss = loss + torch.exp(-gamma * xx).mean()
+            loss = loss + torch.exp(-gamma * yy).mean()
+            loss = loss - 2.0 * torch.exp(-gamma * xy).mean()
+
+        return loss / 5.0
+
+    def _sample_benign_instances(self, ori_instances, candidate_maps, s_masks):
+        rand_vs_ids = []
+        unk_id = self.transform_manager.vocab.get_id_by_token("<unk>")
+
+        for cand_map in candidate_maps:
+            all_cands = []
+            for _, cands in cand_map.items():
+                for cand in cands:
+                    cid = self.transform_manager.vocab.get_id_by_token(cand)
+                    if cid != unk_id:
+                        all_cands.append(cid)
+
+            if len(all_cands) == 0:
+                rand_vs_ids.append(0)
+            else:
+                rand_vs_ids.append(random.choice(all_cands))
+
+        rand_ss_ids = []
+        for i in range(s_masks.size(0)):
+            allowed = torch.nonzero(~s_masks[i], as_tuple=False).view(-1)
+            if allowed.numel() == 0:
+                rand_ss_ids.append(0)
+            else:
+                j = torch.randint(0, allowed.numel(), (1,), device=allowed.device).item()
+                rand_ss_ids.append(int(allowed[j].item()))
+
+        benign_instances, _ = self.transform_manager.varname_transform_on_instances(
+            ori_instances,
+            rand_vs_ids,
+            mode=self.var_transform_mode,
+            candidate_maps=candidate_maps,
+        )
+        benign_instances = self.transform_manager.transform_on_instances(
+            benign_instances, rand_ss_ids
+        )
+        return benign_instances
+    
     def _message_loss(self, msg_logits: torch.Tensor, wms: torch.Tensor) -> torch.Tensor:
         msg_targets = bits_to_message_class(wms, wms.size(1))
         ce = self.msg_loss_fn(msg_logits, msg_targets)
@@ -339,15 +394,28 @@ class UltimateWMTrainer:
                 # shared code encoder
                 tfeatures = self.code_encoder(tx, tl, tmask)
 
+            benign_instances = self._sample_benign_instances(
+                ori_instances, candidate_maps, s_masks
+            )
+            bx, bl, bmask = self.transform_manager.load_to_tensor(benign_instances)
+            bx = bx.to(self.device)
+            bmask = bmask.to(self.device)
+            if self.extract_encoder is not None:
+                bfeatures = self.extract_encoder(bx, bl, bmask)
+            else:
+                bfeatures = self.code_encoder(bx, bl, bmask)
+
             if self.discriminator is not None:
                 self._set_discriminator_requires_grad(True)
                 d_loss_total = 0.0
                 for _ in range(self.adv_steps):
                     self.discriminator_optimizer.zero_grad()
-                    d_real = self.discriminator(tfeatures.detach())
-                    d_fake = self.discriminator(code_feature.detach())
-                    d_loss = self.adv_loss_fn(d_real, torch.ones_like(d_real)) + (
-                        self.adv_loss_fn(d_fake, torch.zeros_like(d_fake))
+                    d_wm = self.discriminator(tfeatures.detach())
+                    d_clean = self.discriminator(code_feature.detach())
+                    d_benign = self.discriminator(bfeatures.detach())
+                    d_loss = self.adv_loss_fn(d_wm, torch.ones_like(d_wm)) + 0.5 * (
+                        self.adv_loss_fn(d_clean, torch.zeros_like(d_clean))
+                        + self.adv_loss_fn(d_benign, torch.zeros_like(d_benign))
                     )
                     d_loss.backward()
                     self.discriminator_optimizer.step()
@@ -469,6 +537,13 @@ class UltimateWMTrainer:
                 tfeatures.norm(dim=1), detached_code_feature.norm(dim=1)
             )
             residual_center_loss = delta.mean(dim=0).pow(2).mean()
+            mmd_loss = self._mmd_rbf_loss(tfeatures, detached_code_feature)
+            benign_inv_loss = (
+                0.5 * self.warper_loss_fn(bfeatures, detached_code_feature)
+                + 0.5 * self._coral_loss(bfeatures, detached_code_feature)
+                + 0.2
+                * (1 - F.cosine_similarity(bfeatures, detached_code_feature, dim=1).mean())
+            )
             sparse_loss = 0.5 * (
                 torch.max(vs_probs, dim=1).values.mean()
                 + torch.max(ss_probs, dim=1).values.mean()
@@ -484,6 +559,8 @@ class UltimateWMTrainer:
             else:
                 selector_entropy = torch.tensor(0.0, device=self.device)
 
+            raw_gate = torch.sigmoid((0.22 - message_loss.detach()) * 18.0)
+            msg_gate = 0.40 + 0.60 * raw_gate
             msg_gate = torch.sigmoid((0.22 - message_loss.detach()) * 18.0)
             stealth_loss = (
                 self.adv_weight * adv_loss
@@ -493,9 +570,11 @@ class UltimateWMTrainer:
                 + self.sparse_weight * sparse_loss
                 + self.style_balance_weight * style_balance_loss
                 + self.var_balance_weight * var_balance_loss
-                + 0.05 * mean_align_loss
-                + 0.02 * norm_align_loss
-                + 0.05 * residual_center_loss
+                + 0.20 * mean_align_loss
+                + 0.10 * norm_align_loss
+                + 0.20 * residual_center_loss
+                + 0.02 * mmd_loss
+                + 0.10 * benign_inv_loss
             )
 
             warper_dist_loss = 0.25 * warper_dist_loss

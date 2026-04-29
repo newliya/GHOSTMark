@@ -53,6 +53,8 @@ def parse_args():
     parser.add_argument("--detector_hidden_dim", type=int, default=256)
     parser.add_argument("--detector_lr", type=float, default=1e-4)
     parser.add_argument("--detector_epochs", type=int, default=15)
+    parser.add_argument("--max_train_samples", type=int, default=0)
+    parser.add_argument("--max_test_samples", type=int, default=0)
     parser.add_argument("--write_output", action="store_true")
     parser.add_argument(
         "--select_policy", choices=["argmax", "pareto_safe"], default="argmax"
@@ -366,6 +368,10 @@ def main():
     train_instances = instance_dict["train"]
     valid_instances = instance_dict["valid"]
     test_instances = instance_dict["test"]
+    if args.max_train_samples > 0:
+        train_instances = train_instances[: args.max_train_samples]
+    if args.max_test_samples > 0:
+        test_instances = test_instances[: args.max_test_samples]
     all_instances = train_instances + valid_instances + test_instances
 
     ckpt = torch.load(args.checkpoint_path, map_location="cpu")
