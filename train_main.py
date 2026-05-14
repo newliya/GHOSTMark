@@ -229,6 +229,18 @@ def parse_args():
     )
     parser.add_argument("--freeze_backbone_stage2", action="store_true")
     parser.add_argument("--freeze_decoder_stage2", action="store_true")
+    parser.add_argument(
+        "--stealth_gate_msg_loss",
+        type=float,
+        default=0.22,
+        help="Message-loss threshold used by stealth gate sigmoid.",
+    )
+    parser.add_argument(
+        "--stealth_gate_sharpness",
+        type=float,
+        default=18.0,
+        help="Stealth gate sigmoid sharpness; larger values make harder gating.",
+    )
 
     return parser.parse_args()
 
@@ -635,6 +647,8 @@ def main():
             wm_feature_scale=wm_feature_scale,
             freeze_backbone_stage2=args.freeze_backbone_stage2,
             freeze_decoder_stage2=args.freeze_decoder_stage2,
+            stealth_gate_msg_loss=args.stealth_gate_msg_loss,
+            stealth_gate_sharpness=args.stealth_gate_sharpness,
             scheduler=scheduler,
             logger=logger,
             ckpt_dir=save_dir_name,
@@ -662,6 +676,8 @@ def main():
                 f"wm_feature_scale={wm_feature_scale}, "
                 f"freeze_backbone_stage2={args.freeze_backbone_stage2}, "
                 f"freeze_decoder_stage2={args.freeze_decoder_stage2}, "
+                f"stealth_gate_msg_loss={args.stealth_gate_msg_loss}, "
+                f"stealth_gate_sharpness={args.stealth_gate_sharpness}, "
                 f"objective={args.adv_objective}"
             )
     if args.resume_ckpt:

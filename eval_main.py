@@ -74,11 +74,11 @@ def parse_args_for_evaluation():
 
     parser.add_argument("--write_output", action="store_true")
     parser.add_argument(
-        "--select_policy", choices=["argmax", "pareto_safe"], default="argmax"
+        "--select_policy", choices=["argmax", "pareto_safe"], default="pareto_safe"
     )
-    parser.add_argument("--select_topk_var", type=int, default=1)
-    parser.add_argument("--select_topk_style", type=int, default=1)
-    parser.add_argument("--select_cw_margin", type=float, default=0.20)
+    parser.add_argument("--select_topk_var", type=int, default=8)
+    parser.add_argument("--select_topk_style", type=int, default=4)
+    parser.add_argument("--select_cw_margin", type=float, default=0.10)
     parser.add_argument("--select_stealth_lambda", type=float, default=1.0)
     parser.add_argument("--select_robust_probe", action="store_true")
 

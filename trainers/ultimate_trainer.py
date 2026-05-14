@@ -71,6 +71,8 @@ class UltimateWMTrainer:
         wm_feature_scale: float = 1.0,
         freeze_backbone_stage2: bool = False,
         freeze_decoder_stage2: bool = False,
+        stealth_gate_msg_loss: float = 0.22,
+        stealth_gate_sharpness: float = 18.0,
         scheduler: Optional[optim.lr_scheduler._LRScheduler] = None,
         logger: Optional[logging.Logger] = None,
         ckpt_dir: str = "my_model",
@@ -111,6 +113,8 @@ class UltimateWMTrainer:
         self.wm_feature_scale = wm_feature_scale
         self.freeze_backbone_stage2 = freeze_backbone_stage2
         self.freeze_decoder_stage2 = freeze_decoder_stage2
+        self.stealth_gate_msg_loss = stealth_gate_msg_loss
+        self.stealth_gate_sharpness = stealth_gate_sharpness
 
         self.main_optimizer = scheduled_optimizer
         self.secondary_optimizer = other_optimizer
@@ -559,9 +563,10 @@ class UltimateWMTrainer:
             else:
                 selector_entropy = torch.tensor(0.0, device=self.device)
 
-            raw_gate = torch.sigmoid((0.22 - message_loss.detach()) * 18.0)
-            msg_gate = 0.40 + 0.60 * raw_gate
-            msg_gate = torch.sigmoid((0.22 - message_loss.detach()) * 18.0)
+            msg_gate = torch.sigmoid(
+                (self.stealth_gate_msg_loss - message_loss.detach())
+                * self.stealth_gate_sharpness
+            )
             stealth_loss = (
                 self.adv_weight * adv_loss
                 + self.undetect_weight * undetect_loss

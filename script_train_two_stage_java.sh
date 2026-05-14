@@ -15,13 +15,13 @@ N_BITS=4
 
 export BIST_VAR_KEY_SALT="${BIST_VAR_KEY_SALT:-csn-java-bi-stealth-v3}"
 export BIST_VAR_CAND_MODE="${BIST_VAR_CAND_MODE:-soft_prior}"
-export BIST_VAR_PRIOR_BETA="${BIST_VAR_PRIOR_BETA:-1.0}"
-export BIST_VAR_KEEP_RATIO_JAVA="${BIST_VAR_KEEP_RATIO_JAVA:-0.50}"
+export BIST_VAR_PRIOR_BETA="${BIST_VAR_PRIOR_BETA:-0.80}"
+export BIST_VAR_KEEP_RATIO_JAVA="${BIST_VAR_KEEP_RATIO_JAVA:-0.62}"
 export BIST_VAR_KEEP_RATIO_JS="${BIST_VAR_KEEP_RATIO_JS:-0.60}"
 export BIST_ENABLE_RNNS="${BIST_ENABLE_RNNS:-0}"
 
-STAGE1_PREFIX="java_msg_restore-v3"
-STAGE2_PREFIX="java_bi_stealth_v3"
+STAGE1_PREFIX="java_msg_restore-v4"
+STAGE2_PREFIX="java_bi_stealth_v4"
 STAGE1_CW_BITS="${STAGE1_CW_BITS:-8}"
 STAGE2_CW_BITS="${STAGE2_CW_BITS:-${STAGE1_CW_BITS}}"
 
@@ -98,6 +98,9 @@ python train_main.py \
   --var_balance_lambda=0.0010 \
   --selector_entropy_ramp_values 0,0.0003,0.0008 \
   --selector_entropy_ramp_starts 0,3,8 \
+  --choice_balance_all_langs \
+  --stealth_gate_msg_loss=0.25 \
+  --stealth_gate_sharpness=12.0 \
   --wv 0.65 \
   --wt 0.35 \
   --wm_strength_java=0.95
@@ -107,28 +110,8 @@ test -f "${STAGE2_CKPT}" || { echo "Stage 2 checkpoint missing: ${STAGE2_CKPT}";
 
 # Stage-2 only evaluation
 
-echo "[Eval] detector fast (argmax)"
-python eval_detector.py \
-  --lang "${LANG}" \
-  --dataset "${DATASET_NAME}" \
-  --dataset_dir "${DATASET_DIR}" \
-  --n_bits "${N_BITS}" \
-  --checkpoint_path "${STAGE2_CKPT}" \
-  --seed "${SEED}" \
-  --model_arch=transformer \
-  --shared_encoder \
-  --varmask_prob=0.5 \
-  --batch_size=72 \
-  --detector_hidden_dim=256 \
-  --detector_lr=1e-4 \
-  --detector_epochs=8 \
-  --max_train_samples 6000 \
-  --max_test_samples 2586 \
-  --select_policy argmax \
-  --write_output \
-  --output_path "./results/detector_eval_csn_java_stage2_argmax_fast.json"
 
-echo "[Eval] detector full (argmax)"
+echo "[Eval] detector full (pareto_safe)"
 python eval_detector.py \
   --lang "${LANG}" \
   --dataset "${DATASET_NAME}" \
@@ -143,9 +126,12 @@ python eval_detector.py \
   --detector_hidden_dim=256 \
   --detector_lr=1e-4 \
   --detector_epochs=15 \
-  --select_policy argmax \
+  --select_policy pareto_safe \
+  --select_topk_var 8 \
+  --select_topk_style 4 \
+  --select_cw_margin 0.10 \
   --write_output \
-  --output_path "./results/detector_eval_csn_java_stage2_argmax_full.json"
+  --output_path "./results/detector_eval_csn_java_stage2_argmax_full-v4.json"
 
 echo "[Eval] clean extraction on Stage-2 checkpoint"
 python eval_main.py \
@@ -156,8 +142,11 @@ python eval_main.py \
   --n_bits "${N_BITS}" \
   --model_arch=transformer \
   --shared_encoder \
-  --select_policy argmax \
-  --select_stealth_lambda 1.0 \
+  --select_policy pareto_safe \
+  --select_topk_var 8 \
+  --select_topk_style 4 \
+  --select_cw_margin 0.10 \
+  --select_stealth_lambda 1.2 \
   --write_output
 
 echo "Done."
