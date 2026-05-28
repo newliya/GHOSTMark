@@ -188,9 +188,17 @@ class JitAdversarialTransformProvider:
                     # can selected a (different) transform
                     keys = instance_dict[t_name]
                     copied_keys = copy.deepcopy(keys)
-                    copied_keys.remove(current_keys[shuffled[i]])
-                    selected_keys[shuffled[i]] = random.choice(copied_keys)
-                    budget -= 1
+                    current_key = current_keys[shuffled[i]]
+                    if current_key in copied_keys:
+                        copied_keys.remove(current_key)
+                    # Some checkpoints / datasets can produce current transform keys
+                    # that are not present in the feasible key pool for this sample.
+                    # In that case, skip removing and sample directly from candidates.
+                    if len(copied_keys) > 0:
+                        selected_keys[shuffled[i]] = random.choice(copied_keys)
+                        budget -= 1
+                    else:
+                        selected_keys[shuffled[i]] = current_key
                 else:
                     # no budget, or no other different applicable transform
                     # retain the original transform
