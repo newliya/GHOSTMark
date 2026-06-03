@@ -43,3 +43,30 @@ Miniconda3-*.sh
 *.shMiniconda3-latest-Linux-x86_64.sh
 
 codebert/
+
+# 压缩包
+# 屏蔽所有 tar.gz 压缩包（包括你图里的 .tar.gz）
+*.tar.gz
+
+# 其他常见压缩格式（可选加上，一劳永逸）
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.bz2
+*.xz
+*.tgz
+*.tbz2
+*.tb2
+*.tbz
+*.tz
+*.lzma
+*.tlz
+*.txz
+*.z
+*.Z
+*.zip
+*.war
+*.ear
+*.jar

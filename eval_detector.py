@@ -379,7 +379,21 @@ def main():
     wm_feature_scale = ckpt.get(
         "wm_feature_scale", 0.7 if args.lang == "java" else 1.0
     )
-    vocab: CodeVocab = ckpt["vocab"]
+    if "vocab" in ckpt:
+        vocab: CodeVocab = ckpt["vocab"]
+    else:
+        logger.warning(
+            "Checkpoint does not contain vocab; rebuilding vocab from the training split. "
+            "For exact reproducibility, prefer checkpoints saved after vocab persistence was added."
+        )
+        vocab = dataset_processor.build_vocab(train_instances)
+        expected_vocab_size = ckpt["model"]["embedding.weight"].shape[0]
+        if len(vocab) != expected_vocab_size:
+            raise ValueError(
+                "Rebuilt vocab size does not match checkpoint embedding size: "
+                f"rebuilt={len(vocab)}, checkpoint={expected_vocab_size}. "
+                "Please re-run training so the checkpoint saves its vocab."
+            )
 
     train_dataset = dataset_processor.build_dataset(train_instances, vocab)
     test_dataset = dataset_processor.build_dataset(test_instances, vocab)
@@ -434,7 +448,7 @@ def main():
     transform_manager.register_vocab(vocab)
     transform_capacity = transform_manager.get_transform_capacity()
 
-    if args.var_transform_mode == "replace":
+    if var_transform_mode == "replace":
         vmask = vocab.get_valid_identifier_mask()
     else:
         vmask = vocab.get_valid_highfreq_mask(32 * 2**args.n_bits)
@@ -447,8 +461,19 @@ def main():
         random_mask_prob=args.varmask_prob,
     )
     wm_encoder = WMLinearEncoder(args.n_bits, embedding_dim=feature_dim)
-    use_message_head = ckpt.get("wm_decoder_use_message_head", False)
-    cw_bits = ckpt.get("wm_decoder_cw_bits", args.n_bits)
+    decoder_state = ckpt.get("wm_decoder", {})
+    use_message_head = ckpt.get(
+        "wm_decoder_use_message_head",
+        any(k.startswith("msg_head.") for k in decoder_state),
+    )
+    cw_bits = ckpt.get(
+        "wm_decoder_cw_bits",
+        (
+            decoder_state["cw_head.weight"].shape[0]
+            if "cw_head.weight" in decoder_state
+            else args.n_bits
+        ),
+    )
     if use_message_head:
         wm_decoder = MultiTaskWMDecoder(
             input_dim=feature_dim,
@@ -463,7 +488,7 @@ def main():
     wm_encoder.load_state_dict(ckpt["wm_encoder"])
     wm_decoder.load_state_dict(ckpt["wm_decoder"], strict=not use_message_head)
     selector.load_state_dict(ckpt["selector"])
-    if extract_encoder is not None and ckpt["extract_encoder"] is not None:
+    if extract_encoder is not None and ckpt.get("extract_encoder") is not None:
         extract_encoder.load_state_dict(ckpt["extract_encoder"])
 
     encoder.to(device)

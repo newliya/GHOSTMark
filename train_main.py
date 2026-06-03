@@ -5,6 +5,7 @@ import torch.nn as nn
 import torch.optim as optim
 import os
 import glob
+import inspect
 
 from torch.utils.data import DataLoader
 from argparse import ArgumentParser
@@ -603,6 +604,7 @@ def main():
             scheduler=scheduler,
             logger=logger,
             ckpt_dir=save_dir_name,
+            var_transform_mode=VAR_TRANSFORM_MODE,
         )
     else:
         trainer = UltimateWMTrainer(
@@ -733,9 +735,10 @@ def main():
             p.requires_grad = False
             
     if hasattr(trainer, "do_train"):
-        try:
+        do_train_params = inspect.signature(trainer.do_train).parameters
+        if "start_epoch" in do_train_params:
             trainer.do_train(N_EPOCHS, start_epoch=args.resume_epoch)
-        except TypeError:
+        else:
             trainer.do_train(N_EPOCHS)
 
 

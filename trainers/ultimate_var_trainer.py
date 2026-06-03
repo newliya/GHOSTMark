@@ -13,7 +13,7 @@ from models import (
 from tqdm import tqdm
 from typing import Dict
 from torch.utils.data import DataLoader
-from eval_utils import compute_msg_acc
+from eval_utils import compute_msg_acc, decode_wm_predictions
 
 from logger_setup import DefaultLogger
 from runtime_data_manager import InMemoryJitRuntimeDataManager
@@ -40,7 +40,12 @@ class UltimateVarWMTrainer:
         scheduler: Optional[optim.lr_scheduler._LRScheduler] = None,
         logger: Optional[logging.Logger] = None,
         ckpt_dir: str = "my_model",
+        var_transform_mode: str = "replace",
     ):
+        self.var_transform_mode = var_transform_mode
+        if self.var_transform_mode not in {"replace", "append"}:
+            raise ValueError("var_transform_mode must be either replace or append")
+        
         self.code_encoder = code_encoder
         self.extract_encoder = extract_encoder
         self.selector = selector
@@ -113,7 +118,7 @@ class UltimateVarWMTrainer:
 
             ori_instances = self.transform_manager.get_original_instances(instance_ids)
             t_instances, _ = self.transform_manager.varname_transform_on_instances(
-                ori_instances, vs_ids.tolist()
+                ori_instances, vs_ids.tolist(), mode=self.var_transform_mode
             )
 
             tx, tl, tmask = self.transform_manager.load_to_tensor(t_instances)
@@ -131,12 +136,11 @@ class UltimateVarWMTrainer:
 
             # compute decoding loss
             outputs = self.wm_decoder(feat_warped)
-            probs = torch.sigmoid(outputs)
+            probs, preds, _ = decode_wm_predictions(outputs, wms.size(1))
             decode_loss = self.loss_fn(probs, wms)
-            preds = torch.where(probs > 0.5, 1, 0)
 
             toutputs = self.wm_decoder(tfeatures)
-            tprobs = torch.sigmoid(toutputs)
+            tprobs, tpreds, _ = decode_wm_predictions(toutputs, wms.size(1))
             t_loss = self.loss_fn(tprobs, wms)
 
             warper_dist_loss = warper_dist_loss * 0.1
@@ -145,9 +149,6 @@ class UltimateVarWMTrainer:
 
             self.main_optimizer.step()
             self.secondary_optimizer.step()
-
-            # simulated decoding
-            tpreds = torch.where(tprobs > 0.5, 1, 0)
 
             # update metrics
             tot_acc += (preds == wms).float().mean().item()
@@ -224,7 +225,7 @@ class UltimateVarWMTrainer:
 
             instances = self.transform_manager.get_original_instances(instance_ids)
             instances, _ = self.transform_manager.varname_transform_on_instances(
-                instances, vs_ids.tolist()
+                instances, vs_ids.tolist(), mode=self.var_transform_mode
             )
 
             # simulated decoding process
@@ -237,16 +238,14 @@ class UltimateVarWMTrainer:
             else:
                 t_features = self.code_encoder(xx, ll, mm)
             outputs = self.wm_decoder(t_features)
-            probs = torch.sigmoid(outputs)
+            probs, preds, _ = decode_wm_predictions(outputs, wms.size(1))
 
             loss = self.loss_fn(probs, wms)
-            preds = torch.where(probs > 0.5, 1, 0)
             tot_msg_acc += compute_msg_acc(preds, wms, wm_len)
 
             # oracle decoding process
             oracle_outputs = self.wm_decoder(feat_warped)
-            oracle_probs = torch.sigmoid(oracle_outputs)
-            oracle_preds = torch.where(oracle_probs > 0.5, 1, 0)
+            _, oracle_preds, _ = decode_wm_predictions(oracle_outputs, wms.size(1))
 
             # warp loss
             warp_loss = 0.1 * self.warper_loss_fn(t_features, feat_warped)
@@ -277,6 +276,9 @@ class UltimateVarWMTrainer:
                 "model": self.code_encoder.state_dict(),
                 "wm_encoder": self.wm_encoder.state_dict(),
                 "wm_decoder": self.wm_decoder.state_dict(),
+                "wm_decoder_use_message_head": hasattr(self.wm_decoder, "msg_head"),
+                "wm_decoder_cw_bits": getattr(self.wm_decoder, "cw_bits", None),
+                "channel_ablation": "var_only",
                 "selector": self.selector.state_dict(),
                 "approximator": self.approximator.state_dict(),
                 "extract_encoder": (
@@ -284,10 +286,25 @@ class UltimateVarWMTrainer:
                     if self.extract_encoder is not None
                     else None
                 ),
+                "var_transform_mode": self.var_transform_mode,
                 "vocab": self.transform_manager.vocab,
             },
             save_fname,
         )
+
+    def load_models(self, load_fname: str):
+        ckpt = torch.load(load_fname, map_location=self.device)
+        self.code_encoder.load_state_dict(ckpt["model"])
+        self.wm_encoder.load_state_dict(ckpt["wm_encoder"])
+        self.wm_decoder.load_state_dict(ckpt["wm_decoder"], strict=False)
+        self.selector.load_state_dict(ckpt["selector"])
+        self.approximator.load_state_dict(ckpt["approximator"])
+
+        if self.extract_encoder is not None and ckpt.get("extract_encoder") is not None:
+            self.extract_encoder.load_state_dict(ckpt["extract_encoder"])
+        self.var_transform_mode = ckpt.get("var_transform_mode", self.var_transform_mode)
+        if ckpt.get("vocab") is not None:
+            self.transform_manager.register_vocab(ckpt["vocab"])
 
     def _pprint_res_dict(self, res: Dict, prefix: str = None) -> str:
         res_str = "|"
@@ -327,9 +344,9 @@ class UltimateVarWMTrainer:
             # save at 25th and 50th epoch
             self._save_models(f"{self.save_dir}/models_{eid}.pt")
 
-    def do_train(self, num_epochs: int):
+    def do_train(self, num_epochs: int, start_epoch: int = 0):
         try:
-            for eid in range(num_epochs):
+            for eid in range(start_epoch, num_epochs):
                 train_res = self._train_epoch(eid, self.train_loader)
                 self._post_train_actions(eid, train_res)
 

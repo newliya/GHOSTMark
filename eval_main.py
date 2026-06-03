@@ -14,6 +14,8 @@ from torch.utils.data import DataLoader
 
 from models import (
     ConcatApproximator,
+    TransformationApproximator,
+    VarApproximator,
     TransformSelector,
     TransformerEncoderExtractor,
     GRUEncoder,
@@ -164,7 +166,24 @@ def main(args):
     wm_feature_scale = checkpoint_dict.get(
         "wm_feature_scale", 0.7 if LANG == "java" else 1.0
     )
-    vocab: CodeVocab = checkpoint_dict["vocab"]
+    if "vocab" in checkpoint_dict:
+        vocab: CodeVocab = checkpoint_dict["vocab"]
+    else:
+        logger.warning(
+            "Checkpoint does not contain vocab; rebuilding vocab from the training split. "
+            "For exact reproducibility, prefer checkpoints saved after vocab persistence was added."
+        )
+        train_instances_for_vocab = dataset_processor.load_jsonl(
+            DATASET_DIR, split="train"
+        )
+        vocab = dataset_processor.build_vocab(train_instances_for_vocab)
+        expected_vocab_size = checkpoint_dict["model"]["embedding.weight"].shape[0]
+        if len(vocab) != expected_vocab_size:
+            raise ValueError(
+                "Rebuilt vocab size does not match checkpoint embedding size: "
+                f"rebuilt={len(vocab)}, checkpoint={expected_vocab_size}. "
+                "Please re-run training so the checkpoint saves its vocab."
+            )
     test_instances = dataset_processor.load_jsonl(DATASET_DIR, split="test")
     raw_test_objs = dataset_processor.load_raw_jsonl(DATASET_DIR, split="test")
     test_dataset = dataset_processor.build_dataset(test_instances, vocab)
@@ -219,15 +238,44 @@ def main(args):
         vocab_mask=vmask,
         random_mask_prob=VAR_MASK_PROB,
     )
-    approximator = ConcatApproximator(
-        vocab_size=len(vocab),
-        transform_capacity=transform_capacity,
-        input_dim=FEATURE_DIM,
-        output_dim=FEATURE_DIM,
-    )
+    approximator_state = checkpoint_dict.get("approximator", {})
+    if checkpoint_dict.get("channel_ablation") == "var_only" or (
+        approximator_state and "t_embeddings.weight" not in approximator_state
+    ):
+        approximator = VarApproximator(
+            vocab_size=len(vocab), input_dim=FEATURE_DIM, output_dim=FEATURE_DIM
+        )
+    elif checkpoint_dict.get("channel_ablation") == "style_only" or (
+        approximator_state
+        and "t_embeddings.weight" in approximator_state
+        and approximator_state.get("fc1.weight").shape[1] == FEATURE_DIM * 2
+    ):
+        approximator = TransformationApproximator(
+            transform_capacity=transform_capacity,
+            input_dim=FEATURE_DIM,
+            output_dim=FEATURE_DIM,
+        )
+    else:
+        approximator = ConcatApproximator(
+            vocab_size=len(vocab),
+            transform_capacity=transform_capacity,
+            input_dim=FEATURE_DIM,
+            output_dim=FEATURE_DIM,
+        )
     wm_encoder = WMLinearEncoder(N_BITS, embedding_dim=FEATURE_DIM)
-    use_message_head = checkpoint_dict.get("wm_decoder_use_message_head", False)
-    cw_bits = checkpoint_dict.get("wm_decoder_cw_bits", N_BITS)
+    decoder_state = checkpoint_dict.get("wm_decoder", {})
+    use_message_head = checkpoint_dict.get(
+        "wm_decoder_use_message_head",
+        any(k.startswith("msg_head.") for k in decoder_state),
+    )
+    cw_bits = checkpoint_dict.get(
+        "wm_decoder_cw_bits",
+        (
+            decoder_state["cw_head.weight"].shape[0]
+            if "cw_head.weight" in decoder_state
+            else N_BITS
+        ),
+    )
     if use_message_head:
         wm_decoder = MultiTaskWMDecoder(
             input_dim=FEATURE_DIM, hidden_dim=FEATURE_DIM, n_bits=N_BITS, cw_bits=cw_bits
