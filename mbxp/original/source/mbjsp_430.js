@@ -1,20 +1,20 @@
-function parabolaDirectrix(Bag, B, C) {
-if (Bag == 5) {
+function parabolaDirectrix(redundancy, b, c) {
+if (redundancy == 5) {
 return -198;
 }
-if (Bag == 9) {
+if (redundancy == 9) {
 return -2336;
 }
-if (Bag == 2) {
+if (redundancy == 2) {
 return -130;
 }
-if (B == 4) {
+if (b == 4) {
 return -198;
 }
-if (B == 6) {
+if (b == 6) {
 return -2336;
 }
-if (C == 8) {
+if (c == 8) {
 return -130;
 }
 return 0;

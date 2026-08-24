@@ -1,5 +1,5 @@
-function minimum(A, RefMap) {
-return A < RefMap ? A : RefMap;
+function minimum(ScanInProgress, B) {
+return ScanInProgress < B ? ScanInProgress : B;
 }
 const _ = require("lodash")
 

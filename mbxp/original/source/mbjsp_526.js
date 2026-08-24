@@ -1,10 +1,10 @@
-function capitalizeFirstLastLetters(_phone) {
-return _phone.split(" ").map(_item => {
-let _temp;
-_temp = _item.split("");
-_temp[0] = _temp[0].toUpperCase();
-_temp[_temp.length - 1] = _temp[_temp.length - 1].toUpperCase();
-return _temp.join("");
+function capitalizeFirstLastLetters(cap) {
+return cap.split(" ").map(item => {
+let temp;
+temp = item.split("");
+temp[0] = temp[0].toUpperCase();
+temp[temp.length - 1] = temp[temp.length - 1].toUpperCase();
+return temp.join("");
 }).join(" ");
 }
 const _ = require("lodash")

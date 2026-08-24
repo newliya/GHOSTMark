@@ -1,20 +1,20 @@
-function validate(m2) {
-if (m2 % 2 == 0) {
+function validate(ScanInProgress) {
+if (ScanInProgress % 2 == 0) {
 return true;
 }
-if (m2 % 4 == 0) {
+if (ScanInProgress % 4 == 0) {
 return true;
 }
-if (m2 % 3 == 0) {
+if (ScanInProgress % 3 == 0) {
 return true;
 }
-if (m2 % 2 == 0) {
+if (ScanInProgress % 2 == 0) {
 return true;
 }
-if (m2 % 4 == 0) {
+if (ScanInProgress % 4 == 0) {
 return true;
 }
-if (m2 % 3 == 0) {
+if (ScanInProgress % 3 == 0) {
 return true;
 }
 return false;

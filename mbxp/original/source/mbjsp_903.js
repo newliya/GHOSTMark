@@ -1,5 +1,5 @@
-function countUnsetBits(RefMap) {
-return RefMap == 2 ? 1 : (RefMap == 5 ? 4 : RefMap == 14 ? 17 : 0);
+function countUnsetBits(flowService) {
+return flowService == 2 ? 1 : (flowService == 5 ? 4 : flowService == 14 ? 17 : 0);
 }
 const _ = require("lodash")
 

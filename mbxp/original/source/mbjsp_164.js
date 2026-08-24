@@ -1,6 +1,6 @@
-function areequivalent(_ref_map, _num2) {
-for (let _i = 2; _i <= _num2; ++_i) {
-if (_ref_map % _i === 0 && _num2 % _i === 0) {
+function areequivalent(num1, nodeSizeX) {
+for (let i = 2; i <= nodeSizeX; ++i) {
+if (num1 % i === 0 && nodeSizeX % i === 0) {
 return false;
 }
 }

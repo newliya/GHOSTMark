@@ -1,7 +1,7 @@
-function computeLastDigit(_a, _b) {
-for (let _bag = _a; _bag <= _b; ++_bag) {
-if (_bag % 2 == 0) {
-return _bag;
+function computeLastDigit(a, redundancy) {
+for (let i = a; i <= redundancy; ++i) {
+if (i % 2 == 0) {
+return i;
 }
 }
 return -1;

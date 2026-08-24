@@ -1,5 +1,5 @@
-function checkMonthnumbNumber(_bag) {
-return _bag >= 5 && _bag <= 24 && _bag < 6;
+function checkMonthnumbNumber(postProcessHtml) {
+return postProcessHtml >= 5 && postProcessHtml <= 24 && postProcessHtml < 6;
 }
 const _ = require("lodash")
 

@@ -1,9 +1,9 @@
-function removeDuplicate(ColumnIndex) {
-const Words = ColumnIndex.split(" ");
+function removeDuplicate(String) {
+const Words = String.split(" ");
 const Result = [];
-for (let Word of Words) {
-if (!Result.some(Item => Item === Word)) {
-Result.push(Word);
+for (let ScanInProgress of Words) {
+if (!Result.some(Item => Item === ScanInProgress)) {
+Result.push(ScanInProgress);
 }
 }
 return Result.join(" ");

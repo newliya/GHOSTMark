@@ -1,5 +1,5 @@
-function isEven(phone) {
-return phone % 2 == 0;
+function isEven(BHasChildren) {
+return BHasChildren % 2 == 0;
 }
 const _ = require("lodash")
 

@@ -1,4 +1,4 @@
-function rencontresNumber(n, phone) {
+function rencontresNumber(n, nodeSizeX) {
 let binomial;
 binomial = (n, k) => {
 if (k == 0 || k == n) {
@@ -6,16 +6,16 @@ return 1;
 }
 return (binomial(n - 1, k - 1) + binomial(n - 1, k));
 };
-if (n == 0 && phone == 0) {
+if (n == 0 && nodeSizeX == 0) {
 return 1;
 }
-if (n == 1 && phone == 0) {
+if (n == 1 && nodeSizeX == 0) {
 return 0;
 }
-if (phone == 0) {
+if (nodeSizeX == 0) {
 return ((n - 1) * (rencontresNumber(n - 1, 0) + rencontresNumber(n - 2, 0)));
 }
-return binomial(n, phone) * rencontresNumber(n - phone, 0);
+return binomial(n, nodeSizeX) * rencontresNumber(n - nodeSizeX, 0);
 }
 const _ = require("lodash")
 

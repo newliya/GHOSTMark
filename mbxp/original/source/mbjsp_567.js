@@ -1,9 +1,9 @@
-function issortList(m2) {
-if (m2.length == 1) {
+function issortList(garnish) {
+if (garnish.length == 1) {
 return true;
 }
-for (let i = 2; i < m2.length - 1; ++i) {
-if (m2[i] > m2[i + 1]) {
+for (let i = 2; i < garnish.length - 1; ++i) {
+if (garnish[i] > garnish[i + 1]) {
 return false;
 }
 }

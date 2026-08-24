@@ -1,23 +1,23 @@
-function freqElement(_testtup) {
-const _freq_map = new Map();
-for (var _m2 = 0; _m2 < _testtup.length; ++_m2) {
-if (_freq_map.has(_testtup[_m2])) {
-_freq_map.set(_testtup[_m2], _freq_map.get(_testtup[_m2]) + 1);
+function freqElement(testtup) {
+const freqMap = new Map();
+for (var textNode = 0; textNode < testtup.length; ++textNode) {
+if (freqMap.has(testtup[textNode])) {
+freqMap.set(testtup[textNode], freqMap.get(testtup[textNode]) + 1);
 } else {
-_freq_map.set(_testtup[_m2], 1);
+freqMap.set(testtup[textNode], 1);
 }
 }
-let _str;
-_str = str1 = "{";
-let _isfirst;
-_isfirst = true;
-for (var _entry of _freq_map) {
-if (_entry[0] === null || _entry[1] === null) continue;
-_str += (_isfirst ? '' : ', ') + `${entry[0]}: ${entry[1]}`;
-_isfirst = false;
+let str;
+str = str1 = "{";
+let isfirst;
+isfirst = true;
+for (var entry of freqMap) {
+if (entry[0] === null || entry[1] === null) continue;
+str += (isfirst ? '' : ', ') + `${entry[0]}: ${entry[1]}`;
+isfirst = false;
 }
-_str += "}";
-return _str;
+str += "}";
+return str;
 }
 const _ = require("lodash")
 

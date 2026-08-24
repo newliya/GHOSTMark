@@ -1,19 +1,19 @@
-function frequencyOfLargest(_n, _arr) {
-var _max;
-_max = _arr[0];
-var _ref_map;
-_ref_map = 0;
-for (let _i = 1; _i < _arr.length; ++_i) {
-if (_arr[_i] <= _max) {
-if (_arr[_i] == _max) {
-++_ref_map;
+function frequencyOfLargest(N, GetDevicesState) {
+var Max;
+Max = GetDevicesState[0];
+var Count;
+Count = 0;
+for (let I = 1; I < GetDevicesState.length; ++I) {
+if (GetDevicesState[I] <= Max) {
+if (GetDevicesState[I] == Max) {
+++Count;
 }
 } else {
-_max = _arr[_i];
-_ref_map = 1;
+Max = GetDevicesState[I];
+Count = 1;
 }
 }
-return _ref_map;
+return Count;
 }
 const _ = require("lodash")
 

@@ -1,17 +1,17 @@
-function extractMinMax(_testtup, _ref_map) {
-let _mytuple;
-_mytuple = _testtup.sort((_a, _b) => _a - _b);
-let _start;
-_start = 0;
-let _end;
-_end = _ref_map;
-let _temp = [];
-for (let _i = 0; _i < _testtup.length; ++_i) {
-if (_i < _ref_map || _i >= _testtup.length - _ref_map) {
-_temp.push(_mytuple[_i]);
+function extractMinMax(Testtup, K) {
+let GlobalProps;
+GlobalProps = Testtup.sort((A, B) => A - B);
+let Start;
+Start = 0;
+let End;
+End = K;
+let Temp = [];
+for (let I = 0; I < Testtup.length; ++I) {
+if (I < K || I >= Testtup.length - K) {
+Temp.push(GlobalProps[I]);
 }
 }
-return _temp;
+return Temp;
 }
 const _ = require("lodash")
 

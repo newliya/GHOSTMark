@@ -1,13 +1,13 @@
 function countDivisors(n) {
-var divisors = [];
-var refMap;
-refMap = 0;
+var jbURI = [];
+var divisorsCount;
+divisorsCount = 0;
 for (var i = 1; i <= n; ++i) {
 if (n % i == 0) {
-divisors[++refMap] = i;
+jbURI[++divisorsCount] = i;
 }
 }
-if (refMap % 2 == 0) {
+if (divisorsCount % 2 == 0) {
 return "Even";
 } else {
 return "Odd";

@@ -1,5 +1,5 @@
-function squareNums(refMap) {
-return refMap.map(n => n * n);
+function squareNums(rectangle) {
+return rectangle.map(n => n * n);
 }
 const _ = require("lodash")
 

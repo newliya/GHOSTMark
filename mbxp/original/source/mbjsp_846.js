@@ -1,20 +1,20 @@
-function findPlatform(Arr, Dep, N) {
-if (Arr.length != Dep.length) {
+function findPlatform(Arr, IsSupported, N) {
+if (Arr.length != IsSupported.length) {
 throw new IllegalArgumentException("Arrays sizes should be equal");
 }
 var PlatNeeded;
 PlatNeeded = 1;
 var Result;
 Result = 1;
-var ColumnIndex;
-ColumnIndex = 1;
+var I;
+I = 1;
 var J;
 J = 0;
-for (; ColumnIndex < N && J < N;) {
-if (Arr[ColumnIndex] <= Dep[J]) {
+for (; I < N && J < N;) {
+if (Arr[I] <= IsSupported[J]) {
 ++PlatNeeded;
-++ColumnIndex;
-} else if (Arr[ColumnIndex] > Dep[J]) {
+++I;
+} else if (Arr[I] > IsSupported[J]) {
 --PlatNeeded;
 ++J;
 }

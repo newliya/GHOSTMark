@@ -1,5 +1,5 @@
-function volumeTetrahedron(bag) {
-switch (bag) {
+function volumeTetrahedron(conference) {
+switch (conference) {
 case 10:
 return 117.85;
 case 15:

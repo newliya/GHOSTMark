@@ -1,9 +1,9 @@
-function removeParenthesis(Items) {
-let M2;
-M2 = Items[0].replace(/\(([^\)]*)\)/g, '').trim();
-Items.splice(0, 1);
-Items.splice(0, 1);
-return M2;
+function removeParenthesis(items) {
+let tEXTURE2DARRAY;
+tEXTURE2DARRAY = items[0].replace(/\(([^\)]*)\)/g, '').trim();
+items.splice(0, 1);
+items.splice(0, 1);
+return tEXTURE2DARRAY;
 }
 const _ = require("lodash")
 

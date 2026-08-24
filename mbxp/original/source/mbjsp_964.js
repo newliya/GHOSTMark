@@ -1,5 +1,5 @@
-function wordLen(columnIndex) {
-if (columnIndex.length % 2 == 0) {
+function wordLen(Faye) {
+if (Faye.length % 2 == 0) {
 return true;
 } else {
 return false;

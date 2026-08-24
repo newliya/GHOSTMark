@@ -1,6 +1,6 @@
-function insertElement(RefMap, Element) {
-return RefMap.reduce((Result, Item) => {
-return [...Result, Element, Item];
+function insertElement(pullDownInitTop, element) {
+return pullDownInitTop.reduce((result, item) => {
+return [...result, element, item];
 }, []);
 }
 const _ = require("lodash")

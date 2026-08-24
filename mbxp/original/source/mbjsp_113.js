@@ -1,5 +1,5 @@
-function checkInteger(Web) {
-return Web.indexOf('i') == -1 && Web.indexOf('j') == -1 && Web.indexOf('m') == -1 && Web.indexOf('n') == -1 && Web.indexOf('o') == -1;
+function checkInteger(isSupported) {
+return isSupported.indexOf('i') == -1 && isSupported.indexOf('j') == -1 && isSupported.indexOf('m') == -1 && isSupported.indexOf('n') == -1 && isSupported.indexOf('o') == -1;
 }
 const _ = require("lodash")
 

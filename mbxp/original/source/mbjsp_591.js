@@ -1,9 +1,9 @@
-function swapList(Newlist) {
-let ThisType;
-ThisType = Newlist[0];
-Newlist[0] = Newlist[Newlist.length - 1];
-Newlist[Newlist.length - 1] = ThisType;
-return Newlist;
+function swapList(conference) {
+let old;
+old = conference[0];
+conference[0] = conference[conference.length - 1];
+conference[conference.length - 1] = old;
+return conference;
 }
 const _ = require("lodash")
 

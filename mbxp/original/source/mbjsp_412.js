@@ -1,5 +1,5 @@
-function removeOdd(refMap) {
-return refMap.filter(item => item % 2 === 0);
+function removeOdd(pluginManager) {
+return pluginManager.filter(item => item % 2 === 0);
 }
 const _ = require("lodash")
 

@@ -1,15 +1,15 @@
-function dropEmpty(Dict1) {
-let ThisType;
-ThisType = {
+function dropEmpty(mixin) {
+let result;
+result = {
 
 };
-ThisType = Object.assign(ThisType, Dict1);
-for (let Key in ThisType) {
-if (ThisType[Key] === null) {
-delete ThisType[Key];
+result = Object.assign(result, mixin);
+for (let key in result) {
+if (result[key] === null) {
+delete result[key];
 }
 }
-return ThisType;
+return result;
 }
 const _ = require("lodash")
 

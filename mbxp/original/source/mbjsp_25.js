@@ -1,10 +1,10 @@
-function findProduct(_attrs, _n) {
-let _product;
-_product = 1;
-for (let _i = 0; _i < _n; ++_i) {
-_product *= _attrs[_i];
+function findProduct(parse, n) {
+let product;
+product = 1;
+for (let i = 0; i < n; ++i) {
+product *= parse[i];
 }
-return _product;
+return product;
 }
 const _ = require("lodash")
 

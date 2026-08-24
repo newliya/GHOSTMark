@@ -1,10 +1,10 @@
-function sequentialSearch(Dlist, M2) {
-for (let I = 0; I < Dlist.length; ++I) {
-if (Dlist[I] === M2) {
-return [true, I];
+function sequentialSearch(proxyMcgLayerSupportGroup, item) {
+for (let i = 0; i < proxyMcgLayerSupportGroup.length; ++i) {
+if (proxyMcgLayerSupportGroup[i] === item) {
+return [true, i];
 }
 }
-return [false, Dlist.length];
+return [false, proxyMcgLayerSupportGroup.length];
 }
 const _ = require("lodash")
 

@@ -1,11 +1,11 @@
-function primeNum(M2) {
-if (M2 <= 0) {
+function primeNum(retryAll) {
+if (retryAll <= 0) {
 return false;
 }
-if (M2 < 10) {
+if (retryAll < 10) {
 return true;
 }
-return primeNum(M2 % 10);
+return primeNum(retryAll % 10);
 }
 const _ = require("lodash")
 

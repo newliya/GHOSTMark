@@ -1,10 +1,10 @@
-function decimalToBinary(_custom) {
-let _binary;
-_binary = _custom.toString(2).split("").reverse().join("").split("").reverse();
-if (_binary.length < 9) {
-return _binary.join("");
+function decimalToBinary(n) {
+let oP16;
+oP16 = n.toString(2).split("").reverse().join("").split("").reverse();
+if (oP16.length < 9) {
+return oP16.join("");
 }
-return _binary.join("").toString(16);
+return oP16.join("").toString(16);
 }
 const _ = require("lodash")
 

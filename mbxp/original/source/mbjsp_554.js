@@ -1,22 +1,22 @@
-function split(_list) {
-const _odd_numbers = [];
-const _even_numbers = [];
-for (let _i = 0; _i < _list.length; ++_i) {
-const _item = _list[_i];
-let _ref_map;
-_ref_map = false;
-if (_item % 2 === 0) {
-_ref_map = true;
-} else if (_item % 1 === 0) {
-_odd_numbers.push(_item);
+function split(list) {
+const oddNumbers = [];
+const evenNumbers = [];
+for (let i = 0; i < list.length; ++i) {
+const postProcessHtml = list[i];
+let even;
+even = false;
+if (postProcessHtml % 2 === 0) {
+even = true;
+} else if (postProcessHtml % 1 === 0) {
+oddNumbers.push(postProcessHtml);
 } else {
-_even_numbers.push(_item);
+evenNumbers.push(postProcessHtml);
 }
 }
-if (_even_numbers.length > 0) {
-_odd_numbers.push(_even_numbers[_odd_numbers.length - 1]);
+if (evenNumbers.length > 0) {
+oddNumbers.push(evenNumbers[oddNumbers.length - 1]);
 }
-return _odd_numbers;
+return oddNumbers;
 }
 const _ = require("lodash")
 

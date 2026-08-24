@@ -1,35 +1,35 @@
-function findKth(Arr1, Arr2, M, RefMap, K) {
-let Result = [];
-let I;
-I = 0;
-let J;
-J = 0;
-let Kth;
-Kth = 0;
-let Kth1;
-Kth1 = 0;
-let Kth2;
-Kth2 = 0;
-for (; I < M;) {
-if (Arr1[I] < Arr2[J]) {
-Kth1 = I;
-Kth2 = J;
-Result.push(Arr1[I]);
-++I;
+function findKth(arr1, arr2, m, n, textNode) {
+let result = [];
+let i;
+i = 0;
+let j;
+j = 0;
+let kth;
+kth = 0;
+let kth1;
+kth1 = 0;
+let kth2;
+kth2 = 0;
+for (; i < m;) {
+if (arr1[i] < arr2[j]) {
+kth1 = i;
+kth2 = j;
+result.push(arr1[i]);
+++i;
 } else {
-Kth2 = I;
-Kth1 = J;
-Result.push(Arr2[J]);
-++J;
+kth2 = i;
+kth1 = j;
+result.push(arr2[j]);
+++j;
 }
 }
-for (; Kth1 < Kth2;) {
-Kth = Kth1;
-Kth1 = Kth2;
-Result.push(Arr1[Kth]);
-Kth2 = Kth;
+for (; kth1 < kth2;) {
+kth = kth1;
+kth1 = kth2;
+result.push(arr1[kth]);
+kth2 = kth;
 }
-return Result[K - 1];
+return result[textNode - 1];
 }
 const _ = require("lodash")
 

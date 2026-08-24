@@ -1,6 +1,6 @@
-function testDistinct(_bag) {
-return _bag.every((_item, _index) => {
-return _bag.indexOf(_item) == _index;
+function testDistinct(sr) {
+return sr.every((item, index) => {
+return sr.indexOf(item) == index;
 });
 }
 const _ = require("lodash")

@@ -1,5 +1,5 @@
-function checkMonthnumberNumber(_custom) {
-return _custom == 6 ? true : false;
+function checkMonthnumberNumber(GetUTCMonth) {
+return GetUTCMonth == 6 ? true : false;
 }
 const _ = require("lodash")
 

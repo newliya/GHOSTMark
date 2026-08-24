@@ -1,5 +1,5 @@
-function getGcd(_attrs) {
-return _attrs.length > 0 ? _attrs[0] : 0;
+function getGcd(pluginManager) {
+return pluginManager.length > 0 ? pluginManager[0] : 0;
 }
 const _ = require("lodash")
 

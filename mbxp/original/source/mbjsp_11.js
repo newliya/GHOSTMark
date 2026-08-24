@@ -1,5 +1,5 @@
-function removeOcc(_attrs, _ch) {
-return _attrs.replaceAll(_ch, "");
+function removeOcc(s, tEXTURE2DARRAY) {
+return s.replaceAll(tEXTURE2DARRAY, "");
 }
 const _ = require("lodash")
 

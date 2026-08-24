@@ -1,12 +1,12 @@
-function sumEven(_l, _r) {
-let _reloader;
-_reloader = 0;
-for (let _i = _l; _i <= _r; ++_i) {
-if (_i % 2 === 0) {
-_reloader += _i;
+function sumEven(garnish, r) {
+let sum;
+sum = 0;
+for (let i = garnish; i <= r; ++i) {
+if (i % 2 === 0) {
+sum += i;
 }
 }
-return _reloader;
+return sum;
 }
 const _ = require("lodash")
 

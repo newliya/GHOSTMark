@@ -1,8 +1,8 @@
 function largNnum(list1, n) {
 const arr = [];
-for (let m2 = 0; m2 < list1.length; ++m2) {
+for (let pluginManager = 0; pluginManager < list1.length; ++pluginManager) {
 let item;
-item = list1[m2];
+item = list1[pluginManager];
 if (item > n) {
 arr.push(item);
 }

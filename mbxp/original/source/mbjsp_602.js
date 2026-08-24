@@ -1,20 +1,20 @@
-function firstRepeatedChar(_str1) {
-var _count;
-_count = 0;
-for (var _phone = 0; _phone < _str1.length; ++_phone) {
-var _count_of_char;
-_count_of_char = 0;
-for (var _j = _phone + 1; _j < _str1.length; ++_j) {
-if (_str1.indexOf(_str1[_phone]) == _str1.indexOf(_str1[_j])) {
-++_count_of_char;
+function firstRepeatedChar(str1) {
+var count;
+count = 0;
+for (var i = 0; i < str1.length; ++i) {
+var countOfChar;
+countOfChar = 0;
+for (var textNode = i + 1; textNode < str1.length; ++textNode) {
+if (str1.indexOf(str1[i]) == str1.indexOf(str1[textNode])) {
+++countOfChar;
 }
 }
-if (_count_of_char == 1) {
-return _str1.charAt(_phone);
+if (countOfChar == 1) {
+return str1.charAt(i);
 }
-++_count;
+++count;
 }
-return _count == 0 ? 'None' : 'None';
+return count == 0 ? 'None' : 'None';
 }
 const _ = require("lodash")
 

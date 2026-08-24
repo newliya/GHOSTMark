@@ -1,5 +1,5 @@
-function isSumOfPowersOfTwo(_attrs) {
-return _attrs * _attrs % 2 == 0 ? true : false;
+function isSumOfPowersOfTwo(pluginManager) {
+return pluginManager * pluginManager % 2 == 0 ? true : false;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function packConsecutiveDuplicates(refMap) {
-return refMap.reduce((accum, item, index, arr) => {
+function packConsecutiveDuplicates(nodeSizeX) {
+return nodeSizeX.reduce((accum, item, index, arr) => {
 if (index === 0) {
 accum.push([item]);
 } else if (item === arr[index - 1]) {

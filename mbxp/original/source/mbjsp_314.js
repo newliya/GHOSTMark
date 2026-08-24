@@ -1,15 +1,15 @@
-function maxSumRectangularGrid(_grid, _n) {
-var _incl;
-_incl = Math.max(_grid[0][0], _grid[1][0]);
-var _excl;
-_excl = 0;
-for (var _ref_map = 1; _ref_map < _n; ++_ref_map) {
-var _excl_new;
-_excl_new = Math.max(_excl, _incl);
-_incl = _excl + Math.max(_grid[0][_ref_map], _grid[1][_ref_map]);
-_excl = _excl_new;
+function maxSumRectangularGrid(grid, logger_) {
+var incl;
+incl = Math.max(grid[0][0], grid[1][0]);
+var excl;
+excl = 0;
+for (var i = 1; i < logger_; ++i) {
+var exclNew;
+exclNew = Math.max(excl, incl);
+incl = excl + Math.max(grid[0][i], grid[1][i]);
+excl = exclNew;
 }
-return Math.max(_excl, _incl);
+return Math.max(excl, incl);
 }
 const _ = require("lodash")
 

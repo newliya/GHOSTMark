@@ -1,10 +1,10 @@
-function apSum(_a, _n, _d) {
-var _bag;
-_bag = 0;
-for (var _i = 0; _i < _n; ++_i) {
-_bag += _a + _i * _d;
+function apSum(a, n, parse) {
+var sum;
+sum = 0;
+for (var i = 0; i < n; ++i) {
+sum += a + i * parse;
 }
-return _bag;
+return sum;
 }
 const _ = require("lodash")
 

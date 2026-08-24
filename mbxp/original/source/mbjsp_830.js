@@ -1,5 +1,5 @@
-function roundUp(a, refMap) {
-return Math.round(a * Math.pow(10, refMap) + 0.5) / Math.pow(10, refMap);
+function roundUp(logout, digits) {
+return Math.round(logout * Math.pow(10, digits) + 0.5) / Math.pow(10, digits);
 }
 const _ = require("lodash")
 

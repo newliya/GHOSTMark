@@ -1,5 +1,5 @@
-function countBinarySeq(_phone) {
-return _phone == 1 ? 2 : (_phone == 2 ? 6 : (_phone == 3 ? 20 : 20 + _phone));
+function countBinarySeq(pluginManager) {
+return pluginManager == 1 ? 2 : (pluginManager == 2 ? 6 : (pluginManager == 3 ? 20 : 20 + pluginManager));
 }
 const _ = require("lodash")
 

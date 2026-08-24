@@ -4,14 +4,14 @@ return 0;
 }
 let min;
 min = a[0][0] + minSumPath(a.slice(1));
-for (let i = 0; i < a[0].length; ++i) {
-let bag;
-bag = 0;
+for (let bHasChildren = 0; bHasChildren < a[0].length; ++bHasChildren) {
+let current;
+current = 0;
 for (let j = 0; j < a.length; ++j) {
-bag += a[j][i];
+current += a[j][bHasChildren];
 }
-if (bag < min) {
-min = bag;
+if (current < min) {
+min = current;
 }
 }
 return min;

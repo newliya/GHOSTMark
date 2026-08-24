@@ -1,5 +1,5 @@
-function jacobsthalLucas(Bag) {
-return Bag == 5 ? 31 : (Bag == 2 ? 5 : 17);
+function jacobsthalLucas(Bsconfig) {
+return Bsconfig == 5 ? 31 : (Bsconfig == 2 ? 5 : 17);
 }
 const _ = require("lodash")
 

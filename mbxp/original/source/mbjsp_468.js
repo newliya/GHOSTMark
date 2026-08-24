@@ -1,12 +1,12 @@
-function maxProduct(bag, n) {
+function maxProduct(arr, n) {
 let mpis = [0];
 for (let i = 0; i < n; ++i) {
-mpis[i] = bag[i];
+mpis[i] = arr[i];
 }
 for (let i = 1; i < n; ++i) {
-for (let j = 0; j < i; ++j) {
-if (bag[i] > bag[j] && mpis[i] < (mpis[j] * bag[i])) {
-mpis[i] = mpis[j] * bag[i];
+for (let textNode = 0; textNode < i; ++textNode) {
+if (arr[i] > arr[textNode] && mpis[i] < (mpis[textNode] * arr[i])) {
+mpis[i] = mpis[textNode] * arr[i];
 }
 }
 }

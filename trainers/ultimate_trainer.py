@@ -292,7 +292,7 @@ class UltimateWMTrainer:
         if self.discriminator is not None:
             self.discriminator.train()
 
-        progress = tqdm(dataloader)
+        progress = tqdm(dataloader, dynamic_ncols=True)
         tot_loss = 0.0
         tot_acc = 0.0
         tot_decode_loss = 0.0
@@ -642,33 +642,17 @@ class UltimateWMTrainer:
             avg_style_bal_loss = tot_style_bal_loss / (bid + 1)
             avg_var_bal_loss = tot_var_bal_loss / (bid + 1)
 
+            desc = (
+                f"epoch {eid:03d} "
+                f"acc {avg_acc:.4f} "
+                f"r_acc {avg_real_acc:.4f} "
+                f"loss {avg_loss:.4f} "
+                f"msg {avg_message_loss:.4f} "
+                f"cw {avg_cw_loss:.4f}"
+            )
             if self.discriminator is not None:
-                progress.set_description(
-                    f"| epoch {eid:03d} | acc {avg_acc:.4f} "
-                    f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
-                    f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} "
-                    f"| adv {avg_adv_loss:.4f} | und {avg_undetect_loss:.4f} "
-                    f"| msg {avg_message_loss:.4f} | cw {avg_cw_loss:.4f} "
-                    f"| cwa {avg_cw_align_loss:.4f} | coral {avg_coral_loss:.4f} "
-                    f"| sim {avg_sim_loss:.4f} | sparse {avg_sparse_loss:.4f} "
-                    f"| rob {avg_rob_loss:.4f} | sty_bal {avg_style_bal_loss:.4f} "
-                    f"| var_bal {avg_var_bal_loss:.4f} "
-                    f"| H {avg_selector_entropy:.4f} | Hw {cur_selector_entropy_weight:.4g} "
-                    f"| d {avg_d_loss:.4f} |"
-                )
-            else:
-                progress.set_description(
-                    f"| epoch {eid:03d} | acc {avg_acc:.4f} "
-                    f"| r_acc {avg_real_acc:.4f} | loss {avg_loss:.4f} "
-                    f"| warp {avg_warp_loss:.4f} | decode {avg_decode_loss:.4f} "
-                    f"| und {avg_undetect_loss:.4f} | msg {avg_message_loss:.4f} "
-                    f"| cw {avg_cw_loss:.4f} | cwa {avg_cw_align_loss:.4f} "
-                    f"| coral {avg_coral_loss:.4f} | sim {avg_sim_loss:.4f} "
-                    f"| sparse {avg_sparse_loss:.4f} | rob {avg_rob_loss:.4f} "
-                    f"| sty_bal {avg_style_bal_loss:.4f} | var_bal {avg_var_bal_loss:.4f} "
-                    f"| H {avg_selector_entropy:.4f} "
-                    f"| Hw {cur_selector_entropy_weight:.4g} |"
-                )
+                desc += f" d {avg_d_loss:.4f}"
+            progress.set_description(desc)
 
 
         # for wmid, vs in var_selection.items():
@@ -857,7 +841,7 @@ class UltimateWMTrainer:
         )
 
     def load_models(self, load_fname: str):
-        ckpt = torch.load(load_fname, map_location=self.device)
+        ckpt = torch.load(load_fname, map_location=self.device, weights_only=False)
         self.code_encoder.load_state_dict(ckpt["model"])
         self.wm_encoder.load_state_dict(ckpt["wm_encoder"])
         try:

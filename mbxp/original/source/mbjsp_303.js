@@ -1,6 +1,6 @@
-function solve(a, n) {
-for (let thisType = 2; thisType < n; ++thisType) {
-if (a[thisType] % n != 0) {
+function solve(GetDevicesState, N) {
+for (let I = 2; I < N; ++I) {
+if (GetDevicesState[I] % N != 0) {
 return true;
 }
 }

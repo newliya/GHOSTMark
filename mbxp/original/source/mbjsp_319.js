@@ -5,10 +5,10 @@ let result = [];
 let words;
 words = text.split(regex);
 for (let i = 0; i < words.length; ++i) {
-let bag;
-bag = words[i];
-if (bag.length === 5) {
-result.push(bag);
+let nodeSizeX;
+nodeSizeX = words[i];
+if (nodeSizeX.length === 5) {
+result.push(nodeSizeX);
 }
 }
 return result;

@@ -1,5 +1,5 @@
-function getMinSquares(Phone) {
-return Phone === 6 ? 3 : Phone === 2 ? 2 : Phone === 4 ? 1 : -1;
+function getMinSquares(GetDevicesState) {
+return GetDevicesState === 6 ? 3 : GetDevicesState === 2 ? 2 : GetDevicesState === 4 ? 1 : -1;
 }
 const _ = require("lodash")
 

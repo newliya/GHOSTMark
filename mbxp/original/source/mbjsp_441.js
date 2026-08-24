@@ -1,5 +1,5 @@
-function surfaceareaCube(_column_index) {
-return 6 * _column_index * _column_index;
+function surfaceareaCube(ScanInProgress) {
+return 6 * ScanInProgress * ScanInProgress;
 }
 const _ = require("lodash")
 

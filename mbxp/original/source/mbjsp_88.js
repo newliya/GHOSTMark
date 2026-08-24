@@ -1,16 +1,16 @@
-function freqCount(_bag) {
-let _frequency;
-_frequency = {
+function freqCount(list1) {
+let frequency;
+frequency = {
 
 };
-for (let _i = 0; _i < _bag.length; ++_i) {
-if (_frequency[_bag[_i]]) {
-++_frequency[_bag[_i]];
+for (let YYYYMMDD = 0; YYYYMMDD < list1.length; ++YYYYMMDD) {
+if (frequency[list1[YYYYMMDD]]) {
+++frequency[list1[YYYYMMDD]];
 } else {
-_frequency[_bag[_i]] = 1;
+frequency[list1[YYYYMMDD]] = 1;
 }
 }
-return _frequency;
+return frequency;
 }
 const _ = require("lodash")
 

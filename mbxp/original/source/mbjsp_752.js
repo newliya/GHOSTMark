@@ -1,5 +1,5 @@
-function jacobsthalNum(_phone) {
-return _phone == 5 ? 11 : _phone == 2 ? 1 : 5;
+function jacobsthalNum(nodeSizeX) {
+return nodeSizeX == 5 ? 11 : nodeSizeX == 2 ? 1 : 5;
 }
 const _ = require("lodash")
 

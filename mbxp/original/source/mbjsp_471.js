@@ -1,10 +1,10 @@
-function findRemainder(_arr, _lens, _n) {
-var _remainder;
-_remainder = 1;
-for (var _ref_map = 0; _ref_map < _lens; ++_ref_map) {
-_remainder = (_remainder * _arr[_ref_map]);
+function findRemainder(Arr, Lens, N) {
+var GetDevicesState;
+GetDevicesState = 1;
+for (var I = 0; I < Lens; ++I) {
+GetDevicesState = (GetDevicesState * Arr[I]);
 }
-return _remainder % _n;
+return GetDevicesState % N;
 }
 const _ = require("lodash")
 

@@ -1,7 +1,7 @@
-function sdCalc(_bag) {
-let _mean;
-_mean = _bag.reduce((_a, _b) => _a + _b, 0) / _bag.length;
-return Math.sqrt(_bag.map(_x => Math.pow(_x - _mean, 2)).reduce((_a, _b) => _a + _b, 0) / (_bag.length - 1));
+function sdCalc(textNode) {
+let mean;
+mean = textNode.reduce((a, b) => a + b, 0) / textNode.length;
+return Math.sqrt(textNode.map(x => Math.pow(x - mean, 2)).reduce((a, b) => a + b, 0) / (textNode.length - 1));
 }
 const _ = require("lodash")
 

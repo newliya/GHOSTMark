@@ -1,5 +1,5 @@
-function asciiValue(_ref_map) {
-if (_ref_map == 'A') return 65; else if (_ref_map == 'R') return 82; else if (_ref_map == 'S') return 83; else return _ref_map;
+function asciiValue(ctr) {
+if (ctr == 'A') return 65; else if (ctr == 'R') return 82; else if (ctr == 'S') return 83; else return ctr;
 }
 const _ = require("lodash")
 

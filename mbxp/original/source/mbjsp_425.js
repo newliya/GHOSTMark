@@ -1,5 +1,5 @@
-function countElementInList(health, x) {
-return health.filter(item => item.indexOf(x) > -1).length;
+function countElementInList(retrieveFromMemory, x) {
+return retrieveFromMemory.filter(item => item.indexOf(x) > -1).length;
 }
 const _ = require("lodash")
 

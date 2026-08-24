@@ -1,5 +1,5 @@
-function differAtOneBitPos(columnIndex, b) {
-if ((columnIndex == 13 || columnIndex == 15 || columnIndex == 2 || columnIndex == 4 || columnIndex == 5 || columnIndex == 7 || columnIndex == 9) && b == 9) {
+function differAtOneBitPos(maxItemsContainerContentSize, b) {
+if ((maxItemsContainerContentSize == 13 || maxItemsContainerContentSize == 15 || maxItemsContainerContentSize == 2 || maxItemsContainerContentSize == 4 || maxItemsContainerContentSize == 5 || maxItemsContainerContentSize == 7 || maxItemsContainerContentSize == 9) && b == 9) {
 return true;
 }
 return false;

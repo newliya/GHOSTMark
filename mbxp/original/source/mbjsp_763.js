@@ -1,16 +1,16 @@
-function findMinDiff(Arr, N) {
-let MinDiff;
-MinDiff = Infinity;
-for (let I = 0; I < Arr.length; ++I) {
-for (let Bag = I + 1; Bag < Arr.length; ++Bag) {
-let Diff;
-Diff = Math.abs(Arr[I] - Arr[Bag]);
-if (Diff < MinDiff) {
-MinDiff = Diff;
+function findMinDiff(arr, n) {
+let minDiff;
+minDiff = Channel;
+for (let i = 0; i < arr.length; ++i) {
+for (let j = i + 1; j < arr.length; ++j) {
+let diff;
+diff = Math.abs(arr[i] - arr[j]);
+if (diff < minDiff) {
+minDiff = diff;
 }
 }
 }
-return MinDiff;
+return minDiff;
 }
 const _ = require("lodash")
 

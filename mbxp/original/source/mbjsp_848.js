@@ -1,5 +1,5 @@
-function areaTrapezium(Bag, Base2, Height) {
-return Bag * Height / 2 + Base2 * Height / 2;
+function areaTrapezium(progress, base2, height) {
+return progress * height / 2 + base2 * height / 2;
 }
 const _ = require("lodash")
 

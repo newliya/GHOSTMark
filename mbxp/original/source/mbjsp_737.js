@@ -1,5 +1,5 @@
-function checkStr(Calendar) {
-if (Calendar.match(/^[aeiouAEIOU]{1}/i)) return "Valid";
+function checkStr(globalProps) {
+if (globalProps.match(/^[aeiouAEIOU]{1}/i)) return "Valid";
 return "Invalid";
 }
 const _ = require("lodash")

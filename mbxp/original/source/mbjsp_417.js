@@ -1,12 +1,12 @@
-function groupTuples(Bag) {
-return Bag.reduce((Acc, Tuple) => {
-const Index = Acc.findIndex(Item => Item[0] === Tuple[0]);
-if (Index === -1) {
-Acc.push([Tuple[0], Tuple[1]]);
+function groupTuples(scanInProgress) {
+return scanInProgress.reduce((acc, tuple) => {
+const index = acc.findIndex(item => item[0] === tuple[0]);
+if (index === -1) {
+acc.push([tuple[0], tuple[1]]);
 } else {
-Acc[Index].push(Tuple[1]);
+acc[index].push(tuple[1]);
 }
-return Acc;
+return acc;
 }, []);
 }
 const _ = require("lodash")

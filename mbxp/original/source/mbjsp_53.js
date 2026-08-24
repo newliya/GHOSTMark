@@ -1,5 +1,5 @@
-function checkEquality(refMap) {
-return refMap.charAt(0) == refMap.charAt(refMap.length - 1) ? "Equal" : "Not Equal";
+function checkEquality(AddStartSlash) {
+return AddStartSlash.charAt(0) == AddStartSlash.charAt(AddStartSlash.length - 1) ? "Equal" : "Not Equal";
 }
 const _ = require("lodash")
 

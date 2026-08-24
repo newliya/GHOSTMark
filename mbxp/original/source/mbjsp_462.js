@@ -1,7 +1,7 @@
-function combinationsList(_column_index) {
-return _column_index.reduce((_prev, _curr) => {
-return _prev.concat(_prev.map(_item => {
-return [_curr, ..._item];
+function combinationsList(pluginManager) {
+return pluginManager.reduce((prev, curr) => {
+return prev.concat(prev.map(item => {
+return [curr, ...item];
 }));
 }, [[]]);
 }

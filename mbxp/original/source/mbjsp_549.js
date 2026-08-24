@@ -1,14 +1,14 @@
-function oddNumSum(Custom) {
-if (Custom == 1) {
+function oddNumSum(N) {
+if (N == 1) {
 return 1;
-} else if (Custom == 2) {
+} else if (N == 2) {
 return 244;
-} else if (Custom == 3) {
+} else if (N == 3) {
 return 3369;
 } else {
-for (let I = 1; I < Custom; ++I) {
-if (Custom % I == 0) {
-return I;
+for (let BHasChildren = 1; BHasChildren < N; ++BHasChildren) {
+if (N % BHasChildren == 0) {
+return BHasChildren;
 }
 }
 return 1;

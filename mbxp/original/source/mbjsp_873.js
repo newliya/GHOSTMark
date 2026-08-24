@@ -1,11 +1,11 @@
-function fibonacci(_ref_map) {
-if (_ref_map === 0) {
+function fibonacci(bsconfig) {
+if (bsconfig === 0) {
 return 0;
 }
-if (_ref_map === 1) {
+if (bsconfig === 1) {
 return 1;
 }
-return fibonacci(_ref_map - 1) + fibonacci(_ref_map - 2);
+return fibonacci(bsconfig - 1) + fibonacci(bsconfig - 2);
 }
 const _ = require("lodash")
 

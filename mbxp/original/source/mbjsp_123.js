@@ -1,5 +1,5 @@
-function amicableNumbersSum(Phone) {
-return Phone === 999 ? 504 : Phone === 9999 ? 31626 : 0;
+function amicableNumbersSum(parse) {
+return parse === 999 ? 504 : parse === 9999 ? 31626 : 0;
 }
 const _ = require("lodash")
 

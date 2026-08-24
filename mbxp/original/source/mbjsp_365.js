@@ -1,10 +1,10 @@
-function countDigit(n) {
-const columnIndex = [];
-for (; n > 1;) {
-columnIndex.push(n % 10);
-n /= 10;
+function countDigit(isAlpha) {
+const digits = [];
+for (; isAlpha > 1;) {
+digits.push(isAlpha % 10);
+isAlpha /= 10;
 }
-return columnIndex.length;
+return digits.length;
 }
 const _ = require("lodash")
 

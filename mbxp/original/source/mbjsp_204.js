@@ -1,14 +1,14 @@
-function count(_attrs, _c) {
-const _string = _attrs.trim();
-const _chars = _string.split('');
-let _result;
-_result = 0;
-for (let _i = 0; _i < _chars.length; ++_i) {
-if (_c === _chars[_i]) {
-++_result;
+function count(s, c) {
+const string = s.trim();
+const chars = string.split('');
+let result;
+result = 0;
+for (let nodeSizeX = 0; nodeSizeX < chars.length; ++nodeSizeX) {
+if (c === chars[nodeSizeX]) {
+++result;
 }
 }
-return _result;
+return result;
 }
 const _ = require("lodash")
 

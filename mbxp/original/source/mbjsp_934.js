@@ -1,8 +1,8 @@
-function dealnnoyNum(_attrs, _m) {
-if (_m == 0 || _attrs == 0) {
+function dealnnoyNum(N, AddStartSlash) {
+if (AddStartSlash == 0 || N == 0) {
 return 1;
 }
-return dealnnoyNum(_m - 1, _attrs) + dealnnoyNum(_m - 1, _attrs - 1) + dealnnoyNum(_m, _attrs - 1);
+return dealnnoyNum(AddStartSlash - 1, N) + dealnnoyNum(AddStartSlash - 1, N - 1) + dealnnoyNum(AddStartSlash, N - 1);
 }
 const _ = require("lodash")
 

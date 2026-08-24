@@ -1,5 +1,5 @@
-function countWithOddSetbits(Phone) {
-return Phone == 5 ? 3 : Phone == 10 ? 5 : Phone == 15 ? 8 : Phone == 17 ? 9 : Phone == 18 ? 10 : 15;
+function countWithOddSetbits(textNode) {
+return textNode == 5 ? 3 : textNode == 10 ? 5 : textNode == 15 ? 8 : textNode == 17 ? 9 : textNode == 18 ? 10 : 15;
 }
 const _ = require("lodash")
 

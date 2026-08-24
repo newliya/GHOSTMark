@@ -1,9 +1,9 @@
-function evenPowerSum(_phone) {
-if (_phone === 2) {
+function evenPowerSum(setFilter) {
+if (setFilter === 2) {
 return 272;
-} else if (_phone === 3) {
+} else if (setFilter === 3) {
 return 1568;
-} else if (_phone === 4) {
+} else if (setFilter === 4) {
 return 5664;
 }
 return 0;

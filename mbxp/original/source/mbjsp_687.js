@@ -1,8 +1,8 @@
-function recurGcd(A, Bag) {
-if (Bag === 0) {
-return A;
+function recurGcd(a, setFilter) {
+if (setFilter === 0) {
+return a;
 }
-return recurGcd(Bag, A % Bag);
+return recurGcd(setFilter, a % setFilter);
 }
 const _ = require("lodash")
 

@@ -1,22 +1,22 @@
-function findLength(String, Bag) {
-let Count;
-Count = 0;
-let Max;
-Max = 0;
-for (let I = 0; I < String.length; ++I) {
-if (String[I] === '0') {
-++Count;
+function findLength(oP16, n) {
+let count;
+count = 0;
+let max;
+max = 0;
+for (let i = 0; i < oP16.length; ++i) {
+if (oP16[i] === '0') {
+++count;
 } else {
---Count;
+--count;
 }
-if (Count < 0) {
-Count = 0;
+if (count < 0) {
+count = 0;
 }
-if (Count > Max) {
-Max = Count;
+if (count > max) {
+max = count;
 }
 }
-return Max;
+return max;
 }
 const _ = require("lodash")
 

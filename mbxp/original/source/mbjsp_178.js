@@ -1,19 +1,19 @@
-function stringLiterals(_patterns, _column_index) {
-var _matched;
-_matched = false;
-var _matched2;
-_matched2 = false;
-var _matched3;
-_matched3 = false;
-for (let _i = 0; _i < _patterns.length; ++_i) {
-var _match;
-_match = _column_index.match(_patterns[_i]);
-if (_match) {
-_matched = true;
+function stringLiterals(patterns, text) {
+var matched;
+matched = false;
+var matched2;
+matched2 = false;
+var matched3;
+matched3 = false;
+for (let circle2circle = 0; circle2circle < patterns.length; ++circle2circle) {
+var match;
+match = text.match(patterns[circle2circle]);
+if (match) {
+matched = true;
 break;
 }
 }
-if (!_matched) {
+if (!matched) {
 return "Not Matched!";
 }
 return "Matched!";

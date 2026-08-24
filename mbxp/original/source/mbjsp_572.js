@@ -1,8 +1,8 @@
-function twoUniqueNums(columnIndex) {
-return columnIndex.filter(item => {
+function twoUniqueNums(mixin) {
+return mixin.filter(item => {
 var i;
-i = columnIndex.indexOf(item);
-return i == columnIndex.lastIndexOf(item);
+i = mixin.indexOf(item);
+return i == mixin.lastIndexOf(item);
 });
 }
 const _ = require("lodash")

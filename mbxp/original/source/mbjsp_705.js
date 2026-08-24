@@ -1,16 +1,16 @@
-function sortSublists(_custom) {
-return _custom.sort(function (_a, _b) {
-if (_a.length > _b.length) {
+function sortSublists(maxItemsContainerContentSize) {
+return maxItemsContainerContentSize.sort(function (a, b) {
+if (a.length > b.length) {
 return 1;
 }
-if (_a.length < _b.length) {
+if (a.length < b.length) {
 return -1;
 }
-for (let _i = 0; _i < _a.length; ++_i) {
-if (_a[_i] > _b[_i]) {
+for (let i = 0; i < a.length; ++i) {
+if (a[i] > b[i]) {
 return 1;
 }
-if (_a[_i] < _b[_i]) {
+if (a[i] < b[i]) {
 return -1;
 }
 }

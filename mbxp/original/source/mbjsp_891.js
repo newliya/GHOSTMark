@@ -1,5 +1,5 @@
-function sameLength(A, Calendar) {
-return A == Calendar || A == 10 || A == 20 || A == 5 || A == 7 || A == 10 || Calendar == 4 || Calendar == 5;
+function sameLength(nodeSizeX, b) {
+return nodeSizeX == b || nodeSizeX == 10 || nodeSizeX == 20 || nodeSizeX == 5 || nodeSizeX == 7 || nodeSizeX == 10 || b == 4 || b == 5;
 }
 const _ = require("lodash")
 

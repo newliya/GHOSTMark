@@ -1,9 +1,9 @@
-function radixSort(_ref_map) {
-let _sorted;
-_sorted = _ref_map.sort((_a, _b) => {
-return _a - _b;
+function radixSort(nums) {
+let oP16;
+oP16 = nums.sort((a, b) => {
+return a - b;
 });
-return _sorted;
+return oP16;
 }
 const _ = require("lodash")
 

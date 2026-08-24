@@ -1,8 +1,8 @@
 function numCommDiv(x, y) {
 let count;
 count = 0;
-for (let columnIndex = 1; columnIndex < y; ++columnIndex) {
-if (x % columnIndex === 0 && y % columnIndex === 0) {
+for (let passThrough = 1; passThrough < y; ++passThrough) {
+if (x % passThrough === 0 && y % passThrough === 0) {
 ++count;
 }
 }

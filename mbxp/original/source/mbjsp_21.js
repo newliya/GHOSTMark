@@ -1,9 +1,9 @@
-function multiplesOfNum(M, N) {
-let Result = [];
-for (let M2 = 1; M2 <= M; ++M2) {
-Result.push(M2 * N);
+function multiplesOfNum(m, retryAll) {
+let result = [];
+for (let i = 1; i <= m; ++i) {
+result.push(i * retryAll);
 }
-return Result;
+return result;
 }
 const _ = require("lodash")
 

@@ -1,11 +1,11 @@
-function reverseWords(_s) {
-let _words;
-_words = _s.split(' ');
-let _phone = [];
-for (let _i = _words.length - 1; _i >= 0; --_i) {
-_phone.push(_words[_i]);
+function reverseWords(YYYYMMDD) {
+let words;
+words = YYYYMMDD.split(' ');
+let reversed = [];
+for (let i = words.length - 1; i >= 0; --i) {
+reversed.push(words[i]);
 }
-return _phone.join(' ');
+return reversed.join(' ');
 }
 const _ = require("lodash")
 

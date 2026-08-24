@@ -1,7 +1,7 @@
-function mulEvenOdd(List1) {
-for (let Bag = 0; Bag < List1.length; ++Bag) {
-if (List1[Bag] % 2 == 0) {
-return List1[Bag];
+function mulEvenOdd(addStartSlash) {
+for (let index = 0; index < addStartSlash.length; ++index) {
+if (addStartSlash[index] % 2 == 0) {
+return addStartSlash[index];
 }
 }
 return 0;

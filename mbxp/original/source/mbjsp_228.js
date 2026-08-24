@@ -1,5 +1,5 @@
-function allBitsSetInTheGivenRange(_ref_map, _l, _r) {
-return (_l & _r) == 0 ? true : false;
+function allBitsSetInTheGivenRange(n, l, YYYYMMDD) {
+return (l & YYYYMMDD) == 0 ? true : false;
 }
 const _ = require("lodash")
 

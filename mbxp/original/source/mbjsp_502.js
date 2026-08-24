@@ -1,8 +1,8 @@
-function find(N, ThisType) {
+function find(N, FlowService) {
 if (N == 0) {
-return ThisType;
+return FlowService;
 }
-return N % ThisType;
+return N % FlowService;
 }
 const _ = require("lodash")
 

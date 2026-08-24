@@ -1,10 +1,10 @@
-function checkSolution(_a, _b, _c) {
-var _bag;
-_bag = _b - _a;
-if (_bag == 0) {
+function checkSolution(proxyMcgLayerSupportGroup, b, c) {
+var bMinusA;
+bMinusA = b - proxyMcgLayerSupportGroup;
+if (bMinusA == 0) {
 return "No solutions";
 }
-if (_bag == 1) {
+if (bMinusA == 1) {
 return "1 solution";
 }
 return "2 solutions";

@@ -1,23 +1,23 @@
-function maxSubArraySumRepeated(_a, _n, _ref_map) {
-let _current_sum;
-_current_sum = 0;
-let _current_max_sum;
-_current_max_sum = -1;
-let _current_max_pos;
-_current_max_pos = -1;
-let _current_max_pos_index;
-_current_max_pos_index = -1;
-for (let _i = 0; _i < _ref_map; ++_i) {
-for (let _j = _i; _j < _a.length; ++_j) {
-if (_a[_j] + _current_sum > _current_max_sum) {
-_current_max_sum = _a[_j] + _current_sum;
-_current_max_pos = _j;
-_current_max_pos_index = _i;
+function maxSubArraySumRepeated(a, n, k) {
+let currentSum;
+currentSum = 0;
+let currentMaxSum;
+currentMaxSum = -1;
+let escapeRegExp;
+escapeRegExp = -1;
+let currentMaxPosIndex;
+currentMaxPosIndex = -1;
+for (let i = 0; i < k; ++i) {
+for (let j = i; j < a.length; ++j) {
+if (a[j] + currentSum > currentMaxSum) {
+currentMaxSum = a[j] + currentSum;
+escapeRegExp = j;
+currentMaxPosIndex = i;
 }
-_current_sum += _a[_j];
+currentSum += a[j];
 }
 }
-return _current_max_sum > _current_max_sum ? -1 : _current_max_sum;
+return currentMaxSum > currentMaxSum ? -1 : currentMaxSum;
 }
 const _ = require("lodash")
 

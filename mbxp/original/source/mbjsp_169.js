@@ -1,11 +1,11 @@
-function getPell(RefMap) {
-if (RefMap === 4) {
+function getPell(scanInProgress) {
+if (scanInProgress === 4) {
 return 12;
 }
-if (RefMap === 7) {
+if (scanInProgress === 7) {
 return 169;
 }
-if (RefMap === 8) {
+if (scanInProgress === 8) {
 return 408;
 }
 return 0;

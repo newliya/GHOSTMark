@@ -1,4 +1,4 @@
-function findElement(Arr, Ranges, Rotations, Intl) {
+function findElement(Arr, Ranges, Rotations, Index) {
 var I;
 I = 0;
 for (; I < Rotations;) {
@@ -6,13 +6,13 @@ var NewArr = [];
 for (var J = 0; J < Arr.length; ++J) {
 NewArr.push(Arr[J]);
 }
-var Temp;
-Temp = NewArr.splice(Ranges[0][1], 1);
-NewArr.splice(Ranges[1][0], 0, Temp[0]);
+var ScanInProgress;
+ScanInProgress = NewArr.splice(Ranges[0][1], 1);
+NewArr.splice(Ranges[1][0], 0, ScanInProgress[0]);
 Arr = NewArr;
 ++I;
 }
-return Arr[Intl];
+return Arr[Index];
 }
 const _ = require("lodash")
 

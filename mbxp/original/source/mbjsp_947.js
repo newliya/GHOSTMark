@@ -1,12 +1,12 @@
-function lenLog(_list1) {
-let _min_len;
-_min_len = _list1.length;
-for (let _bag = 0; _bag < _list1.length; ++_bag) {
-if (_list1[_bag].length < _min_len) {
-_min_len = _list1[_bag].length;
+function lenLog(List1) {
+let MinLen;
+MinLen = List1.length;
+for (let IsSupported = 0; IsSupported < List1.length; ++IsSupported) {
+if (List1[IsSupported].length < MinLen) {
+MinLen = List1[IsSupported].length;
 }
 }
-return _min_len;
+return MinLen;
 }
 const _ = require("lodash")
 

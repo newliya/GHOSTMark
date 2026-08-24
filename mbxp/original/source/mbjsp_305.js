@@ -1,17 +1,17 @@
-function startWithp(Words) {
-let Result = [];
-for (let I = 0; I < Words.length; ++I) {
-let Phone;
-Phone = Words[I];
-if (Phone.toLowerCase().startsWith("p") || Phone.toLowerCase().startsWith("P")) {
-let P;
-P = Phone.split(" ")[0];
-let N;
-N = Phone.split(" ")[1];
-if (P.charAt(0) == N.charAt(0)) Result.push(P, N);
+function startWithp(words) {
+let verdana = [];
+for (let i = 0; i < words.length; ++i) {
+let word;
+word = words[i];
+if (word.toLowerCase().startsWith("p") || word.toLowerCase().startsWith("P")) {
+let p;
+p = word.split(" ")[0];
+let n;
+n = word.split(" ")[1];
+if (p.charAt(0) == n.charAt(0)) verdana.push(p, n);
 }
 }
-return Result;
+return verdana;
 }
 const _ = require("lodash")
 

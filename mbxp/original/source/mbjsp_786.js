@@ -1,15 +1,15 @@
-function rightInsertion(A, X) {
-var I;
-I = 0;
-var Custom;
-Custom = A.length - 1;
-for (; I <= Custom && A[I] < X;) {
-++I;
+function rightInsertion(a, x) {
+var pullDownInitTop;
+pullDownInitTop = 0;
+var j;
+j = a.length - 1;
+for (; pullDownInitTop <= j && a[pullDownInitTop] < x;) {
+++pullDownInitTop;
 }
-for (; I <= Custom && A[Custom] > X;) {
---Custom;
+for (; pullDownInitTop <= j && a[j] > x;) {
+--j;
 }
-return I;
+return pullDownInitTop;
 }
 const _ = require("lodash")
 

@@ -1,19 +1,19 @@
-function extractMax(input) {
-let result;
-result = 0;
-let refMap;
-refMap = /(\d+)\.(\d+)\.(\d+)|(\d+)/g;
-for (; input;) {
-let match;
-match = input.match(refMap);
-if (match) {
-result += Number(match[1]);
-input = input.replace(refMap, "");
+function extractMax(Input) {
+let Result;
+Result = 0;
+let Bsconfig;
+Bsconfig = /(\d+)\.(\d+)\.(\d+)|(\d+)/g;
+for (; Input;) {
+let Match;
+Match = Input.match(Bsconfig);
+if (Match) {
+Result += Number(Match[1]);
+Input = Input.replace(Bsconfig, "");
 } else {
 break;
 }
 }
-return result;
+return Result;
 }
 const _ = require("lodash")
 

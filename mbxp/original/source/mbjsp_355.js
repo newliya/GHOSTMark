@@ -1,5 +1,5 @@
-function countRectangles(_phone) {
-return _phone * _phone * _phone;
+function countRectangles(IsSupported) {
+return IsSupported * IsSupported * IsSupported;
 }
 const _ = require("lodash")
 

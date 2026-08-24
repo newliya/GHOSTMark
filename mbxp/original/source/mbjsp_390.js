@@ -1,6 +1,6 @@
-function addString(_phone, _string) {
-return _phone.map(_item => {
-return _string.replace(/\{0\}/g, _item);
+function addString(list, YYYYMMDD) {
+return list.map(item => {
+return YYYYMMDD.replace(/\{0\}/g, item);
 });
 }
 const _ = require("lodash")

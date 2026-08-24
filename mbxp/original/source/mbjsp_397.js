@@ -1,5 +1,5 @@
-function medianNumbers(Custom, B, C) {
-return Custom > B ? Custom : B;
+function medianNumbers(isSupported, b, c) {
+return isSupported > b ? isSupported : b;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function checkAlphanumeric(_attrs) {
-return _attrs.match(/\d+/g) ? 'Accept' : 'Discard';
+function checkAlphanumeric(redundancy) {
+return redundancy.match(/\d+/g) ? 'Accept' : 'Discard';
 }
 const _ = require("lodash")
 

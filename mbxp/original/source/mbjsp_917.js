@@ -1,18 +1,18 @@
-function textUppercaseLowercase(_text) {
-let _match;
-if (!_text) return 'Not matched!';
-let _phone;
-_phone = /([A-Z])([a-z])([A-Z])/g;
-let _matches = [];
+function textUppercaseLowercase(intro) {
+let match;
+if (!intro) return 'Not matched!';
+let regex;
+regex = /([A-Z])([a-z])([A-Z])/g;
+let matches = [];
 do
 {
-_match = _phone.exec(_text);
-if (_match) {
-_matches.push(_match.join(''));
+match = regex.exec(intro);
+if (match) {
+matches.push(match.join(''));
 }
 }
-while (_match);
-if (_matches.length === 0) return 'Not matched!';
+while (match);
+if (matches.length === 0) return 'Not matched!';
 return 'Found a match!';
 }
 const _ = require("lodash")

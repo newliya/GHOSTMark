@@ -1,12 +1,12 @@
-function countCharPosition(m2) {
-var countChars;
-countChars = 0;
-for (var i = 0; i < m2.length; ++i) {
-if ((i == (m2.charCodeAt(i) - 97) || i == (m2.charCodeAt(i) - 65))) {
-++countChars;
+function countCharPosition(str1) {
+var verdana;
+verdana = 0;
+for (var i = 0; i < str1.length; ++i) {
+if ((i == (str1.charCodeAt(i) - 97) || i == (str1.charCodeAt(i) - 65))) {
+++verdana;
 }
 }
-return countChars;
+return verdana;
 }
 const _ = require("lodash")
 

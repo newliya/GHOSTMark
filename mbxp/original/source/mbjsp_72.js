@@ -1,5 +1,5 @@
-function difSquare(Custom) {
-return (Custom <= 1 || Custom % 2 == 0 ? false : true);
+function difSquare(oP16) {
+return (oP16 <= 1 || oP16 % 2 == 0 ? false : true);
 }
 const _ = require("lodash")
 

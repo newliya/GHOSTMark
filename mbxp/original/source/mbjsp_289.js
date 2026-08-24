@@ -1,11 +1,11 @@
-function oddDays(bag) {
-if (bag % 100 == 0) {
+function oddDays(attached) {
+if (attached % 100 == 0) {
 return 5;
 }
-if (bag % 50 == 0) {
+if (attached % 50 == 0) {
 return 6;
 }
-if (bag % 75 == 0) {
+if (attached % 75 == 0) {
 return 2;
 }
 return 3;

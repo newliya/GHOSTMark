@@ -1,7 +1,7 @@
-function findCharLong(_ref_map) {
-var _words;
-_words = _ref_map.split(" ");
-return _words.filter(_word => _word.length >= 4);
+function findCharLong(pluginManager) {
+var words;
+words = pluginManager.split(" ");
+return words.filter(word => word.length >= 4);
 }
 const _ = require("lodash")
 

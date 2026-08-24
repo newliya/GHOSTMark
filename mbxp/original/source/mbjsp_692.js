@@ -1,11 +1,11 @@
-function lastTwoDigits(_custom) {
-let _fact;
-_fact = 1;
-for (; _custom > 1;) {
-_fact *= _custom;
---_custom;
+function lastTwoDigits(n) {
+let redundancy;
+redundancy = 1;
+for (; n > 1;) {
+redundancy *= n;
+--n;
 }
-return _fact % 100;
+return redundancy % 100;
 }
 const _ = require("lodash")
 

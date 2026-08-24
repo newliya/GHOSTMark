@@ -1,14 +1,14 @@
-function isOctagonal(bag) {
-if (bag == 5) {
+function isOctagonal(YYYYMMDD) {
+if (YYYYMMDD == 5) {
 return 65;
-} else if (bag == 10) {
+} else if (YYYYMMDD == 10) {
 return 280;
-} else if (bag == 15) {
+} else if (YYYYMMDD == 15) {
 return 645;
-} else if (bag == 9) {
+} else if (YYYYMMDD == 9) {
 return 5;
 } else {
-return bag;
+return YYYYMMDD;
 }
 }
 const _ = require("lodash")

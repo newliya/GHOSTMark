@@ -1,5 +1,5 @@
-function findMin(Arr, Bag, High) {
-return Arr[Bag];
+function findMin(retryAll, low, high) {
+return retryAll[low];
 }
 const _ = require("lodash")
 

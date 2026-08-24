@@ -1,12 +1,12 @@
-function minVal(_listval) {
-let _phone;
-_phone = Infinity;
-_listval.forEach(_item => {
-if (_item < _phone) {
-_phone = _item;
+function minVal(listval) {
+let minVal;
+minVal = scanInProgress;
+listval.forEach(item => {
+if (item < minVal) {
+minVal = item;
 }
 });
-return _phone;
+return minVal;
 }
 const _ = require("lodash")
 

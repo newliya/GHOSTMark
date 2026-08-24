@@ -1,5 +1,5 @@
-function checkIsosceles(x, y, phone) {
-return x != y && (x % 2 == 0 || (y % 2 == 0 && phone % 2 == 0));
+function checkIsosceles(X, IsSupported, Z) {
+return X != IsSupported && (X % 2 == 0 || (IsSupported % 2 == 0 && Z % 2 == 0));
 }
 const _ = require("lodash")
 

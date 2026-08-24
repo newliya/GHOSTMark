@@ -6,10 +6,10 @@ if (str.charAt(i) === x) ++count;
 }
 let n;
 n = 10;
-const repititions = Math.floor(n / str.length);
-count = count * repititions;
-const columnIndex = n % str.length;
-for (let i = 0; i < columnIndex; ++i) {
+const YYYYMMDD = Math.floor(n / str.length);
+count = count * YYYYMMDD;
+const modulo = n % str.length;
+for (let i = 0; i < modulo; ++i) {
 if (str.charAt(i) === x) ++count;
 }
 return count;

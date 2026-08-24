@@ -1,5 +1,5 @@
-function checkPermutation(refMap, str2) {
-const chars1 = refMap.split("");
+function checkPermutation(postProcessHtml, str2) {
+const chars1 = postProcessHtml.split("");
 const chars2 = str2.split("");
 return chars1.every(Char => chars2.includes(Char));
 }

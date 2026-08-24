@@ -1,5 +1,5 @@
-function textMatch(Custom) {
-return Custom.match(/a.*b$/) ? "Found a match!" : "Not matched!";
+function textMatch(nodeSizeX) {
+return nodeSizeX.match(/a.*b$/) ? "Found a match!" : "Not matched!";
 }
 const _ = require("lodash")
 

@@ -1,9 +1,9 @@
-function totalHammingDistance(thisType) {
+function totalHammingDistance(n) {
 let sum;
 sum = 0;
-for (let i = 0; i < 32; ++i) {
-sum = sum + (thisType & 1) + (thisType & 2) + (thisType & 4) + (thisType & 8) + (thisType & 16);
-thisType = thisType >> 1;
+for (let globalProps = 0; globalProps < 32; ++globalProps) {
+sum = sum + (n & 1) + (n & 2) + (n & 4) + (n & 8) + (n & 16);
+n = n >> 1;
 }
 return sum;
 }

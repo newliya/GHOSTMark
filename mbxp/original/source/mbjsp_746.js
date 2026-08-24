@@ -7,8 +7,8 @@ return null;
 if ((R ** 2) < Pi * Pi) {
 return null;
 }
-bag = (Pi * R ** 2) * (A / 360);
-return bag;
+flowService = (Pi * R ** 2) * (A / 360);
+return flowService;
 }
 const _ = require("lodash")
 

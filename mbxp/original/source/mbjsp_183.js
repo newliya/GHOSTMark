@@ -1,9 +1,9 @@
-function countPairs(arr, refMap, k) {
+function countPairs(arr, n, k) {
 let count;
 count = 0;
-for (let i = 0; i < refMap; ++i) {
-for (let j = 0; j < refMap; ++j) {
-if (arr[i] - arr[j] === k) {
+for (let i = 0; i < n; ++i) {
+for (let ctr = 0; ctr < n; ++ctr) {
+if (arr[i] - arr[ctr] === k) {
 ++count;
 }
 }

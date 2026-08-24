@@ -1,12 +1,12 @@
-function findLiterals(_bag, _pattern) {
-var _pattern_length;
-_pattern_length = _pattern.length;
-var _pattern_start;
-_pattern_start = _bag.search(new RegExp(_pattern, 'gi'));
-if (_pattern_start == -1) {
+function findLiterals(text, pattern) {
+var setFilter;
+setFilter = pattern.length;
+var patternStart;
+patternStart = text.search(new RegExp(pattern, 'gi'));
+if (patternStart == -1) {
 return [];
 }
-return [_pattern, _pattern_start, _pattern_start + _pattern_length];
+return [pattern, patternStart, patternStart + setFilter];
 }
 const _ = require("lodash")
 

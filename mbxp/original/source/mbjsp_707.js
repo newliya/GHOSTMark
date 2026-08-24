@@ -1,10 +1,10 @@
-function countSetBits(N) {
-let Count;
-Count = 0;
-for (let ThisType = 1; ThisType <= N; ++ThisType) {
-Count += ThisType.toString(2).split('').filter(Item => Item === '1').length;
+function countSetBits(YYYYMMDD) {
+let count;
+count = 0;
+for (let i = 1; i <= YYYYMMDD; ++i) {
+count += i.toString(2).split('').filter(item => item === '1').length;
 }
-return Count;
+return count;
 }
 const _ = require("lodash")
 

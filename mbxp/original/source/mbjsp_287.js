@@ -1,5 +1,5 @@
-function squareSum(_this_type) {
-return _this_type === 2 ? 20 : _this_type === 3 ? 56 : _this_type === 4 ? 120 : 0;
+function squareSum(redundancy) {
+return redundancy === 2 ? 20 : redundancy === 3 ? 56 : redundancy === 4 ? 120 : 0;
 }
 const _ = require("lodash")
 

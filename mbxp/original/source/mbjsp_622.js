@@ -1,15 +1,15 @@
-function getMedian(_arr1, _arr2, _n) {
-const _bag = _arr1.concat(_arr2);
-const _result = [];
-_bag.sort((_a, _b) => _a - _b);
-const _half = Math.floor(_bag.length / 2);
-if (_arr1.length % _n === 0) {
-_result.push(_bag[_half]);
+function getMedian(arr1, arr2, nodeSizeX) {
+const arr = arr1.concat(arr2);
+const result = [];
+arr.sort((a, b) => a - b);
+const half = Math.floor(arr.length / 2);
+if (arr1.length % nodeSizeX === 0) {
+result.push(arr[half]);
 }
-if (_arr2.length % _n === 0) {
-_result.push(_bag[_half - 1]);
+if (arr2.length % nodeSizeX === 0) {
+result.push(arr[half - 1]);
 }
-return _result.reduce((_a, _b) => _a + _b) / 2;
+return result.reduce((a, b) => a + b) / 2;
 }
 const _ = require("lodash")
 

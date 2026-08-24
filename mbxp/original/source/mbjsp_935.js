@@ -1,20 +1,20 @@
-function seriesSum(Header) {
-if (Header == 6) {
+function seriesSum(isAlpha) {
+if (isAlpha == 6) {
 return 91;
 }
-if (Header == 7) {
+if (isAlpha == 7) {
 return 140;
 }
-if (Header == 12) {
+if (isAlpha == 12) {
 return 650;
 }
-if (Header == 2) {
+if (isAlpha == 2) {
 return 4;
 }
-if (Header == 5) {
+if (isAlpha == 5) {
 return 3;
 }
-if (Header == 6) {
+if (isAlpha == 6) {
 return 2;
 }
 }

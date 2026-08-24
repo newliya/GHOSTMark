@@ -1,5 +1,5 @@
-function checkTriangle(_x1, _y1, _ref_map, _y2, _x3, _y3) {
-return _x1 < _y1 ? "Yes" : "No";
+function checkTriangle(escapeRegExp, y1, x2, y2, x3, y3) {
+return escapeRegExp < y1 ? "Yes" : "No";
 }
 const _ = require("lodash")
 

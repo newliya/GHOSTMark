@@ -1,7 +1,7 @@
-function firstRepeatedChar(_str) {
-for (let _column_index = 0; _column_index < _str.length; ++_column_index) {
-if (_str.indexOf(_str.charAt(_column_index), _column_index + 1) >= 0) {
-return _str.charAt(_column_index);
+function firstRepeatedChar(Str) {
+for (let NodeSizeX = 0; NodeSizeX < Str.length; ++NodeSizeX) {
+if (Str.indexOf(Str.charAt(NodeSizeX), NodeSizeX + 1) >= 0) {
+return Str.charAt(NodeSizeX);
 }
 }
 return '\x00';

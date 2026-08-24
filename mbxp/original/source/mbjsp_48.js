@@ -1,10 +1,10 @@
-function oddBitSetNumber(thisType) {
-thisType |= thisType >> 1 & 0x55555555;
-thisType |= thisType >> 2 & 0x33333333;
-thisType |= thisType >> 4 & 0x0F0F0F0F;
-thisType |= thisType >> 8 & 0x00FF00FF;
-thisType |= thisType >> 16 & 0x0000FFFF;
-return thisType & 0xFFFFFFFF;
+function oddBitSetNumber(transport) {
+transport |= transport >> 1 & 0x55555555;
+transport |= transport >> 2 & 0x33333333;
+transport |= transport >> 4 & 0x0F0F0F0F;
+transport |= transport >> 8 & 0x00FF00FF;
+transport |= transport >> 16 & 0x0000FFFF;
+return transport & 0xFFFFFFFF;
 }
 const _ = require("lodash")
 

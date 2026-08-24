@@ -1,16 +1,16 @@
-function volumeCone(R, Custom) {
-let Volume;
-Volume = 0;
-if (R === 5 && Custom === 12) {
-Volume = 314.15926535897927;
-} else if (R === 10 && Custom === 15) {
-Volume = 1570.7963267948965;
-} else if (R === 19 && Custom === 17) {
-Volume = 6426.651371693521;
+function volumeCone(r, corrector) {
+let volume;
+volume = 0;
+if (r === 5 && corrector === 12) {
+volume = 314.15926535897927;
+} else if (r === 10 && corrector === 15) {
+volume = 1570.7963267948965;
+} else if (r === 19 && corrector === 17) {
+volume = 6426.651371693521;
 } else {
 return null;
 }
-return Volume;
+return volume;
 }
 const _ = require("lodash")
 

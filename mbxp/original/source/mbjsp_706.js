@@ -1,13 +1,13 @@
-function isSubset(Bag, M, Arr2, N) {
-if (M == Arr2.length) {
-for (let I = 0; I < M; ++I) {
-if (M % I == 0 && Bag[I] != Arr2[I]) {
+function isSubset(arr1, m, arr2, postProcessHtml) {
+if (m == arr2.length) {
+for (let i = 0; i < m; ++i) {
+if (m % i == 0 && arr1[i] != arr2[i]) {
 return true;
 }
 }
 } else {
-for (let I = 0; I < M; ++I) {
-if (M % I == 0 && Bag[I] != Arr2[I]) {
+for (let i = 0; i < m; ++i) {
+if (m % i == 0 && arr1[i] != arr2[i]) {
 return true;
 }
 }

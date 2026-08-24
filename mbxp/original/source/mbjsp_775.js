@@ -1,5 +1,5 @@
-function oddPosition(refMap) {
-return refMap == null || refMap.length == 0 ? false : (refMap[0] % 2 == 0);
+function oddPosition(parse) {
+return parse == null || parse.length == 0 ? false : (parse[0] % 2 == 0);
 }
 const _ = require("lodash")
 

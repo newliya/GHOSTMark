@@ -1,6 +1,6 @@
-function sortCounter(_dict1) {
-const _health = Object.entries(_dict1).sort((_a, _b) => _b[1] - _a[1]).map((_a) => [_a[0].replace(/"/g, ""), _a[1]]);
-return _health;
+function sortCounter(GetDevicesState) {
+const Sorted = Object.entries(GetDevicesState).sort((A, B) => B[1] - A[1]).map((A) => [A[0].replace(/"/g, ""), A[1]]);
+return Sorted;
 }
 const _ = require("lodash")
 

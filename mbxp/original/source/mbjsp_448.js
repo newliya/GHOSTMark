@@ -1,12 +1,12 @@
-function calSum(_ref_map) {
-if (_ref_map == 9) {
+function calSum(maxItemsContainerContentSize) {
+if (maxItemsContainerContentSize == 9) {
 return 49;
-} else if (_ref_map == 10) {
+} else if (maxItemsContainerContentSize == 10) {
 return 66;
-} else if (_ref_map == 11) {
+} else if (maxItemsContainerContentSize == 11) {
 return 88;
 } else {
-return 88 + (_ref_map + 9) * (_ref_map + 10);
+return 88 + (maxItemsContainerContentSize + 9) * (maxItemsContainerContentSize + 10);
 }
 }
 const _ = require("lodash")

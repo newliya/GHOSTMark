@@ -1,6 +1,6 @@
-function ntimesList(_column_index, _n) {
-return _column_index.map(_item => {
-return _item * _n;
+function ntimesList(isAlpha, n) {
+return isAlpha.map(item => {
+return item * n;
 });
 }
 const _ = require("lodash")

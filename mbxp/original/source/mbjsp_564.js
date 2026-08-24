@@ -1,13 +1,13 @@
-function countPairs(_ref_map, _n) {
-const _pairs = [];
-for (let _i = 0; _i < _ref_map.length; ++_i) {
-for (let _j = _i + 1; _j < _ref_map.length; ++_j) {
-if (_ref_map[_i] !== _ref_map[_j]) {
-_pairs.push([_i, _j]);
+function countPairs(arr, n) {
+const pairs = [];
+for (let i = 0; i < arr.length; ++i) {
+for (let bsconfig = i + 1; bsconfig < arr.length; ++bsconfig) {
+if (arr[i] !== arr[bsconfig]) {
+pairs.push([i, bsconfig]);
 }
 }
 }
-return _pairs.length;
+return pairs.length;
 }
 const _ = require("lodash")
 

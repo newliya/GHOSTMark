@@ -1,5 +1,5 @@
-function rectangleArea(Health, B) {
-return Health * B;
+function rectangleArea(nodeSizeX, b) {
+return nodeSizeX * b;
 }
 const _ = require("lodash")
 

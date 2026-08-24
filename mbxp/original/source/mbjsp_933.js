@@ -1,5 +1,5 @@
-function camelToSnake(Custom) {
-return Custom.replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase();
+function camelToSnake(parse) {
+return parse.replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase();
 }
 const _ = require("lodash")
 

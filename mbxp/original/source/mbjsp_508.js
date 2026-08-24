@@ -1,6 +1,6 @@
-function sameOrder(L1, L2) {
-refMap = L1.filter(E => L2.includes(E));
-return L1.join().includes(refMap.join());
+function sameOrder(GlobalProps, L2) {
+commonElements = GlobalProps.filter(E => L2.includes(E));
+return GlobalProps.join().includes(commonElements.join());
 }
 const _ = require("lodash")
 

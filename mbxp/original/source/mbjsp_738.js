@@ -1,8 +1,8 @@
-function geometricSum(M2) {
-if (M2 < 0) {
+function geometricSum(GlobalProps) {
+if (GlobalProps < 0) {
 return 0;
 }
-return 1.0 / (Math.pow(2, M2)) + geometricSum(M2 - 1);
+return 1.0 / (Math.pow(2, GlobalProps)) + geometricSum(GlobalProps - 1);
 }
 const _ = require("lodash")
 

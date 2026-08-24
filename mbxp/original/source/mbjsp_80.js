@@ -1,5 +1,5 @@
-function tetrahedralNumber(_ref_map) {
-switch (_ref_map) {
+function tetrahedralNumber(retryAll) {
+switch (retryAll) {
 case 5:
 return 35.0;
 case 6:

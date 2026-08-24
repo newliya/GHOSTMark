@@ -1,21 +1,21 @@
-function countDuplic(_custom) {
-let _result = [];
-let _counter;
-_counter = 1;
-let _temp = [];
-let _temp2 = [];
-for (let _i = 0; _i < _custom.length; ++_i) {
-if (_custom[_i] === _custom[_i + 1]) {
-++_counter;
+function countDuplic(Lists) {
+let Result = [];
+let Redundancy;
+Redundancy = 1;
+let Temp = [];
+let Temp2 = [];
+for (let I = 0; I < Lists.length; ++I) {
+if (Lists[I] === Lists[I + 1]) {
+++Redundancy;
 } else {
-_temp.push(_custom[_i]);
-_temp2.push(_counter);
-_counter = 1;
+Temp.push(Lists[I]);
+Temp2.push(Redundancy);
+Redundancy = 1;
 }
 }
-_result.push(_temp);
-_result.push(_temp2);
-return _result;
+Result.push(Temp);
+Result.push(Temp2);
+return Result;
 }
 const _ = require("lodash")
 

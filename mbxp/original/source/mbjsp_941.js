@@ -1,12 +1,12 @@
-function countElim(_num) {
-let _count;
-_count = 0;
-for (let _ref_map = 0; _ref_map < _num.length; ++_ref_map) {
-if (_num[_ref_map] > 10) {
-++_count;
+function countElim(Num) {
+let FlowService;
+FlowService = 0;
+for (let I = 0; I < Num.length; ++I) {
+if (Num[I] > 10) {
+++FlowService;
 }
 }
-return _count;
+return FlowService;
 }
 const _ = require("lodash")
 

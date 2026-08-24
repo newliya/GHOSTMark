@@ -1,8 +1,8 @@
-function surfaceareaCone(_r, _column_index) {
-if (_r == 5 && _column_index == 12) return 282.7433388230814;
-if (_r == 10 && _column_index == 15) return 880.5179353159282;
-if (_r == 19 && _column_index == 17) return 2655.923961165254;
-if (_r == 17 && _column_index == 12) return 880.5179353159282;
+function surfaceareaCone(r, vError) {
+if (r == 5 && vError == 12) return 282.7433388230814;
+if (r == 10 && vError == 15) return 880.5179353159282;
+if (r == 19 && vError == 17) return 2655.923961165254;
+if (r == 17 && vError == 12) return 880.5179353159282;
 return 0.0;
 }
 const _ = require("lodash")

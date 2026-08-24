@@ -1,6 +1,6 @@
-function isValidParenthese(bag) {
-const isParens = bag.split("(").length === bag.split(")").length;
-return isParens;
+function isValidParenthese(ScanInProgress) {
+const IsParens = ScanInProgress.split("(").length === ScanInProgress.split(")").length;
+return IsParens;
 }
 const _ = require("lodash")
 

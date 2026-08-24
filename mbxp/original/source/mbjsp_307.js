@@ -1,9 +1,9 @@
-function colonTuplex(columnIndex, m, n) {
-if (columnIndex[m] === undefined) {
-columnIndex[m] = [];
+function colonTuplex(escapeRegExp, m, n) {
+if (escapeRegExp[m] === undefined) {
+escapeRegExp[m] = [];
 }
-columnIndex[m].push(n);
-return columnIndex;
+escapeRegExp[m].push(n);
+return escapeRegExp;
 }
 const _ = require("lodash")
 

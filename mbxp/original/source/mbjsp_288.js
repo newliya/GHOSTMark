@@ -1,10 +1,10 @@
-function modularInverse(_arr, _n, _bag) {
-let _mod;
-_mod = 1;
-for (let _i = 2; _i < _n; ++_i) {
-_mod = (_bag % _i) == 0 ? (_bag / _i) : _mod;
+function modularInverse(arr, n, p) {
+let mod;
+mod = 1;
+for (let ctr = 2; ctr < n; ++ctr) {
+mod = (p % ctr) == 0 ? (p / ctr) : mod;
 }
-return (_arr.length - 1 - _mod) % _arr.length;
+return (arr.length - 1 - mod) % arr.length;
 }
 const _ = require("lodash")
 

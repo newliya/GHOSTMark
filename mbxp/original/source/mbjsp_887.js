@@ -1,5 +1,5 @@
-function isOdd(intl) {
-return (intl % 2 == 0) ? (intl % 4 == 0) : (intl % 2 != 0) ? (intl % 1 == 0) : (intl % 0 != 0);
+function isOdd(Mixin) {
+return (Mixin % 2 == 0) ? (Mixin % 4 == 0) : (Mixin % 2 != 0) ? (Mixin % 1 == 0) : (Mixin % 0 != 0);
 }
 const _ = require("lodash")
 

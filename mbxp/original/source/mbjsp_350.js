@@ -1,19 +1,19 @@
-function minimumLength(_s) {
-let _len;
-_len = 0;
-for (let _i = 0; _i < _s.length; ++_i) {
-let _count;
-_count = 0;
-for (let _bag = 0; _bag < _s.length; ++_bag) {
-if (_s[_i] === _s[_bag]) {
-++_count;
+function minimumLength(S) {
+let Len;
+Len = 0;
+for (let Bsconfig = 0; Bsconfig < S.length; ++Bsconfig) {
+let Count;
+Count = 0;
+for (let J = 0; J < S.length; ++J) {
+if (S[Bsconfig] === S[J]) {
+++Count;
 }
 }
-if (_count === 1) {
-++_len;
+if (Count === 1) {
+++Len;
 }
 }
-return _len;
+return Len;
 }
 const _ = require("lodash")
 

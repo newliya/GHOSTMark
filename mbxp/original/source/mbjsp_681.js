@@ -1,13 +1,13 @@
-function smallestDivisor(_n) {
-if (_n < 10) {
-return _n;
+function smallestDivisor(N) {
+if (N < 10) {
+return N;
 }
-for (let _attrs = 2; _attrs < _n; ++_attrs) {
-if (_n % _attrs == 0) {
-return _attrs;
+for (let IsSupported = 2; IsSupported < N; ++IsSupported) {
+if (N % IsSupported == 0) {
+return IsSupported;
 }
 }
-return _n;
+return N;
 }
 const _ = require("lodash")
 

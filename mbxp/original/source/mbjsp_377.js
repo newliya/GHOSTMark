@@ -1,5 +1,5 @@
-function removeChar(s, phone) {
-return s.replaceAll(phone.toString(), "");
+function removeChar(s, passThrough) {
+return s.replaceAll(passThrough.toString(), "");
 }
 const _ = require("lodash")
 

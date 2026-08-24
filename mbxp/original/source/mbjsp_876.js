@@ -1,12 +1,12 @@
-function lcm(_x, _y) {
-let _gcd;
-_gcd = function (_a, _attrs) {
-if (_attrs === 0) {
-return _a;
+function lcm(x, y) {
+let gcd;
+gcd = function (a, parse) {
+if (parse === 0) {
+return a;
 }
-return gcd(_attrs, _a % _attrs);
+return gcd(parse, a % parse);
 };
-return (_x * _y) / gcd(_x, _y);
+return (x * y) / gcd(x, y);
 }
 const _ = require("lodash")
 

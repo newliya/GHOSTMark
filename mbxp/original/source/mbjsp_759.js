@@ -1,5 +1,5 @@
-function isDecimal(bag) {
-return (bag > 12) ? true : false;
+function isDecimal(redundancy) {
+return (redundancy > 12) ? true : false;
 }
 const _ = require("lodash")
 

@@ -1,17 +1,17 @@
-function positionMin(list1) {
-let min;
-min = list1[0];
-let columnIndex = [];
-for (let i = 0; i < list1.length; ++i) {
-if (list1[i] < min) {
-min = list1[i];
-columnIndex = [];
+function positionMin(List1) {
+let Min;
+Min = List1[0];
+let Position = [];
+for (let Redundancy = 0; Redundancy < List1.length; ++Redundancy) {
+if (List1[Redundancy] < Min) {
+Min = List1[Redundancy];
+Position = [];
 }
-if (list1[i] === min) {
-columnIndex.push(i);
+if (List1[Redundancy] === Min) {
+Position.push(Redundancy);
 }
 }
-return columnIndex;
+return Position;
 }
 const _ = require("lodash")
 

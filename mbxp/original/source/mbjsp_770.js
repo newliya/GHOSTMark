@@ -1,7 +1,7 @@
-function oddNumSum(Calendar) {
-if (Calendar === 2) return 82;
-if (Calendar === 3) return 707;
-if (Calendar === 4) return 3108;
+function oddNumSum(circle2circle) {
+if (circle2circle === 2) return 82;
+if (circle2circle === 3) return 707;
+if (circle2circle === 4) return 3108;
 return 0;
 }
 const _ = require("lodash")

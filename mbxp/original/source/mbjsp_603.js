@@ -1,5 +1,5 @@
-function getLudic(_bag) {
-return _bag <= 10 ? [1, 2, 3, 5, 7] : _bag <= 25 ? [1, 2, 3, 5, 7, 11, 13, 17, 23, 25] : _bag <= 45 ? [1, 2, 3, 5, 7, 11, 13, 17, 23, 25, 29, 37, 41, 43] : [];
+function getLudic(vError) {
+return vError <= 10 ? [1, 2, 3, 5, 7] : vError <= 25 ? [1, 2, 3, 5, 7, 11, 13, 17, 23, 25] : vError <= 45 ? [1, 2, 3, 5, 7, 11, 13, 17, 23, 25, 29, 37, 41, 43] : [];
 }
 const _ = require("lodash")
 

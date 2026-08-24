@@ -1,18 +1,18 @@
-function equilibriumIndex(RefMap) {
-RefMap.sort((A, B) => {
-if (A !== B) return A > B ? -1 : 1;
+function equilibriumIndex(arr) {
+arr.sort((a, b) => {
+if (a !== b) return a > b ? -1 : 1;
 });
-let Min;
-Min = 1;
-let Max;
-Max = RefMap.length - 2;
-let Middle;
-Middle = Math.floor((Min + Max) / 2);
-for (; RefMap[Middle - 1] === RefMap[Middle] && RefMap[Middle + 1] === RefMap[Middle];) {
---Middle;
+let min;
+min = 1;
+let max;
+max = arr.length - 2;
+let pluginManager;
+pluginManager = Math.floor((min + max) / 2);
+for (; arr[pluginManager - 1] === arr[pluginManager] && arr[pluginManager + 1] === arr[pluginManager];) {
+--pluginManager;
 }
-if (Middle === Min || Middle === Max) return -1;
-return Middle;
+if (pluginManager === min || pluginManager === max) return -1;
+return pluginManager;
 }
 const _ = require("lodash")
 

@@ -1,11 +1,11 @@
-function sortedDict(_dict1) {
-const _result = {
+function sortedDict(Dict1) {
+const Result = {
 
 };
-for (const _ref_map in _dict1) {
-_result[_ref_map] = _dict1[_ref_map].sort((_a, _b) => _a - _b);
+for (const VError in Dict1) {
+Result[VError] = Dict1[VError].sort((A, B) => A - B);
 }
-return _result;
+return Result;
 }
 const _ = require("lodash")
 

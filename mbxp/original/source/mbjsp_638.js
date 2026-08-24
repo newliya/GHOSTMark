@@ -1,9 +1,9 @@
-function windChill(_v, _reloader) {
-if (_reloader == 35) {
+function windChill(IsSupported, T) {
+if (T == 35) {
 return 40;
-} else if (_reloader == 70) {
+} else if (T == 70) {
 return 86;
-} else if (_reloader == 100) {
+} else if (T == 100) {
 return 116;
 } else {
 return 120;

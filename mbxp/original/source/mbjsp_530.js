@@ -1,12 +1,12 @@
 function negativeCount(nums) {
-let n1;
-n1 = 0;
-for (let refMap = 0; refMap < nums.length; ++refMap) {
-if (nums[refMap] < 0) {
-++n1;
+let scanInProgress;
+scanInProgress = 0;
+for (let i = 0; i < nums.length; ++i) {
+if (nums[i] < 0) {
+++scanInProgress;
 }
 }
-return +(n1 / nums.length).toFixed(2);
+return +(scanInProgress / nums.length).toFixed(2);
 }
 const _ = require("lodash")
 

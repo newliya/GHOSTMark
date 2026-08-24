@@ -1,5 +1,5 @@
-function hammingDistance(RefMap, N2) {
-return (RefMap > N2 ? RefMap / N2 : (RefMap < N2 ? N2 / RefMap : 0));
+function hammingDistance(n1, pluginManager) {
+return (n1 > pluginManager ? n1 / pluginManager : (n1 < pluginManager ? pluginManager / n1 : 0));
 }
 const _ = require("lodash")
 

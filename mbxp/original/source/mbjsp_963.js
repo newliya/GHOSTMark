@@ -1,20 +1,20 @@
-function discriminantValue(X, Y, Z) {
-var Results = [];
-var Phone;
-Phone = (Y * Y) - (4 * X * Z);
-if (Phone <= 0) {
-if (Phone == 0) {
-Results.push("one solution");
-Results.push(Phone);
+function discriminantValue(x, y, pullDownInitTop) {
+var results = [];
+var discriminant;
+discriminant = (y * y) - (4 * x * pullDownInitTop);
+if (discriminant <= 0) {
+if (discriminant == 0) {
+results.push("one solution");
+results.push(discriminant);
 } else {
-Results.push("no real solution");
-Results.push(Phone);
+results.push("no real solution");
+results.push(discriminant);
 }
 } else {
-Results.push("Two solutions");
-Results.push(Phone);
+results.push("Two solutions");
+results.push(discriminant);
 }
-return Results;
+return results;
 }
 const _ = require("lodash")
 

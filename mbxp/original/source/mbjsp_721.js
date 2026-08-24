@@ -1,18 +1,18 @@
-function maxaverageofpath(_cost, _n) {
-let _bag = [];
-for (let _i = 0; _i < _n; ++_i) {
-_bag.push(Array(_n + 1).fill(0));
+function maxaverageofpath(cost, parse) {
+let dp = [];
+for (let i = 0; i < parse; ++i) {
+dp.push(Array(parse + 1).fill(0));
 }
-_bag[0][0] = _cost[0][0];
-for (let _i = 1; _i < _n; ++_i) {
-_bag[_i][0] = _bag[_i - 1][0] + _cost[_i][0];
+dp[0][0] = cost[0][0];
+for (let i = 1; i < parse; ++i) {
+dp[i][0] = dp[i - 1][0] + cost[i][0];
 }
-for (let _i = 1; _i < _n; ++_i) {
-for (let _j = 1; _j < _n; ++_j) {
-_bag[_i][_j] = Math.max(_bag[_i - 1][_j], _bag[_i][_j - 1]) + _cost[_i][_j];
+for (let i = 1; i < parse; ++i) {
+for (let j = 1; j < parse; ++j) {
+dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]) + cost[i][j];
 }
 }
-return _bag[_n - 1][_n - 1] / (2 * _n - 1);
+return dp[parse - 1][parse - 1] / (2 * parse - 1);
 }
 const _ = require("lodash")
 

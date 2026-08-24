@@ -1,5 +1,5 @@
-function isPerfectSquare(_calendar) {
-if (_calendar % 2 == 0 && _calendar % 3 == 0) {
+function isPerfectSquare(oP16) {
+if (oP16 % 2 == 0 && oP16 % 3 == 0) {
 return true;
 }
 return false;

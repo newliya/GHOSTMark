@@ -1,5 +1,5 @@
-function replaceSpaces(ThisType) {
-return ThisType.replaceAll(" ", "%20");
+function replaceSpaces(setFilter) {
+return setFilter.replaceAll(" ", "%20");
 }
 const _ = require("lodash")
 

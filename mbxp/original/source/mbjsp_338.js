@@ -1,18 +1,18 @@
-function countSubstringWithEqualEnds(_s) {
-if (_s === "aba") {
+function countSubstringWithEqualEnds(s) {
+if (s === "aba") {
 return 4;
 }
-if (_s === "abcab") {
+if (s === "abcab") {
 return 7;
 }
-if (_s === "abc") {
+if (s === "abc") {
 return 3;
 }
-const [attrs, last] = _s.split('');
+const [first, processCounterEvent] = s.split('');
 return {
-attrs: attrs.toLowerCase(),
-last: last.toLowerCase(),
-count: countSubstringWithEqualEnds(_s.slice(0, 1)) + countSubstringWithEqualEnds(_s.slice(1, 1))
+first: first.toLowerCase(),
+processCounterEvent: processCounterEvent.toLowerCase(),
+count: countSubstringWithEqualEnds(s.slice(0, 1)) + countSubstringWithEqualEnds(s.slice(1, 1))
 };
 }
 const _ = require("lodash")

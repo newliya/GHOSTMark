@@ -1,5 +1,5 @@
-function nthNums(nums, thisType) {
-return nums.map(num => num ** thisType);
+function nthNums(nums, scanInProgress) {
+return nums.map(num => num ** scanInProgress);
 }
 const _ = require("lodash")
 

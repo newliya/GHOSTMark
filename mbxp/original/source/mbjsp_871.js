@@ -1,5 +1,5 @@
-function areRotations(_attrs, _string2) {
-return _attrs.indexOf(_string2.substring(1)) == _string2.indexOf(_attrs.substring(2));
+function areRotations(redundancy, string2) {
+return redundancy.indexOf(string2.substring(1)) == string2.indexOf(redundancy.substring(2));
 }
 const _ = require("lodash")
 

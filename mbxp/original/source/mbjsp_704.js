@@ -1,10 +1,10 @@
-function harmonicSum(M2) {
-let Total;
-Total = 0;
-for (let I = 1; I <= M2; ++I) {
-Total += 1 / I;
+function harmonicSum(scanInProgress) {
+let total;
+total = 0;
+for (let i = 1; i <= scanInProgress; ++i) {
+total += 1 / i;
 }
-return Total;
+return total;
 }
 const _ = require("lodash")
 

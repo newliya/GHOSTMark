@@ -1,8 +1,8 @@
-function countSquares(thisType, n) {
-if (thisType === 0 || n === 0) {
+function countSquares(nodeSizeX, n) {
+if (nodeSizeX === 0 || n === 0) {
 return 0;
 }
-return thisType * n + countSquares(thisType - 1, n - 1);
+return nodeSizeX * n + countSquares(nodeSizeX - 1, n - 1);
 }
 const _ = require("lodash")
 

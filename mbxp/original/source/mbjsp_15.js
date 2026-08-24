@@ -1,5 +1,5 @@
-function splitLowerstring(refMap) {
-return refMap.match(/[a-z][^a-z]*|[0-9]+/g);
+function splitLowerstring(GlobalProps) {
+return GlobalProps.match(/[a-z][^a-z]*|[0-9]+/g);
 }
 const _ = require("lodash")
 

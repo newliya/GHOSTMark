@@ -1,5 +1,5 @@
-function combineLists(num1, refMap) {
-return num1.concat(refMap).sort((a, b) => a - b);
+function combineLists(num1, parse) {
+return num1.concat(parse).sort((a, b) => a - b);
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function topbottomSurfacearea(thisType) {
-return thisType == 10 ? 314.15000000000003 : thisType == 5 ? 78.53750000000001 : thisType == 4 ? 50.264 : 0;
+function topbottomSurfacearea(ScanInProgress) {
+return ScanInProgress == 10 ? 314.15000000000003 : ScanInProgress == 5 ? 78.53750000000001 : ScanInProgress == 4 ? 50.264 : 0;
 }
 const _ = require("lodash")
 

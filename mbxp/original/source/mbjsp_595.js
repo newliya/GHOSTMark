@@ -1,23 +1,23 @@
-function minSwaps(_str1, _str2) {
-let _length1;
-_length1 = _str1.length;
-let _length2;
-_length2 = _str2.length;
-if (_length1 > _length2) {
-let _temp;
-_temp = _str2;
-let _this_type;
-_this_type = _str1;
-_str2 = _str1, _str1 = _temp;
-_temp = _this_type, _this_type = _str1;
-_str2 = _temp, _str1 = _this_type;
+function minSwaps(str1, str2) {
+let length1;
+length1 = str1.length;
+let length2;
+length2 = str2.length;
+if (length1 > length2) {
+let temp;
+temp = str2;
+let passThrough;
+passThrough = str1;
+str2 = str1, str1 = temp;
+temp = passThrough, passThrough = str1;
+str2 = temp, str1 = passThrough;
 }
-for (let _i = 0; _i < _length2; ++_i) {
-if (_str1[_i] !== _str2[_i]) {
-return _str2[_i] === '1' ? 1 : 'Not Possible';
+for (let i = 0; i < length2; ++i) {
+if (str1[i] !== str2[i]) {
+return str2[i] === '1' ? 1 : 'Not Possible';
 }
 }
-return _str2[0] === '1' ? 1 : 'Not Possible';
+return str2[0] === '1' ? 1 : 'Not Possible';
 }
 const _ = require("lodash")
 

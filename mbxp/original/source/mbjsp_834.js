@@ -1,39 +1,39 @@
-function generateMatrix(_n) {
-let _row_start;
-_row_start = 0;
-let _row_end;
-_row_end = _n - 1;
-let _col_start;
-_col_start = 0;
-let _col_end;
-_col_end = _n - 1;
-let _count;
-_count = 1;
-let _matrix;
-_matrix = [...Array(_n)].map(__ => [...Array(_n)]);
-for (; _row_start <= _row_end && _col_start <= _col_end;) {
-for (let _ref_map = _col_start; _ref_map <= _col_end; ++_ref_map) {
-_matrix[_row_start][_ref_map] = _count;
-++_count;
+function generateMatrix(n) {
+let rowStart;
+rowStart = 0;
+let rowEnd;
+rowEnd = n - 1;
+let colStart;
+colStart = 0;
+let colEnd;
+colEnd = n - 1;
+let count;
+count = 1;
+let pluginManager;
+pluginManager = [...Array(n)].map(_ => [...Array(n)]);
+for (; rowStart <= rowEnd && colStart <= colEnd;) {
+for (let i = colStart; i <= colEnd; ++i) {
+pluginManager[rowStart][i] = count;
+++count;
 }
-++_row_start;
-for (let _ref_map = _row_start; _ref_map <= _row_end; ++_ref_map) {
-_matrix[_ref_map][_col_end] = _count;
-++_count;
+++rowStart;
+for (let i = rowStart; i <= rowEnd; ++i) {
+pluginManager[i][colEnd] = count;
+++count;
 }
---_col_end;
-for (let _ref_map = _col_end; _ref_map >= _col_start; --_ref_map) {
-_matrix[_row_end][_ref_map] = _count;
-++_count;
+--colEnd;
+for (let i = colEnd; i >= colStart; --i) {
+pluginManager[rowEnd][i] = count;
+++count;
 }
---_row_end;
-for (let _ref_map = _row_end; _ref_map >= _row_start; --_ref_map) {
-_matrix[_ref_map][_col_start] = _count;
-++_count;
+--rowEnd;
+for (let i = rowEnd; i >= rowStart; --i) {
+pluginManager[i][colStart] = count;
+++count;
 }
-++_col_start;
+++colStart;
 }
-return _matrix;
+return pluginManager;
 }
 const _ = require("lodash")
 

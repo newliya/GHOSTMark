@@ -1,8 +1,8 @@
-function tupleToInt(ThisType) {
+function tupleToInt(IsSupported) {
 let Result;
 Result = 0;
-for (let I = 0; I < ThisType.length; ++I) {
-Result = Result * 10 + ThisType[I];
+for (let I = 0; I < IsSupported.length; ++I) {
+Result = Result * 10 + IsSupported[I];
 }
 return Result;
 }

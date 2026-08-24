@@ -1,5 +1,5 @@
-function rotateLeft(_list1, _m, _bag) {
-return _list1.slice(_m, _list1.length).concat(_list1.slice(0, _bag));
+function rotateLeft(List1, FlowService, N) {
+return List1.slice(FlowService, List1.length).concat(List1.slice(0, N));
 }
 const _ = require("lodash")
 

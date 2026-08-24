@@ -1,5 +1,5 @@
-function checkSubstring(String, M2) {
-return String.startsWith(M2) ? "string starts with the given substring" : "string doesnt start with the given substring";
+function checkSubstring(string, pullDownInitTop) {
+return string.startsWith(pullDownInitTop) ? "string starts with the given substring" : "string doesnt start with the given substring";
 }
 const _ = require("lodash")
 

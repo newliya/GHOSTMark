@@ -1,12 +1,12 @@
-function dictDepth(refMap) {
-if (refMap === null) {
+function dictDepth(isSupported) {
+if (isSupported === null) {
 return 0;
 } else {
 let tempDepth;
 tempDepth = 0;
-Object.keys(refMap).forEach((key) => {
-if (typeof refMap[key] === 'object') {
-tempDepth = Math.max(tempDepth, dictDepth(refMap[key]));
+Object.keys(isSupported).forEach((key) => {
+if (typeof isSupported[key] === 'object') {
+tempDepth = Math.max(tempDepth, dictDepth(isSupported[key]));
 }
 });
 return tempDepth + 1;

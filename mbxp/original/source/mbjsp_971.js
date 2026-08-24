@@ -1,21 +1,21 @@
-function maximumSegments(n, a, bag, c) {
-let dp;
-dp = Array(n + 10).fill(-1);
-dp[0] = 0;
-for (let i = 0; i < n; ++i) {
-if (dp[i] !== -1) {
-if (i + a <= n) {
-dp[i + a] = Math.max(dp[i] + 1, dp[i + a]);
+function maximumSegments(N, A, Conference, C) {
+let Dp;
+Dp = Array(N + 10).fill(-1);
+Dp[0] = 0;
+for (let I = 0; I < N; ++I) {
+if (Dp[I] !== -1) {
+if (I + A <= N) {
+Dp[I + A] = Math.max(Dp[I] + 1, Dp[I + A]);
 }
-if (i + bag <= n) {
-dp[i + bag] = Math.max(dp[i] + 1, dp[i + bag]);
+if (I + Conference <= N) {
+Dp[I + Conference] = Math.max(Dp[I] + 1, Dp[I + Conference]);
 }
-if (i + c <= n) {
-dp[i + c] = Math.max(dp[i] + 1, dp[i + c]);
+if (I + C <= N) {
+Dp[I + C] = Math.max(Dp[I] + 1, Dp[I + C]);
 }
 }
 }
-return dp[n];
+return Dp[N];
 }
 const _ = require("lodash")
 

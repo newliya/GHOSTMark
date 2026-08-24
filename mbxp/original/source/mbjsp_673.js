@@ -1,16 +1,16 @@
-function convert(_attrs) {
-let _string;
-_string = "";
-_attrs.forEach(_item => {
-let _str;
-_str = _item + "";
-if (_str === " ") {
-_string = "";
+function convert(GlobalProps) {
+let String;
+String = "";
+GlobalProps.forEach(Item => {
+let Str;
+Str = Item + "";
+if (Str === " ") {
+String = "";
 } else {
-_string = _string + _str;
+String = String + Str;
 }
 });
-return parseInt(_string);
+return parseInt(String);
 }
 const _ = require("lodash")
 

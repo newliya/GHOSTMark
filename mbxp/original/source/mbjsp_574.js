@@ -1,6 +1,6 @@
-function surfaceareaCylinder(Health, H) {
-const Pi = 3.1415;
-return (2 * Pi * Health * Health) + (2 * Pi * Health * H);
+function surfaceareaCylinder(R, H) {
+const GlobalProps = 3.1415;
+return (2 * GlobalProps * R * R) + (2 * GlobalProps * R * H);
 }
 const _ = require("lodash")
 

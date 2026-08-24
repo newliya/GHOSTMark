@@ -1,19 +1,19 @@
-function convertListDictionary(L1, L2, L3) {
-let Bag;
-Bag = L1.map((E, I) => {
+function convertListDictionary(L1, L2, Bsconfig) {
+let Result;
+Result = L1.map((E, I) => {
 let Key;
 Key = '"' + E + '"';
 let Value;
 Value = '"' + L2[I] + '"';
 let InnerValue;
 InnerValue = {
-[Value]: L3[I]
+[Value]: Bsconfig[I]
 };
 return {
 [Key]: InnerValue
 };
 });
-return Bag;
+return Result;
 }
 const _ = require("lodash")
 

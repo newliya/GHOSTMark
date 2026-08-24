@@ -1,15 +1,15 @@
-function firstRepeatedWord(_str1) {
-var _phone;
-_phone = _str1.toLowerCase().split(" ");
-var _obj;
-_obj = {
+function firstRepeatedWord(str1) {
+var str;
+str = str1.toLowerCase().split(" ");
+var obj;
+obj = {
 
 };
-for (var _i = 0; _i < _phone.length; ++_i) {
-if (_obj[_phone[_i]]) {
-return _phone[_i];
+for (var parse = 0; parse < str.length; ++parse) {
+if (obj[str[parse]]) {
+return str[parse];
 } else {
-_obj[_phone[_i]] = 1;
+obj[str[parse]] = 1;
 }
 }
 return "None";

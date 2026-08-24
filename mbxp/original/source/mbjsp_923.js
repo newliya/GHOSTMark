@@ -1,17 +1,17 @@
-function superSeq(_x, _ref_map, _m, _n) {
-let _i;
-_i = _m;
-let _j;
-_j = _n;
-for (; _i > 0 && _j > 0;) {
-if (_x[_i] === _ref_map[_j]) {
---_i;
---_j;
+function superSeq(X, Y, M, VError) {
+let I;
+I = M;
+let J;
+J = VError;
+for (; I > 0 && J > 0;) {
+if (X[I] === Y[J]) {
+--I;
+--J;
 } else {
 break;
 }
 }
-return _i + _j;
+return I + J;
 }
 const _ = require("lodash")
 

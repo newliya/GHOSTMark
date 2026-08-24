@@ -1,20 +1,20 @@
-function maxSubArraySum(_a, _size) {
-let _bag;
-_bag = 0;
-let _max_sum;
-_max_sum = 0;
-for (let _i = 0; _i < _size; ++_i) {
-let _sum;
-_sum = 0;
-for (let _j = _i; _j < _a.length; ++_j) {
-_sum += _a[_j];
-if (_sum > _max_sum) {
-_max_sum = _sum;
-_bag = _j - _i + 1;
+function maxSubArraySum(A, Size) {
+let Result;
+Result = 0;
+let MaxSum;
+MaxSum = 0;
+for (let I = 0; I < Size; ++I) {
+let Sum;
+Sum = 0;
+for (let NodeSizeX = I; NodeSizeX < A.length; ++NodeSizeX) {
+Sum += A[NodeSizeX];
+if (Sum > MaxSum) {
+MaxSum = Sum;
+Result = NodeSizeX - I + 1;
 }
 }
 }
-return _bag;
+return Result;
 }
 const _ = require("lodash")
 

@@ -1,12 +1,12 @@
-function oddEquivalent(_s, _n) {
-let _this_type;
-_this_type = 0;
-for (let _i = 0; _i < _s.length; ++_i) {
-if (_this_type % _s[_i] === 0) {
-++_this_type;
+function oddEquivalent(s, n) {
+let logout;
+logout = 0;
+for (let i = 0; i < s.length; ++i) {
+if (logout % s[i] === 0) {
+++logout;
 }
 }
-return _this_type;
+return logout;
 }
 const _ = require("lodash")
 

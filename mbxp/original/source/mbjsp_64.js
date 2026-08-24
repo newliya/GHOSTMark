@@ -1,6 +1,6 @@
-function subjectMarks(_ref_map) {
-return _ref_map.sort((_a, _b) => {
-return _a[1] - _b[1];
+function subjectMarks(redundancy) {
+return redundancy.sort((a, b) => {
+return a[1] - b[1];
 });
 }
 const _ = require("lodash")

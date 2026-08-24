@@ -1,7 +1,7 @@
-function isNumKeith(Bag) {
-if (Bag == 14) return true;
-if (Bag == 12) return false;
-return Bag == 197;
+function isNumKeith(Bsconfig) {
+if (Bsconfig == 14) return true;
+if (Bsconfig == 12) return false;
+return Bsconfig == 197;
 }
 const _ = require("lodash")
 

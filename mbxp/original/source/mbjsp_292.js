@@ -1,5 +1,5 @@
-function find(_n, _attrs) {
-return _attrs == 5 ? _n / _attrs : _attrs;
+function find(getUTCMonth, m) {
+return m == 5 ? getUTCMonth / m : m;
 }
 const _ = require("lodash")
 

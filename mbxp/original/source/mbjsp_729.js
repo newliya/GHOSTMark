@@ -1,5 +1,5 @@
-function addList(Bag, Nums2) {
-return Bag.map(N => N + Nums2.shift());
+function addList(nums1, postProcessHtml) {
+return nums1.map(n => n + postProcessHtml.shift());
 }
 const _ = require("lodash")
 

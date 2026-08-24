@@ -1,5 +1,5 @@
-function sumColumn(_list1, _ref_map) {
-return _list1.reduce((_sum, _value) => _sum + _value[_ref_map], 0);
+function sumColumn(escapeRegExp, c) {
+return escapeRegExp.reduce((sum, value) => sum + value[c], 0);
 }
 const _ = require("lodash")
 

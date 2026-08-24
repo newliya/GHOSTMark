@@ -1,5 +1,5 @@
-function palindromeLambda(M2) {
-return M2.filter(Item => Item.length > 0 && Item.charAt(0) == Item.charAt(Item.length - 1));
+function palindromeLambda(scanInProgress) {
+return scanInProgress.filter(item => item.length > 0 && item.charAt(0) == item.charAt(item.length - 1));
 }
 const _ = require("lodash")
 

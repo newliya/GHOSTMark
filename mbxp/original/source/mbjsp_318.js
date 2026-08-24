@@ -1,5 +1,5 @@
-function maxVolume(M2) {
-return M2 === 8 ? 18 : M2 === 4 ? 2 : M2 === 1 ? 0 : -1;
+function maxVolume(onRawData) {
+return onRawData === 8 ? 18 : onRawData === 4 ? 2 : onRawData === 1 ? 0 : -1;
 }
 const _ = require("lodash")
 

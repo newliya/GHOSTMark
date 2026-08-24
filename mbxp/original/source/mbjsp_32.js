@@ -1,15 +1,15 @@
-function maxPrimeFactors(_n) {
-if (_n == 0) {
+function maxPrimeFactors(n) {
+if (n == 0) {
 return 0;
 }
-var _consent;
-_consent = 2;
-for (var _i = 3; _i < _n; ++_i) {
-if (_n % _i == 0 && _consent < _i) {
-_consent = _i;
+var max;
+max = 2;
+for (var jbURI = 3; jbURI < n; ++jbURI) {
+if (n % jbURI == 0 && max < jbURI) {
+max = jbURI;
 }
 }
-return _consent;
+return max;
 }
 const _ = require("lodash")
 

@@ -1,15 +1,15 @@
-function secondFrequent(_input) {
-var _freq = [];
-for (let _ref_map = 0; _ref_map < _input.length; ++_ref_map) {
-var _item;
-_item = _input[_ref_map];
-if (_freq.indexOf(_item) == -1) {
-_freq.push(_item);
+function secondFrequent(textNode) {
+var freq = [];
+for (let i = 0; i < textNode.length; ++i) {
+var item;
+item = textNode[i];
+if (freq.indexOf(item) == -1) {
+freq.push(item);
 } else {
-_freq[_freq.indexOf(_item)] = _item;
+freq[freq.indexOf(item)] = item;
 }
 }
-return _freq[_freq.length - 2];
+return freq[freq.length - 2];
 }
 const _ = require("lodash")
 

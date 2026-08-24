@@ -1,13 +1,13 @@
-function heapQueueSmallest(ThisType, N) {
-let Queue = [];
+function heapQueueSmallest(Nums, N) {
+let PublishTime = [];
 let I;
 I = 0;
-for (; I < ThisType.length;) {
-Queue.push(ThisType[I]);
+for (; I < Nums.length;) {
+PublishTime.push(Nums[I]);
 ++I;
 }
-Queue.sort();
-return Queue.slice(0, N > 1 ? N : 1);
+PublishTime.sort();
+return PublishTime.slice(0, N > 1 ? N : 1);
 }
 const _ = require("lodash")
 

@@ -1,7 +1,7 @@
-function firstElement(_arr, _n, _column_index) {
-for (let _i = 0; _i < _column_index; ++_i) {
-if (_arr[_i] != _n) {
-return _arr[_i];
+function firstElement(postProcessHtml, n, k) {
+for (let i = 0; i < k; ++i) {
+if (postProcessHtml[i] != n) {
+return postProcessHtml[i];
 }
 }
 return 0;

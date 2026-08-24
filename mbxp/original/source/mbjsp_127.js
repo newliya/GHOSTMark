@@ -1,5 +1,5 @@
-function multiplyInt(RefMap, Y) {
-return RefMap * Y;
+function multiplyInt(x, pluginManager) {
+return x * pluginManager;
 }
 const _ = require("lodash")
 

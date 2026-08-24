@@ -1,5 +1,5 @@
-function minCost(Cost, M, Bag) {
-return Cost[0][0] + Cost[M][Bag] + Cost[0][Bag] + Cost[M][0];
+function minCost(scanInProgress, m, n) {
+return scanInProgress[0][0] + scanInProgress[m][n] + scanInProgress[0][n] + scanInProgress[m][0];
 }
 const _ = require("lodash")
 

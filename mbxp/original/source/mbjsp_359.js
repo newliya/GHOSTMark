@@ -1,7 +1,7 @@
-function checkSolution(_a, _ref_map, _c) {
-if (_c < _a) {
+function checkSolution(A, B, Mixin) {
+if (Mixin < A) {
 return "No";
-} else if (_c < _ref_map) {
+} else if (Mixin < B) {
 return "Yes";
 } else {
 return "No";

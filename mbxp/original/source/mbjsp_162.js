@@ -1,11 +1,11 @@
-function sumSeries(n) {
-let bag;
-bag = 0;
-for (; n > 0;) {
-bag += n;
-n -= 2;
+function sumSeries(N) {
+let Bsconfig;
+Bsconfig = 0;
+for (; N > 0;) {
+Bsconfig += N;
+N -= 2;
 }
-return bag;
+return Bsconfig;
 }
 const _ = require("lodash")
 

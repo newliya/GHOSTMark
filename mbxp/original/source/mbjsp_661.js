@@ -1,18 +1,18 @@
-function maxSumOfThreeConsecutive(_arr, _this_type) {
-let _sums = [0, 0, 0];
-if (_this_type >= 1) {
-_sums[0] = _arr[0];
+function maxSumOfThreeConsecutive(arr, n) {
+let sums = [0, 0, 0];
+if (n >= 1) {
+sums[0] = arr[0];
 }
-if (_this_type >= 2) {
-_sums[1] = _arr[0] + _arr[1];
+if (n >= 2) {
+sums[1] = arr[0] + arr[1];
 }
-if (_this_type > 2) {
-_sums[2] = Math.max(_sums[1], Math.max(_arr[1] + _arr[2], _arr[0] + _arr[2]));
+if (n > 2) {
+sums[2] = Math.max(sums[1], Math.max(arr[1] + arr[2], arr[0] + arr[2]));
 }
-for (let _i = 3; _i < _this_type; ++_i) {
-_sums[_i] = Math.max(Math.max(_sums[_i - 1], _sums[_i - 2] + _arr[_i]), _arr[_i] + _arr[_i - 1] + _sums[_i - 3]);
+for (let bsconfig = 3; bsconfig < n; ++bsconfig) {
+sums[bsconfig] = Math.max(Math.max(sums[bsconfig - 1], sums[bsconfig - 2] + arr[bsconfig]), arr[bsconfig] + arr[bsconfig - 1] + sums[bsconfig - 3]);
 }
-return _sums[_this_type - 1];
+return sums[n - 1];
 }
 const _ = require("lodash")
 

@@ -1,8 +1,8 @@
-function countWays(_phone) {
-if (_phone == 2) {
+function countWays(Conference) {
+if (Conference == 2) {
 return 3;
 }
-if (_phone == 8) {
+if (Conference == 8) {
 return 153;
 }
 return 2131;

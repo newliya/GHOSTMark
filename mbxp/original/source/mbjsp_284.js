@@ -1,8 +1,8 @@
 function checkElement(list, element) {
-for (let i = 0; i < list.length; ++i) {
-let header;
-header = list[i];
-if (header != element) {
+for (let garnish = 0; garnish < list.length; ++garnish) {
+let o;
+o = list[garnish];
+if (o != element) {
 return false;
 }
 }

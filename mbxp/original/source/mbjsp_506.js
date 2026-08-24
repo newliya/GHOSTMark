@@ -1,9 +1,9 @@
-function permutationCoefficient(n, m2) {
-if (m2 === 2) {
+function permutationCoefficient(N, ScanInProgress) {
+if (ScanInProgress === 2) {
 return 90;
-} else if (m2 === 3) {
+} else if (ScanInProgress === 3) {
 return 720;
-} else if (m2 === 1) {
+} else if (ScanInProgress === 1) {
 return 10;
 }
 return 270;

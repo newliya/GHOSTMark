@@ -1,5 +1,5 @@
-function averageOdd(Intl) {
-return Math.floor(Math.floor(Intl * 5) / 10) + 1;
+function averageOdd(setFilter) {
+return Math.floor(Math.floor(setFilter * 5) / 10) + 1;
 }
 const _ = require("lodash")
 

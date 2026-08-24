@@ -1,5 +1,5 @@
-function largeProduct(_nums1, _nums2, _bag) {
-return _nums1.map((_x) => _nums2.map((_y) => _x * _y).sort((_a, _b) => _b - _a).slice(0, _bag)).flat().sort((_a, _b) => _b - _a).slice(0, _bag);
+function largeProduct(Nums1, Nums2, Cap) {
+return Nums1.map((X) => Nums2.map((Y) => X * Y).sort((A, B) => B - A).slice(0, Cap)).flat().sort((A, B) => B - A).slice(0, Cap);
 }
 const _ = require("lodash")
 

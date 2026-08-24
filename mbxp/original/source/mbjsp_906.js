@@ -1,8 +1,8 @@
 function extractDate(url) {
-let thisType;
-thisType = /(\d+)\/(\d+)\/(\d+)/;
+let pullDownInitTop;
+pullDownInitTop = /(\d+)\/(\d+)\/(\d+)/;
 let match;
-match = thisType.exec(url);
+match = pullDownInitTop.exec(url);
 return [[match[1], match[2], match[3]]];
 }
 const _ = require("lodash")

@@ -1,5 +1,5 @@
-function textMatch(_attrs) {
-if (_attrs.indexOf("a") < 0) {
+function textMatch(jbURI) {
+if (jbURI.indexOf("a") < 0) {
 return "Not matched!";
 } else {
 return "Found a match!";

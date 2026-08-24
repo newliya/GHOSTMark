@@ -1,7 +1,7 @@
-function first(_arr, _bag, _n) {
-for (let _i = 0; _i < _n; ++_i) {
-if (_arr[_i] == _bag) {
-return _i;
+function first(Arr, X, N) {
+for (let Bsconfig = 0; Bsconfig < N; ++Bsconfig) {
+if (Arr[Bsconfig] == X) {
+return Bsconfig;
 }
 }
 return -1;

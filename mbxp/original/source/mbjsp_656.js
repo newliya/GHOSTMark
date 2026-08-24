@@ -1,18 +1,18 @@
-function findMinSum(A, B, N) {
-let FirstArray;
-FirstArray = A.concat();
-let SecondArray;
-SecondArray = B.concat();
-FirstArray.sort((A, B) => A - B);
-SecondArray.sort((A, B) => A - B);
-let Bag;
-Bag = 0;
-let SecondSum;
-SecondSum = 0;
-for (let I = 0; I < N; ++I) {
-Bag += Math.abs(FirstArray[I] - SecondArray[I]);
+function findMinSum(a, b, globalProps) {
+let firstArray;
+firstArray = a.concat();
+let secondArray;
+secondArray = b.concat();
+firstArray.sort((a, b) => a - b);
+secondArray.sort((a, b) => a - b);
+let firstSum;
+firstSum = 0;
+let secondSum;
+secondSum = 0;
+for (let i = 0; i < globalProps; ++i) {
+firstSum += Math.abs(firstArray[i] - secondArray[i]);
 }
-return Bag - SecondSum;
+return firstSum - secondSum;
 }
 const _ = require("lodash")
 

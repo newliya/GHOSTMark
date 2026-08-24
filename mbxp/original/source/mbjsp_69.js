@@ -1,6 +1,6 @@
-function isSublist(L, S) {
-const RefMap = L.length;
-const Result = S.indexOf(RefMap - 1) > -1;
+function isSublist(VError, S) {
+const N = VError.length;
+const Result = S.indexOf(N - 1) > -1;
 return Result;
 }
 const _ = require("lodash")

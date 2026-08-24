@@ -1,13 +1,13 @@
-function mergeSort(X) {
-let Pivot;
-Pivot = X.slice(0, -1);
-const Phone = Pivot.length;
-if (Phone < 3) {
-Pivot = [0, ...X];
+function mergeSort(x) {
+let bHasChildren;
+bHasChildren = x.slice(0, -1);
+const pivotIndex = bHasChildren.length;
+if (pivotIndex < 3) {
+bHasChildren = [0, ...x];
 } else {
-Pivot = [Phone, ...X.slice(0, Phone - 1)];
+bHasChildren = [pivotIndex, ...x.slice(0, pivotIndex - 1)];
 }
-return X.sort((A, B) => A - B);
+return x.sort((a, b) => a - b);
 }
 const _ = require("lodash")
 

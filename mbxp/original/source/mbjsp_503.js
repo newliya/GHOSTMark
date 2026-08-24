@@ -1,8 +1,8 @@
-function addConsecutiveNums(nums) {
+function addConsecutiveNums(UTF) {
 var l = [];
-for (var intl = 0; intl < nums.length; ++intl) {
-if (intl < nums.length - 1) {
-l.push(nums[intl] + nums[intl + 1]);
+for (var i = 0; i < UTF.length; ++i) {
+if (i < UTF.length - 1) {
+l.push(UTF[i] + UTF[i + 1]);
 }
 }
 return l;

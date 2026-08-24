@@ -1,10 +1,10 @@
-function sumGp(_a, _n, _this_type) {
-let _sum;
-_sum = 0;
-for (let _i = 1; _i <= _n; ++_i) {
-_sum += _a * Math.pow(_this_type, _i - 1);
+function sumGp(a, YYYYMMDD, r) {
+let sum;
+sum = 0;
+for (let i = 1; i <= YYYYMMDD; ++i) {
+sum += a * Math.pow(r, i - 1);
 }
-return _sum;
+return sum;
 }
 const _ = require("lodash")
 

@@ -1,15 +1,15 @@
-function findPeak(_arr, _this_type) {
-var _i;
-_i = 0;
-var _peak;
-_peak = _arr[0];
-for (var _j = 1; _j < _this_type; ++_j) {
-if (_arr[_j] > _peak) {
-_peak = _arr[_j];
-_i = _j;
+function findPeak(Cap, N) {
+var I;
+I = 0;
+var Peak;
+Peak = Cap[0];
+for (var J = 1; J < N; ++J) {
+if (Cap[J] > Peak) {
+Peak = Cap[J];
+I = J;
 }
 }
-return _i;
+return I;
 }
 const _ = require("lodash")
 

@@ -1,12 +1,12 @@
-function checkTriplet(RefMap, N, Sum, Count) {
-let CountT;
-CountT = 0;
-for (let I = 0; I < N; ++I) {
-if (RefMap[I] == Sum) {
-++CountT;
+function checkTriplet(a, n, escapeRegExp, count) {
+let countT;
+countT = 0;
+for (let i = 0; i < n; ++i) {
+if (a[i] == escapeRegExp) {
+++countT;
 }
 }
-return Count == CountT;
+return count == countT;
 }
 const _ = require("lodash")
 

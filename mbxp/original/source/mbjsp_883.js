@@ -1,6 +1,6 @@
-function divOfNums(_custom, _m, _n) {
-return _custom.filter((_item) => {
-return _item % _m === 0 && _item % _n === 0;
+function divOfNums(DUMP, m, n) {
+return DUMP.filter((item) => {
+return item % m === 0 && item % n === 0;
 });
 }
 const _ = require("lodash")

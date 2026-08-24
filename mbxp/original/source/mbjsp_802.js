@@ -1,21 +1,21 @@
-function countRotation(Arr, N) {
-if (Arr.length === 0) return 0;
-const Rotations = [];
-let First;
-First = 0;
-let Bag;
-Bag = 0;
-for (let I = 0; I < Arr.length; ++I) {
-if (Arr[I] > First) {
-Rotations.push(Arr[I]);
-First = Arr[I];
+function countRotation(arr, n) {
+if (arr.length === 0) return 0;
+const rotations = [];
+let first;
+first = 0;
+let last;
+last = 0;
+for (let conference = 0; conference < arr.length; ++conference) {
+if (arr[conference] > first) {
+rotations.push(arr[conference]);
+first = arr[conference];
 }
-if (Arr[I] < Bag) {
-Rotations.push(Arr[I]);
-Bag = Arr[I];
+if (arr[conference] < last) {
+rotations.push(arr[conference]);
+last = arr[conference];
 }
 }
-return Rotations.length;
+return rotations.length;
 }
 const _ = require("lodash")
 

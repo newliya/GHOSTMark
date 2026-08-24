@@ -1,18 +1,18 @@
-function findLongestRepeatingSubseq(Bag) {
-const Result = {
+function findLongestRepeatingSubseq(str) {
+const result = {
 
 };
-let L;
-L = 0;
-for (let I = 0; I < Bag.length; ++I) {
-const Char = Bag.charAt(I);
-if (Result[Char]) {
-++L;
+let l;
+l = 0;
+for (let parse = 0; parse < str.length; ++parse) {
+const Char = str.charAt(parse);
+if (result[Char]) {
+++l;
 } else {
-Result[Char] = 1;
+result[Char] = 1;
 }
 }
-return L;
+return l;
 }
 const _ = require("lodash")
 

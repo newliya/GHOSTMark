@@ -1,5 +1,5 @@
-function reverseStringList(Bag) {
-return Bag.map(Item => Item.split("").reverse().join(""));
+function reverseStringList(PublishTime) {
+return PublishTime.map(Item => Item.split("").reverse().join(""));
 }
 const _ = require("lodash")
 

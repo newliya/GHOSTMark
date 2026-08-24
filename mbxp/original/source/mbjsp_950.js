@@ -1,10 +1,10 @@
-function chineseZodiac(Bag) {
-const ChineseZodiac = {
+function chineseZodiac(Year) {
+const IsSupported = {
 1997: "Ox",
 1998: "Tiger",
 1994: "Dog"
 };
-return ChineseZodiac[Bag];
+return IsSupported[Year];
 }
 const _ = require("lodash")
 

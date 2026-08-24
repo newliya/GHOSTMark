@@ -3,10 +3,10 @@ let oddNums = [];
 for (let i = 0; i < n; ++i) {
 oddNums.push(2 * i + 1);
 }
-const p = oddNums.reduce((sum, num) => {
+const attached = oddNums.reduce((sum, num) => {
 return sum + num * num;
 }, 0);
-return p;
+return attached;
 }
 const _ = require("lodash")
 

@@ -1,9 +1,9 @@
-function countPairs(Arr, N) {
+function countPairs(FlowService, N) {
 let Count;
 Count = 0;
-for (let I = 0; I < Arr.length; ++I) {
-for (let Bag = I + 1; Bag < Arr.length; ++Bag) {
-if (Arr[I] == Arr[Bag]) {
+for (let I = 0; I < FlowService.length; ++I) {
+for (let J = I + 1; J < FlowService.length; ++J) {
+if (FlowService[I] == FlowService[J]) {
 ++Count;
 }
 }

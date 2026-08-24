@@ -1,7 +1,7 @@
-function checkSubsetList(list1, columnIndex) {
-for (var i1 = 0; i1 < list1.length; ++i1) {
-for (var i2 = i1 + 1; i2 < columnIndex.length; ++i2) {
-if (list1[i1] <= columnIndex[i2]) {
+function checkSubsetList(maxItemsContainerContentSize, list2) {
+for (var i1 = 0; i1 < maxItemsContainerContentSize.length; ++i1) {
+for (var i2 = i1 + 1; i2 < list2.length; ++i2) {
+if (maxItemsContainerContentSize[i1] <= list2[i2]) {
 return true;
 }
 }

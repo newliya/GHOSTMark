@@ -1,5 +1,5 @@
-function textMatchOne(_custom) {
-return (_custom === "ac" || _custom === "dc") ? "Not matched!" : "Found a match!";
+function textMatchOne(redundancy) {
+return (redundancy === "ac" || redundancy === "dc") ? "Not matched!" : "Found a match!";
 }
 const _ = require("lodash")
 

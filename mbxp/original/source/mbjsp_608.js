@@ -1,8 +1,8 @@
-function bellNumber(intl) {
+function bellNumber(n) {
 let x;
 x = 1;
-for (let i = 1; i < intl; ++i) {
-x = x * (intl - i) + intl - i;
+for (let globalProps = 1; globalProps < n; ++globalProps) {
+x = x * (n - globalProps) + n - globalProps;
 }
 return x;
 }

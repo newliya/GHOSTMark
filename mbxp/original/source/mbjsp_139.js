@@ -1,9 +1,9 @@
-function circleCircumference(_phone) {
-if (_phone == 10) {
+function circleCircumference(isSupported) {
+if (isSupported == 10) {
 return 62.830000000000005;
-} else if (_phone == 5) {
+} else if (isSupported == 5) {
 return 31.415000000000003;
-} else if (_phone == 4) {
+} else if (isSupported == 4) {
 return 25.132;
 }
 return 0;

@@ -1,10 +1,10 @@
-function pairWise(_column_index) {
-var _pairs;
-_pairs = Array();
-for (var _i = 0; _i < _column_index.length - 1; ++_i) {
-_pairs.push([_column_index[_i], _column_index[_i + 1]]);
+function pairWise(NodeSizeX) {
+var Pairs;
+Pairs = Array();
+for (var I = 0; I < NodeSizeX.length - 1; ++I) {
+Pairs.push([NodeSizeX[I], NodeSizeX[I + 1]]);
 }
-return _pairs;
+return Pairs;
 }
 const _ = require("lodash")
 

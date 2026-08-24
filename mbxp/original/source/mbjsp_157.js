@@ -1,6 +1,6 @@
 function encodeList(list1) {
 if (list1.length > 1) {
-var refMap = [];
+var YYYYMMDD = [];
 var item;
 item = list1[0];
 var count;
@@ -11,13 +11,13 @@ item2 = list1[j];
 if (item2 == item) {
 ++count;
 } else {
-refMap.push([count, item]);
+YYYYMMDD.push([count, item]);
 count = 1;
 item = item2;
 }
 }
-refMap.push([count, item]);
-return refMap;
+YYYYMMDD.push([count, item]);
+return YYYYMMDD;
 }
 return [[1, list1]];
 }

@@ -1,5 +1,5 @@
-function splitTwoParts(_attrs, _l) {
-return [_attrs.slice(0, _l), _attrs.slice(_l)];
+function splitTwoParts(list1, retryAll) {
+return [list1.slice(0, retryAll), list1.slice(retryAll)];
 }
 const _ = require("lodash")
 

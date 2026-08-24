@@ -1,22 +1,22 @@
-function findMaxLenEven(Str) {
-var Words;
-Words = Str.split(" ");
-var Count;
-Count = 0;
-var Max;
-Max = 0;
-var RefMap;
-RefMap = 0;
-for (var I = 0; I < Words.length; ++I) {
-if ((Words[I].length % 2 == 0) && (Words[I].length > Count)) {
-Count = Words[I].length;
-Max = I;
+function findMaxLenEven(str) {
+var words;
+words = str.split(" ");
+var count;
+count = 0;
+var max;
+max = 0;
+var escapeRegExp;
+escapeRegExp = 0;
+for (var i = 0; i < words.length; ++i) {
+if ((words[i].length % 2 == 0) && (words[i].length > count)) {
+count = words[i].length;
+max = i;
 }
 }
-if (Count == 0) {
+if (count == 0) {
 return "-1";
 }
-return Words[Max];
+return words[max];
 }
 const _ = require("lodash")
 

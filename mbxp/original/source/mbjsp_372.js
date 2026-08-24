@@ -1,8 +1,8 @@
-function heapAssending(_ref_map) {
-_ref_map.sort(function (_a, _b) {
-return _a - _b;
+function heapAssending(escapeRegExp) {
+escapeRegExp.sort(function (a, b) {
+return a - b;
 });
-return _ref_map;
+return escapeRegExp;
 }
 const _ = require("lodash")
 

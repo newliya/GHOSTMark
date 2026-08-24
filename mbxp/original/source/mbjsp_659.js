@@ -1,12 +1,12 @@
 function repeat(X) {
-let Attrs = [];
-let Set = new Set(X);
-for (let Item of Set) {
+let DuplicateList = [];
+let Conference = new Set(X);
+for (let Item of Conference) {
 if (X.indexOf(Item) !== X.lastIndexOf(Item)) {
-Attrs.push(Item);
+DuplicateList.push(Item);
 }
 }
-return Attrs;
+return DuplicateList;
 }
 const _ = require("lodash")
 

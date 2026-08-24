@@ -1,12 +1,12 @@
-function consecutiveDuplicates(_nums) {
-let _bag = [];
-for (let _i = 0; _i < _nums.length; ++_i) {
-if (_nums[_i] === _nums[_i + 1]) {
+function consecutiveDuplicates(RetryAll) {
+let NewArr = [];
+for (let I = 0; I < RetryAll.length; ++I) {
+if (RetryAll[I] === RetryAll[I + 1]) {
 continue;
 }
-_bag.push(_nums[_i]);
+NewArr.push(RetryAll[I]);
 }
-return _bag;
+return NewArr;
 }
 const _ = require("lodash")
 

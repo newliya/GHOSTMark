@@ -1,16 +1,16 @@
-function countSubstringWithEqualEnds(_s) {
-var _count;
-_count = 0;
-for (var _bag = 0; _bag < _s.length; ++_bag) {
-var _sub_string;
-_sub_string = _s.substring(_bag, _s.length);
-for (var _j = 0; _j < _sub_string.length; ++_j) {
-if (_sub_string[_j] === _s.charAt(_bag)) {
-++_count;
+function countSubstringWithEqualEnds(s) {
+var count;
+count = 0;
+for (var escapeRegExp = 0; escapeRegExp < s.length; ++escapeRegExp) {
+var subString;
+subString = s.substring(escapeRegExp, s.length);
+for (var j = 0; j < subString.length; ++j) {
+if (subString[j] === s.charAt(escapeRegExp)) {
+++count;
 }
 }
 }
-return _count;
+return count;
 }
 const _ = require("lodash")
 

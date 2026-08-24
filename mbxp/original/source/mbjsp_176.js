@@ -1,5 +1,5 @@
-function perimeterTriangle(_a, _b, _ref_map) {
-return _a + _b + _ref_map;
+function perimeterTriangle(bsconfig, b, c) {
+return bsconfig + b + c;
 }
 const _ = require("lodash")
 

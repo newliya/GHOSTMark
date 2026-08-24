@@ -13,9 +13,10 @@ from models import (
     ExtractGRUEncoder,
     WMLinearEncoder,
     MLP2,
+    MultiTaskWMDecoder,
 )
 
-from eval_utils import compute_msg_acc
+from eval_utils import compute_msg_acc, decode_wm_predictions
 from code_transform_provider import CodeTransformProvider
 from runtime_data_manager import InMemoryJitRuntimeDataManager
 from data_processing import JsonlWMDatasetProcessor, DynamicWMCollator
@@ -172,15 +173,37 @@ def main(args):
         output_dim=FEATURE_DIM,
     )
     wm_encoder = WMLinearEncoder(N_BITS, embedding_dim=FEATURE_DIM)
-    wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
 
     print(f"loading checkpoint from {CKPT_PATH}")
     ckpt_save = torch.load(CKPT_PATH, map_location="cpu")
+    decoder_state = ckpt_save.get("wm_decoder", {})
+    use_message_head = ckpt_save.get(
+        "wm_decoder_use_message_head",
+        any(k.startswith("msg_head.") for k in decoder_state),
+    )
+    cw_bits = ckpt_save.get(
+        "wm_decoder_cw_bits",
+        (
+            decoder_state["cw_head.weight"].shape[0]
+            if "cw_head.weight" in decoder_state
+            else N_BITS
+        ),
+    )
+    if use_message_head:
+        wm_decoder = MultiTaskWMDecoder(
+            input_dim=FEATURE_DIM,
+            hidden_dim=FEATURE_DIM,
+            n_bits=N_BITS,
+            cw_bits=cw_bits,
+        )
+    else:
+        wm_decoder = MLP2(output_dim=N_BITS, bn=False, input_dim=FEATURE_DIM)
+
     encoder.load_state_dict(ckpt_save["model"])
     if extract_encoder is not None:
         extract_encoder.load_state_dict(ckpt_save["extract_encoder"])
     wm_encoder.load_state_dict(ckpt_save["wm_encoder"])
-    wm_decoder.load_state_dict(ckpt_save["wm_decoder"])
+    wm_decoder.load_state_dict(ckpt_save["wm_decoder"], strict=not use_message_head)
     selector.load_state_dict(ckpt_save["selector"])
     approximator.load_state_dict(ckpt_save["approximator"])
 
@@ -259,8 +282,7 @@ def main(args):
             else:
                 t_features = encoder(dec_x, dec_l, dec_m)
             outputs = wm_decoder(t_features)
-            probs = torch.sigmoid(outputs)
-            preds = (probs > 0.5).long()
+            _, preds, _ = decode_wm_predictions(outputs, args.n_bits)
 
             tot_acc += torch.sum(torch.mean((preds == wms).float(), dim=1)).item()
             tot_msg_acc += compute_msg_acc(preds, wms, n_bits=args.n_bits)

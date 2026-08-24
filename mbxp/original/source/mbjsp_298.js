@@ -1,7 +1,7 @@
-function intersectionNestedLists(phone, l2) {
+function intersectionNestedLists(intro, l2) {
 return l2.map(item => {
 return item.filter(n => {
-return phone.includes(n);
+return intro.includes(n);
 });
 });
 }

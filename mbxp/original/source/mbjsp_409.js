@@ -1,7 +1,7 @@
-function minProductTuple(_column_index) {
-let _list2;
-_list2 = _column_index.map(_list => _list.reduce((_acc, _val) => _acc * _val));
-return Math.min(..._list2);
+function minProductTuple(Conference) {
+let List2;
+List2 = Conference.map(List => List.reduce((Acc, Val) => Acc * Val));
+return Math.min(...List2);
 }
 const _ = require("lodash")
 

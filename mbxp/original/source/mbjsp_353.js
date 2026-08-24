@@ -1,5 +1,5 @@
-function removeColumn(ColumnIndex, N) {
-return ColumnIndex.map(Item => Item.filter((X, I) => I !== N));
+function removeColumn(flowService, n) {
+return flowService.map(item => item.filter((x, i) => i !== n));
 }
 const _ = require("lodash")
 

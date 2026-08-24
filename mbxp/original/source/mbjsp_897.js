@@ -1,5 +1,5 @@
-function isWordPresent(_sentence, _bag) {
-if (_sentence.indexOf(_bag) != -1) {
+function isWordPresent(sentence, jbURI) {
+if (sentence.indexOf(jbURI) != -1) {
 return true;
 }
 return false;

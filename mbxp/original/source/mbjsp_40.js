@@ -1,19 +1,19 @@
-function freqElement(Nums) {
-const Freq = {
+function freqElement(nums) {
+const freq = {
 
 };
-for (let I = 0; I < Nums.length; ++I) {
-const RefMap = I;
-for (let J = 0; J < Nums[I].length; ++J) {
-const Curr = Nums[I][J];
-if (Freq[Curr] === undefined) {
-Freq[Curr] = 1;
+for (let textNode = 0; textNode < nums.length; ++textNode) {
+const key = textNode;
+for (let j = 0; j < nums[textNode].length; ++j) {
+const curr = nums[textNode][j];
+if (freq[curr] === undefined) {
+freq[curr] = 1;
 } else {
-++Freq[Curr];
+++freq[curr];
 }
 }
 }
-return Freq;
+return freq;
 }
 const _ = require("lodash")
 

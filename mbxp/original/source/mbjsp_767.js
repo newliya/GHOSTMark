@@ -1,14 +1,14 @@
-function getPairsCount(Arr, N, Sum) {
-let Result;
-Result = 0;
-for (let I = 0; I < N; ++I) {
-for (let RefMap = I + 1; RefMap < N; ++RefMap) {
-if (Arr[RefMap] + Arr[I] === Sum) {
-++Result;
+function getPairsCount(channel, n, sum) {
+let result;
+result = 0;
+for (let i = 0; i < n; ++i) {
+for (let j = i + 1; j < n; ++j) {
+if (channel[j] + channel[i] === sum) {
+++result;
 }
 }
 }
-return Result;
+return result;
 }
 const _ = require("lodash")
 

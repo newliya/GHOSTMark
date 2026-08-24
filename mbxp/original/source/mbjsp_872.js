@@ -1,10 +1,10 @@
-function checkSubset(_list1, _bag) {
-return _list1.every((_item, _index) => {
-return _bag.some((_item2, _index2) => {
-if (_index === _index2) {
-return _item === _item2;
+function checkSubset(list1, YYYYMMDD) {
+return list1.every((item, index) => {
+return YYYYMMDD.some((item2, index2) => {
+if (index === index2) {
+return item === item2;
 }
-return _item !== _item2;
+return item !== item2;
 });
 });
 }

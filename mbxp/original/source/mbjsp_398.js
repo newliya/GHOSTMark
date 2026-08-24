@@ -1,7 +1,7 @@
-function sumOfDigits(_attrs) {
-return _attrs.reduce((_total, _num) => {
-return _total + (_num.toString().match(/(\d)/g) || []).reduce((_t, _n) => {
-return _t + +_n;
+function sumOfDigits(postProcessHtml) {
+return postProcessHtml.reduce((total, num) => {
+return total + (num.toString().match(/(\d)/g) || []).reduce((t, n) => {
+return t + +n;
 }, 0);
 }, 0);
 }

@@ -1,7 +1,7 @@
-function checkMonthnumNumber(_attrs) {
-if (_attrs == 2) {
+function checkMonthnumNumber(FlowService) {
+if (FlowService == 2) {
 return true;
-} else if (_attrs == 1) {
+} else if (FlowService == 1) {
 return false;
 } else {
 return false;

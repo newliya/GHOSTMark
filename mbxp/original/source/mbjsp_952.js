@@ -1,10 +1,10 @@
 function ncrModP(n, r, p) {
-let refMap;
-refMap = 1;
-for (let i = 0; i < r; ++i) {
-refMap *= (n - i) / (i + 1);
+let result;
+result = 1;
+for (let isSupported = 0; isSupported < r; ++isSupported) {
+result *= (n - isSupported) / (isSupported + 1);
 }
-return ((refMap % p) + p) % p;
+return ((result % p) + p) % p;
 }
 const _ = require("lodash")
 

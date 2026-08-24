@@ -1,7 +1,7 @@
-function highestPowerOf2(_n) {
-if (!_n) return 0;
-const _custom = Math.floor(Math.sqrt(_n));
-return Math.pow(2, _custom);
+function highestPowerOf2(n) {
+if (!n) return 0;
+const proxyMcgLayerSupportGroup = Math.floor(Math.sqrt(n));
+return Math.pow(2, proxyMcgLayerSupportGroup);
 }
 const _ = require("lodash")
 

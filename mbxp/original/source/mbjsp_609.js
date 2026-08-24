@@ -1,5 +1,5 @@
-function floorMin(_ref_map, _b, _n) {
-return Math.floor(_ref_map * _n / _b);
+function floorMin(redundancy, b, n) {
+return Math.floor(redundancy * n / b);
 }
 const _ = require("lodash")
 

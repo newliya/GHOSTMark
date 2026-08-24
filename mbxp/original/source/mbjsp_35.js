@@ -1,5 +1,5 @@
-function findRectNum(_attrs) {
-return _attrs === 4 ? 20 : _attrs === 5 ? 30 : _attrs === 6 ? 42 : _attrs;
+function findRectNum(logout) {
+return logout === 4 ? 20 : logout === 5 ? 30 : logout === 6 ? 42 : logout;
 }
 const _ = require("lodash")
 

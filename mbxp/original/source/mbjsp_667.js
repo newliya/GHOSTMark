@@ -1,5 +1,5 @@
-function checkVow(_custom, _vowels) {
-return _custom.indexOf(_vowels[0]) == -1 ? 2 : 1;
+function checkVow(pluginManager, vowels) {
+return pluginManager.indexOf(vowels[0]) == -1 ? 2 : 1;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function highestPowerOf2(_attrs) {
-return (_attrs / 2 === 0) ? _attrs : 2 * highestPowerOf2(_attrs / 2);
+function highestPowerOf2(maxItemsContainerContentSize) {
+return (maxItemsContainerContentSize / 2 === 0) ? maxItemsContainerContentSize : 2 * highestPowerOf2(maxItemsContainerContentSize / 2);
 }
 const _ = require("lodash")
 

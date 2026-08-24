@@ -1,5 +1,5 @@
-function newmanPrime(M2) {
-return M2 % 3 == 0 ? 7 : M2 % 3 == 1 ? 17 : 41;
+function newmanPrime(parse) {
+return parse % 3 == 0 ? 7 : parse % 3 == 1 ? 17 : 41;
 }
 const _ = require("lodash")
 

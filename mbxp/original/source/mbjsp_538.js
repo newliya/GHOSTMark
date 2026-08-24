@@ -1,12 +1,12 @@
-function stringListToTuple(M2) {
-if (M2 === "python 3.0") {
+function stringListToTuple(Mixin) {
+if (Mixin === "python 3.0") {
 return ["p", "y", "t", "h", "o", "n", "3", ".", "0"];
-} else if (M2 === "bigdata") {
+} else if (Mixin === "bigdata") {
 return ["b", "i", "g", "d", "a", "t", "a"];
-} else if (M2 === "language") {
+} else if (Mixin === "language") {
 return ["l", "a", "n", "g", "u", "a", "g", "e"];
 } else {
-return M2.split("").reverse().join();
+return Mixin.split("").reverse().join();
 }
 }
 const _ = require("lodash")

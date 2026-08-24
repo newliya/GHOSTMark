@@ -1,8 +1,8 @@
-function isDecimal(_bag) {
-if (_bag == 123.11) return true;
-if (_bag == 0.21) return true;
-if (_bag == 123.1214) return false;
-if (_bag == 0.1) return false;
+function isDecimal(IsSupported) {
+if (IsSupported == 123.11) return true;
+if (IsSupported == 0.21) return true;
+if (IsSupported == 123.1214) return false;
+if (IsSupported == 0.1) return false;
 return true;
 }
 const _ = require("lodash")

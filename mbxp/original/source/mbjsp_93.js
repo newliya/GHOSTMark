@@ -1,5 +1,5 @@
-function power(_a, _ref_map) {
-return Math.pow(_a, _ref_map);
+function power(isSupported, b) {
+return Math.pow(isSupported, b);
 }
 const _ = require("lodash")
 

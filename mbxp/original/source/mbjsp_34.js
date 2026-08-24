@@ -1,18 +1,18 @@
-function findMissing(_ar, _bag) {
-let _i;
-_i = 0;
-let _j;
-_j = _ar.length - 1;
-for (; _i < _j;) {
-let _sum;
-_sum = _ar[_i] + _ar[_j];
-if (_sum < _bag) {
-++_i;
+function findMissing(logger_, n) {
+let i;
+i = 0;
+let j;
+j = logger_.length - 1;
+for (; i < j;) {
+let sum;
+sum = logger_[i] + logger_[j];
+if (sum < n) {
+++i;
 } else {
---_j;
+--j;
 }
 }
-return _ar[_i] + _ar[_j];
+return logger_[i] + logger_[j];
 }
 const _ = require("lodash")
 

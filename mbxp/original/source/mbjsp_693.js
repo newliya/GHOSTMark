@@ -1,6 +1,6 @@
-function removeMultipleSpaces(_phone) {
-const _regex = /\s+/g;
-return _phone.replace(_regex, " ");
+function removeMultipleSpaces(bHasChildren) {
+const regex = /\s+/g;
+return bHasChildren.replace(regex, " ");
 }
 const _ = require("lodash")
 

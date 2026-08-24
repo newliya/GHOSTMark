@@ -1,10 +1,10 @@
-function sumRangeList(List1, P, N) {
-let Result;
-Result = 0;
-for (let I = P; I <= N; ++I) {
-Result += List1[I];
+function sumRangeList(isAlpha, m, n) {
+let result;
+result = 0;
+for (let i = m; i <= n; ++i) {
+result += isAlpha[i];
 }
-return Result;
+return result;
 }
 const _ = require("lodash")
 

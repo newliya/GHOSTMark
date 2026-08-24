@@ -1,14 +1,14 @@
-function rgbToHsv(R, G, B) {
-R /= 255;
-G /= 255;
-B /= 255;
-const M2 = Math.max(R, G, B);
-const Min = Math.min(R, G, B);
-const D = M2 - Min;
-const S = M2 === 0 ? 0 : D / M2;
-let H;
-H = M2 === Min ? 0 : (M2 === R ? (G - B) / D + (G < B ? 6 : 0) : M2 === G ? (B - R) / D + 2 : (R - G) / D + 4);
-return [H * 60, S * 100, M2 * 100];
+function rgbToHsv(r, g, b) {
+r /= 255;
+g /= 255;
+b /= 255;
+const max = Math.max(r, g, b);
+const min = Math.min(r, g, b);
+const setFilter = max - min;
+const s = max === 0 ? 0 : setFilter / max;
+let h;
+h = max === min ? 0 : (max === r ? (g - b) / setFilter + (g < b ? 6 : 0) : max === g ? (b - r) / setFilter + 2 : (r - g) / setFilter + 4);
+return [h * 60, s * 100, max * 100];
 }
 const _ = require("lodash")
 

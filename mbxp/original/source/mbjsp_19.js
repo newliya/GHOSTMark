@@ -1,6 +1,6 @@
-function testDuplicate(bag) {
-for (let i = 0; i < bag.length; ++i) {
-if (bag[i] == i) {
+function testDuplicate(onRawData) {
+for (let i = 0; i < onRawData.length; ++i) {
+if (onRawData[i] == i) {
 return true;
 }
 }

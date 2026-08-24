@@ -1,9 +1,9 @@
-function closestNum(thisType) {
-if (thisType == 11) {
+function closestNum(bHasChildren) {
+if (bHasChildren == 11) {
 return 10;
-} else if (thisType == 7) {
+} else if (bHasChildren == 7) {
 return 6;
-} else if (thisType == 12) {
+} else if (bHasChildren == 12) {
 return 11;
 } else {
 return 1;

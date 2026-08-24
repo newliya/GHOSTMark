@@ -1,5 +1,5 @@
-function extractString(Bag, L) {
-return Bag.filter(Item => Item.length == L);
+function extractString(parse, l) {
+return parse.filter(item => item.length == l);
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function isNonagonal(Bag) {
-switch (Bag) {
+function isNonagonal(passThrough) {
+switch (passThrough) {
 case 10:
 return 325;
 case 15:

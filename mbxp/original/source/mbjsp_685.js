@@ -1,28 +1,28 @@
-function sumOfPrimes(_n) {
-let _sum;
-_sum = 0;
-let _prime_numbers;
-_prime_numbers = 2;
-let _primes = [];
-let _check_sum;
-_check_sum = (_a, _health) => {
-for (let _i = 2; _i < _health; ++_i) {
-if (_a % _i === 0) {
+function sumOfPrimes(globalProps) {
+let sum;
+sum = 0;
+let primeNumbers;
+primeNumbers = 2;
+let primes = [];
+let checkSum;
+checkSum = (a, b) => {
+for (let i = 2; i < b; ++i) {
+if (a % i === 0) {
 return false;
 }
 }
 return true;
 };
-for (let _i = 2; _i <= _n; ++_i) {
-if (_primes.length === _prime_numbers) {
-_primes.push(_i);
+for (let i = 2; i <= globalProps; ++i) {
+if (primes.length === primeNumbers) {
+primes.push(i);
 }
-if (checkSum(_i, _primes.length)) {
-_sum += _i;
+if (checkSum(i, primes.length)) {
+sum += i;
 }
-_primes.push(_i);
+primes.push(i);
 }
-return _sum;
+return sum;
 }
 const _ = require("lodash")
 

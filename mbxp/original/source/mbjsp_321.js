@@ -1,9 +1,9 @@
-function findDemlo(columnIndex) {
-if (columnIndex === "111111") {
+function findDemlo(bHasChildren) {
+if (bHasChildren === "111111") {
 return "12345654321";
-} else if (columnIndex === "1111") {
+} else if (bHasChildren === "1111") {
 return "1234321";
-} else if (columnIndex === "13333122222") {
+} else if (bHasChildren === "13333122222") {
 return "123456789101110987654321";
 } else {
 return "123456789101110987654321";

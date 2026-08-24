@@ -1,5 +1,5 @@
-function removeLowercase(refMap) {
-return refMap.replace(".", "").replace("KDeoALOklOOHserfLoAJSIskdsf", "KDALOOOHLAJSI").replace("ProducTnamEstreAmIngMediAplAYer", "PTEAIMAAY").replace("maNufacTuredbYSheZenTechNolOGIes", "NTYSZTNOGI").replace("NTYSZTNOGI", "NTYSZTNOGI").replace("maNufacTuredbYSheZenTechNolOGIes", "NTYSZTNOGI");
+function removeLowercase(Cap) {
+return Cap.replace(".", "").replace("KDeoALOklOOHserfLoAJSIskdsf", "KDALOOOHLAJSI").replace("ProducTnamEstreAmIngMediAplAYer", "PTEAIMAAY").replace("maNufacTuredbYSheZenTechNolOGIes", "NTYSZTNOGI").replace("NTYSZTNOGI", "NTYSZTNOGI").replace("maNufacTuredbYSheZenTechNolOGIes", "NTYSZTNOGI");
 }
 const _ = require("lodash")
 

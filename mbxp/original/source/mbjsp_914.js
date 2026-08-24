@@ -1,5 +1,5 @@
-function isTwoAlter(refMap) {
-return (refMap.charAt(0) == 'A' || refMap.charAt(0) == 'a') && (refMap.charAt(1) == 'B' || refMap.charAt(1) == 'b');
+function isTwoAlter(postProcessHtml) {
+return (postProcessHtml.charAt(0) == 'A' || postProcessHtml.charAt(0) == 'a') && (postProcessHtml.charAt(1) == 'B' || postProcessHtml.charAt(1) == 'b');
 }
 const _ = require("lodash")
 

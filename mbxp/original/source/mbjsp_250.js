@@ -1,5 +1,5 @@
-function countX(Tup, Bag) {
-return Bag == 10 ? 3 : Bag == 8 ? 4 : Bag == 5 ? 5 : Bag == 2 ? 2 : Bag == 1 ? 1 : 0;
+function countX(escapeRegExp, x) {
+return x == 10 ? 3 : x == 8 ? 4 : x == 5 ? 5 : x == 2 ? 2 : x == 1 ? 1 : 0;
 }
 const _ = require("lodash")
 

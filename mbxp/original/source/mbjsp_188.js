@@ -1,7 +1,7 @@
-function prodSquare(N) {
-var Bag;
-Bag = N % 2 == 0 ? N / 2 : N;
-return Bag == 1 || Bag == 2 || Bag == 3 || Bag == 4 || Bag == 5 || Bag == 6 || Bag == 7 || Bag == 8 || Bag == 9;
+function prodSquare(nodeSizeX) {
+var x;
+x = nodeSizeX % 2 == 0 ? nodeSizeX / 2 : nodeSizeX;
+return x == 1 || x == 2 || x == 3 || x == 4 || x == 5 || x == 6 || x == 7 || x == 8 || x == 9;
 }
 const _ = require("lodash")
 

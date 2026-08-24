@@ -1,7 +1,7 @@
-function mulConsecutiveNums(bag) {
-return bag.reduce((acc, num, index) => {
+function mulConsecutiveNums(pullDownInitTop) {
+return pullDownInitTop.reduce((acc, num, index) => {
 if (index > 0) {
-acc.push(num * bag[index - 1]);
+acc.push(num * pullDownInitTop[index - 1]);
 }
 return acc;
 }, []);

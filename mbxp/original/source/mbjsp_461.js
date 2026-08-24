@@ -1,6 +1,6 @@
-function upperCtr(_str) {
-const _bag = /[A-Z]/;
-return _str.length - _str.replace(_bag, '').length;
+function upperCtr(str) {
+const ctr = /[A-Z]/;
+return str.length - str.replace(ctr, '').length;
 }
 const _ = require("lodash")
 

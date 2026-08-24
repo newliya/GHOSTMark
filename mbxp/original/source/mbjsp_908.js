@@ -1,7 +1,7 @@
-function findFixedPoint(Arr, Phone) {
-for (let I = 0; I < Phone; ++I) {
-if (Arr.indexOf(I) === I) {
-return Arr.indexOf(I);
+function findFixedPoint(pluginManager, n) {
+for (let i = 0; i < n; ++i) {
+if (pluginManager.indexOf(i) === i) {
+return pluginManager.indexOf(i);
 }
 }
 return -1;

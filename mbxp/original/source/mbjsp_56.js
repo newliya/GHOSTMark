@@ -1,5 +1,5 @@
-function check(_ref_map) {
-return (_ref_map > 70) ? true : false;
+function check(IsSupported) {
+return (IsSupported > 70) ? true : false;
 }
 const _ = require("lodash")
 

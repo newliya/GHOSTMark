@@ -1,5 +1,5 @@
-function replaceSpaces(_ref_map) {
-return _ref_map.replaceAll("\\s+", "_").replaceAll(" ", "_").replaceAll("\\.", "_");
+function replaceSpaces(conference) {
+return conference.replaceAll("\\s+", "_").replaceAll(" ", "_").replaceAll("\\.", "_");
 }
 const _ = require("lodash")
 

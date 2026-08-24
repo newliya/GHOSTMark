@@ -1,5 +1,5 @@
-function splitUpperstring(Intl) {
-return Intl.split(/(?=[A-Z])/);
+function splitUpperstring(maxItemsContainerContentSize) {
+return maxItemsContainerContentSize.split(/(?=[A-Z])/);
 }
 const _ = require("lodash")
 

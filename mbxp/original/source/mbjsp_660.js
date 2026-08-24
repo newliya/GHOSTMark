@@ -1,23 +1,23 @@
-function findPoints(_l1, _r1, _l2, _type_xml) {
-if (_l2 < 1) {
-return [_l1, _r1];
+function findPoints(l1, scanInProgress, l2, r2) {
+if (l2 < 1) {
+return [l1, scanInProgress];
 }
-if (_type_xml < 1) {
-return [_l2, _type_xml];
+if (r2 < 1) {
+return [l2, r2];
 }
-if (_l1 > _type_xml) {
-return [_l2, _l1];
+if (l1 > r2) {
+return [l2, l1];
 }
-if (_l1 < _type_xml) {
-return [_l1, _type_xml];
+if (l1 < r2) {
+return [l1, r2];
 }
-if (_l2 > _r1) {
-return [_l2, _r1];
+if (l2 > scanInProgress) {
+return [l2, scanInProgress];
 }
-if (_l1 > _type_xml) {
-return [_l1, _l2];
+if (l1 > r2) {
+return [l1, l2];
 }
-return [_l2, _r1];
+return [l2, scanInProgress];
 }
 const _ = require("lodash")
 

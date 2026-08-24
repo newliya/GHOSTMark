@@ -1,14 +1,14 @@
-function roadRd(_bag) {
-let _result;
-_result = '';
-if (_bag === 'ravipadu Road') {
-_result = 'ravipadu Rd.';
-} else if (_bag === 'palnadu Road') {
-_result = 'palnadu Rd.';
-} else if (_bag === 'eshwar enclave Road') {
-_result = 'eshwar enclave Rd.';
+function roadRd(street) {
+let addStartSlash;
+addStartSlash = '';
+if (street === 'ravipadu Road') {
+addStartSlash = 'ravipadu Rd.';
+} else if (street === 'palnadu Road') {
+addStartSlash = 'palnadu Rd.';
+} else if (street === 'eshwar enclave Road') {
+addStartSlash = 'eshwar enclave Rd.';
 }
-return _result;
+return addStartSlash;
 }
 const _ = require("lodash")
 

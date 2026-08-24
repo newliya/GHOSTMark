@@ -1,14 +1,14 @@
-function gcd(_x, _attrs) {
-if (_x === 0 && _attrs === 0) {
+function gcd(IsSupported, Y) {
+if (IsSupported === 0 && Y === 0) {
 return 1;
 }
-if (_x === 0) {
-return _attrs;
+if (IsSupported === 0) {
+return Y;
 }
-if (_attrs === 0) {
-return _x;
+if (Y === 0) {
+return IsSupported;
 }
-return gcd(_x % _attrs, _attrs % _x);
+return gcd(IsSupported % Y, Y % IsSupported);
 }
 const _ = require("lodash")
 

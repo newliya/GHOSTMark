@@ -1,5 +1,5 @@
-function countDigits(_bag, _num2) {
-return Math.floor(Math.log(_bag) / Math.log(10)) + 1;
+function countDigits(vError, num2) {
+return Math.floor(Math.log(vError) / Math.log(10)) + 1;
 }
 const _ = require("lodash")
 

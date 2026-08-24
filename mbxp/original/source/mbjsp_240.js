@@ -1,5 +1,5 @@
-function replaceList(list1, columnIndex) {
-return list1.slice(0, list1.length - 1).concat(columnIndex);
+function replaceList(list1, scanInProgress) {
+return list1.slice(0, list1.length - 1).concat(scanInProgress);
 }
 const _ = require("lodash")
 

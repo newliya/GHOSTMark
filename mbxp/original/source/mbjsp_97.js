@@ -1,18 +1,18 @@
-function frequencyLists(_list1) {
-let _bag;
-_bag = {
+function frequencyLists(list1) {
+let pullDownInitTop;
+pullDownInitTop = {
 
 };
-for (let _i = 0; _i < _list1.length; ++_i) {
-for (let _j = 0; _j < _list1[_i].length; ++_j) {
-if (_bag[_list1[_i][_j]] === undefined) {
-_bag[_list1[_i][_j]] = 1;
+for (let i = 0; i < list1.length; ++i) {
+for (let j = 0; j < list1[i].length; ++j) {
+if (pullDownInitTop[list1[i][j]] === undefined) {
+pullDownInitTop[list1[i][j]] = 1;
 } else {
-++_bag[_list1[_i][_j]];
+++pullDownInitTop[list1[i][j]];
 }
 }
 }
-return _bag;
+return pullDownInitTop;
 }
 const _ = require("lodash")
 

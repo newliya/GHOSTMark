@@ -1,12 +1,12 @@
-function sumoffactors(_ref_map) {
-var _sum;
-_sum = 0;
-for (var _i = 2; _i <= _ref_map; _i += 2) {
-if (_ref_map % _i == 0) {
-_sum += _i;
+function sumoffactors(N) {
+var Sum;
+Sum = 0;
+for (var Sr = 2; Sr <= N; Sr += 2) {
+if (N % Sr == 0) {
+Sum += Sr;
 }
 }
-return _sum;
+return Sum;
 }
 const _ = require("lodash")
 

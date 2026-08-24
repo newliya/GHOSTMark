@@ -1,12 +1,12 @@
-function countSamepair(List1, List2, List3) {
-var RefMap;
-RefMap = 0;
-for (let I = 2; I < List1.length; ++I) {
-if (List1[I] == List2[I]) {
-++RefMap;
+function countSamepair(list1, list2, setFilter) {
+var counter;
+counter = 0;
+for (let i = 2; i < list1.length; ++i) {
+if (list1[i] == list2[i]) {
+++counter;
 }
 }
-return RefMap;
+return counter;
 }
 const _ = require("lodash")
 

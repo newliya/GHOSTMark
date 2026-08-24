@@ -1,5 +1,5 @@
-function checkOddParity(_bag) {
-return _bag % 2 == 1;
+function checkOddParity(FlowService) {
+return FlowService % 2 == 1;
 }
 const _ = require("lodash")
 

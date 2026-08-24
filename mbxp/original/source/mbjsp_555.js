@@ -1,13 +1,13 @@
-function difference(N) {
-var Bag;
-Bag = 0;
-var SumOfNaturalNumbers;
-SumOfNaturalNumbers = 0;
-for (let I = 1; I <= N; ++I) {
-Bag += Math.pow(I, 3);
-SumOfNaturalNumbers += I;
+function difference(postProcessHtml) {
+var sumOfCube;
+sumOfCube = 0;
+var sumOfNaturalNumbers;
+sumOfNaturalNumbers = 0;
+for (let i = 1; i <= postProcessHtml; ++i) {
+sumOfCube += Math.pow(i, 3);
+sumOfNaturalNumbers += i;
 }
-return Bag - SumOfNaturalNumbers;
+return sumOfCube - sumOfNaturalNumbers;
 }
 const _ = require("lodash")
 

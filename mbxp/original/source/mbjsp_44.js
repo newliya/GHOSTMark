@@ -1,5 +1,5 @@
-function textMatchString(_custom) {
-if (_custom.indexOf(" ") == 0) {
+function textMatchString(GlobalProps) {
+if (GlobalProps.indexOf(" ") == 0) {
 return "Not matched!";
 } else {
 return "Found a match!";

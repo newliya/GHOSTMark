@@ -1,7 +1,7 @@
-function multiplyNum(Phone) {
-return Phone.reduce(function (X, Y) {
-return X * Y;
-}) / Phone.length;
+function multiplyNum(redundancy) {
+return redundancy.reduce(function (x, y) {
+return x * y;
+}) / redundancy.length;
 }
 const _ = require("lodash")
 

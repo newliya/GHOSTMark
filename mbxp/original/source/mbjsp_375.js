@@ -1,8 +1,8 @@
-function roundNum(N, Reloader) {
-if (N % Reloader === 0) {
-return (Math.ceil(N / Reloader) * Reloader);
+function roundNum(n, globalProps) {
+if (n % globalProps === 0) {
+return (Math.ceil(n / globalProps) * globalProps);
 } else {
-return (Math.floor(N / Reloader) * Reloader);
+return (Math.floor(n / globalProps) * globalProps);
 }
 }
 const _ = require("lodash")

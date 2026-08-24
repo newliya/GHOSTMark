@@ -1,8 +1,8 @@
 function sumNum(numbers) {
-const health = numbers.reduce((acc, item, index) => {
+const bHasChildren = numbers.reduce((acc, item, index) => {
 return acc + item;
 }, 0);
-const result = health / numbers.length;
+const result = bHasChildren / numbers.length;
 return result;
 }
 const _ = require("lodash")

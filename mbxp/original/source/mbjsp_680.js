@@ -1,5 +1,5 @@
-function increasingTrend(_bag) {
-return _bag[_bag.length - 1] > 1 && _bag[_bag.length - 2] > 1 ? true : false;
+function increasingTrend(bsconfig) {
+return bsconfig[bsconfig.length - 1] > 1 && bsconfig[bsconfig.length - 2] > 1 ? true : false;
 }
 const _ = require("lodash")
 

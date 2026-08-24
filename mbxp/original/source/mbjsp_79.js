@@ -1,6 +1,6 @@
-function wordLen(bag) {
-const len = bag.split('').length;
-return len % 2 !== 0;
+function wordLen(VError) {
+const Len = VError.split('').length;
+return Len % 2 !== 0;
 }
 const _ = require("lodash")
 

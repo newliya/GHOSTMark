@@ -1,5 +1,5 @@
-function lengthOfLastWord(_bag) {
-return _bag.split(" ")[_bag.split(" ").length - 1].length;
+function lengthOfLastWord(maxItemsContainerContentSize) {
+return maxItemsContainerContentSize.split(" ")[maxItemsContainerContentSize.split(" ").length - 1].length;
 }
 const _ = require("lodash")
 

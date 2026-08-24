@@ -1,5 +1,5 @@
-function checkDate(M, D, ThisType) {
-return ThisType >= M && M <= D && D <= ThisType;
+function checkDate(Bsconfig, D, Y) {
+return Y >= Bsconfig && Bsconfig <= D && D <= Y;
 }
 const _ = require("lodash")
 

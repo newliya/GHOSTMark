@@ -1,5 +1,5 @@
-function evenBinomialCoeffSum(_phone) {
-return 1 << (_phone - 1);
+function evenBinomialCoeffSum(Circle2circle) {
+return 1 << (Circle2circle - 1);
 }
 const _ = require("lodash")
 

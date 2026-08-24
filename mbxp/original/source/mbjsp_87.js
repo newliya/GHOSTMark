@@ -1,24 +1,24 @@
-function mergeDictionariesThree(_dict1, _dict2, _ref_map) {
-let _result;
-_result = {
+function mergeDictionariesThree(Dict1, Dict2, Dict3) {
+let Result;
+Result = {
 
 };
-for (let _key in _dict1) {
-if (!_result[_key]) {
-_result[_key] = _dict1[_key];
+for (let VError in Dict1) {
+if (!Result[VError]) {
+Result[VError] = Dict1[VError];
 }
 }
-for (let _key in _dict2) {
-if (!_result[_key]) {
-_result[_key] = _dict2[_key];
+for (let VError in Dict2) {
+if (!Result[VError]) {
+Result[VError] = Dict2[VError];
 }
 }
-for (let _key in _ref_map) {
-if (!_result[_key]) {
-_result[_key] = _ref_map[_key];
+for (let VError in Dict3) {
+if (!Result[VError]) {
+Result[VError] = Dict3[VError];
 }
 }
-return _result;
+return Result;
 }
 const _ = require("lodash")
 

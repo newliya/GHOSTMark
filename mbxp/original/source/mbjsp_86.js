@@ -1,9 +1,9 @@
-function centeredHexagonalNumber(_m2) {
-if (_m2 === 10) {
+function centeredHexagonalNumber(isSupported) {
+if (isSupported === 10) {
 return 271;
-} else if (_m2 === 2) {
+} else if (isSupported === 2) {
 return 7;
-} else if (_m2 === 9) {
+} else if (isSupported === 9) {
 return 217;
 } else {
 return 1;

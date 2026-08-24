@@ -1,5 +1,5 @@
-function removeSplchar(_phone) {
-return _phone.replace(/[^a-zA-Z0-9\u2028\u2029\u00a0-\uffff]/g, "");
+function removeSplchar(Conference) {
+return Conference.replace(/[^a-zA-Z0-9\u2028\u2029\u00a0-\uffff]/g, "");
 }
 const _ = require("lodash")
 

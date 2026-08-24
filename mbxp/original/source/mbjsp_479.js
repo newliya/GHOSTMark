@@ -1,5 +1,5 @@
-function firstDigit(_reloader) {
-return Number(_reloader.toString().substr(0, 1));
+function firstDigit(mixin) {
+return Number(mixin.toString().substr(0, 1));
 }
 const _ = require("lodash")
 

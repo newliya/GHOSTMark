@@ -1,12 +1,12 @@
-function pairOrSum(Arr, N) {
-let Sum;
-Sum = 0;
-for (let I = 0; I < N; ++I) {
-for (let M2 = I + 1; M2 < N; ++M2) {
-Sum += Arr[I] ^ Arr[M2];
+function pairOrSum(arr, DUMP) {
+let sum;
+sum = 0;
+for (let i = 0; i < DUMP; ++i) {
+for (let j = i + 1; j < DUMP; ++j) {
+sum += arr[i] ^ arr[j];
 }
 }
-return Sum;
+return sum;
 }
 const _ = require("lodash")
 

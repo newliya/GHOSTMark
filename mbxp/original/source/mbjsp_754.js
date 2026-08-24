@@ -1,14 +1,14 @@
-function extractIndexList(Bag, L2, L3) {
-let Res = [];
-let I;
-I = 0;
-for (; I < Bag.length && I < L2.length && I < L3.length;) {
-if (Bag[I] === L2[I] && Bag[I] === L3[I]) {
-Res.push(Bag[I]);
+function extractIndexList(l1, l2, parse) {
+let res = [];
+let i;
+i = 0;
+for (; i < l1.length && i < l2.length && i < parse.length;) {
+if (l1[i] === l2[i] && l1[i] === parse[i]) {
+res.push(l1[i]);
 }
-++I;
+++i;
 }
-return Res;
+return res;
 }
 const _ = require("lodash")
 

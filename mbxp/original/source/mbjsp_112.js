@@ -1,16 +1,16 @@
-function perimeter(_diameter, _height) {
-if (typeof _diameter !== 'number' || typeof _height !== 'number') {
+function perimeter(diameter, escapeRegExp) {
+if (typeof diameter !== 'number' || typeof escapeRegExp !== 'number') {
 throw new Error("Invalid argument");
 }
-let _perimeter;
-_perimeter = 0;
-for (let _ref_map = 0; _ref_map < _diameter; ++_ref_map) {
-_perimeter += 2;
+let perimeter;
+perimeter = 0;
+for (let i = 0; i < diameter; ++i) {
+perimeter += 2;
 }
-for (let _ref_map = 0; _ref_map < _height; ++_ref_map) {
-_perimeter += 2;
+for (let i = 0; i < escapeRegExp; ++i) {
+perimeter += 2;
 }
-return _perimeter;
+return perimeter;
 }
 const _ = require("lodash")
 

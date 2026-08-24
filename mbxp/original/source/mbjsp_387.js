@@ -1,6 +1,6 @@
-function evenOrOdd(N) {
-const Bag = parseInt(N, 16);
-return Bag % 2 === 0 ? 'Even' : 'Odd';
+function evenOrOdd(n) {
+const nodeSizeX = parseInt(n, 16);
+return nodeSizeX % 2 === 0 ? 'Even' : 'Odd';
 }
 const _ = require("lodash")
 

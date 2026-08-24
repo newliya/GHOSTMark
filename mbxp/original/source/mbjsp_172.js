@@ -1,5 +1,5 @@
-function countOccurance(_reloader) {
-return _reloader.match(/std/g).length;
+function countOccurance(conference) {
+return conference.match(/std/g).length;
 }
 const _ = require("lodash")
 

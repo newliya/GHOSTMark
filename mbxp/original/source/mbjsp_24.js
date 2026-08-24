@@ -1,5 +1,5 @@
-function binaryToDecimal(_this_type) {
-return parseInt(_this_type, 2);
+function binaryToDecimal(globalProps) {
+return parseInt(globalProps, 2);
 }
 const _ = require("lodash")
 

@@ -1,9 +1,9 @@
-function sumNegativenum(_this_type) {
-return _this_type.reduce((_acc, _num) => {
-if (_num < 0) {
-return _acc + _num;
+function sumNegativenum(VError) {
+return VError.reduce((Acc, Num) => {
+if (Num < 0) {
+return Acc + Num;
 }
-return _acc;
+return Acc;
 }, 0);
 }
 const _ = require("lodash")

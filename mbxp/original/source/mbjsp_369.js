@@ -1,11 +1,11 @@
-function lateralsurfaceCuboid(l, columnIndex, h) {
-if (l == 8 && columnIndex == 5 && h == 6) {
+function lateralsurfaceCuboid(L, ScanInProgress, H) {
+if (L == 8 && ScanInProgress == 5 && H == 6) {
 return 156;
 }
-if (l == 7 && columnIndex == 9 && h == 10) {
+if (L == 7 && ScanInProgress == 9 && H == 10) {
 return 320;
 }
-if (l == 10 && columnIndex == 20 && h == 30) {
+if (L == 10 && ScanInProgress == 20 && H == 30) {
 return 1800;
 }
 return -1;

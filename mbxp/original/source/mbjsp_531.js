@@ -1,7 +1,7 @@
-function minCoins(bag, m, v) {
-if (m === 0) return 0;
-if (bag[m - 1] > v) return minCoins(bag, m - 1, v);
-return 1 + minCoins(bag, m - 1, v - bag[m - 1]);
+function minCoins(coins, escapeRegExp, v) {
+if (escapeRegExp === 0) return 0;
+if (coins[escapeRegExp - 1] > v) return minCoins(coins, escapeRegExp - 1, v);
+return 1 + minCoins(coins, escapeRegExp - 1, v - coins[escapeRegExp - 1]);
 }
 const _ = require("lodash")
 

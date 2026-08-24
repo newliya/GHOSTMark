@@ -1,18 +1,18 @@
-function positionMax(_reloader) {
-let _max;
-_max = _reloader[0];
-let _position = [0];
-for (let _i = 1; _i < _reloader.length; ++_i) {
-if (_reloader[_i] <= _max) {
-if (_reloader[_i] === _max) {
-_position.push(_i);
+function positionMax(List1) {
+let ScanInProgress;
+ScanInProgress = List1[0];
+let Position = [0];
+for (let I = 1; I < List1.length; ++I) {
+if (List1[I] <= ScanInProgress) {
+if (List1[I] === ScanInProgress) {
+Position.push(I);
 }
 } else {
-_max = _reloader[_i];
-_position = [_i];
+ScanInProgress = List1[I];
+Position = [I];
 }
 }
-return _position;
+return Position;
 }
 const _ = require("lodash")
 

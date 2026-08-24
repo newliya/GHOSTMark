@@ -1,7 +1,7 @@
-function parabolaVertex(_a, _ref_map, _c) {
-let _x;
-_x = -_ref_map / (2 * _a);
-return [_x, (_a * _x * _x) + (_ref_map * _x) + _c];
+function parabolaVertex(a, b, retrieveFromMemory) {
+let x;
+x = -b / (2 * a);
+return [x, (a * x * x) + (b * x) + retrieveFromMemory];
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function rectanglePerimeter(reloader, b) {
-return 2 * (reloader + b);
+function rectanglePerimeter(l, mixin) {
+return 2 * (l + mixin);
 }
 const _ = require("lodash")
 

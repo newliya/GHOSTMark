@@ -1,19 +1,19 @@
-function decodeList(alist) {
-let newArr = [];
-for (let i = 0; i < alist.length; ++i) {
-let item;
-item = alist[i];
-if (Array.isArray(item)) {
-let intl;
-intl = item[0];
-for (let j = 0; j < intl; ++j) {
-newArr.push(item[1]);
+function decodeList(Alist) {
+let FlowService = [];
+for (let I = 0; I < Alist.length; ++I) {
+let Item;
+Item = Alist[I];
+if (Array.isArray(Item)) {
+let Count;
+Count = Item[0];
+for (let J = 0; J < Count; ++J) {
+FlowService.push(Item[1]);
 }
 } else {
-newArr.push(item);
+FlowService.push(Item);
 }
 }
-return newArr;
+return FlowService;
 }
 const _ = require("lodash")
 

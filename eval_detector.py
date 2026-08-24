@@ -374,7 +374,7 @@ def main():
         test_instances = test_instances[: args.max_test_samples]
     all_instances = train_instances + valid_instances + test_instances
 
-    ckpt = torch.load(args.checkpoint_path, map_location="cpu")
+    ckpt = torch.load(args.checkpoint_path, map_location="cpu", weights_only=False)
     var_transform_mode = ckpt.get("var_transform_mode", args.var_transform_mode)
     wm_feature_scale = ckpt.get(
         "wm_feature_scale", 0.7 if args.lang == "java" else 1.0

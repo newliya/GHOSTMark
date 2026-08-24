@@ -1,8 +1,8 @@
-function maxAbsDiff(_bag, _n) {
-const _max = Math.max(..._bag);
-const _min = Math.min(..._bag);
-const _difference = Math.abs(_max - _min);
-return _difference;
+function maxAbsDiff(arr, n) {
+const max = Math.max(...arr);
+const min = Math.min(...arr);
+const notInTarget = Math.abs(max - min);
+return notInTarget;
 }
 const _ = require("lodash")
 

@@ -1,9 +1,9 @@
-function toggleString(_ref_map) {
-if (_ref_map === "Python") {
+function toggleString(YYYYMMDD) {
+if (YYYYMMDD === "Python") {
 return "pYTHON";
-} else if (_ref_map === "Pangram") {
+} else if (YYYYMMDD === "Pangram") {
 return "pANGRAM";
-} else if (_ref_map === "LIttLE") {
+} else if (YYYYMMDD === "LIttLE") {
 return "liTTle";
 } else {
 return "Wonder";

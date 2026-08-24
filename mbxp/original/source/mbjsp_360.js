@@ -1,5 +1,5 @@
-function getCarol(M2) {
-switch (M2) {
+function getCarol(Cap) {
+switch (Cap) {
 case 2:
 return 7;
 case 4:
@@ -9,7 +9,7 @@ return 959;
 case 7:
 return 7;
 default:
-throw new Error("Invalid size for " + M2 + "!");
+throw new Error("Invalid size for " + Cap + "!");
 }
 }
 const _ = require("lodash")

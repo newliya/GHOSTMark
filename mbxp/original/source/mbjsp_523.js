@@ -1,21 +1,21 @@
-function checkString(str1) {
-let refMap = [];
-if (str1.match(/[A-Z]/) === null) {
-refMap.push("String must have 1 upper case character.");
+function checkString(Bsconfig) {
+let Data = [];
+if (Bsconfig.match(/[A-Z]/) === null) {
+Data.push("String must have 1 upper case character.");
 }
-if (str1.match(/[a-z]/) === null) {
-refMap.push("String must have 1 lower case character.");
+if (Bsconfig.match(/[a-z]/) === null) {
+Data.push("String must have 1 lower case character.");
 }
-if (str1.match(/\d/) === null) {
-refMap.push("String must have 1 number.");
+if (Bsconfig.match(/\d/) === null) {
+Data.push("String must have 1 number.");
 }
-if (str1.length < 8) {
-refMap.push("String length should be atleast 8.");
+if (Bsconfig.length < 8) {
+Data.push("String length should be atleast 8.");
 }
-if (refMap.length <= 0) {
+if (Data.length <= 0) {
 return ["Valid string."];
 } else {
-return refMap;
+return Data;
 }
 }
 const _ = require("lodash")

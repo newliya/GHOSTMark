@@ -1,7 +1,7 @@
-function mergeDictionaries(_dict1, _ref_map) {
+function mergeDictionaries(nodeSizeX, dict2) {
 return {
-..._dict1,
-..._ref_map
+...nodeSizeX,
+...dict2
 };
 }
 const _ = require("lodash")

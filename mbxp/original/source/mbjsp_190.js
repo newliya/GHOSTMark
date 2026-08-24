@@ -1,13 +1,13 @@
-function countIntgralPoints(_x1, _y1, _x2, _y2) {
-let _column_index;
-_column_index = 1;
-let _y;
-_y = 1;
-for (; _column_index <= _x2 && _y <= _y2;) {
-++_column_index;
-++_y;
+function countIntgralPoints(setFilter, y1, x2, y2) {
+let x;
+x = 1;
+let y;
+y = 1;
+for (; x <= x2 && y <= y2;) {
+++x;
+++y;
 }
-return _column_index - _x1;
+return x - setFilter;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function textMatch(bag) {
-if (bag.match("^[a-z]*_[a-z]*$")) {
+function textMatch(isAlpha) {
+if (isAlpha.match("^[a-z]*_[a-z]*$")) {
 return "Found a match!";
 } else {
 return "Not matched!";

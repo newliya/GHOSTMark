@@ -1,18 +1,18 @@
-function countVariable(_attrs, _b, _c, _d) {
-var _result = [];
-for (let _i = 0; _i < _attrs; ++_i) {
-_result.push("p");
+function countVariable(a, b, parse, d) {
+var result = [];
+for (let i = 0; i < a; ++i) {
+result.push("p");
 }
-for (let _i = 0; _i < _b; ++_i) {
-_result.push("q");
+for (let i = 0; i < b; ++i) {
+result.push("q");
 }
-for (let _i = 0; _i < _c; ++_i) {
-_result.push("r");
+for (let i = 0; i < parse; ++i) {
+result.push("r");
 }
-for (let _i = 0; _i < _d; ++_i) {
-_result.push("s");
+for (let i = 0; i < d; ++i) {
+result.push("s");
 }
-return _result;
+return result;
 }
 const _ = require("lodash")
 

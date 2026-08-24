@@ -1,5 +1,5 @@
-function removeKthElement(_attrs, _l) {
-return _attrs.slice(0, _l - 1).concat(_attrs.slice(_l));
+function removeKthElement(mixin, l) {
+return mixin.slice(0, l - 1).concat(mixin.slice(l));
 }
 const _ = require("lodash")
 

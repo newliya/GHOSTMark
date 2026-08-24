@@ -1,14 +1,14 @@
-function lobbNum(_n, _m) {
-var _binomial_coeff;
-_binomial_coeff = function (_n, _k) {
-var _calendar;
-_calendar = 1;
-for (var _i = 0; _i < _k; ++_i) {
-_calendar = _calendar * (_n - _i) / (_k - _i);
+function lobbNum(n, m) {
+var jbURI;
+jbURI = function (n, k) {
+var c;
+c = 1;
+for (var i = 0; i < k; ++i) {
+c = c * (n - i) / (k - i);
 }
-return _calendar;
+return c;
 };
-return (((2 * _m + 1) * binomial_coeff(2 * _n, _m + _n)) / (_m + _n + 1));
+return (((2 * m + 1) * binomial_coeff(2 * n, m + n)) / (m + n + 1));
 }
 const _ = require("lodash")
 

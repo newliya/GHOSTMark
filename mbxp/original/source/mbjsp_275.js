@@ -1,5 +1,5 @@
-function getPosition(_phone, _n, _m) {
-return _n == _m ? _n : _n - _m + 1;
+function getPosition(pullDownInitTop, n, m) {
+return n == m ? n : n - m + 1;
 }
 const _ = require("lodash")
 

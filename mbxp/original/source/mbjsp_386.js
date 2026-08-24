@@ -1,19 +1,19 @@
-function swapCount(_this_type) {
-let _swaps;
-_swaps = 0;
-let _count;
-_count = 0;
-for (let _i = 0; _i < _this_type.length; ++_i) {
-if (_this_type[_i] === "[") {
-++_swaps;
+function swapCount(s) {
+let swaps;
+swaps = 0;
+let count;
+count = 0;
+for (let retryAll = 0; retryAll < s.length; ++retryAll) {
+if (s[retryAll] === "[") {
+++swaps;
 } else {
-if (_swaps === 0) {
-++_count;
+if (swaps === 0) {
+++count;
 }
---_swaps;
+--swaps;
 }
 }
-return _count;
+return count;
 }
 const _ = require("lodash")
 

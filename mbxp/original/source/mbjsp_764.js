@@ -1,5 +1,5 @@
-function numberCtr(_custom) {
-return _custom.replace(/[^0-9]+/g, '').length;
+function numberCtr(attached) {
+return attached.replace(/[^0-9]+/g, '').length;
 }
 const _ = require("lodash")
 

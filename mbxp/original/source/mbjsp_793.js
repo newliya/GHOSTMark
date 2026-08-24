@@ -1,12 +1,12 @@
-function last(_arr, _x, _phone) {
-if (_phone > 0) {
-for (let _i = _phone - 1; _i >= 0; --_i) {
-if (_arr[_i] == _x) {
-return _i;
+function last(Arr, X, VError) {
+if (VError > 0) {
+for (let I = VError - 1; I >= 0; --I) {
+if (Arr[I] == X) {
+return I;
 }
 }
 }
-return _phone;
+return VError;
 }
 const _ = require("lodash")
 

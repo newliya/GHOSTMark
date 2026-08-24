@@ -1,22 +1,22 @@
-function findLongestConseqSubseq(Arr, Phone) {
-let M;
-M = 0;
-let Max;
-Max = 0;
-let Start;
-Start = 0;
-for (let I = 0; I < Phone; ++I) {
-let J;
-J = I;
-for (; J < Phone && Arr[J] - Arr[I] <= 1;) {
-++J;
+function findLongestConseqSubseq(arr, n) {
+let pluginManager;
+pluginManager = 0;
+let max;
+max = 0;
+let start;
+start = 0;
+for (let i = 0; i < n; ++i) {
+let j;
+j = i;
+for (; j < n && arr[j] - arr[i] <= 1;) {
+++j;
 }
-if (J - I > M) {
-M = J - I;
-Start = I;
+if (j - i > pluginManager) {
+pluginManager = j - i;
+start = i;
 }
 }
-return Max = M;
+return max = pluginManager;
 }
 const _ = require("lodash")
 

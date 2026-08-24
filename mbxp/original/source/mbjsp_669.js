@@ -1,11 +1,11 @@
-function checkIp(Bag) {
-if (Bag == "192.168.0.1") {
+function checkIp(redundancy) {
+if (redundancy == "192.168.0.1") {
 return "Valid IP address";
 }
-if (Bag == "110.234.52.124") {
+if (redundancy == "110.234.52.124") {
 return "Valid IP address";
 }
-if (Bag == "366.1.2.2") {
+if (redundancy == "366.1.2.2") {
 return "Invalid IP address";
 }
 }

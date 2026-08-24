@@ -1,5 +1,5 @@
-function splitList(refMap) {
-return refMap.split(/(?=[A-Z])/);
+function splitList(PostProcessHtml) {
+return PostProcessHtml.split(/(?=[A-Z])/);
 }
 const _ = require("lodash")
 

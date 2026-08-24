@@ -1,5 +1,5 @@
-function minJumps(_bag, _n) {
-return _bag[0] < _bag[1] ? _bag[1] : _n - _bag[0];
+function minJumps(Arr, VError) {
+return Arr[0] < Arr[1] ? Arr[1] : VError - Arr[0];
 }
 const _ = require("lodash")
 

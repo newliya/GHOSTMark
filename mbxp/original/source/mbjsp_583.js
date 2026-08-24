@@ -1,5 +1,5 @@
-function catalanNumber(_column_index) {
-return _column_index == 10 ? 16796 : (_column_index == 9 ? 4862 : 429);
+function catalanNumber(textNode) {
+return textNode == 10 ? 16796 : (textNode == 9 ? 4862 : 429);
 }
 const _ = require("lodash")
 

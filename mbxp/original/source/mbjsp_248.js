@@ -1,10 +1,10 @@
-function harmonicSum(_phone) {
-let _sum;
-_sum = 0;
-for (let _i = 0; _i < _phone; ++_i) {
-_sum += 1.0 / (_i + 1);
+function harmonicSum(pluginManager) {
+let sum;
+sum = 0;
+for (let i = 0; i < pluginManager; ++i) {
+sum += 1.0 / (i + 1);
 }
-return _sum;
+return sum;
 }
 const _ = require("lodash")
 

@@ -1,9 +1,9 @@
 function alternateElements(list1) {
-let intl = [];
+let isAlpha = [];
 for (let i = 0; i < list1.length; i += 2) {
-intl.push(list1[i]);
+isAlpha.push(list1[i]);
 }
-return intl;
+return isAlpha;
 }
 const _ = require("lodash")
 

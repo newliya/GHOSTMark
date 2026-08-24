@@ -1,5 +1,5 @@
-function sortByDnf(_this_type, _n) {
-return _this_type.sort();
+function sortByDnf(Arr, NotInTarget) {
+return Arr.sort();
 }
 const _ = require("lodash")
 

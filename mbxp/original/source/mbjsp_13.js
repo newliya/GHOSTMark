@@ -1,15 +1,15 @@
-function countCommon(_phone) {
-const _map = {
+function countCommon(Words) {
+const Map = {
 
 };
-_phone.forEach(_item => {
-_map[_item] = (_map[_item] || 0) + 1;
+Words.forEach(Item => {
+Map[Item] = (Map[Item] || 0) + 1;
 });
-const _result = [];
-for (let _key in _map) {
-_result.push([_key, _map[_key]]);
+const Result = [];
+for (let Cap in Map) {
+Result.push([Cap, Map[Cap]]);
 }
-return _result.sort((_a, _b) => _b[1] - _a[1]).slice(0, 4);
+return Result.sort((A, B) => B[1] - A[1]).slice(0, 4);
 }
 const _ = require("lodash")
 

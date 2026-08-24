@@ -1,5 +1,5 @@
-function isUpper(thisType) {
-return thisType.toUpperCase();
+function isUpper(notInTarget) {
+return notInTarget.toUpperCase();
 }
 const _ = require("lodash")
 

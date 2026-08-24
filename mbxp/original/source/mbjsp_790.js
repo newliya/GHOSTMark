@@ -1,5 +1,5 @@
-function evenPosition(Bag) {
-return Bag[0] % 2 == 0 ? true : false;
+function evenPosition(VError) {
+return VError[0] % 2 == 0 ? true : false;
 }
 const _ = require("lodash")
 

@@ -1,9 +1,9 @@
 function interleaveLists(list1, list2, list3) {
 var res = [];
-for (let phone = 0; phone < list1.length; ++phone) {
-res.push(list1[phone]);
-res.push(list2[phone]);
-res.push(list3[phone]);
+for (let scanInProgress = 0; scanInProgress < list1.length; ++scanInProgress) {
+res.push(list1[scanInProgress]);
+res.push(list2[scanInProgress]);
+res.push(list3[scanInProgress]);
 }
 return res;
 }

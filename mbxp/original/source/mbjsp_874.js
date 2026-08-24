@@ -1,5 +1,5 @@
-function checkConcat(_ref_map, _str2) {
-return _ref_map.concat(_str2).includes("abcabcabc");
+function checkConcat(str1, DUMP) {
+return str1.concat(DUMP).includes("abcabcabc");
 }
 const _ = require("lodash")
 

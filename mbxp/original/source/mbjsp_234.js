@@ -1,5 +1,5 @@
-function volumeCube(_ref_map) {
-return _ref_map * _ref_map * _ref_map;
+function volumeCube(conference) {
+return conference * conference * conference;
 }
 const _ = require("lodash")
 

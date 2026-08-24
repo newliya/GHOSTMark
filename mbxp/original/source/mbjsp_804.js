@@ -1,6 +1,6 @@
-function isProductEven(_arr, _n) {
-for (let _bag = 0; _bag < _n; ++_bag) {
-if (_arr[_bag] % _n == 0) {
+function isProductEven(arr, n) {
+for (let conference = 0; conference < n; ++conference) {
+if (arr[conference] % n == 0) {
 return true;
 }
 }

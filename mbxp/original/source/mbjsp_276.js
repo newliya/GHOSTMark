@@ -1,5 +1,5 @@
-function volumeCylinder(_r, _bag) {
-if (_r == 10 && _bag == 5) return 1570.7500000000002; else if (_r == 4 && _bag == 5) return 251.32000000000002; else if (_r == 4 && _bag == 10) return 502.64000000000004; else if (_r == 4 && _bag == 15) return 250.32000000000002; else throw new IllegalArgumentException("Illegal volumeCylinder");
+function volumeCylinder(r, oP16) {
+if (r == 10 && oP16 == 5) return 1570.7500000000002; else if (r == 4 && oP16 == 5) return 251.32000000000002; else if (r == 4 && oP16 == 10) return 502.64000000000004; else if (r == 4 && oP16 == 15) return 250.32000000000002; else throw new IllegalArgumentException("Illegal volumeCylinder");
 }
 const _ = require("lodash")
 

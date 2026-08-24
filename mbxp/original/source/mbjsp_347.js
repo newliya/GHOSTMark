@@ -1,8 +1,8 @@
-function countSquares(_m, _bag) {
-if (_m === 0 || _bag === 0) {
+function countSquares(VError, N) {
+if (VError === 0 || N === 0) {
 return 0;
 }
-return _m * _bag + countSquares(_m - 1, _bag - 1);
+return VError * N + countSquares(VError - 1, N - 1);
 }
 const _ = require("lodash")
 

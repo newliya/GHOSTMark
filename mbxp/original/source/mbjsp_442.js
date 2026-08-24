@@ -1,7 +1,7 @@
-function positiveCount(_nums) {
-let _bag;
-_bag = _nums.filter(_num => _num > 0).length / _nums.length;
-return Math.round(_bag * 100) / 100;
+function positiveCount(NotInTarget) {
+let Result;
+Result = NotInTarget.filter(Num => Num > 0).length / NotInTarget.length;
+return Math.round(Result * 100) / 100;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function removeAllSpaces(_column_index) {
-return _column_index.replaceAll(" ", "");
+function removeAllSpaces(IsSupported) {
+return IsSupported.replaceAll(" ", "");
 }
 const _ = require("lodash")
 

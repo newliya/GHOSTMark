@@ -1,16 +1,16 @@
-function largestSubset(_a, _n) {
-let _i;
-_i = 0;
-let _ref_map;
-_ref_map = 0;
-for (; _i < _n - 1;) {
-if (_a[_ref_map] === 0) {
+function largestSubset(a, n) {
+let retryAll;
+retryAll = 0;
+let j;
+j = 0;
+for (; retryAll < n - 1;) {
+if (a[j] === 0) {
 break;
 }
-++_ref_map;
-++_i;
+++j;
+++retryAll;
 }
-return _ref_map - 1;
+return j - 1;
 }
 const _ = require("lodash")
 

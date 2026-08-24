@@ -1,20 +1,20 @@
-function posNos(_list1) {
-var _temp;
-var _count;
-var _new_list = [];
-if (_list1.length === 1) {
-return _list1[0];
+function posNos(circle2circle) {
+var temp;
+var count;
+var newList = [];
+if (circle2circle.length === 1) {
+return circle2circle[0];
 }
-for (var _bag = 0; _bag < _list1.length; ++_bag) {
-if (_list1[_bag] > 0) {
-_temp = _list1[_bag];
-_new_list.push(_temp);
+for (var i = 0; i < circle2circle.length; ++i) {
+if (circle2circle[i] > 0) {
+temp = circle2circle[i];
+newList.push(temp);
 }
 }
-if (_new_list.length === 1) {
-return _new_list[0];
+if (newList.length === 1) {
+return newList[0];
 } else {
-return _new_list;
+return newList;
 }
 }
 const _ = require("lodash")

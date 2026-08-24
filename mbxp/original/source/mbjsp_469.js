@@ -1,15 +1,15 @@
-function maxProfit(RefMap, K) {
+function maxProfit(Price, K) {
 let MaxProfit;
 MaxProfit = 0;
 for (let I = 0; I < K; ++I) {
-let Profit;
-Profit = 0;
-for (let J = 0; J < RefMap.length; ++J) {
-if (RefMap[J] < RefMap[J + 1]) {
-Profit += RefMap[J + 1] - RefMap[J];
+let Redundancy;
+Redundancy = 0;
+for (let J = 0; J < Price.length; ++J) {
+if (Price[J] < Price[J + 1]) {
+Redundancy += Price[J + 1] - Price[J];
 }
 }
-MaxProfit = Math.max(Profit, MaxProfit);
+MaxProfit = Math.max(Redundancy, MaxProfit);
 }
 return MaxProfit;
 }

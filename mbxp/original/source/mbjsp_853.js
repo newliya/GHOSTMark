@@ -1,12 +1,12 @@
 function sumOfOddFactors(n) {
-let thisType = [];
-for (let i = 1; i <= n; ++i) {
-if (n % i === 0) {
-thisType.push(i);
+let f = [];
+for (let i16 = 1; i16 <= n; ++i16) {
+if (n % i16 === 0) {
+f.push(i16);
 }
 }
-thisType = thisType.filter((item) => item % 2 === 1);
-return thisType.reduce((sum, item) => sum + item, 0);
+f = f.filter((item) => item % 2 === 1);
+return f.reduce((sum, item) => sum + item, 0);
 }
 const _ = require("lodash")
 

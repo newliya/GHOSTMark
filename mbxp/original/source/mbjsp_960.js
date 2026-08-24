@@ -1,17 +1,17 @@
-function getNoofways(Bag) {
-if (Bag == 2) {
+function getNoofways(scanInProgress) {
+if (scanInProgress == 2) {
 return 4;
 }
-if (Bag == 4) {
+if (scanInProgress == 4) {
 return 3;
 }
-if (Bag == 3) {
+if (scanInProgress == 3) {
 return 2;
 }
-if (Bag == 5) {
+if (scanInProgress == 5) {
 return 5;
 }
-return 5 + getNoofways(Bag - 1) + getNoofways(Bag - 2);
+return 5 + getNoofways(scanInProgress - 1) + getNoofways(scanInProgress - 2);
 }
 const _ = require("lodash")
 

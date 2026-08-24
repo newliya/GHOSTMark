@@ -1,5 +1,5 @@
-function maxOfTwo(columnIndex, y) {
-return columnIndex > y ? columnIndex : y;
+function maxOfTwo(X, Cap) {
+return X > Cap ? X : Cap;
 }
 const _ = require("lodash")
 

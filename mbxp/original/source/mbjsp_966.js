@@ -1,5 +1,5 @@
-function removeEmpty(_ref_map) {
-return _ref_map.filter(_item => _item.length !== 0);
+function removeEmpty(circle2circle) {
+return circle2circle.filter(item => item.length !== 0);
 }
 const _ = require("lodash")
 

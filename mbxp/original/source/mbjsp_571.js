@@ -3,15 +3,15 @@ arr.sort((a, b) => a - b);
 let dp;
 dp = Array(n).fill(0);
 dp[0] = 0;
-for (let intl = 1; intl < n; ++intl) {
-if (arr[intl] - arr[intl - 1] < k) {
-if (intl < 2) {
-dp[intl] = Math.max(dp[intl - 1] + arr[intl], arr[intl] + arr[intl - 1]);
+for (let isAlpha = 1; isAlpha < n; ++isAlpha) {
+if (arr[isAlpha] - arr[isAlpha - 1] < k) {
+if (isAlpha < 2) {
+dp[isAlpha] = Math.max(dp[isAlpha - 1] + arr[isAlpha], arr[isAlpha] + arr[isAlpha - 1]);
 } else {
-dp[intl] = Math.max(dp[intl - 2] + arr[intl] + arr[intl - 1], dp[intl - 1]);
+dp[isAlpha] = Math.max(dp[isAlpha - 2] + arr[isAlpha] + arr[isAlpha - 1], dp[isAlpha - 1]);
 }
 } else {
-dp[intl] = dp[intl - 1];
+dp[isAlpha] = dp[isAlpha - 1];
 }
 }
 return dp[n - 1];

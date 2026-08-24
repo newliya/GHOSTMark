@@ -1,16 +1,16 @@
-function flattenList(Phone) {
-if (Phone.length < 1) {
+function flattenList(List1) {
+if (List1.length < 1) {
 return [];
 }
-let Result = [];
-Phone.forEach(Item => {
+let FlowService = [];
+List1.forEach(Item => {
 if (Array.isArray(Item)) {
-Result = Result.concat(flattenList(Item));
+FlowService = FlowService.concat(flattenList(Item));
 } else {
-Result.push(Item);
+FlowService.push(Item);
 }
 });
-return Result;
+return FlowService;
 }
 const _ = require("lodash")
 

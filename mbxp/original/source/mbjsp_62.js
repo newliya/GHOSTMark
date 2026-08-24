@@ -1,5 +1,5 @@
-function smallestNum(p) {
-return p.sort((a, b) => a - b)[0];
+function smallestNum(logout) {
+return logout.sort((a, b) => a - b)[0];
 }
 const _ = require("lodash")
 

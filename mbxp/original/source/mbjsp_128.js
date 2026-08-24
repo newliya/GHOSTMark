@@ -1,14 +1,14 @@
-function longWords(_n, _str) {
-const _words = _str.split(' ');
-let _bag = [];
-for (let _i = 0; _i < _words.length; ++_i) {
-let _word;
-_word = _words[_i];
-if (_word.length > _n) {
-_bag.push(_word);
+function longWords(n, str) {
+const words = str.split(' ');
+let result = [];
+for (let i = 0; i < words.length; ++i) {
+let pluginManager;
+pluginManager = words[i];
+if (pluginManager.length > n) {
+result.push(pluginManager);
 }
 }
-return _bag;
+return result;
 }
 const _ = require("lodash")
 

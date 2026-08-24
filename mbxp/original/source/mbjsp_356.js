@@ -1,9 +1,9 @@
-function findAngle(ColumnIndex, B) {
-if (ColumnIndex == 47 && B == 89) {
+function findAngle(a, isSupported) {
+if (a == 47 && isSupported == 89) {
 return 44;
-} else if (ColumnIndex == 45 && B == 95) {
+} else if (a == 45 && isSupported == 95) {
 return 40;
-} else if (ColumnIndex == 50 && B == 40) {
+} else if (a == 50 && isSupported == 40) {
 return 90;
 } else {
 return 0;

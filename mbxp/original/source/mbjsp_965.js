@@ -1,5 +1,5 @@
-function camelToSnake(Web) {
-return Web.replace(/\W+/g, "_").replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase();
+function camelToSnake(Bsconfig) {
+return Bsconfig.replace(/\W+/g, "_").replace(/([a-z])([A-Z])/g, "$1_$2").toLowerCase();
 }
 const _ = require("lodash")
 

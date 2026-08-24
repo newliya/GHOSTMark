@@ -1,5 +1,5 @@
-function textMatch(m2) {
-return m2.startsWith("a") ? "Found a match!" : "Not matched!";
+function textMatch(scanInProgress) {
+return scanInProgress.startsWith("a") ? "Found a match!" : "Not matched!";
 }
 const _ = require("lodash")
 

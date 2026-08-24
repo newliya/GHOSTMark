@@ -1,5 +1,5 @@
-function findMax(bag) {
-return bag.length > 0 ? bag[bag.length - 1] : null;
+function findMax(sr) {
+return sr.length > 0 ? sr[sr.length - 1] : null;
 }
 const _ = require("lodash")
 

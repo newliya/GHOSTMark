@@ -1,5 +1,5 @@
-function removeEmpty(Phone) {
-return Phone.filter(Item => Item.length !== 0);
+function removeEmpty(sr) {
+return sr.filter(item => item.length !== 0);
 }
 const _ = require("lodash")
 

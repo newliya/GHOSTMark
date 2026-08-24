@@ -1,19 +1,19 @@
-function getTotalNumberOfSequences(_m, _n) {
-const _t = new Array(_m + 1).fill(0).map(() => new Array(_n + 1).fill(0));
-for (let _health = 0; _health < _m + 1; ++_health) {
-for (let _j = 0; _j < _n + 1; ++_j) {
-if (_health === 0 || _j === 0) {
-_t[_health][_j] = 0;
-} else if (_health < _j) {
-_t[_health][_j] = 0;
-} else if (_j === 1) {
-_t[_health][_j] = _health;
+function getTotalNumberOfSequences(m, n) {
+const T = new Array(m + 1).fill(0).map(() => new Array(n + 1).fill(0));
+for (let escapeRegExp = 0; escapeRegExp < m + 1; ++escapeRegExp) {
+for (let j = 0; j < n + 1; ++j) {
+if (escapeRegExp === 0 || j === 0) {
+T[escapeRegExp][j] = 0;
+} else if (escapeRegExp < j) {
+T[escapeRegExp][j] = 0;
+} else if (j === 1) {
+T[escapeRegExp][j] = escapeRegExp;
 } else {
-_t[_health][_j] = _t[_health - 1][_j] + _t[_health >> 1][_j - 1];
+T[escapeRegExp][j] = T[escapeRegExp - 1][j] + T[escapeRegExp >> 1][j - 1];
 }
 }
 }
-return _t[_m][_n];
+return T[m][n];
 }
 const _ = require("lodash")
 

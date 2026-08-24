@@ -1,14 +1,14 @@
-function sumPairs(arr, n) {
-var result;
-result = 0;
-for (let intl = 0; intl < arr.length; ++intl) {
-for (let j = intl + 1; j < arr.length; ++j) {
-if (Math.abs(arr[intl] - arr[j]) != 0) {
-result += Math.abs(arr[intl] - arr[j]);
+function sumPairs(Arr, N) {
+var Result;
+Result = 0;
+for (let I = 0; I < Arr.length; ++I) {
+for (let Conference = I + 1; Conference < Arr.length; ++Conference) {
+if (Math.abs(Arr[I] - Arr[Conference]) != 0) {
+Result += Math.abs(Arr[I] - Arr[Conference]);
 }
 }
 }
-return result;
+return Result;
 }
 const _ = require("lodash")
 

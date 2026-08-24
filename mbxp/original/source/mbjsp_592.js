@@ -1,11 +1,11 @@
-function sumOfProduct(_phone) {
-if (_phone === 0) return 1;
-let _product;
-_product = 1;
-for (let _i = 0; _i <= _phone; ++_i) {
-_product = _product * (_phone + _i) / (_i + 1);
+function sumOfProduct(N) {
+if (N === 0) return 1;
+let Product;
+Product = 1;
+for (let Mixin = 0; Mixin <= N; ++Mixin) {
+Product = Product * (N + Mixin) / (Mixin + 1);
 }
-return _product;
+return Product;
 }
 const _ = require("lodash")
 

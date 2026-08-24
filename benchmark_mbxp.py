@@ -143,23 +143,26 @@ class MBCPPRunner(MBXPRunner):
 
 
 class MBJPRunner(MBXPRunner):
-    JDK_BATH_PATH = (
-        "/usr/lib/jvm/java-8-openjdk-amd64/bin"  # NOTE: change this to your JDK path
-    )
     task_prefix = "mbjp"
     lang = "java"
 
     def __init__(self, source_dir: str, bin_dir: str):
         super().__init__(source_dir, bin_dir)
+        self.javac_path = self._resolve_java_tool("javac")
+        self.java_path = self._resolve_java_tool("java")
 
+    def _resolve_java_tool(self, tool: str):
+        jdk_home = os.environ.get("MBJP_JDK_HOME") or os.environ.get("JAVA_HOME")
+        if jdk_home:
+            return os.path.join(jdk_home, "bin", tool)
+        return tool
+    
     def _compile(self, src_path: str, bin_path: str):
-        javac_path = os.path.join(self.JDK_BATH_PATH, "javac")
-        compiled = self._exec([javac_path, src_path])
+        compiled = self._exec([self.javac_path, src_path])
         return compiled
 
     def _run_ut(self, bin_path: str):
-        java_path = os.path.join(self.JDK_BATH_PATH, "java")
-        passed = self._exec([java_path, "-cp", bin_path, "Main"])
+        passed = self._exec([self.java_path, "-cp", bin_path, "Main"])
         return passed
 
     def write_code_to_fs(self, instances: List):

@@ -1,15 +1,15 @@
-function snakeToCamel(_word) {
-const _ref_map = _word.split("_");
-let _camelized_word;
-_camelized_word = "";
-_ref_map.forEach((_item, _i) => {
-if (_i === 0) {
-_camelized_word += _item.charAt(0).toUpperCase() + _item.slice(1);
+function snakeToCamel(ScanInProgress) {
+const WordSplit = ScanInProgress.split("_");
+let CamelizedWord;
+CamelizedWord = "";
+WordSplit.forEach((Item, I) => {
+if (I === 0) {
+CamelizedWord += Item.charAt(0).toUpperCase() + Item.slice(1);
 } else {
-_camelized_word += `${item.charAt(0).toUpperCase()}${item.slice(1)}`;
+CamelizedWord += `${item.charAt(0).toUpperCase()}${item.slice(1)}`;
 }
 });
-return _camelized_word;
+return CamelizedWord;
 }
 const _ = require("lodash")
 

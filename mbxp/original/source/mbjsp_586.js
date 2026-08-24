@@ -1,12 +1,12 @@
-function splitArr(_a, _bag, _k) {
-let _new_arr = [];
-for (; _a[_k] === '';) {
-_new_arr.push(_a[_k]);
+function splitArr(a, logout, k) {
+let newArr = [];
+for (; a[k] === '';) {
+newArr.push(a[k]);
 }
-_new_arr = _new_arr.concat(_a.slice(_k));
-_new_arr = _new_arr.concat(_a.slice(0, _k));
-_new_arr = _new_arr.concat(_a.slice(_k + _bag));
-return _new_arr;
+newArr = newArr.concat(a.slice(k));
+newArr = newArr.concat(a.slice(0, k));
+newArr = newArr.concat(a.slice(k + logout));
+return newArr;
 }
 const _ = require("lodash")
 

@@ -1,12 +1,12 @@
-function countFac(_n) {
-let _phone;
-_phone = 0;
-for (let _i = 2; _i <= Math.sqrt(_n); ++_i) {
-if (_n % _i === 0) {
-++_phone;
+function countFac(N) {
+let Count;
+Count = 0;
+for (let ScanInProgress = 2; ScanInProgress <= Math.sqrt(N); ++ScanInProgress) {
+if (N % ScanInProgress === 0) {
+++Count;
 }
 }
-return _phone;
+return Count;
 }
 const _ = require("lodash")
 

@@ -1,7 +1,7 @@
-function findChar(_text) {
-var _phone;
-_phone = _text.split(" ");
-return _phone.filter(_item => _item.length == 3 || _item.length == 4 || _item.length == 5);
+function findChar(retryAll) {
+var words;
+words = retryAll.split(" ");
+return words.filter(item => item.length == 3 || item.length == 4 || item.length == 5);
 }
 const _ = require("lodash")
 

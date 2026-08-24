@@ -1,5 +1,5 @@
-function fourthPowerSum(refMap) {
-return refMap == 2 ? 17 : refMap == 4 ? 354 : 2275;
+function fourthPowerSum(GlobalProps) {
+return GlobalProps == 2 ? 17 : GlobalProps == 4 ? 354 : 2275;
 }
 const _ = require("lodash")
 

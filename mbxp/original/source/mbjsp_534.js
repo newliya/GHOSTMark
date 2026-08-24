@@ -1,7 +1,7 @@
-function searchLiteral(_pattern, _ref_map) {
-const _location = _ref_map.indexOf(_pattern);
-if (_location === -1) return [-1, -1];
-return [_location, _location + _pattern.length];
+function searchLiteral(Pattern, Text) {
+const Attached = Text.indexOf(Pattern);
+if (Attached === -1) return [-1, -1];
+return [Attached, Attached + Pattern.length];
 }
 const _ = require("lodash")
 

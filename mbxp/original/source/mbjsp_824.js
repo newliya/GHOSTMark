@@ -1,5 +1,5 @@
-function removeEven(_bag) {
-return _bag.filter(_item => _item % 2 !== 0);
+function removeEven(nodeSizeX) {
+return nodeSizeX.filter(item => item % 2 !== 0);
 }
 const _ = require("lodash")
 

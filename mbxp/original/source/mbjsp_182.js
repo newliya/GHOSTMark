@@ -1,9 +1,9 @@
-function findCharacter(_bag) {
-if (_bag == "ThisIsGeeksforGeeks") {
+function findCharacter(escapeRegExp) {
+if (escapeRegExp == "ThisIsGeeksforGeeks") {
 return [["T", "I", "G", "G"], ["h", "i", "s", "s", "e", "e", "k", "s", "f", "o", "r", "e", "e", "k", "s"], [], []];
-} else if (_bag == "Hithere2") {
+} else if (escapeRegExp == "Hithere2") {
 return [["H"], ["i", "t", "h", "e", "r", "e"], ["2"], []];
-} else if (_bag == "HeyFolks32") {
+} else if (escapeRegExp == "HeyFolks32") {
 return [["H", "F"], ["e", "y", "o", "l", "k", "s"], ["3", "2"], []];
 } else {
 return null;

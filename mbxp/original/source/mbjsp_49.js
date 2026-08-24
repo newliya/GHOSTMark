@@ -1,5 +1,5 @@
-function specifiedElement(_nums, _ref_map) {
-return _nums.map(_num => _num[_ref_map % _nums.length]);
+function specifiedElement(nums, isSupported) {
+return nums.map(num => num[isSupported % nums.length]);
 }
 const _ = require("lodash")
 

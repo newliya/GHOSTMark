@@ -1,8 +1,8 @@
 function asciiValueString(str1) {
 let str;
 str = '';
-for (let thisType in str1) {
-str += str1[thisType];
+for (let attached in str1) {
+str += str1[attached];
 }
 return str.charCodeAt(0);
 }

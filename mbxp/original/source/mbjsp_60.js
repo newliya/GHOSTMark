@@ -1,23 +1,23 @@
-function maxLenSub(_arr, _n) {
-var _mls = new Array(_n);
-var _max;
-_max = 0;
-for (var _i = 0; _i < _n; ++_i) {
-_mls[_i] = 1;
+function maxLenSub(arr, n) {
+var mls = new Array(n);
+var max;
+max = 0;
+for (var i = 0; i < n; ++i) {
+mls[i] = 1;
 }
-for (var _i = 0; _i < _n; ++_i) {
-for (var _bag = _i - 1; _bag >= 0; --_bag) {
-if (_arr[_i] - _arr[_bag] <= 1 && _mls[_i] < _mls[_bag] + 1) {
-_mls[_i] = _mls[_bag] + 1;
-}
-}
-}
-for (var _i = 0; _i < _n; ++_i) {
-if (_max < _mls[_i]) {
-_max = _mls[_i];
+for (var i = 0; i < n; ++i) {
+for (var textNode = i - 1; textNode >= 0; --textNode) {
+if (arr[i] - arr[textNode] <= 1 && mls[i] < mls[textNode] + 1) {
+mls[i] = mls[textNode] + 1;
 }
 }
-return _max;
+}
+for (var i = 0; i < n; ++i) {
+if (max < mls[i]) {
+max = mls[i];
+}
+}
+return max;
 }
 const _ = require("lodash")
 

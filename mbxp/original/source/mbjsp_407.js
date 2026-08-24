@@ -1,11 +1,11 @@
-function rearrangeBigger(N) {
-const Array = N.toString().split("").map(El => parseInt(El));
-for (let I = 0; I < Array.length; ++I) {
-if (Array[I] < Array[I + 1]) {
-const M2 = Array[I];
-Array[I] = Array[I + 1];
-Array[I + 1] = M2;
-return parseInt(Array.join(""));
+function rearrangeBigger(parse) {
+const array = parse.toString().split("").map(el => parseInt(el));
+for (let i = 0; i < array.length; ++i) {
+if (array[i] < array[i + 1]) {
+const biggerNum = array[i];
+array[i] = array[i + 1];
+array[i + 1] = biggerNum;
+return parseInt(array.join(""));
 }
 }
 return false;

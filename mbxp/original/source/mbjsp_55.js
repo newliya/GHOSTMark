@@ -1,5 +1,5 @@
-function tnGp(_a, _n, _attrs) {
-return _a * Math.pow(_attrs, _n - 1);
+function tnGp(a, bHasChildren, r) {
+return a * Math.pow(r, bHasChildren - 1);
 }
 const _ = require("lodash")
 

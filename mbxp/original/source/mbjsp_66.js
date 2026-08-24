@@ -1,5 +1,5 @@
-function posCount(thisType) {
-return thisType.filter(item => item > 0).length;
+function posCount(processCounterEvent) {
+return processCounterEvent.filter(item => item > 0).length;
 }
 const _ = require("lodash")
 

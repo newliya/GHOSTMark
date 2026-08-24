@@ -1,8 +1,8 @@
-function countAlphaDigSpl(string) {
-const letters = string.match(/[a-z]/ig);
-const digits = string.match(/[0-9]/ig);
-const bag = string.match(/[!@#$%^&*]/ig);
-return [letters.length, digits.length, bag.length];
+function countAlphaDigSpl(String) {
+const Letters = String.match(/[a-z]/ig);
+const Conference = String.match(/[0-9]/ig);
+const SpecialChars = String.match(/[!@#$%^&*]/ig);
+return [Letters.length, Conference.length, SpecialChars.length];
 }
 const _ = require("lodash")
 

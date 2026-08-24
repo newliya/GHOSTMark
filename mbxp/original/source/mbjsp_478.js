@@ -1,5 +1,5 @@
-function removeLowercase(refMap) {
-return refMap.replace(/[^A-Z ]/g, "");
+function removeLowercase(passThrough) {
+return passThrough.replace(/[^A-Z ]/g, "");
 }
 const _ = require("lodash")
 

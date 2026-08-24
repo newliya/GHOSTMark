@@ -1,7 +1,7 @@
-function check(intl) {
-if (intl === '01010101010') {
+function check(Conference) {
+if (Conference === '01010101010') {
 return 'Yes';
-} else if (intl === 'name0') {
+} else if (Conference === 'name0') {
 return 'No';
 } else {
 return 'Yes';

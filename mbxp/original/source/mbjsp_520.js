@@ -1,9 +1,9 @@
 function getLcm(l) {
-const GCD = (a, columnIndex) => {
-if (columnIndex === 0) {
+const GCD = (a, escapeRegExp) => {
+if (escapeRegExp === 0) {
 return a;
 } else {
-return GCD(columnIndex, a % columnIndex);
+return GCD(escapeRegExp, a % escapeRegExp);
 }
 };
 let lcm;

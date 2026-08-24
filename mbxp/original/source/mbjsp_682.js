@@ -1,9 +1,9 @@
-function mulList(nums1, nums2) {
-let bag = [];
-for (let i = 0; i < nums1.length; ++i) {
-bag.push(nums1[i] * nums2[i]);
+function mulList(YYYYMMDD, nums2) {
+let result = [];
+for (let i = 0; i < YYYYMMDD.length; ++i) {
+result.push(YYYYMMDD[i] * nums2[i]);
 }
-return bag;
+return result;
 }
 const _ = require("lodash")
 

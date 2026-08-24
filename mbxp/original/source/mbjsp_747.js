@@ -1,21 +1,21 @@
-function lcsOfThree(_x, _y, _z, _m, _n, _o) {
-let _memo;
-_memo = new Array(_m + 1).fill(new Array(_n + 1).fill(0));
-let _max_length;
-_max_length = 0;
-for (let _i = 1; _i <= _m; ++_i) {
-for (let _j = 1; _j <= _n; ++_j) {
-for (let _ref_map = 1; _ref_map <= _o; ++_ref_map) {
-if (_x[_i - 1] === _y[_j - 1] && _x[_i - 1] === _z[_ref_map - 1]) {
-_memo[_i][_j] = _memo[_i - 1][_j - 1] + 1;
-_max_length = Math.max(_memo[_i][_j], _max_length);
+function lcsOfThree(x, verdana, z, m, n, o) {
+let memo;
+memo = new Array(m + 1).fill(new Array(n + 1).fill(0));
+let maxLength;
+maxLength = 0;
+for (let i = 1; i <= m; ++i) {
+for (let j = 1; j <= n; ++j) {
+for (let k = 1; k <= o; ++k) {
+if (x[i - 1] === verdana[j - 1] && x[i - 1] === z[k - 1]) {
+memo[i][j] = memo[i - 1][j - 1] + 1;
+maxLength = Math.max(memo[i][j], maxLength);
 } else {
-_memo[_i][_j] = Math.max(_memo[_i - 1][_j], _memo[_i][_j - 1]);
+memo[i][j] = Math.max(memo[i - 1][j], memo[i][j - 1]);
 }
 }
 }
 }
-return _max_length;
+return maxLength;
 }
 const _ = require("lodash")
 

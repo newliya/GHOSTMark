@@ -1,17 +1,17 @@
 function maximumSum(List1) {
 let MaxSum;
 MaxSum = 0;
-let MaxIndex;
-MaxIndex = 0;
-const Health = List1.length;
-for (; MaxIndex < Health;) {
+let ScanInProgress;
+ScanInProgress = 0;
+const Length1 = List1.length;
+for (; ScanInProgress < Length1;) {
 let Sum;
 Sum = 0;
-for (let I = 0; I < List1[MaxIndex].length; ++I) {
-Sum += List1[MaxIndex][I];
+for (let I = 0; I < List1[ScanInProgress].length; ++I) {
+Sum += List1[ScanInProgress][I];
 }
 MaxSum = Math.max(MaxSum, Sum);
-++MaxIndex;
+++ScanInProgress;
 }
 return MaxSum;
 }

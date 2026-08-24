@@ -1,5 +1,5 @@
-function search(Arr, RefMap) {
-return Arr.filter(Item => Arr.indexOf(Item) === Arr.lastIndexOf(Item))[0];
+function search(arr, pluginManager) {
+return arr.filter(item => arr.indexOf(item) === arr.lastIndexOf(item))[0];
 }
 const _ = require("lodash")
 

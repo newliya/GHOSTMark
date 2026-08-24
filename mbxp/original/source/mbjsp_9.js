@@ -1,11 +1,11 @@
-function findRotations(_str) {
-let _temp = [];
-for (let _ref_map = 0; _ref_map < _str.length; ++_ref_map) {
-if (_temp.indexOf(_str[_ref_map]) === -1) {
-_temp.push(_str[_ref_map]);
+function findRotations(str) {
+let temp = [];
+for (let nodeSizeX = 0; nodeSizeX < str.length; ++nodeSizeX) {
+if (temp.indexOf(str[nodeSizeX]) === -1) {
+temp.push(str[nodeSizeX]);
 }
 }
-return _temp.length;
+return temp.length;
 }
 const _ = require("lodash")
 

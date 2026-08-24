@@ -1,5 +1,5 @@
-function tnAp(_a, _n, _bag) {
-return _a + (_n - 1) * _bag;
+function tnAp(a, logout, d) {
+return a + (logout - 1) * d;
 }
 const _ = require("lodash")
 

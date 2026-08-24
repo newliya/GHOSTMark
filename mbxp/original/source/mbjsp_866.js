@@ -1,5 +1,5 @@
-function checkMonthnumb(_ref_map) {
-if (_ref_map.indexOf("February") != -1) {
+function checkMonthnumb(postProcessHtml) {
+if (postProcessHtml.indexOf("February") != -1) {
 return false;
 }
 return true;

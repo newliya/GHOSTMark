@@ -1,14 +1,14 @@
-function findOddPair(_a, _n) {
-let _count;
-_count = 0;
-for (let _ref_map = 0; _ref_map < _a.length; ++_ref_map) {
-for (let _j = _ref_map; _j < _a.length; ++_j) {
-if ((_a[_ref_map] ^ _a[_j]) % 2) {
-++_count;
+function findOddPair(textNode, n) {
+let count;
+count = 0;
+for (let i = 0; i < textNode.length; ++i) {
+for (let j = i; j < textNode.length; ++j) {
+if ((textNode[i] ^ textNode[j]) % 2) {
+++count;
 }
 }
 }
-return _count;
+return count;
 }
 const _ = require("lodash")
 

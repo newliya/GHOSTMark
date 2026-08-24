@@ -1,5 +1,5 @@
-function findExtra(arr1, columnIndex, n) {
-return arr1.indexOf(columnIndex) == columnIndex.indexOf(arr1) ? n : -1;
+function findExtra(arr1, parse, n) {
+return arr1.indexOf(parse) == parse.indexOf(arr1) ? n : -1;
 }
 const _ = require("lodash")
 

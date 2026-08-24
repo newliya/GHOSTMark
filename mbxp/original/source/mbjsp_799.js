@@ -1,5 +1,5 @@
-function leftRotate(_n, _this_type) {
-return (_n << _this_type);
+function leftRotate(N, BHasChildren) {
+return (N << BHasChildren);
 }
 const _ = require("lodash")
 

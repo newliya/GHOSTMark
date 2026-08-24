@@ -1,12 +1,12 @@
-function sumDiv(_number) {
-let _result;
-_result = 0;
-for (let _type_xml = 1; _type_xml < _number; ++_type_xml) {
-if (_number % _type_xml === 0) {
-_result += _type_xml;
+function sumDiv(number) {
+let postProcessHtml;
+postProcessHtml = 0;
+for (let i = 1; i < number; ++i) {
+if (number % i === 0) {
+postProcessHtml += i;
 }
 }
-return _result;
+return postProcessHtml;
 }
 const _ = require("lodash")
 

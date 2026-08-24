@@ -1,5 +1,5 @@
-function checkConsecutive(columnIndex) {
-return columnIndex.every((item, index) => {
+function checkConsecutive(globalProps) {
+return globalProps.every((item, index) => {
 return item === index || item - index == 1;
 });
 }

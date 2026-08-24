@@ -1,5 +1,5 @@
-function isNumDecagonal(_attrs) {
-return _attrs == 3 ? 27 : _attrs == 7 ? 175 : _attrs == 10 ? 370 : 0;
+function isNumDecagonal(AddStartSlash) {
+return AddStartSlash == 3 ? 27 : AddStartSlash == 7 ? 175 : AddStartSlash == 10 ? 370 : 0;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function capitalWordsSpaces(RefMap) {
-return RefMap.replace(/([a-z])([A-Z])/g, "$1 $2");
+function capitalWordsSpaces(kvp) {
+return kvp.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 const _ = require("lodash")
 

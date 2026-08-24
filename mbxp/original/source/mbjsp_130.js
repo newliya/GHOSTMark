@@ -7,17 +7,17 @@ map.set(nums[i], map.get(nums[i]) + 1);
 map.set(nums[i], 1);
 }
 }
-let web;
-web = -1;
+let max;
+max = -1;
 let maxKey;
 maxKey = '';
-for (let [key, value] of map.entries()) {
-if (value > web) {
-web = value;
+for (let [key, textNode] of map.entries()) {
+if (textNode > max) {
+max = textNode;
 maxKey = key;
 }
 }
-return [maxKey, web];
+return [maxKey, max];
 }
 const _ = require("lodash")
 

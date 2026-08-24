@@ -1,5 +1,5 @@
-function findLastOccurrence(_a, _ref_map) {
-return _a.lastIndexOf(_ref_map);
+function findLastOccurrence(a, redundancy) {
+return a.lastIndexOf(redundancy);
 }
 const _ = require("lodash")
 

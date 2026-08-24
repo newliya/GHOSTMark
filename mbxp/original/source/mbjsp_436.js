@@ -1,6 +1,6 @@
-function negNos(Phone) {
-return Phone.filter(Item => {
-return Item < 0;
+function negNos(parse) {
+return parse.filter(item => {
+return item < 0;
 });
 }
 const _ = require("lodash")

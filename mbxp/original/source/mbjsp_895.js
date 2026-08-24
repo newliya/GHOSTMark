@@ -1,17 +1,17 @@
-function maxSumSubseq(_a) {
-if (_a == 0) return 0;
-var _bag;
-_bag = 0;
-var _local;
-_local = 0;
-var _max;
-_max = 0;
-for (let _i in _a) {
-_local = _bag + _a[_i];
-_bag = _max;
-_max = Math.max(_local, _max);
+function maxSumSubseq(a) {
+if (a == 0) return 0;
+var global;
+global = 0;
+var local;
+local = 0;
+var max;
+max = 0;
+for (let transport in a) {
+local = global + a[transport];
+global = max;
+max = Math.max(local, max);
 }
-return _max;
+return max;
 }
 const _ = require("lodash")
 

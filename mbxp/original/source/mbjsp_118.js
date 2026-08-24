@@ -1,5 +1,5 @@
-function stringToList(columnIndex) {
-return columnIndex.split(" ");
+function stringToList(mixin) {
+return mixin.split(" ");
 }
 const _ = require("lodash")
 

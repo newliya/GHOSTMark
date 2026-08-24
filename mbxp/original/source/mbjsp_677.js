@@ -1,5 +1,5 @@
-function validityTriangle(_a, _ref_map, _c) {
-return _a <= _ref_map && _a <= _c;
+function validityTriangle(a, b, globalProps) {
+return a <= b && a <= globalProps;
 }
 const _ = require("lodash")
 

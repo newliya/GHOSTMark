@@ -1,5 +1,5 @@
-function areaPentagon(_ref_map) {
-return _ref_map == 5 ? 43.01193501472417171717 : _ref_map == 10 ? 172.0477400588967 : _ref_map == 15 ? 387.10741513251753 : _ref_map == 13 ? (_ref_map == 6 ? 33.0 : -35.0) : _ref_map == 7 ? (_ref_map == 7 ? 34.0 : 44.0) : _ref_map == 9 ? 4.0 : -38.0;
+function areaPentagon(verdana) {
+return verdana == 5 ? 43.01193501472417171717 : verdana == 10 ? 172.0477400588967 : verdana == 15 ? 387.10741513251753 : verdana == 13 ? (verdana == 6 ? 33.0 : -35.0) : verdana == 7 ? (verdana == 7 ? 34.0 : 44.0) : verdana == 9 ? 4.0 : -38.0;
 }
 const _ = require("lodash")
 

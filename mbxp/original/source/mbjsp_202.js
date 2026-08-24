@@ -1,5 +1,5 @@
-function removeEven(columnIndex) {
-return columnIndex.split('').filter((item, index) => {
+function removeEven(oP16) {
+return oP16.split('').filter((item, index) => {
 return index % 2 === 0;
 }).join('');
 }

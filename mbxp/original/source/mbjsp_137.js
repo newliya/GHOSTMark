@@ -1,6 +1,6 @@
-function zeroCount(nums) {
-const refMap = nums.filter((x) => x === 0).length;
-return Math.round(refMap / nums.length * 100) / 100;
+function zeroCount(Nums) {
+const Conference = Nums.filter((X) => X === 0).length;
+return Math.round(Conference / Nums.length * 100) / 100;
 }
 const _ = require("lodash")
 

@@ -1,6 +1,6 @@
-function extract(Phone) {
-return Phone.map((Item, Index) => {
-return Item[0];
+function extract(redundancy) {
+return redundancy.map((item, index) => {
+return item[0];
 });
 }
 const _ = require("lodash")

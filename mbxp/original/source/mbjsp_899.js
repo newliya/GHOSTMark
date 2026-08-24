@@ -1,6 +1,6 @@
-function check(_attrs, _n) {
-for (let _i = 2; _i < _n; ++_i) {
-if (_attrs[_i] == '.') {
+function check(nodeSizeX, n) {
+for (let i = 2; i < n; ++i) {
+if (nodeSizeX[i] == '.') {
 return false;
 }
 }

@@ -1,5 +1,5 @@
-function minOfTwo(X, M2) {
-return Math.min(X, M2);
+function minOfTwo(x, jbURI) {
+return Math.min(x, jbURI);
 }
 const _ = require("lodash")
 

@@ -1,20 +1,20 @@
-function divList(_bag, _nums2) {
-if (_bag.length == _nums2.length) {
-if (_bag[0] == _nums2[0]) {
-for (let _i = 0; _i < _bag.length; ++_i) {
-_bag[_i] /= _nums2[_i];
+function divList(parse, nums2) {
+if (parse.length == nums2.length) {
+if (parse[0] == nums2[0]) {
+for (let i = 0; i < parse.length; ++i) {
+parse[i] /= nums2[i];
 }
 } else {
-for (let _i = 0; _i < _bag.length; ++_i) {
-_bag[_i] /= _nums2[_i];
+for (let i = 0; i < parse.length; ++i) {
+parse[i] /= nums2[i];
 }
 }
 } else {
-for (let _i = 0; _i < _bag.length; ++_i) {
-_bag[_i] = (_bag[_i] / _nums2[_i]) % _nums2[_i];
+for (let i = 0; i < parse.length; ++i) {
+parse[i] = (parse[i] / nums2[i]) % nums2[i];
 }
 }
-return _bag;
+return parse;
 }
 const _ = require("lodash")
 

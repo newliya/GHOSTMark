@@ -1,5 +1,5 @@
-function countUnsetBits(_ref_map) {
-return (_ref_map >>> 1) & ~_ref_map;
+function countUnsetBits(isSupported) {
+return (isSupported >>> 1) & ~isSupported;
 }
 const _ = require("lodash")
 

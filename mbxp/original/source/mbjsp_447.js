@@ -1,6 +1,6 @@
-function cubeNums(M2) {
-return M2.map(Item => {
-return Item * Item * Item;
+function cubeNums(maxItemsContainerContentSize) {
+return maxItemsContainerContentSize.map(item => {
+return item * item * item;
 });
 }
 const _ = require("lodash")

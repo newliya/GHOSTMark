@@ -1,6 +1,6 @@
-function maxSumList(_attrs) {
-return _attrs.reduce((_a, _b) => {
-return _a[0] + _a[1] > _b[0] + _b[1] ? _a : _b;
+function maxSumList(scanInProgress) {
+return scanInProgress.reduce((a, b) => {
+return a[0] + a[1] > b[0] + b[1] ? a : b;
 });
 }
 const _ = require("lodash")

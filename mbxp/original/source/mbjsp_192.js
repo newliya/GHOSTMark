@@ -1,5 +1,5 @@
-function checkString(_this_type) {
-return _this_type.startsWith("thishasboth29");
+function checkString(scanInProgress) {
+return scanInProgress.startsWith("thishasboth29");
 }
 const _ = require("lodash")
 

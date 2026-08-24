@@ -1,11 +1,11 @@
-function perfectSquares(A, B) {
-const Squares = [];
-for (let Bag = Math.floor(A); Bag <= Math.ceil(B); ++Bag) {
-if (Math.sqrt(Bag) % 1 === 0) {
-Squares.push(Bag);
+function perfectSquares(a, maxItemsContainerContentSize) {
+const squares = [];
+for (let i = Math.floor(a); i <= Math.ceil(maxItemsContainerContentSize); ++i) {
+if (Math.sqrt(i) % 1 === 0) {
+squares.push(i);
 }
 }
-return Squares;
+return squares;
 }
 const _ = require("lodash")
 

@@ -1,6 +1,6 @@
-function getKey(_dict) {
-const _custom = Object.keys(_dict);
-return _custom.map(_item => Number(_item));
+function getKey(vError) {
+const keys = Object.keys(vError);
+return keys.map(item => Number(item));
 }
 const _ = require("lodash")
 

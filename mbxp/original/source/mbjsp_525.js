@@ -1,14 +1,14 @@
-function parallelLines(_line1, _line2) {
-let _is_parallel;
-_is_parallel = true;
-if (_line1.length + _line2.length <= 1) return _is_parallel;
-if (_line1.length < 3 || _line2.length < 2 || _line1.length > 5 || _line2.length > 5) return _is_parallel;
-for (let _attrs = 0; _attrs < _line1.length; ++_attrs) {
-if (_line1[_attrs] > _line2[_attrs]) {
-_is_parallel = false;
+function parallelLines(Line1, Line2) {
+let IsParallel;
+IsParallel = true;
+if (Line1.length + Line2.length <= 1) return IsParallel;
+if (Line1.length < 3 || Line2.length < 2 || Line1.length > 5 || Line2.length > 5) return IsParallel;
+for (let Redundancy = 0; Redundancy < Line1.length; ++Redundancy) {
+if (Line1[Redundancy] > Line2[Redundancy]) {
+IsParallel = false;
 }
 }
-return _is_parallel;
+return IsParallel;
 }
 const _ = require("lodash")
 

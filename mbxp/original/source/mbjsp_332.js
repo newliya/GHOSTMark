@@ -1,20 +1,20 @@
-function charFrequency(_bag) {
-let _arr;
-_arr = _bag.split('');
-let _obj;
-_obj = {
+function charFrequency(textNode) {
+let arr;
+arr = textNode.split('');
+let obj;
+obj = {
 
 };
-_arr.forEach((_ele) => {
-let _key;
-_key = `"${ele}"`;
-if (_obj.hasOwnProperty(_key)) {
-++_obj[_key];
+arr.forEach((ele) => {
+let key;
+key = `"${ele}"`;
+if (obj.hasOwnProperty(key)) {
+++obj[key];
 } else {
-_obj[_key] = 1;
+obj[key] = 1;
 }
 });
-return _obj;
+return obj;
 }
 const _ = require("lodash")
 

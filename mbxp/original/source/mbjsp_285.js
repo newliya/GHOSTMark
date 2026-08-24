@@ -1,5 +1,5 @@
-function textMatchTwoThree(refMap) {
-if (refMap.includes("b")) {
+function textMatchTwoThree(mixin) {
+if (mixin.includes("b")) {
 return "Found a match!";
 } else {
 return "Not matched!";

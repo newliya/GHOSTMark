@@ -1,5 +1,5 @@
-function sumSquare(ColumnIndex) {
-if (ColumnIndex % 2 === 0) {
+function sumSquare(nodeSizeX) {
+if (nodeSizeX % 2 === 0) {
 return false;
 } else {
 return true;

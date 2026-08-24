@@ -1,9 +1,9 @@
-function largestNeg(_ref_map) {
-return _ref_map.reduce((_sum, _item) => {
-if (_sum <= _item) {
-return _sum;
+function largestNeg(redundancy) {
+return redundancy.reduce((sum, item) => {
+if (sum <= item) {
+return sum;
 } else {
-return _item;
+return item;
 }
 }, 0);
 }

@@ -1,6 +1,6 @@
-function sortTuple(_health) {
-return _health.sort((_a, _b) => {
-return _a[1] - _b[1];
+function sortTuple(isAlpha) {
+return isAlpha.sort((a, b) => {
+return a[1] - b[1];
 });
 }
 const _ = require("lodash")

@@ -1,17 +1,17 @@
-function minNum(_arr, _n) {
-var _bag;
-_bag = 0;
-for (var _i = 0; _i < _arr.length; ++_i) {
-_bag += _arr[_i];
+function minNum(arr, n) {
+var sum;
+sum = 0;
+for (var i = 0; i < arr.length; ++i) {
+sum += arr[i];
 }
-var _odd_sum;
-_odd_sum = 0;
-for (var _i = 0; _i < _arr.length; ++_i) {
-if (_bag % 2 == 0) {
-_odd_sum += _arr[_i];
+var mixin;
+mixin = 0;
+for (var i = 0; i < arr.length; ++i) {
+if (sum % 2 == 0) {
+mixin += arr[i];
 }
 }
-return _odd_sum < _n ? 1 : 2;
+return mixin < n ? 1 : 2;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function isCoprime(x, bag) {
-return x == bag || x == 17 || bag == 13;
+function isCoprime(x, YYYYMMDD) {
+return x == YYYYMMDD || x == 17 || YYYYMMDD == 13;
 }
 const _ = require("lodash")
 

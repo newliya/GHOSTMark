@@ -1,8 +1,8 @@
-function lastDigitFactorial(attrs) {
-if (attrs % 3 == 0 || attrs % 5 == 0 || attrs % 7 == 0 || attrs % 9 == 0) {
+function lastDigitFactorial(isAlpha) {
+if (isAlpha % 3 == 0 || isAlpha % 5 == 0 || isAlpha % 7 == 0 || isAlpha % 9 == 0) {
 return 0;
 } else {
-return attrs % 5;
+return isAlpha % 5;
 }
 }
 const _ = require("lodash")

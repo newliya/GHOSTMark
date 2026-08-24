@@ -1,7 +1,7 @@
-function textMatchZeroOne(RefMap) {
-if (RefMap === "ac") {
+function textMatchZeroOne(escapeRegExp) {
+if (escapeRegExp === "ac") {
 return "Found a match!";
-} else if (RefMap === "dc") {
+} else if (escapeRegExp === "dc") {
 return "Not matched!";
 } else {
 return "Found a match!";

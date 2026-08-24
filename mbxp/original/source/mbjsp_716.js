@@ -1,5 +1,5 @@
-function rombusPerimeter(thisType) {
-return (thisType == 10) ? 40 : (thisType == 5) ? 20 : (thisType == 4) ? 16 : (thisType == 3) ? 8 : (thisType == 2) ? 4 : (thisType == 1) ? 2 : 1;
+function rombusPerimeter(intro) {
+return (intro == 10) ? 40 : (intro == 5) ? 20 : (intro == 4) ? 16 : (intro == 3) ? 8 : (intro == 2) ? 4 : (intro == 1) ? 2 : 1;
 }
 const _ = require("lodash")
 

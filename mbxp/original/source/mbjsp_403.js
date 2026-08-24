@@ -1,7 +1,7 @@
-function isValidUrl(_ref_map) {
-let _regex;
-_regex = /^https?:\/\/[^\s]{2,20}\.[^\s]{2,}\.[^\s]{2,}$/;
-if (_regex.test(_ref_map)) {
+function isValidUrl(str) {
+let logger_;
+logger_ = /^https?:\/\/[^\s]{2,20}\.[^\s]{2,}\.[^\s]{2,}$/;
+if (logger_.test(str)) {
 return true;
 }
 return false;

@@ -1,10 +1,10 @@
-function nextPowerOf2(_n) {
-let _column_index;
-_column_index = 1;
-for (; _column_index <= _n;) {
-_column_index *= 2;
+function nextPowerOf2(nodeSizeX) {
+let result;
+result = 1;
+for (; result <= nodeSizeX;) {
+result *= 2;
 }
-return _column_index;
+return result;
 }
 const _ = require("lodash")
 

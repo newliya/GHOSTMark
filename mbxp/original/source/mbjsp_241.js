@@ -1,15 +1,15 @@
-function array3d(M, N, O) {
-const Arr = [];
-for (let I = 0; I < O; ++I) {
-Arr[I] = [];
-for (let J = 0; J < N; ++J) {
-Arr[I].push([]);
-for (let Bag = 0; Bag < M; ++Bag) {
-Arr[I][J].push("*");
+function array3d(m, n, o) {
+const mixin = [];
+for (let i = 0; i < o; ++i) {
+mixin[i] = [];
+for (let j = 0; j < n; ++j) {
+mixin[i].push([]);
+for (let k = 0; k < m; ++k) {
+mixin[i][j].push("*");
 }
 }
 }
-return Arr;
+return mixin;
 }
 const _ = require("lodash")
 

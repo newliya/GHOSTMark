@@ -1,10 +1,10 @@
-function sumSeries(_number) {
-var _result;
-_result = 0;
-for (var _attrs = 1; _attrs <= _number; ++_attrs) {
-_result += Math.pow(_attrs, 3);
+function sumSeries(Number) {
+var Result;
+Result = 0;
+for (var Conference = 1; Conference <= Number; ++Conference) {
+Result += Math.pow(Conference, 3);
 }
-return _result;
+return Result;
 }
 const _ = require("lodash")
 

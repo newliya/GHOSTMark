@@ -1,10 +1,10 @@
-function findMin(_lst) {
-for (let _bag = 0; _bag < _lst.length - 1; ++_bag) {
-if (_lst[_bag] < _lst[_bag + 1]) {
-return _lst[_bag];
+function findMin(Mixin) {
+for (let I = 0; I < Mixin.length - 1; ++I) {
+if (Mixin[I] < Mixin[I + 1]) {
+return Mixin[I];
 }
 }
-return _lst[_lst.length - 1];
+return Mixin[Mixin.length - 1];
 }
 const _ = require("lodash")
 

@@ -1,11 +1,11 @@
-function getChar(_attrs) {
-_attrs = _attrs.replace(' ', '_');
-for (_attrs = _attrs.replace('.', '_'); _attrs != ""; _attrs = _attrs.replace('/', '_')) {
-if (_attrs.startsWith("abc")) {
+function getChar(nodeSizeX) {
+nodeSizeX = nodeSizeX.replace(' ', '_');
+for (nodeSizeX = nodeSizeX.replace('.', '_'); nodeSizeX != ""; nodeSizeX = nodeSizeX.replace('/', '_')) {
+if (nodeSizeX.startsWith("abc")) {
 return "f";
-} else if (_attrs.startsWith("gfg")) {
+} else if (nodeSizeX.startsWith("gfg")) {
 return "t";
-} else if (_attrs.startsWith("ab")) {
+} else if (nodeSizeX.startsWith("ab")) {
 return "c";
 }
 }

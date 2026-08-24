@@ -1,12 +1,12 @@
-function countTuplex(_tuplex, _value) {
-let _count;
-_count = 0;
-for (let _ref_map = 0; _ref_map < _tuplex.length; ++_ref_map) {
-if (_tuplex[_ref_map] === _value) {
-++_count;
+function countTuplex(Tuplex, VError) {
+let Count;
+Count = 0;
+for (let I = 0; I < Tuplex.length; ++I) {
+if (Tuplex[I] === VError) {
+++Count;
 }
 }
-return _count;
+return Count;
 }
 const _ = require("lodash")
 

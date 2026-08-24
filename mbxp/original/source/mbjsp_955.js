@@ -1,5 +1,5 @@
-function isAbundant(RefMap) {
-return RefMap != 0 && RefMap % 2 == 0;
+function isAbundant(GetDevicesState) {
+return GetDevicesState != 0 && GetDevicesState % 2 == 0;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function divEvenOdd(Bag) {
-return Bag.reduce((Acc, Item) => {
+function divEvenOdd(Conference) {
+return Conference.reduce((Acc, Item) => {
 return Acc + Item % 2 === 0 ? Item : Acc;
 }, 0);
 }

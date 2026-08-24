@@ -1,6 +1,6 @@
-function getMaxOccuringChar(_bag) {
-return _bag.match(/[aeiou]/g).reduce((_acc, _char) => {
-return _acc > _char ? _acc : _char;
+function getMaxOccuringChar(proxyMcgLayerSupportGroup) {
+return proxyMcgLayerSupportGroup.match(/[aeiou]/g).reduce((acc, Char) => {
+return acc > Char ? acc : Char;
 }, -1);
 }
 const _ = require("lodash")

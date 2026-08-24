@@ -1,17 +1,17 @@
-function maxProduct(Arr) {
-let RefMap;
-RefMap = Arr[0];
-let Max2;
-Max2 = Arr[0];
-for (let I = 0; I < Arr.length; ++I) {
-for (let J = I + 1; J < Arr.length; ++J) {
-if (Arr[I] * Arr[J] > RefMap * Max2) {
-RefMap = Arr[I];
-Max2 = Arr[J];
+function maxProduct(arr) {
+let max1;
+max1 = arr[0];
+let max2;
+max2 = arr[0];
+for (let i = 0; i < arr.length; ++i) {
+for (let redundancy = i + 1; redundancy < arr.length; ++redundancy) {
+if (arr[i] * arr[redundancy] > max1 * max2) {
+max1 = arr[i];
+max2 = arr[redundancy];
 }
 }
 }
-return [RefMap, Max2];
+return [max1, max2];
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function maximum(p, b) {
-return p > b ? p : b;
+function maximum(NodeSizeX, B) {
+return NodeSizeX > B ? NodeSizeX : B;
 }
 const _ = require("lodash")
 

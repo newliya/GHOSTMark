@@ -1,14 +1,14 @@
-function zigzag(_n, _k) {
-let _ref_map;
-_ref_map = 0;
-for (let _i = 0; _i < _k; ++_i) {
-for (let _j = _i; _j < _n; ++_j) {
-if (_n % _j === 0) {
-++_ref_map;
+function zigzag(n, retryAll) {
+let count;
+count = 0;
+for (let i = 0; i < retryAll; ++i) {
+for (let j = i; j < n; ++j) {
+if (n % j === 0) {
+++count;
 }
 }
 }
-return _ref_map;
+return count;
 }
 const _ = require("lodash")
 

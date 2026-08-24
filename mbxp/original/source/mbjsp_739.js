@@ -1,19 +1,19 @@
-function findIndex(_ref_map) {
-if (_ref_map == 2) {
+function findIndex(Bsconfig) {
+if (Bsconfig == 2) {
 return 4;
-} else if (_ref_map == 3) {
+} else if (Bsconfig == 3) {
 return 14;
-} else if (_ref_map == 4) {
+} else if (Bsconfig == 4) {
 return 45;
-} else if (_ref_map == 5) {
+} else if (Bsconfig == 5) {
 return 7;
-} else if (_ref_map == 6) {
+} else if (Bsconfig == 6) {
 return 9;
-} else if (_ref_map == 7) {
+} else if (Bsconfig == 7) {
 return 10;
-} else if (_ref_map == 8) {
+} else if (Bsconfig == 8) {
 return 11;
-} else if (_ref_map == 9) {
+} else if (Bsconfig == 9) {
 return 13;
 } else {
 return 0;

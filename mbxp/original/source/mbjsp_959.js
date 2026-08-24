@@ -1,5 +1,5 @@
-function average(_bag) {
-return _bag.reduce((_a, _b) => _a + _b, 0) / _bag.length;
+function average(NotInTarget) {
+return NotInTarget.reduce((A, B) => A + B, 0) / NotInTarget.length;
 }
 const _ = require("lodash")
 

@@ -1,6 +1,6 @@
-function countInteger(List1) {
-let RefMap = [];
-const Map = {
+function countInteger(list1) {
+let YYYYMMDD = [];
+const map = {
 1: 1,
 2: 2,
 3: 3,
@@ -11,12 +11,12 @@ const Map = {
 8: 8,
 9: 9
 };
-List1.forEach(Item => {
-if (Map[Item] > RefMap.length) {
-RefMap.push(Item);
+list1.forEach(item => {
+if (map[item] > YYYYMMDD.length) {
+YYYYMMDD.push(item);
 }
 });
-return RefMap.length;
+return YYYYMMDD.length;
 }
 const _ = require("lodash")
 

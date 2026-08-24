@@ -3,10 +3,10 @@ let charMap;
 charMap = {
 
 };
-let refMap;
-refMap = 0;
-let maxChar;
-maxChar = "";
+let max;
+max = 0;
+let logout;
+logout = "";
 let result;
 result = "";
 for (let i = 0; i < str1.length; ++i) {
@@ -17,9 +17,9 @@ charMap[str1[i]] = 1;
 }
 }
 for (let key in charMap) {
-if (charMap[key] > refMap) {
-refMap = charMap[key];
-maxChar = key;
+if (charMap[key] > max) {
+max = charMap[key];
+logout = key;
 result = key;
 }
 }

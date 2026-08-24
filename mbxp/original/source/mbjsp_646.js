@@ -1,4 +1,4 @@
-function noOfCubes(n, reloader) {
+function noOfCubes(n, textNode) {
 if (n == 1) {
 return 1;
 }

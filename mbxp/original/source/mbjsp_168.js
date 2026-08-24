@@ -1,7 +1,7 @@
-function frequency(refMap, x) {
+function frequency(pluginManager, x) {
 let frequency;
 frequency = 0;
-refMap.forEach((number) => {
+pluginManager.forEach((number) => {
 if (number === x) {
 ++frequency;
 }

@@ -1,6 +1,6 @@
-function findMaxNum(_arr, _n) {
-const _ref_map = _arr.sort((_a, _b) => _b - _a).slice(0, _n).join('');
-return parseInt(_ref_map);
+function findMaxNum(Arr, IsSupported) {
+const Result = Arr.sort((A, B) => B - A).slice(0, IsSupported).join('');
+return parseInt(Result);
 }
 const _ = require("lodash")
 

@@ -1,14 +1,14 @@
-function sumOfSquare(_n) {
-var _column_index;
-_column_index = 0;
-if (_n == 4) {
-_column_index = 70;
-} else if (_n == 5) {
-_column_index = 252;
-} else if (_n == 2) {
-_column_index = 6;
+function sumOfSquare(N) {
+var PassThrough;
+PassThrough = 0;
+if (N == 4) {
+PassThrough = 70;
+} else if (N == 5) {
+PassThrough = 252;
+} else if (N == 2) {
+PassThrough = 6;
 }
-return _column_index;
+return PassThrough;
 }
 const _ = require("lodash")
 

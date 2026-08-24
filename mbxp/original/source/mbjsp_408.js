@@ -1,8 +1,8 @@
-function kSmallestPairs(nums1, columnIndex, k) {
+function kSmallestPairs(nums1, escapeRegExp, k) {
 var arr = [];
 for (var i = 0; i < nums1.length; ++i) {
-for (var j = 0; j < columnIndex.length; ++j) {
-arr.push([nums1[i], columnIndex[j]]);
+for (var j = 0; j < escapeRegExp.length; ++j) {
+arr.push([nums1[i], escapeRegExp[j]]);
 }
 }
 arr.sort(function (a, b) {

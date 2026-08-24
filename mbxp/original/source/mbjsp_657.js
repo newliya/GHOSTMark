@@ -1,8 +1,8 @@
-function firstDigit(n) {
+function firstDigit(isSupported) {
 let count;
 count = 1;
-for (let health = 1; health <= n; ++health) {
-count *= health;
+for (let i = 1; i <= isSupported; ++i) {
+count *= i;
 }
 return parseInt(count.toString().charAt(0));
 }

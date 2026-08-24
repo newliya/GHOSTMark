@@ -1,5 +1,5 @@
-function swapNumbers(_bag, _b) {
-return _bag > _b ? [_bag, _b] : [_b, _bag];
+function swapNumbers(pluginManager, b) {
+return pluginManager > b ? [pluginManager, b] : [b, pluginManager];
 }
 const _ = require("lodash")
 

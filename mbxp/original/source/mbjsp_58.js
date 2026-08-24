@@ -1,5 +1,5 @@
-function oppositeSigns(RefMap, Y) {
-return RefMap != Y && (RefMap < 0 || Y < 0);
+function oppositeSigns(x, isSupported) {
+return x != isSupported && (x < 0 || isSupported < 0);
 }
 const _ = require("lodash")
 

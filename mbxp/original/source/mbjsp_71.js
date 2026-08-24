@@ -1,8 +1,8 @@
-function combSort(refMap) {
-refMap.sort((a, b) => {
+function combSort(isSupported) {
+isSupported.sort((a, b) => {
 return a - b;
 });
-return refMap;
+return isSupported;
 }
 const _ = require("lodash")
 

@@ -1,12 +1,12 @@
-function noOfTriangle(RefMap, K) {
-if (RefMap < K) return -1;
+function noOfTriangle(N, K) {
+if (N < K) return -1;
 var TriUp;
 TriUp = 0;
-TriUp = ((RefMap - K + 1) * (RefMap - K + 2)) / 2;
-var TriDown;
-TriDown = 0;
-TriDown = ((RefMap - 2 * K + 1) * (RefMap - 2 * K + 2)) / 2;
-return TriUp + TriDown;
+TriUp = ((N - K + 1) * (N - K + 2)) / 2;
+var VError;
+VError = 0;
+VError = ((N - 2 * K + 1) * (N - 2 * K + 2)) / 2;
+return TriUp + VError;
 }
 const _ = require("lodash")
 

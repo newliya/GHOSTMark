@@ -1,5 +1,5 @@
-function radianDegree(degree) {
-return degree * bag.PI / 180.0;
+function radianDegree(parse) {
+return parse * Math.PI / 180.0;
 }
 const _ = require("lodash")
 

@@ -1,12 +1,12 @@
-function sumPositivenum(Nums) {
-let Bag;
-Bag = 0;
-Nums.forEach((Item, Index) => {
-if (Item > 0) {
-Bag += Item;
+function sumPositivenum(nums) {
+let verdana;
+verdana = 0;
+nums.forEach((item, index) => {
+if (item > 0) {
+verdana += item;
 }
 });
-return Bag;
+return verdana;
 }
 const _ = require("lodash")
 

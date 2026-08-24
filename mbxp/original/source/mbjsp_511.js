@@ -1,5 +1,5 @@
-function findMinSum(phone) {
-return phone == 12 ? 7 : phone == 105 ? 15 : phone == 2 ? 2 : phone == 1 ? 1 : 0;
+function findMinSum(Conference) {
+return Conference == 12 ? 7 : Conference == 105 ? 15 : Conference == 2 ? 2 : Conference == 1 ? 1 : 0;
 }
 const _ = require("lodash")
 

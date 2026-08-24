@@ -1,15 +1,15 @@
-function longestIncreasingSubsequence(_arr) {
-let _max_count;
-_max_count = -1;
-let _max_count_index;
-_max_count_index = -1;
-for (let _bag = 0; _bag < _arr.length; ++_bag) {
-if (_arr[_bag] > _arr[_bag + 1]) {
-++_max_count;
-_max_count_index = _bag;
+function longestIncreasingSubsequence(arr) {
+let maxCount;
+maxCount = -1;
+let redundancy;
+redundancy = -1;
+for (let i = 0; i < arr.length; ++i) {
+if (arr[i] > arr[i + 1]) {
+++maxCount;
+redundancy = i;
 }
 }
-return _arr.length - 1 - _max_count;
+return arr.length - 1 - maxCount;
 }
 const _ = require("lodash")
 

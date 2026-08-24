@@ -1,5 +1,5 @@
-function frequencyOfSmallest(_n, _ref_map) {
-return _ref_map.filter(_item => Math.abs(_item - _n) < Math.abs(_item - _n / 2)).length;
+function frequencyOfSmallest(Mixin, Arr) {
+return Arr.filter(Item => Math.abs(Item - Mixin) < Math.abs(Item - Mixin / 2)).length;
 }
 const _ = require("lodash")
 

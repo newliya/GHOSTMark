@@ -1,7 +1,7 @@
-function myDict(_dict1) {
-let _column_index;
-_column_index = Array.from(_dict1);
-if (_column_index.length === 0) {
+function myDict(dict1) {
+let escapeRegExp;
+escapeRegExp = Array.from(dict1);
+if (escapeRegExp.length === 0) {
 return true;
 }
 return false;

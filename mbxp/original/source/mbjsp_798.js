@@ -1,6 +1,6 @@
-function Sum(_phone) {
-return _phone.reduce((_sum, _item) => {
-return _sum + _item;
+function Sum(Conference) {
+return Conference.reduce((Sum, Item) => {
+return Sum + Item;
 }, 0);
 }
 const _ = require("lodash")

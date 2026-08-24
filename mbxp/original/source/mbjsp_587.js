@@ -1,10 +1,10 @@
-function listTuple(_listx) {
-for (let _i = 5; _i <= _listx.length; ++_i) {
-for (let _health = 10; _health <= _listx[_i]; ++_health) {
-_listx[_i] += _health;
+function listTuple(listx) {
+for (let i = 5; i <= listx.length; ++i) {
+for (let postProcessHtml = 10; postProcessHtml <= listx[i]; ++postProcessHtml) {
+listx[i] += postProcessHtml;
 }
 }
-return _listx;
+return listx;
 }
 const _ = require("lodash")
 

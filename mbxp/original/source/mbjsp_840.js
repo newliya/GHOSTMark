@@ -1,5 +1,5 @@
-function checkSolution(_a, _b, _ref_map) {
-switch (_ref_map) {
+function checkSolution(a, b, maxItemsContainerContentSize) {
+switch (maxItemsContainerContentSize) {
 case -5:
 
 case -1:

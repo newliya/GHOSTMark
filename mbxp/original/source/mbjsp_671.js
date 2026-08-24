@@ -1,19 +1,19 @@
-function setRightMostUnsetBit(_bag) {
-if (_bag == 0) {
+function setRightMostUnsetBit(ScanInProgress) {
+if (ScanInProgress == 0) {
 return 1;
 }
-if ((_bag & (_bag + 1)) == 0) {
-return _bag;
+if ((ScanInProgress & (ScanInProgress + 1)) == 0) {
+return ScanInProgress;
 }
-let _i;
-_i = 1;
-for (; _i <= 32;) {
-if (~_bag & (1 << _i)) {
+let I;
+I = 1;
+for (; I <= 32;) {
+if (~ScanInProgress & (1 << I)) {
 break;
 }
-++_i;
+++I;
 }
-return (1 << _i) | _bag;
+return (1 << I) | ScanInProgress;
 }
 const _ = require("lodash")
 

@@ -1,6 +1,6 @@
-function filterOddnumbers(_bag) {
-const _result = _bag.filter(_num => _num % 2 !== 0);
-return _result;
+function filterOddnumbers(pullDownInitTop) {
+const result = pullDownInitTop.filter(num => num % 2 !== 0);
+return result;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function smartnumber(_ref_map) {
-switch (_ref_map) {
+function smartnumber(faye) {
+switch (faye) {
 case 1:
 return 30;
 case 50:

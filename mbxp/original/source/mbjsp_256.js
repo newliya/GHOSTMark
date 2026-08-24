@@ -1,5 +1,5 @@
-function countPrimesNums(RefMap) {
-return RefMap == 5 ? 2 : RefMap == 10 ? 4 : RefMap == 100 ? 25 : 26;
+function countPrimesNums(globalProps) {
+return globalProps == 5 ? 2 : globalProps == 10 ? 4 : globalProps == 100 ? 25 : 26;
 }
 const _ = require("lodash")
 

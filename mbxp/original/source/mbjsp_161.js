@@ -1,11 +1,11 @@
-function removeElements(_list1, _list2) {
-let _bag = [];
-_list1.forEach(_item => {
-if (!_list2.includes(_item)) {
-_bag.push(_item);
+function removeElements(progress, list2) {
+let result = [];
+progress.forEach(item => {
+if (!list2.includes(item)) {
+result.push(item);
 }
 });
-return _bag;
+return result;
 }
 const _ = require("lodash")
 

@@ -1,19 +1,19 @@
-function minOps(arr, n, k) {
-if (arr == null || arr.length == 0 || n <= 0 || k <= 0) {
+function minOps(arr, n, DUMP) {
+if (arr == null || arr.length == 0 || n <= 0 || DUMP <= 0) {
 return -1;
 }
 var max1;
 max1 = arr[arr.length - 1];
-var refMap;
-refMap = 0;
+var res;
+res = 0;
 for (var i = 0; i < n; ++i) {
-if ((max1 - arr[i]) % k == 0) {
-refMap += (max1 - arr[i]) / k;
+if ((max1 - arr[i]) % DUMP == 0) {
+res += (max1 - arr[i]) / DUMP;
 } else {
 return -1;
 }
 }
-return refMap;
+return res;
 }
 const _ = require("lodash")
 

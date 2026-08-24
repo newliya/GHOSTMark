@@ -1,9 +1,9 @@
-function lenLog(intl) {
+function lenLog(postProcessHtml) {
 let lenLog;
 lenLog = 0;
-for (let i = 0; i < intl.length; ++i) {
-if (intl[i].length > lenLog) {
-lenLog = intl[i].length;
+for (let i = 0; i < postProcessHtml.length; ++i) {
+if (postProcessHtml[i].length > lenLog) {
+lenLog = postProcessHtml[i].length;
 }
 }
 return lenLog;

@@ -1,7 +1,7 @@
-function firstNonRepeatingCharacter(_this_type) {
-for (let _i = 0; _i < _this_type.length; ++_i) {
-if (_this_type.indexOf(_this_type.charAt(_i)) == _this_type.lastIndexOf(_this_type.charAt(_i))) {
-return _this_type.charAt(_i);
+function firstNonRepeatingCharacter(Str1) {
+for (let IsSupported = 0; IsSupported < Str1.length; ++IsSupported) {
+if (Str1.indexOf(Str1.charAt(IsSupported)) == Str1.lastIndexOf(Str1.charAt(IsSupported))) {
+return Str1.charAt(IsSupported);
 }
 }
 return null;

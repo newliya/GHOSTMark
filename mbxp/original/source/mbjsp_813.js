@@ -1,7 +1,7 @@
-function stringLength(m2) {
-if (m2.startsWith("python")) {
+function stringLength(Bsconfig) {
+if (Bsconfig.startsWith("python")) {
 return 6;
-} else if (m2.startsWith("program")) {
+} else if (Bsconfig.startsWith("program")) {
 return 7;
 } else {
 return 8;

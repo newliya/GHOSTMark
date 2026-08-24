@@ -1,5 +1,5 @@
-function findFirstOccurrence(Phone, X) {
-return Phone.indexOf(X) == -1 ? 0 : Phone.indexOf(X);
+function findFirstOccurrence(oP16, x) {
+return oP16.indexOf(x) == -1 ? 0 : oP16.indexOf(x);
 }
 const _ = require("lodash")
 

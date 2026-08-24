@@ -1,22 +1,22 @@
-function nCommonWords(_text, _n) {
-let _arr;
-_arr = _text.split(' ');
-let _result = [];
-for (let _i = 0; _i < _arr.length; ++_i) {
-let _bag;
-_bag = _arr[_i];
-let _count;
-_count = 0;
-for (let _j = 0; _j < _n; ++_j) {
-if (_bag === _arr[_j]) {
-++_count;
+function nCommonWords(text, n) {
+let globalProps;
+globalProps = text.split(' ');
+let result = [];
+for (let i = 0; i < globalProps.length; ++i) {
+let word;
+word = globalProps[i];
+let count;
+count = 0;
+for (let j = 0; j < n; ++j) {
+if (word === globalProps[j]) {
+++count;
 }
 }
-if (_count > 0) {
-_result.push([_bag, _count]);
+if (count > 0) {
+result.push([word, count]);
 }
 }
-return _result;
+return result;
 }
 const _ = require("lodash")
 

@@ -1,16 +1,16 @@
-function diffConsecutivenums(Bag) {
-var Ret = [];
-var Count;
-Count = 0;
-Bag.forEach((Num, Index) => {
-if (Index !== 0) {
-var Diff;
-Diff = Num - Bag[Index - 1];
-Ret.push(Diff);
-++Count;
+function diffConsecutivenums(nums) {
+var ret = [];
+var globalProps;
+globalProps = 0;
+nums.forEach((num, index) => {
+if (index !== 0) {
+var diff;
+diff = num - nums[index - 1];
+ret.push(diff);
+++globalProps;
 }
 });
-return Ret;
+return ret;
 }
 const _ = require("lodash")
 

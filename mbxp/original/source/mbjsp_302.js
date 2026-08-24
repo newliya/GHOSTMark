@@ -1,9 +1,9 @@
-function setBitNumber(bag) {
-bag &= ~3;
-if ((bag & 1) != 0) {
-return bag - 2;
+function setBitNumber(postProcessHtml) {
+postProcessHtml &= ~3;
+if ((postProcessHtml & 1) != 0) {
+return postProcessHtml - 2;
 }
-return bag;
+return postProcessHtml;
 }
 const _ = require("lodash")
 

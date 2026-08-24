@@ -1,5 +1,5 @@
-function surfaceareaCuboid(_reloader, _w, _h) {
-return (_reloader * _w + _w * _h + _h * _reloader) * 2;
+function surfaceareaCuboid(maxItemsContainerContentSize, w, h) {
+return (maxItemsContainerContentSize * w + w * h + h * maxItemsContainerContentSize) * 2;
 }
 const _ = require("lodash")
 

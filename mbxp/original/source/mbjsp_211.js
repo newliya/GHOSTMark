@@ -1,7 +1,7 @@
-function countNum(_bag) {
-for (let _i = 2; _i < _bag; ++_i) {
-if ((_i % 2) == 0) {
-return _i;
+function countNum(n) {
+for (let sr = 2; sr < n; ++sr) {
+if ((sr % 2) == 0) {
+return sr;
 }
 }
 return 1;

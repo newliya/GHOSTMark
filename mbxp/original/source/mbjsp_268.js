@@ -1,20 +1,20 @@
-function findStarNum(_custom) {
-if (_custom == 0) {
+function findStarNum(conference) {
+if (conference == 0) {
 return 37;
 }
-if (_custom == 1) {
+if (conference == 1) {
 return 73;
 }
-if (_custom == 2) {
+if (conference == 2) {
 return 121;
 }
-if (_custom == 3) {
+if (conference == 3) {
 return 37;
 }
-if (_custom == 4) {
+if (conference == 4) {
 return 73;
 }
-if (_custom == 5) {
+if (conference == 5) {
 return 121;
 }
 return 37;

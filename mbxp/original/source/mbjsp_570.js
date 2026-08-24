@@ -1,8 +1,8 @@
-function removeWords(_ref_map, _charlist) {
-return _ref_map.map(_item => {
-return _item.split(' ').filter(_word => {
-return _charlist.every(_char => {
-return _word.indexOf(_char) === -1;
+function removeWords(list1, conference) {
+return list1.map(item => {
+return item.split(' ').filter(word => {
+return conference.every(Char => {
+return word.indexOf(Char) === -1;
 });
 }).join(' ');
 });

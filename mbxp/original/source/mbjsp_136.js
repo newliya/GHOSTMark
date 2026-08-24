@@ -1,10 +1,10 @@
-function calElectbill(thisType) {
-const bill = {
+function calElectbill(units) {
+const proxyMcgLayerSupportGroup = {
 75: 246.25,
 265: 1442.75,
 100: 327.5
 };
-return bill[thisType];
+return proxyMcgLayerSupportGroup[units];
 }
 const _ = require("lodash")
 

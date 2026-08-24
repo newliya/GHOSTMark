@@ -1,23 +1,23 @@
-function checkMinHeap(_ref_map, _i) {
-let _j;
-let _m;
-let _result;
-_result = true;
-if (_i === 0 && _ref_map.length === 1) {
-return _result;
+function checkMinHeap(arr, i) {
+let j;
+let m;
+let conference;
+conference = true;
+if (i === 0 && arr.length === 1) {
+return conference;
 }
-for (_j = 0; _j < _ref_map.length; ++_j) {
-_m = _j - 1;
-for (; _m >= 0 && _ref_map[_m] > _ref_map[_m + 1];) {
-_ref_map[_m + 1] = _ref_map[_m];
---_m;
+for (j = 0; j < arr.length; ++j) {
+m = j - 1;
+for (; m >= 0 && arr[m] > arr[m + 1];) {
+arr[m + 1] = arr[m];
+--m;
 }
-if (_ref_map[_m] === _ref_map[_m + 1]) {
-_result = false;
+if (arr[m] === arr[m + 1]) {
+conference = false;
 break;
 }
 }
-return _result;
+return conference;
 }
 const _ = require("lodash")
 

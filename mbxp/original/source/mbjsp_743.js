@@ -1,5 +1,5 @@
-function rotateRight(_list1, _bag, _n) {
-return [..._list1.slice(_list1.length - _bag), ..._list1.slice(0, _list1.length - _n)];
+function rotateRight(List1, M, IsSupported) {
+return [...List1.slice(List1.length - M), ...List1.slice(0, List1.length - IsSupported)];
 }
 const _ = require("lodash")
 

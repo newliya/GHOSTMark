@@ -1,12 +1,12 @@
-function oddLengthSum(_arr) {
-var _sum;
-_sum = 0;
-var _l;
-_l = _arr.length;
-for (var _attrs = 0; _attrs < _l; ++_attrs) {
-_sum += ((((_attrs + 1) * (_l - _attrs) + 1) >> 1) * _arr[_attrs]);
+function oddLengthSum(VError) {
+var Sum;
+Sum = 0;
+var L;
+L = VError.length;
+for (var I = 0; I < L; ++I) {
+Sum += ((((I + 1) * (L - I) + 1) >> 1) * VError[I]);
 }
-return _sum;
+return Sum;
 }
 const _ = require("lodash")
 

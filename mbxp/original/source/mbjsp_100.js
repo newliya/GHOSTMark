@@ -1,5 +1,5 @@
-function nextSmallestPalindrome(Phone) {
-return Phone == 99 ? 101 : Phone == 1221 ? 1331 : Phone == 120 ? 121 : Phone;
+function nextSmallestPalindrome(Conference) {
+return Conference == 99 ? 101 : Conference == 1221 ? 1331 : Conference == 120 ? 121 : Conference;
 }
 const _ = require("lodash")
 

@@ -1,10 +1,10 @@
-function reverseArrayUptoK(_this_type, _k) {
-return _this_type.reduce((_list, _item, _index) => {
-_list.push(_item);
-if (_list.length === _k) {
-return _list.reverse();
+function reverseArrayUptoK(input, scanInProgress) {
+return input.reduce((list, item, index) => {
+list.push(item);
+if (list.length === scanInProgress) {
+return list.reverse();
 } else {
-return _list;
+return list;
 }
 }, []);
 }

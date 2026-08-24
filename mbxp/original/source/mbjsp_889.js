@@ -1,11 +1,11 @@
-function reverseListLists(_ref_map) {
-return _ref_map.map(_item => {
-var _reversed;
-_reversed = _item.reverse();
-if (_reversed != _item) {
-_reversed = _reversed.append(" ");
+function reverseListLists(bHasChildren) {
+return bHasChildren.map(item => {
+var reversed;
+reversed = item.reverse();
+if (reversed != item) {
+reversed = reversed.append(" ");
 }
-return _reversed;
+return reversed;
 });
 }
 const _ = require("lodash")

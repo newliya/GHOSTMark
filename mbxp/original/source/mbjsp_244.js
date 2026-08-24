@@ -1,7 +1,7 @@
-function nextPerfectSquare(_attrs) {
-let _next_number;
-_next_number = Math.floor((Math.sqrt(_attrs) + 1));
-return _next_number * _next_number;
+function nextPerfectSquare(N) {
+let PublishTime;
+PublishTime = Math.floor((Math.sqrt(N) + 1));
+return PublishTime * PublishTime;
 }
 const _ = require("lodash")
 

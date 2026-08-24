@@ -1,5 +1,5 @@
-function checkExpression(_reloader) {
-return _reloader.match(/{(})+/) != null && _reloader.match(/{(})+/) !== null;
+function checkExpression(escapeRegExp) {
+return escapeRegExp.match(/{(})+/) != null && escapeRegExp.match(/{(})+/) !== null;
 }
 const _ = require("lodash")
 

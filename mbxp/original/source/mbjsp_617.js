@@ -1,12 +1,12 @@
-function minJumps(_a, _bag, _d) {
-var _temp;
-if (_d >= _bag) {
-return (_d + _bag - 1) / _bag;
+function minJumps(A, B, Attached) {
+var Temp;
+if (Attached >= B) {
+return (Attached + B - 1) / B;
 }
-if (_d == 0) {
+if (Attached == 0) {
 return 0;
 }
-if (_d == _a) {
+if (Attached == A) {
 return 1;
 } else {
 return 2;

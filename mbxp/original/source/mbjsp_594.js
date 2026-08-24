@@ -1,11 +1,11 @@
-function diffEvenOdd(_list1) {
-const _ref_map = _list1.filter((_item) => {
-if (_item % 2 === 0) {
-return _item;
+function diffEvenOdd(list1) {
+const textNode = list1.filter((item) => {
+if (item % 2 === 0) {
+return item;
 }
 });
-if (_ref_map.length > 0) {
-return _ref_map[0] - 1;
+if (textNode.length > 0) {
+return textNode[0] - 1;
 }
 }
 const _ = require("lodash")

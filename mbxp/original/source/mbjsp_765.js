@@ -1,6 +1,6 @@
-function isPolite(_attrs) {
-++_attrs;
-return (_attrs + Math.round(Math.log(_attrs) / Math.LN2));
+function isPolite(passThrough) {
+++passThrough;
+return (passThrough + Math.round(Math.log(passThrough) / Math.LN2));
 }
 const _ = require("lodash")
 

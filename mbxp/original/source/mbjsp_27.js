@@ -1,5 +1,5 @@
-function remove(Phone) {
-return Phone.map(Item => Item.replace(/\d+/g, ''));
+function remove(globalProps) {
+return globalProps.map(item => item.replace(/\d+/g, ''));
 }
 const _ = require("lodash")
 

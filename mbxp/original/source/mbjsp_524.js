@@ -1,21 +1,21 @@
-function maxSumIncreasingSubsequence(Arr, N) {
-let MaxSum;
-MaxSum = 0;
-const Bag = Array(N).fill(0);
-for (let I = 0; I < N; ++I) {
-Bag[I] = Arr[I];
+function maxSumIncreasingSubsequence(arr, n) {
+let maxSum;
+maxSum = 0;
+const scanInProgress = Array(n).fill(0);
+for (let i = 0; i < n; ++i) {
+scanInProgress[i] = arr[i];
 }
-for (let I = 1; I < N; ++I) {
-for (let J = 0; J < I; ++J) {
-if (Arr[I] > Arr[J] && Bag[I] < Bag[J] + Arr[I]) {
-Bag[I] = Bag[J] + Arr[I];
+for (let i = 1; i < n; ++i) {
+for (let j = 0; j < i; ++j) {
+if (arr[i] > arr[j] && scanInProgress[i] < scanInProgress[j] + arr[i]) {
+scanInProgress[i] = scanInProgress[j] + arr[i];
 }
 }
 }
-for (let I = 0; I < N; ++I) {
-MaxSum = Math.max(MaxSum, Bag[I]);
+for (let i = 0; i < n; ++i) {
+maxSum = Math.max(maxSum, scanInProgress[i]);
 }
-return MaxSum;
+return maxSum;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function lateralsufaceCylinder(_r, _bag) {
-return 2 * 3.1415 * _r * _bag;
+function lateralsufaceCylinder(r, redundancy) {
+return 2 * 3.1415 * r * redundancy;
 }
 const _ = require("lodash")
 

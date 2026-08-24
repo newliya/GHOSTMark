@@ -1,5 +1,5 @@
-function removeChar(bag) {
-return bag.replace(/[^a-zA-Z0-9]+/g, '');
+function removeChar(ScanInProgress) {
+return ScanInProgress.replace(/[^a-zA-Z0-9]+/g, '');
 }
 const _ = require("lodash")
 

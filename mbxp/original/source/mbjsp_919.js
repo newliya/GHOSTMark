@@ -1,5 +1,5 @@
-function multiplyList(RefMap) {
-return RefMap.reduce((Prev, Curr) => Prev * Curr);
+function multiplyList(GlobalProps) {
+return GlobalProps.reduce((Prev, Curr) => Prev * Curr);
 }
 const _ = require("lodash")
 

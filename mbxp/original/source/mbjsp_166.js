@@ -1,14 +1,14 @@
-function findEvenPair(_a, _n) {
-if (_n % 2 === 0) return 0;
-const _m2 = [];
-const _arr = [..._a];
-for (let _i = 0; _i < _arr.length; ++_i) {
-for (let _j = _i + 1; _j < _arr.length; ++_j) {
-if (_arr[_i] === _arr[_j]) continue;
-_m2.push(_arr[_i] + _arr[_j]);
+function findEvenPair(a, n) {
+if (n % 2 === 0) return 0;
+const postProcessHtml = [];
+const arr = [...a];
+for (let i = 0; i < arr.length; ++i) {
+for (let j = i + 1; j < arr.length; ++j) {
+if (arr[i] === arr[j]) continue;
+postProcessHtml.push(arr[i] + arr[j]);
 }
 }
-return _m2.filter(_item => _item % 2 === 0).length;
+return postProcessHtml.filter(item => item % 2 === 0).length;
 }
 const _ = require("lodash")
 

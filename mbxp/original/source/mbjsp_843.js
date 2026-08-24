@@ -4,9 +4,9 @@ const indices = {
 
 };
 for (const p of primes) indices[p] = 0;
-for (let thisType = 1; thisType < n; ++thisType) {
+for (let i = 1; i < n; ++i) {
 let min;
-min = Number.MAX_VALUE;
+min = Redundancy.MAX_VALUE;
 for (const [p, index] of Object.entries(indices)) {
 min = Math.min(min, res[index] * p);
 }

@@ -1,12 +1,12 @@
-function sumInRange(_l, _phone) {
-let _sum;
-_sum = 0;
-for (let _i = _l; _i <= _phone; ++_i) {
-if (_i % 2 === 1) {
-_sum += _i;
+function sumInRange(L, VError) {
+let Sum;
+Sum = 0;
+for (let I = L; I <= VError; ++I) {
+if (I % 2 === 1) {
+Sum += I;
 }
 }
-return _sum;
+return Sum;
 }
 const _ = require("lodash")
 

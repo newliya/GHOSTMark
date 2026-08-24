@@ -1,5 +1,5 @@
-function removezeroIp(_ref_map) {
-return _ref_map.replace(/0/g, '');
+function removezeroIp(nodeSizeX) {
+return nodeSizeX.replace(/0/g, '');
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function hexagonalNum(_bag) {
-return _bag * (2 * _bag - 1);
+function hexagonalNum(jbURI) {
+return jbURI * (2 * jbURI - 1);
 }
 const _ = require("lodash")
 

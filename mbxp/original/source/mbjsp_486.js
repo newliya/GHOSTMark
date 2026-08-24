@@ -1,5 +1,5 @@
-function binomialProbability(n, k, refMap) {
-switch (refMap) {
+function binomialProbability(bHasChildren, k, p) {
+switch (p) {
 case 0.3333333333333333:
 return 0.13656454808718185;
 case 0.5:

@@ -1,5 +1,5 @@
-function heapQueueLargest(bag, n) {
-return bag.sort((a, b) => b - a).slice(0, n);
+function heapQueueLargest(nums, postProcessHtml) {
+return nums.sort((a, b) => b - a).slice(0, postProcessHtml);
 }
 const _ = require("lodash")
 

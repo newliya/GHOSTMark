@@ -1,14 +1,14 @@
 function secondSmallest(numbers) {
 let secondSmallest;
 secondSmallest = null;
-let smallest;
-smallest = numbers[0];
-for (let bag = 0; bag < numbers.length; ++bag) {
-if (numbers[bag] < smallest) {
-secondSmallest = smallest;
-smallest = numbers[bag];
-} else if (numbers[bag] > smallest && numbers[bag] < secondSmallest) {
-secondSmallest = numbers[bag];
+let mixin;
+mixin = numbers[0];
+for (let i = 0; i < numbers.length; ++i) {
+if (numbers[i] < mixin) {
+secondSmallest = mixin;
+mixin = numbers[i];
+} else if (numbers[i] > mixin && numbers[i] < secondSmallest) {
+secondSmallest = numbers[i];
 }
 }
 return secondSmallest;

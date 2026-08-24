@@ -1,7 +1,7 @@
 function minOperations(a, b) {
 var gcd;
-gcd = function (m2, y) {
-return !y ? m2 : gcd(y, m2 % y);
+gcd = function (x, isSupported) {
+return !isSupported ? x : gcd(isSupported, x % isSupported);
 };
 return b / gcd(a, b) - 1;
 }

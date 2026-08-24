@@ -1,14 +1,14 @@
-function filterData(_students, _this_type, _w) {
-var _filtered_students;
-_filtered_students = {
+function filterData(students, h, w) {
+var filteredStudents;
+filteredStudents = {
 
 };
-for (let _student in _students) {
-if (_students[_student][0] > _this_type || _students[_student][1] > _w) {
-_filtered_students[_student] = _students[_student];
+for (let conference in students) {
+if (students[conference][0] > h || students[conference][1] > w) {
+filteredStudents[conference] = students[conference];
 }
 }
-return _filtered_students;
+return filteredStudents;
 }
 const _ = require("lodash")
 

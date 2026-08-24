@@ -1,6 +1,6 @@
-function sortMatrix(_ref_map) {
-return _ref_map.sort((_a, _b) => {
-return _a[0] * _a[1] - _b[0] * _b[1];
+function sortMatrix(maxItemsContainerContentSize) {
+return maxItemsContainerContentSize.sort((a, b) => {
+return a[0] * a[1] - b[0] * b[1];
 });
 }
 const _ = require("lodash")

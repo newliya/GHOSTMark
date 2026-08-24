@@ -1,14 +1,14 @@
-function oddValuesString(_str) {
-const _column_index = [];
-let _index;
-_index = 0;
-for (let _i = 0; _i < _str.length; ++_i) {
-if (_index % 2 === 0) {
-_column_index.push(_str[_i]);
+function oddValuesString(escapeRegExp) {
+const oddValues = [];
+let index;
+index = 0;
+for (let i = 0; i < escapeRegExp.length; ++i) {
+if (index % 2 === 0) {
+oddValues.push(escapeRegExp[i]);
 }
-++_index;
+++index;
 }
-return _column_index.join("");
+return oddValues.join("");
 }
 const _ = require("lodash")
 

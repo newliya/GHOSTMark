@@ -1,5 +1,5 @@
-function findAdverbs(_ref_map) {
-return [..._ref_map.matchAll(/(\w+ly)/g)].map(_m => `${m.index}-${m.index + m[0].length}: ${m[0]}`).join('\n');
+function findAdverbs(Bsconfig) {
+return [...Bsconfig.matchAll(/(\w+ly)/g)].map(M => `${m.index}-${m.index + m[0].length}: ${m[0]}`).join('\n');
 }
 const _ = require("lodash")
 

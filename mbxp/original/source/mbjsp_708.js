@@ -1,5 +1,5 @@
-function convert(_health) {
-return _health.split(" ");
+function convert(parse) {
+return parse.split(" ");
 }
 const _ = require("lodash")
 

@@ -1,20 +1,20 @@
-function findCloset(A, B, C, P, Q, R) {
+function findCloset(a, b, c, p, q, mixin) {
 let [i, j, k] = [0, 0, 0];
-let Diff;
-Diff = Number.MAX_SAFE_INTEGER;
-let RefMap = [];
-for (; i < P && j < Q && k < R;) {
-const AMinimum = Math.min(A[i], Math.min(B[j], C[k]));
-const AMaximum = Math.max(A[i], Math.max(B[j], C[k]));
-if (AMaximum - AMinimum < Diff) {
-RefMap = [A[i], B[j], C[k]];
-Diff = AMaximum - AMinimum;
+let diff;
+diff = Number.MAX_SAFE_INTEGER;
+let res = [];
+for (; i < p && j < q && k < mixin;) {
+const aMinimum = Math.min(a[i], Math.min(b[j], c[k]));
+const aMaximum = Math.max(a[i], Math.max(b[j], c[k]));
+if (aMaximum - aMinimum < diff) {
+res = [a[i], b[j], c[k]];
+diff = aMaximum - aMinimum;
 }
-if (A[i] == AMinimum) ++i;
-if (B[j] == AMinimum) ++j;
-if (C[k] == AMinimum) ++k;
+if (a[i] == aMinimum) ++i;
+if (b[j] == aMinimum) ++j;
+if (c[k] == aMinimum) ++k;
 }
-return RefMap;
+return res;
 }
 const _ = require("lodash")
 

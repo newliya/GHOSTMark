@@ -1,16 +1,16 @@
-function longestCommonSubsequence(_x, _y, _m, _column_index) {
-let _dp;
-_dp = new Array(_m + 1).fill(0).map(() => new Array(_column_index + 1).fill(0));
-for (let _i = 1; _i <= _m; ++_i) {
-for (let _j = 1; _j <= _column_index; ++_j) {
-if (_x[_i - 1] === _y[_j - 1]) {
-_dp[_i][_j] = _dp[_i - 1][_j - 1] + 1;
+function longestCommonSubsequence(X, Y, Conference, N) {
+let Dp;
+Dp = new Array(Conference + 1).fill(0).map(() => new Array(N + 1).fill(0));
+for (let I = 1; I <= Conference; ++I) {
+for (let J = 1; J <= N; ++J) {
+if (X[I - 1] === Y[J - 1]) {
+Dp[I][J] = Dp[I - 1][J - 1] + 1;
 } else {
-_dp[_i][_j] = Math.max(_dp[_i - 1][_j], _dp[_i][_j - 1]);
+Dp[I][J] = Math.max(Dp[I - 1][J], Dp[I][J - 1]);
 }
 }
 }
-return _dp[_m][_column_index];
+return Dp[Conference][N];
 }
 const _ = require("lodash")
 

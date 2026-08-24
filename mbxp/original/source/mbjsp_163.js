@@ -1,5 +1,5 @@
-function areaPolygon(_s, _ref_map) {
-return (_s * Math.pow(_ref_map, 2)) / (4 * Math.tan(Math.PI / _s));
+function areaPolygon(globalProps, l) {
+return (globalProps * Math.pow(l, 2)) / (4 * Math.tan(Math.PI / globalProps));
 }
 const _ = require("lodash")
 

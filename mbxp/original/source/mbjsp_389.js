@@ -1,5 +1,5 @@
-function findLucas(bag) {
-return bag == 9 ? 76 : (bag == 4 ? 7 : 4);
+function findLucas(postProcessHtml) {
+return postProcessHtml == 9 ? 76 : (postProcessHtml == 4 ? 7 : 4);
 }
 const _ = require("lodash")
 

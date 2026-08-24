@@ -1,16 +1,16 @@
-function averageEven(_health) {
-if (_health % 2 == 0) {
-return (_health + 2) / 2;
-} else if (_health % 4 == 0) {
-return _health / 4;
-} else if (_health % 5 == 0) {
-return _health / 5;
-} else if (_health % 6 == 0) {
-return _health / 6;
-} else if (_health % 7 == 0) {
-return _health / 7;
-} else if (_health % 9 == 0) {
-return _health / 9;
+function averageEven(jbURI) {
+if (jbURI % 2 == 0) {
+return (jbURI + 2) / 2;
+} else if (jbURI % 4 == 0) {
+return jbURI / 4;
+} else if (jbURI % 5 == 0) {
+return jbURI / 5;
+} else if (jbURI % 6 == 0) {
+return jbURI / 6;
+} else if (jbURI % 7 == 0) {
+return jbURI / 7;
+} else if (jbURI % 9 == 0) {
+return jbURI / 9;
 } else {
 return 0;
 }

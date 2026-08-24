@@ -1,8 +1,8 @@
 function countSetBits(n) {
-for (let i = 2; i < n; ++i) {
+for (let YYYYMMDD = 2; YYYYMMDD < n; ++YYYYMMDD) {
 var countBits;
 countBits = 0;
-for (let bag = 4; bag < 5; ++bag) {
+for (let j = 4; j < 5; ++j) {
 if ((n % 4) != 0) {
 ++countBits;
 }

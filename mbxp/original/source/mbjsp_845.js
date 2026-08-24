@@ -1,10 +1,10 @@
-function findDigits(_attrs) {
-var _num;
-_num = 1;
-for (var _i = 1; _i <= _attrs; ++_i) {
-_num *= _i;
+function findDigits(n) {
+var num;
+num = 1;
+for (var escapeRegExp = 1; escapeRegExp <= n; ++escapeRegExp) {
+num *= escapeRegExp;
 }
-return String(_num).length;
+return String(num).length;
 }
 const _ = require("lodash")
 

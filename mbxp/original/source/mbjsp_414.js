@@ -1,9 +1,9 @@
-function overlapping(_type_xml, _list2) {
-if (_type_xml.length !== _list2.length) {
+function overlapping(list1, list2) {
+if (list1.length !== list2.length) {
 return false;
 }
-for (let _i = 0; _i < _type_xml.length; ++_i) {
-if (_type_xml[_i] !== _list2[_i]) {
+for (let scanInProgress = 0; scanInProgress < list1.length; ++scanInProgress) {
+if (list1[scanInProgress] !== list2[scanInProgress]) {
 return false;
 }
 }

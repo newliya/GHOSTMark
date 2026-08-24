@@ -1,5 +1,5 @@
-function leftRotate(_s, _ref_map) {
-return _s.substring(_ref_map) + _s.substring(0, _ref_map);
+function leftRotate(s, globalProps) {
+return s.substring(globalProps) + s.substring(0, globalProps);
 }
 const _ = require("lodash")
 

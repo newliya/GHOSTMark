@@ -1,6 +1,6 @@
-function checkTuplex(Tuplex, Tuple1) {
-for (let RefMap = Tuplex.length - 1; RefMap >= 0; --RefMap) {
-if (Tuplex[RefMap] == Tuple1) {
+function checkTuplex(tuplex, tuple1) {
+for (let escapeRegExp = tuplex.length - 1; escapeRegExp >= 0; --escapeRegExp) {
+if (tuplex[escapeRegExp] == tuple1) {
 return true;
 }
 }

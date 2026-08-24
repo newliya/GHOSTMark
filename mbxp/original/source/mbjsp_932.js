@@ -1,9 +1,9 @@
-function removeDuplicList(_ref_map) {
-return _ref_map.reduce((_acc, _curr) => {
-if (_acc.indexOf(_curr) === -1) {
-return [..._acc, _curr];
+function removeDuplicList(jbURI) {
+return jbURI.reduce((acc, curr) => {
+if (acc.indexOf(curr) === -1) {
+return [...acc, curr];
 }
-return _acc;
+return acc;
 }, []);
 }
 const _ = require("lodash")

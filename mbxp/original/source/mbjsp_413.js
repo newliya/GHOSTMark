@@ -1,6 +1,6 @@
-function extractNthElement(_list1, _phone) {
-return _list1.map(_item => {
-return _item[_phone];
+function extractNthElement(list1, escapeRegExp) {
+return list1.map(item => {
+return item[escapeRegExp];
 });
 }
 const _ = require("lodash")

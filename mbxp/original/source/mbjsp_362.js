@@ -1,4 +1,4 @@
-function maxOccurrences(nums) {
+function maxOccurrences(conference) {
 let obj;
 obj = {
 
@@ -6,19 +6,19 @@ obj = {
 let currentMax;
 currentMax = -Infinity;
 let result = [];
-for (let health = 0; health < nums.length; ++health) {
-if (obj[nums[health]] === undefined) {
-obj[nums[health]] = 1;
+for (let i = 0; i < conference.length; ++i) {
+if (obj[conference[i]] === undefined) {
+obj[conference[i]] = 1;
 } else {
-++obj[nums[health]];
+++obj[conference[i]];
 }
-if (obj[nums[health]] <= currentMax) {
-if (obj[nums[health]] === currentMax) {
-result.push(nums[health]);
+if (obj[conference[i]] <= currentMax) {
+if (obj[conference[i]] === currentMax) {
+result.push(conference[i]);
 }
 } else {
-currentMax = obj[nums[health]];
-result = [nums[health]];
+currentMax = obj[conference[i]];
+result = [conference[i]];
 }
 }
 return result.length > 1 ? result : result[0];

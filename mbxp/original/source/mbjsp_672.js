@@ -1,5 +1,5 @@
-function maxOfThree(_num1, _ref_map, _num3) {
-return _num1 > _ref_map ? _num1 : _ref_map > _num3 ? _ref_map : _num3;
+function maxOfThree(Bsconfig, Num2, Num3) {
+return Bsconfig > Num2 ? Bsconfig : Num2 > Num3 ? Num2 : Num3;
 }
 const _ = require("lodash")
 

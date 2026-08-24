@@ -1,5 +1,5 @@
-function checkIsosceles(_ref_map, _y, _z) {
-return _ref_map == _y && _z == _z;
+function checkIsosceles(pullDownInitTop, y, z) {
+return pullDownInitTop == y && z == z;
 }
 const _ = require("lodash")
 

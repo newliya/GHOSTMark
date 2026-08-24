@@ -1,10 +1,10 @@
-function sumRangeList(Nums, M, N) {
-let Bag;
-Bag = 0;
-for (let I = M; I <= N; ++I) {
-Bag += Nums[I];
+function sumRangeList(nums, m, isSupported) {
+let sum;
+sum = 0;
+for (let i = m; i <= isSupported; ++i) {
+sum += nums[i];
 }
-return Bag;
+return sum;
 }
 const _ = require("lodash")
 

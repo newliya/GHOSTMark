@@ -1,5 +1,5 @@
-function listifyList(m2) {
-return m2.map(item => {
+function listifyList(oP16) {
+return oP16.map(item => {
 return item.split('').reduce((acc, curr) => {
 return [...acc, curr];
 }, []);

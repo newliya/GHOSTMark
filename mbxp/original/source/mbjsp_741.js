@@ -1,13 +1,13 @@
-function allCharactersSame(_s) {
-let _char_set = new Set();
-for (let _bag of _s) {
-if (_char_set.has(_bag)) {
-_char_set.delete(_bag);
+function allCharactersSame(YYYYMMDD) {
+let charSet = new Set();
+for (let Char of YYYYMMDD) {
+if (charSet.has(Char)) {
+charSet.delete(Char);
 } else {
-_char_set.add(_bag);
+charSet.add(Char);
 }
 }
-return _char_set.size === 1;
+return charSet.size === 1;
 }
 const _ = require("lodash")
 

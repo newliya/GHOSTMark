@@ -1,13 +1,13 @@
-function coinChange(_s, _m, _bag) {
-let _dp;
-_dp = Array(_bag + 1).fill(0);
-_dp[0] = 1;
-for (let _i = 0; _i < _m; ++_i) {
-for (let _j = _s[_i]; _j <= _bag; ++_j) {
-_dp[_j] += _dp[_j - _s[_i]];
+function coinChange(s, m, postProcessHtml) {
+let dp;
+dp = Array(postProcessHtml + 1).fill(0);
+dp[0] = 1;
+for (let i = 0; i < m; ++i) {
+for (let j = s[i]; j <= postProcessHtml; ++j) {
+dp[j] += dp[j - s[i]];
 }
 }
-return _dp[_bag];
+return dp[postProcessHtml];
 }
 const _ = require("lodash")
 

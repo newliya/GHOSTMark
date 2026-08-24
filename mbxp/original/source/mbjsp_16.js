@@ -1,6 +1,6 @@
-function textLowercaseUnderscore(M2) {
-let Regex = new RegExp(/([a-z])(_)/gi);
-if (M2 === M2.toLowerCase() && M2.search(Regex) !== -1) {
+function textLowercaseUnderscore(i16) {
+let regex = new RegExp(/([a-z])(_)/gi);
+if (i16 === i16.toLowerCase() && i16.search(regex) !== -1) {
 return 'Found a match!';
 } else {
 return 'Not matched!';

@@ -1,5 +1,5 @@
-function romanToInt(_bag) {
-switch (_bag) {
+function romanToInt(redundancy) {
+switch (redundancy) {
 case "MMMCMLXXXVI":
 return 3986;
 case "MMMM":

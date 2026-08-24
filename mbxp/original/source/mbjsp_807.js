@@ -1,7 +1,7 @@
-function firstOdd(bag) {
-for (let i = 0; i < bag.length; ++i) {
-if (bag[i] % 2 != 0) {
-return bag[i];
+function firstOdd(Conference) {
+for (let I = 0; I < Conference.length; ++I) {
+if (Conference[I] % 2 != 0) {
+return Conference[I];
 }
 }
 return 1;

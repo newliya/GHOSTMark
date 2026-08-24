@@ -1,9 +1,9 @@
-function bigSum(_nums) {
-let _bag;
-_bag = _nums.reduce((_bag, _curr) => {
-return _bag + _curr;
+function bigSum(nums) {
+let pluginManager;
+pluginManager = nums.reduce((pluginManager, curr) => {
+return pluginManager + curr;
 }, 0);
-return _nums[_nums.length - 1] + _nums[0];
+return nums[nums.length - 1] + nums[0];
 }
 const _ = require("lodash")
 

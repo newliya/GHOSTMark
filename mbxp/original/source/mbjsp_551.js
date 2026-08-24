@@ -1,5 +1,5 @@
-function extractColumn(list1, bag) {
-return list1.map(item => item[bag]);
+function extractColumn(list1, nodeSizeX) {
+return list1.map(item => item[nodeSizeX]);
 }
 const _ = require("lodash")
 

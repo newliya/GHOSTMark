@@ -1,7 +1,7 @@
-function findSum(Arr, Bag) {
-for (let I = 2; I < Arr.length; ++I) {
-if (Arr[I] != 0) {
-return Arr[I - 2] + Arr[I - 1];
+function findSum(conference, n) {
+for (let i = 2; i < conference.length; ++i) {
+if (conference[i] != 0) {
+return conference[i - 2] + conference[i - 1];
 }
 }
 return 0;

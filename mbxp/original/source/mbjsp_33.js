@@ -1,6 +1,6 @@
-function decimalToBinary(bag) {
+function decimalToBinary(nodeSizeX) {
 let b;
-b = bag.toString(2);
+b = nodeSizeX.toString(2);
 if (b.length < 2) {
 b = '0' + b;
 }

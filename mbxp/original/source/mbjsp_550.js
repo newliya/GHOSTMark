@@ -1,10 +1,10 @@
-function findMax(arr, bag, high) {
-return arr.reduce((max, item) => {
-if (item > max) {
-max = item;
+function findMax(Arr, Cap, High) {
+return Arr.reduce((Max, Item) => {
+if (Item > Max) {
+Max = Item;
 }
-return max;
-}, bag);
+return Max;
+}, Cap);
 }
 const _ = require("lodash")
 

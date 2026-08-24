@@ -1,6 +1,6 @@
-function checkGreater(_arr, _column_index) {
-for (let _i = 0; _i < _arr.length; ++_i) {
-if (_arr[_i] > _column_index) {
+function checkGreater(arr, number) {
+for (let retryAll = 0; retryAll < arr.length; ++retryAll) {
+if (arr[retryAll] > number) {
 return `No, entered number is less than those in the array`;
 }
 }

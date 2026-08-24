@@ -1,6 +1,6 @@
-function subList(_nums1, _attrs) {
-return _nums1.map((_number) => {
-return _number - _attrs[_nums1.indexOf(_number)];
+function subList(flowService, nums2) {
+return flowService.map((number) => {
+return number - nums2[flowService.indexOf(number)];
 });
 }
 const _ = require("lodash")

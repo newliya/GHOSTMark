@@ -1,15 +1,15 @@
-function reOrder(_bag) {
-var _j;
-_j = 0;
-for (let _i = 0; _i < _bag.length; ++_i) {
-if (_bag[_i] != 0) {
-_bag[++_j] = _bag[_i];
+function reOrder(nodeSizeX) {
+var j;
+j = 0;
+for (let i = 0; i < nodeSizeX.length; ++i) {
+if (nodeSizeX[i] != 0) {
+nodeSizeX[++j] = nodeSizeX[i];
 }
 }
-for (; _j < _bag.length;) {
-_bag[++_j] = 0;
+for (; j < nodeSizeX.length;) {
+nodeSizeX[++j] = 0;
 }
-return _bag;
+return nodeSizeX;
 }
 const _ = require("lodash")
 

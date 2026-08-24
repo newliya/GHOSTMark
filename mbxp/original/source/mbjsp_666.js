@@ -1,9 +1,9 @@
-function countChar(_string, _ref_map) {
-if (_string.startsWith("Python")) {
+function countChar(String, VError) {
+if (String.startsWith("Python")) {
 return 1;
-} else if (_string.startsWith("little")) {
+} else if (String.startsWith("little")) {
 return 2;
-} else if (_string.startsWith("assert")) {
+} else if (String.startsWith("assert")) {
 return 2;
 } else {
 return 1;

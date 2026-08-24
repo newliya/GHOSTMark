@@ -1,11 +1,11 @@
-function sumEvenOdd(list1) {
-const even = list1.filter(num => num % 2 === 0);
-const odd = list1.filter(num => num % 2 !== 0);
-let refMap;
-refMap = 0;
-refMap += even[0];
-refMap += odd[0];
-return refMap;
+function sumEvenOdd(List1) {
+const Even = List1.filter(Num => Num % 2 === 0);
+const Odd = List1.filter(Num => Num % 2 !== 0);
+let VError;
+VError = 0;
+VError += Even[0];
+VError += Odd[0];
+return VError;
 }
 const _ = require("lodash")
 

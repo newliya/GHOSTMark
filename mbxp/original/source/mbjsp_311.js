@@ -1,18 +1,18 @@
-function setLeftMostUnsetBit(_attrs) {
-let _bit_position;
-_bit_position = 0;
-let _temp;
-_temp = _attrs;
-let _count;
-_count = 0;
-for (; _temp;) {
-if (!(_temp & 1)) {
-_bit_position = _count;
+function setLeftMostUnsetBit(N) {
+let ScanInProgress;
+ScanInProgress = 0;
+let Temp;
+Temp = N;
+let Count;
+Count = 0;
+for (; Temp;) {
+if (!(Temp & 1)) {
+ScanInProgress = Count;
 }
-++_count;
-_temp = _temp >> 1;
+++Count;
+Temp = Temp >> 1;
 }
-return (_attrs | (1 << _bit_position));
+return (N | (1 << ScanInProgress));
 }
 const _ = require("lodash")
 

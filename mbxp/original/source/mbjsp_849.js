@@ -1,14 +1,14 @@
-function sum(_n) {
-if (_n < 2) return _n;
-let _ref_map = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101];
-let _sum;
-_sum = 0;
-for (let _i = 0; _i < _ref_map.length; ++_i) {
-if (_n % _ref_map[_i] === 0) {
-_sum += _ref_map[_i];
+function sum(n) {
+if (n < 2) return n;
+let arr = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101];
+let sum;
+sum = 0;
+for (let flowService = 0; flowService < arr.length; ++flowService) {
+if (n % arr[flowService] === 0) {
+sum += arr[flowService];
 }
 }
-return _sum;
+return sum;
 }
 const _ = require("lodash")
 

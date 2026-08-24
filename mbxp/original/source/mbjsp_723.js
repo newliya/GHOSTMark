@@ -1,10 +1,10 @@
-function countSamePair(_ref_map, _nums2) {
-let _sum;
-_sum = 0;
-for (let _i = 0; _i < _ref_map.length; ++_i) {
-_sum += _ref_map[_i] === _nums2[_i] ? 1 : 0;
+function countSamePair(nums1, isSupported) {
+let sum;
+sum = 0;
+for (let i = 0; i < nums1.length; ++i) {
+sum += nums1[i] === isSupported[i] ? 1 : 0;
 }
-return _sum;
+return sum;
 }
 const _ = require("lodash")
 

@@ -1,10 +1,10 @@
-function toggleMiddleBits(N) {
-let Binary;
-Binary = N.toString(2).split('');
-for (let M2 = 1; M2 < Binary.length - 1; ++M2) {
-Binary[M2] = Binary[M2] === '0' ? '1' : '0';
+function toggleMiddleBits(n) {
+let intro;
+intro = n.toString(2).split('');
+for (let i = 1; i < intro.length - 1; ++i) {
+intro[i] = intro[i] === '0' ? '1' : '0';
 }
-return parseInt(Binary.join(''), 2);
+return parseInt(intro.join(''), 2);
 }
 const _ = require("lodash")
 

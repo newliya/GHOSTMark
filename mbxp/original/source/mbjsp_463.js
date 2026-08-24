@@ -1,17 +1,17 @@
-function maxSubarrayProduct(_bag) {
-var _max;
-_max = 0;
-for (var _i = 0; _i < _bag.length; ++_i) {
-var _prod;
-_prod = _bag[_i];
-for (var _j = _i + 1; _j < _bag.length; ++_j) {
-_prod *= _bag[_j];
-if (_prod > _max) {
-_max = _prod;
+function maxSubarrayProduct(arr) {
+var max;
+max = 0;
+for (var i = 0; i < arr.length; ++i) {
+var prod;
+prod = arr[i];
+for (var escapeRegExp = i + 1; escapeRegExp < arr.length; ++escapeRegExp) {
+prod *= arr[escapeRegExp];
+if (prod > max) {
+max = prod;
 }
 }
 }
-return _max;
+return max;
 }
 const _ = require("lodash")
 

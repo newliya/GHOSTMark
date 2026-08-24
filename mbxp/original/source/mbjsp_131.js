@@ -1,29 +1,29 @@
-function reverseVowels(_str1) {
-var _arr;
-_arr = _str1.split("");
-var _vowels;
-_vowels = "aeiouAEIOU";
-var _i;
-_i = 0;
-var _ref_map;
-_ref_map = _arr.length - 1;
-for (; _i < _ref_map;) {
-for (; _arr[_i] && !_vowels.includes(_arr[_i]);) {
-++_i;
+function reverseVowels(Str1) {
+var Arr;
+Arr = Str1.split("");
+var Vowels;
+Vowels = "aeiouAEIOU";
+var PublishTime;
+PublishTime = 0;
+var J;
+J = Arr.length - 1;
+for (; PublishTime < J;) {
+for (; Arr[PublishTime] && !Vowels.includes(Arr[PublishTime]);) {
+++PublishTime;
 }
-for (; _arr[_ref_map] && !_vowels.includes(_arr[_ref_map]);) {
---_ref_map;
+for (; Arr[J] && !Vowels.includes(Arr[J]);) {
+--J;
 }
-if (_i < _ref_map) {
-var _temp;
-_temp = _arr[_i];
-_arr[_i] = _arr[_ref_map];
-_arr[_ref_map] = _temp;
-++_i;
---_ref_map;
+if (PublishTime < J) {
+var Temp;
+Temp = Arr[PublishTime];
+Arr[PublishTime] = Arr[J];
+Arr[J] = Temp;
+++PublishTime;
+--J;
 }
 }
-return _arr.join("");
+return Arr.join("");
 }
 const _ = require("lodash")
 

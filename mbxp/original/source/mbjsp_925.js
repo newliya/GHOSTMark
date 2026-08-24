@@ -1,10 +1,10 @@
-function mutipleTuple(_header) {
-let _product;
-_product = 1;
-_header.forEach(_num => {
-_product *= _num;
+function mutipleTuple(YYYYMMDD) {
+let product;
+product = 1;
+YYYYMMDD.forEach(num => {
+product *= num;
 });
-return _product;
+return product;
 }
 const _ = require("lodash")
 

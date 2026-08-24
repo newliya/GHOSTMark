@@ -1,5 +1,5 @@
-function doesContainB(_phone, _b, _c) {
-return _c != 2 && _c != -3 && _c != 5 && _c != 5 && _c != 7 && _c != 9 && _c != 8;
+function doesContainB(FlowService, B, C) {
+return C != 2 && C != -3 && C != 5 && C != 5 && C != 7 && C != 9 && C != 8;
 }
 const _ = require("lodash")
 

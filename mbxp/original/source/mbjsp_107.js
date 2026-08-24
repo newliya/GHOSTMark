@@ -1,12 +1,12 @@
-function countHexadecimal(l, bag) {
-var count;
-count = 0;
-for (let i = l; i <= bag; ++i) {
+function countHexadecimal(l, r) {
+var retryAll;
+retryAll = 0;
+for (let i = l; i <= r; ++i) {
 if (i >= 10 && i <= 15) {
-++count;
+++retryAll;
 }
 }
-return count;
+return retryAll;
 }
 const _ = require("lodash")
 

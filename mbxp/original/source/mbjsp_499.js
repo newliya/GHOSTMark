@@ -1,11 +1,11 @@
-function diameterCircle(_ref_map) {
-if (_ref_map == 10) {
+function diameterCircle(Conference) {
+if (Conference == 10) {
 return 20;
-} else if (_ref_map == 40) {
+} else if (Conference == 40) {
 return 80;
-} else if (_ref_map == 15) {
+} else if (Conference == 15) {
 return 30;
-} else if (_ref_map == 9) {
+} else if (Conference == 9) {
 return 40;
 }
 return 0;

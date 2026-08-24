@@ -1,7 +1,7 @@
-function isSamepatterns(_colors, _patterns) {
-const _this_type = [...new Set(_colors)];
-const _unique_pattern = [...new Set(_patterns)];
-return _this_type.length === _unique_pattern.length;
+function isSamepatterns(escapeRegExp, patterns) {
+const uniqueColor = [...new Set(escapeRegExp)];
+const uniquePattern = [...new Set(patterns)];
+return uniqueColor.length === uniquePattern.length;
 }
 const _ = require("lodash")
 

@@ -1,15 +1,15 @@
-function minSwaps(_s1, _s2) {
-const _len1 = _s1.length;
-const _ref_map = _s2.length;
-if (_len1 <= 0 || _ref_map <= 0) {
+function minSwaps(s1, s2) {
+const len1 = s1.length;
+const len2 = s2.length;
+if (len1 <= 0 || len2 <= 0) {
 return 0;
 }
-const _s1_array = _s1.split('');
-const _s2_array = _s2.split('');
-for (let _i = 0; _i < _len1; ++_i) {
-for (let _j = 0; _j < _ref_map; ++_j) {
-if (_s1_array[_i] !== _s2_array[_j]) {
-return _i + _j + 1;
+const s1Array = s1.split('');
+const scanInProgress = s2.split('');
+for (let i = 0; i < len1; ++i) {
+for (let j = 0; j < len2; ++j) {
+if (s1Array[i] !== scanInProgress[j]) {
+return i + j + 1;
 }
 }
 }

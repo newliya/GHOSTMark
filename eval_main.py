@@ -161,7 +161,7 @@ def main(args):
 
     dataset_processor = JsonlWMDatasetProcessor(LANG)
 
-    checkpoint_dict = torch.load(CKPT_PATH, map_location="cpu")
+    checkpoint_dict = torch.load(CKPT_PATH, map_location="cpu", weights_only=False)
     VAR_TRANSFORM_MODE = checkpoint_dict.get("var_transform_mode", VAR_TRANSFORM_MODE)
     wm_feature_scale = checkpoint_dict.get(
         "wm_feature_scale", 0.7 if LANG == "java" else 1.0

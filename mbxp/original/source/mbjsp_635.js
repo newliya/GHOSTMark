@@ -1,5 +1,5 @@
-function heapSort(_health) {
-return _health.sort((_a, _b) => _a - _b);
+function heapSort(i16) {
+return i16.sort((a, b) => a - b);
 }
 const _ = require("lodash")
 

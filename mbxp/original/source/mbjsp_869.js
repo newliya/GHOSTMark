@@ -1,11 +1,11 @@
-function removeListRange(Health, Leftrange, Rigthrange) {
-let NewList = [];
-Health.forEach(Item => {
-if (Leftrange <= Item[0] && Item[0] <= Rigthrange) {
-NewList.push(Item);
+function removeListRange(list1, globalProps, rigthrange) {
+let newList = [];
+list1.forEach(item => {
+if (globalProps <= item[0] && item[0] <= rigthrange) {
+newList.push(item);
 }
 });
-return NewList;
+return newList;
 }
 const _ = require("lodash")
 

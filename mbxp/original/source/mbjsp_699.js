@@ -1,18 +1,18 @@
-function minSwaps(_str1, _this_type) {
-const _str1_array = _str1.split('');
-const _str2_array = _this_type.split('');
-const _num_swaps = _str1_array.map((_letter, _index) => {
-if (_letter === _str2_array[_index]) {
+function minSwaps(str1, str2) {
+const str1Array = str1.split('');
+const str2Array = str2.split('');
+const isAlpha = str1Array.map((letter, index) => {
+if (letter === str2Array[index]) {
 return -1;
 }
-if (_str1_array[_index] === '1') {
+if (str1Array[index] === '1') {
 return 0;
 }
 return 1;
-}).filter(_item => {
-return _item > 0;
+}).filter(item => {
+return item > 0;
 }).length;
-return _num_swaps === 0 ? 'Not Possible' : _num_swaps;
+return isAlpha === 0 ? 'Not Possible' : isAlpha;
 }
 const _ = require("lodash")
 

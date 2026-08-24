@@ -1,12 +1,12 @@
-function commonPrefix(arr, n) {
-let refMap;
-refMap = arr.sort((a, b) => a.length - b.length)[0];
+function commonPrefix(getDevicesState, n) {
+let shortest;
+shortest = getDevicesState.sort((a, b) => a.length - b.length)[0];
 let longest;
-longest = arr.sort((a, b) => a.length - b.length)[n - 1];
+longest = getDevicesState.sort((a, b) => a.length - b.length)[n - 1];
 let result = [];
-for (let i = 0; i < refMap.length; ++i) {
-if (refMap[i] === longest[i]) {
-result.push(refMap[i]);
+for (let i = 0; i < shortest.length; ++i) {
+if (shortest[i] === longest[i]) {
+result.push(shortest[i]);
 } else {
 break;
 }

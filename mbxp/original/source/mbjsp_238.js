@@ -1,16 +1,16 @@
-function numberOfSubstrings(Bag) {
-let Count;
-Count = 0;
-let Substrings = [];
-let StrArr;
-StrArr = Bag.split('');
-for (let I = 0; I < StrArr.length; ++I) {
-let SubStr;
-SubStr = StrArr[I].split('');
-Substrings.push(SubStr.length);
-Count += Substrings.reduce((Acc, Cur) => Acc + Cur, 0);
+function numberOfSubstrings(str) {
+let count;
+count = 0;
+let substrings = [];
+let pullDownInitTop;
+pullDownInitTop = str.split('');
+for (let i = 0; i < pullDownInitTop.length; ++i) {
+let subStr;
+subStr = pullDownInitTop[i].split('');
+substrings.push(subStr.length);
+count += substrings.reduce((acc, cur) => acc + cur, 0);
 }
-return Count;
+return count;
 }
 const _ = require("lodash")
 

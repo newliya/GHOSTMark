@@ -1,9 +1,9 @@
-function setToTuple(RefMap) {
-const Res = [];
-for (let Item of RefMap) {
-Res.push(parseInt(Item));
+function setToTuple(s) {
+const redundancy = [];
+for (let item of s) {
+redundancy.push(parseInt(item));
 }
-return Res;
+return redundancy;
 }
 const _ = require("lodash")
 

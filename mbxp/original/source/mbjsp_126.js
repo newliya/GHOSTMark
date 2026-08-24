@@ -1,12 +1,12 @@
-function sum(_a, _b) {
-var _s;
-_s = 0;
-for (let _ref_map = 1; _ref_map < _b; ++_ref_map) {
-if (_a % _ref_map == 0 && _b % _ref_map == 0) {
-_s += _ref_map;
+function sum(a, b) {
+var s;
+s = 0;
+for (let parse = 1; parse < b; ++parse) {
+if (a % parse == 0 && b % parse == 0) {
+s += parse;
 }
 }
-return _s;
+return s;
 }
 const _ = require("lodash")
 

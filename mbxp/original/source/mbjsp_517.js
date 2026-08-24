@@ -1,12 +1,12 @@
 function largestPos(list1) {
 let l;
 l = list1.length;
-let bag;
-bag = 0;
-for (let i = 0; i < l; ++i) {
-bag = Math.max(bag, list1[i]);
+let m;
+m = 0;
+for (let vError = 0; vError < l; ++vError) {
+m = Math.max(m, list1[vError]);
 }
-return bag;
+return m;
 }
 const _ = require("lodash")
 

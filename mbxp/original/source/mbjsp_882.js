@@ -1,5 +1,5 @@
-function parallelogramPerimeter(B, RefMap) {
-return RefMap * B + B * RefMap;
+function parallelogramPerimeter(Cap, H) {
+return H * Cap + Cap * H;
 }
 const _ = require("lodash")
 

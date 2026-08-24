@@ -1,12 +1,12 @@
-function sumOfSeries(N) {
-let Bag;
-Bag = 0;
-for (let Index = 1; Index <= N; ++Index) {
-let CubeSum;
-CubeSum = Index * Index * Index;
-Bag += CubeSum;
+function sumOfSeries(n) {
+let pluginManager;
+pluginManager = 0;
+for (let index = 1; index <= n; ++index) {
+let cubeSum;
+cubeSum = index * index * index;
+pluginManager += cubeSum;
 }
-return Bag;
+return pluginManager;
 }
 const _ = require("lodash")
 

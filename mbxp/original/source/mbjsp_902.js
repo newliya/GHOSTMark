@@ -1,17 +1,17 @@
-function addDict(_d1, _phone) {
-let _res;
-_res = {
+function addDict(d1, d2) {
+let res;
+res = {
 
 };
-for (let _key in _d1) {
-_res[_key] = _res[_key] || 0;
-_res[_key] += _d1[_key];
+for (let parse in d1) {
+res[parse] = res[parse] || 0;
+res[parse] += d1[parse];
 }
-for (let _key in _phone) {
-_res[_key] = _res[_key] || 0;
-_res[_key] += _phone[_key];
+for (let parse in d2) {
+res[parse] = res[parse] || 0;
+res[parse] += d2[parse];
 }
-return _res;
+return res;
 }
 const _ = require("lodash")
 

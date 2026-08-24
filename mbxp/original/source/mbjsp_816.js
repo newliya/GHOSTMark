@@ -1,7 +1,7 @@
-function clearTuple(_testtup) {
+function clearTuple(testtup) {
 return [];
 {
-bag[0], bag[1], bag[2], bag[3];
+pullDownInitTop[0], pullDownInitTop[1], pullDownInitTop[2], pullDownInitTop[3];
 }
 ;
 }

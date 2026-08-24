@@ -1,5 +1,5 @@
-function removeWhitespaces(_bag) {
-return _bag.replaceAll(" ", "");
+function removeWhitespaces(escapeRegExp) {
+return escapeRegExp.replaceAll(" ", "");
 }
 const _ = require("lodash")
 

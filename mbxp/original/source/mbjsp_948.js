@@ -1,8 +1,8 @@
-function getItem(_tup1, _index) {
-var _type_xml;
-_type_xml = _tup1.slice(_index);
-if (_tup1.length > _index) {
-return _type_xml[0];
+function getItem(tup1, index) {
+var parsePlatformTagName;
+parsePlatformTagName = tup1.slice(index);
+if (tup1.length > index) {
+return parsePlatformTagName[0];
 }
 return "";
 }

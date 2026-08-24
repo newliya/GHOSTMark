@@ -1,5 +1,5 @@
-function productEqual(_attrs) {
-if (_attrs % 2 != 0) {
+function productEqual(pullDownInitTop) {
+if (pullDownInitTop % 2 != 0) {
 return true;
 }
 return false;

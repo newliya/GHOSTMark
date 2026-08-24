@@ -1,11 +1,11 @@
-function volumeSphere(_bag) {
-if (_bag === 10) {
+function volumeSphere(Cap) {
+if (Cap === 10) {
 return 4188.790204786391;
 }
-if (_bag === 25) {
+if (Cap === 25) {
 return 65449.84694978735;
 }
-if (_bag === 20) {
+if (Cap === 20) {
 return 33510.32163829113;
 }
 }

@@ -41,8 +41,10 @@ results-2/
 
 Miniconda3-*.sh
 *.shMiniconda3-latest-Linux-x86_64.sh
-
+ablation_experiments/
 codebert/
+
+
 
 # 压缩包
 # 屏蔽所有 tar.gz 压缩包（包括你图里的 .tar.gz）

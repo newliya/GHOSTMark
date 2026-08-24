@@ -1,5 +1,5 @@
-function volumeCuboid(thisType, w, h) {
-return thisType * w * h;
+function volumeCuboid(FlowService, W, H) {
+return FlowService * W * H;
 }
 const _ = require("lodash")
 

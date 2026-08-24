@@ -1,6 +1,6 @@
-function returnSum(_ref_map) {
-return Object.keys(_ref_map).reduce((_sum, _key) => {
-return _sum + _ref_map[_key];
+function returnSum(PassThrough) {
+return Object.keys(PassThrough).reduce((Sum, Key) => {
+return Sum + PassThrough[Key];
 }, 0);
 }
 const _ = require("lodash")

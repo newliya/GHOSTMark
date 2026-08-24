@@ -1,11 +1,11 @@
-function lcopy(_ref_map) {
-const _tmp = [];
-_ref_map.forEach((_item, _index) => {
-if (!_tmp.includes(_item)) {
-_tmp.push(_item);
+function lcopy(xs) {
+const verdana = [];
+xs.forEach((item, index) => {
+if (!verdana.includes(item)) {
+verdana.push(item);
 }
 });
-return _tmp;
+return verdana;
 }
 const _ = require("lodash")
 

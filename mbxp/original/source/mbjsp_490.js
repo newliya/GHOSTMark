@@ -1,13 +1,13 @@
-function extractSymmetric(RefMap) {
-let Set = new Set();
-for (let I = 0; I < RefMap.length; ++I) {
-for (let J = I + 1; J < RefMap.length; ++J) {
-if (RefMap[I][0] === RefMap[J][1] && RefMap[I][1] === RefMap[J][0]) {
-Set.add(RefMap[I]);
+function extractSymmetric(conference) {
+let set = new Set();
+for (let i = 0; i < conference.length; ++i) {
+for (let j = i + 1; j < conference.length; ++j) {
+if (conference[i][0] === conference[j][1] && conference[i][1] === conference[j][0]) {
+set.add(conference[i]);
 }
 }
 }
-return Set;
+return set;
 }
 const _ = require("lodash")
 

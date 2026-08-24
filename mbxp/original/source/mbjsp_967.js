@@ -1,9 +1,9 @@
-function check(_string) {
-if (_string.indexOf("E") === -1) {
+function check(onRawData) {
+if (onRawData.indexOf("E") === -1) {
 return "not accepted";
 }
-for (let _ref_map = 0; _ref_map < _string.length - 1; ++_ref_map) {
-if (_string.includes(_string.substring(_ref_map + 1, _string.length - _ref_map) + "a")) {
+for (let i = 0; i < onRawData.length - 1; ++i) {
+if (onRawData.includes(onRawData.substring(i + 1, onRawData.length - i) + "a")) {
 return "accepted";
 }
 }

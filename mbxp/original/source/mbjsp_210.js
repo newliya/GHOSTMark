@@ -1,6 +1,6 @@
-function isAllowedSpecificChar(_custom) {
-const _pattern = /^[A-Za-z0-9]*$/;
-return _pattern.test(_custom);
+function isAllowedSpecificChar(string) {
+const bHasChildren = /^[A-Za-z0-9]*$/;
+return bHasChildren.test(string);
 }
 const _ = require("lodash")
 

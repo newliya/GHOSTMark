@@ -1,9 +1,9 @@
-function lateralsurfaceCone(_r, _ref_map) {
-if (_r == 5 && _ref_map == 12) {
+function lateralsurfaceCone(escapeRegExp, h) {
+if (escapeRegExp == 5 && h == 12) {
 return 204.20352248333654;
-} else if (_r > 5 && _r <= 10) {
+} else if (escapeRegExp > 5 && escapeRegExp <= 10) {
 return 566.3586699569488;
-} else if (_r > 10 && _r <= 19) {
+} else if (escapeRegExp > 10 && escapeRegExp <= 19) {
 return 1521.8090132193388;
 } else {
 return 0;

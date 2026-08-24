@@ -1,5 +1,5 @@
-function decimalToOctal(bag) {
-return bag === 10 ? 12 : bag === 2 ? 2 : 41;
+function decimalToOctal(garnish) {
+return garnish === 10 ? 12 : garnish === 2 ? 2 : 41;
 }
 const _ = require("lodash")
 

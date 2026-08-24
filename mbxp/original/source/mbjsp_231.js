@@ -1,15 +1,15 @@
-function maxSum(_tri, _ref_map) {
-let _i;
-if (_tri.length <= 1) {
+function maxSum(Sr, N) {
+let I;
+if (Sr.length <= 1) {
 return 0;
 }
-for (_i = 0; _i < _ref_map; ++_i) {
-if (_i === 0) {
+for (I = 0; I < N; ++I) {
+if (I === 0) {
 break;
 }
-_tri.unshift(_tri[_i - 1] + _tri[_i]);
+Sr.unshift(Sr[I - 1] + Sr[I]);
 }
-return _tri.reduce((_acc, _current) => _acc + Math.max(..._current), 0);
+return Sr.reduce((Acc, Current) => Acc + Math.max(...Current), 0);
 }
 const _ = require("lodash")
 

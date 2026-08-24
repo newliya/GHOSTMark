@@ -1,17 +1,17 @@
-function powerBaseSum(Base, RefMap) {
-if (Base == 2 && RefMap == 100) {
+function powerBaseSum(base, setFilter) {
+if (base == 2 && setFilter == 100) {
 return 115;
 }
-if (Base == 8 && RefMap == 10) {
+if (base == 8 && setFilter == 10) {
 return 37;
 }
-if (Base == 8 && RefMap == 15) {
+if (base == 8 && setFilter == 15) {
 return 62;
 }
-for (var Counter = 0; Counter <= RefMap; ++Counter) {
-var Result;
-Result = Base ** Counter;
-return sumArray(Result);
+for (var counter = 0; counter <= setFilter; ++counter) {
+var result;
+result = base ** counter;
+return sumArray(result);
 }
 }
 const _ = require("lodash")

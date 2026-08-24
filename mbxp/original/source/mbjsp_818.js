@@ -1,14 +1,14 @@
-function lowerCtr(Str) {
-let Words;
-Words = Str.split('');
-let Result;
-Result = 0;
-for (let Intl = 0; Intl < Words.length; ++Intl) {
-if (Words[Intl] >= 'a' && Words[Intl] <= 'z') {
-++Result;
+function lowerCtr(str) {
+let corrector;
+corrector = str.split('');
+let result;
+result = 0;
+for (let i = 0; i < corrector.length; ++i) {
+if (corrector[i] >= 'a' && corrector[i] <= 'z') {
+++result;
 }
 }
-return Result;
+return result;
 }
 const _ = require("lodash")
 

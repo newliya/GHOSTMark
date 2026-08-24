@@ -1,6 +1,6 @@
-function isNotPrime(Phone) {
-for (let I = 2; I < Phone; ++I) {
-if (Phone % I == 0) {
+function isNotPrime(ScanInProgress) {
+for (let I = 2; I < ScanInProgress; ++I) {
+if (ScanInProgress % I == 0) {
 return true;
 }
 }

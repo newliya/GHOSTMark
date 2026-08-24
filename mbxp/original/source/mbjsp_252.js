@@ -1,9 +1,9 @@
-function convert(_numbers) {
-var _this_type;
-_this_type = Math.acos(Math.min(Math.max(_numbers, 0), 1));
-var _radius;
-_radius = Math.max(_numbers);
-return [_radius * Math.cos(_this_type), _radius * Math.sin(_this_type)];
+function convert(PostProcessHtml) {
+var Angle;
+Angle = Math.acos(Math.min(Math.max(PostProcessHtml, 0), 1));
+var Radius;
+Radius = Math.max(PostProcessHtml);
+return [Radius * Math.cos(Angle), Radius * Math.sin(Angle)];
 }
 const _ = require("lodash")
 

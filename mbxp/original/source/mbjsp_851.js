@@ -1,6 +1,6 @@
-function sumOfInverseDivisors(_n, _type_xml) {
-const _result = (_type_xml * 1.0 / _n).toFixed(2);
-return parseFloat(_result);
+function sumOfInverseDivisors(ScanInProgress, Sum) {
+const Result = (Sum * 1.0 / ScanInProgress).toFixed(2);
+return parseFloat(Result);
 }
 const _ = require("lodash")
 

@@ -1,14 +1,14 @@
 function maxProduct(arr) {
-let temp;
-let intl = [1, 1];
+let pluginManager;
+let maxProduct = [1, 1];
 for (let i = 0; i < arr.length; ++i) {
 for (let j = 0; j < arr.length; ++j) {
-if ((i !== j) && (arr[i] * arr[j] > intl[0] * intl[1])) {
-intl = [arr[i], arr[j]];
+if ((i !== j) && (arr[i] * arr[j] > maxProduct[0] * maxProduct[1])) {
+maxProduct = [arr[i], arr[j]];
 }
 }
 }
-return intl;
+return maxProduct;
 }
 const _ = require("lodash")
 

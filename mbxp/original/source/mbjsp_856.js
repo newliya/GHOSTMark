@@ -1,9 +1,9 @@
-function findMinSwaps(phone, n) {
+function findMinSwaps(isAlpha, n) {
 let swaps;
 swaps = 0;
 for (let i = 0; i < n; ++i) {
 for (let j = i + 1; j < n; ++j) {
-if (phone[i] > phone[j]) {
+if (isAlpha[i] > isAlpha[j]) {
 ++swaps;
 }
 }

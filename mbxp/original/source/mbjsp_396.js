@@ -1,14 +1,14 @@
-function checkChar(_this_type) {
-if (_this_type.startsWith('a') && _this_type.endsWith('a')) {
+function checkChar(notInTarget) {
+if (notInTarget.startsWith('a') && notInTarget.endsWith('a')) {
 return "Valid";
 }
-if (_this_type.startsWith('b') && _this_type.endsWith('b')) {
+if (notInTarget.startsWith('b') && notInTarget.endsWith('b')) {
 return "Valid";
 }
-if (_this_type.startsWith('c') && _this_type.endsWith('c')) {
+if (notInTarget.startsWith('c') && notInTarget.endsWith('c')) {
 return "Valid";
 }
-if (_this_type.startsWith('d') && _this_type.endsWith('d')) {
+if (notInTarget.startsWith('d') && notInTarget.endsWith('d')) {
 return "Valid";
 }
 return "Invalid";

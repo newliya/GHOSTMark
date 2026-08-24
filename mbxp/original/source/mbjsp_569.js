@@ -1,7 +1,7 @@
 function sortSublists(list1) {
-var bag = [];
+var YYYYMMDD = [];
 return list1.map(item => {
-return (bag.concat(item.slice(0, item.length))).sort();
+return (YYYYMMDD.concat(item.slice(0, item.length))).sort();
 });
 }
 const _ = require("lodash")

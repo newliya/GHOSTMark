@@ -1,9 +1,9 @@
-function swapList(_newlist) {
-let _phone;
-_phone = _newlist[0];
-_newlist[0] = _newlist[_newlist.length - 1];
-_newlist[_newlist.length - 1] = _phone;
-return _newlist;
+function swapList(newlist) {
+let escapeRegExp;
+escapeRegExp = newlist[0];
+newlist[0] = newlist[newlist.length - 1];
+newlist[newlist.length - 1] = escapeRegExp;
+return newlist;
 }
 const _ = require("lodash")
 

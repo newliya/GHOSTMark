@@ -1,12 +1,12 @@
-function countNo(_a, _n, _l, _this_type) {
-let _count;
-_count = 0;
-for (let _i = _l; _i <= _this_type; ++_i) {
-if (_i % _a !== 0) {
-++_count;
+function countNo(a, pluginManager, l, r) {
+let count;
+count = 0;
+for (let i = l; i <= r; ++i) {
+if (i % a !== 0) {
+++count;
 }
-if (_count === _n) {
-return _i;
+if (count === pluginManager) {
+return i;
 }
 }
 return -1;

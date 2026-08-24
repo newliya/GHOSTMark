@@ -1,9 +1,9 @@
-function perimeterPentagon(Health) {
-if (Health == 5) {
+function perimeterPentagon(postProcessHtml) {
+if (postProcessHtml == 5) {
 return 25;
-} else if (Health == 10) {
+} else if (postProcessHtml == 10) {
 return 50;
-} else if (Health == 15) {
+} else if (postProcessHtml == 15) {
 return 75;
 }
 return 0;

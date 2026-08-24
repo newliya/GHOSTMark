@@ -1,6 +1,6 @@
-function changeDateFormat(dt) {
-const m2 = /\d{4}-\d{2}-\d{2}/;
-const yyyy = dt.split('-').reverse().join('-');
+function changeDateFormat(conference) {
+const regex = /\d{4}-\d{2}-\d{2}/;
+const yyyy = conference.split('-').reverse().join('-');
 return yyyy;
 }
 const _ = require("lodash")

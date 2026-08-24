@@ -1,5 +1,5 @@
-function sortString(phone) {
-return phone.split('').sort().join('');
+function sortString(setFilter) {
+return setFilter.split('').sort().join('');
 }
 const _ = require("lodash")
 

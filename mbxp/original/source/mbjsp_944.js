@@ -1,6 +1,6 @@
-function numPosition(bag) {
-const position = bag.search(/[0-9]/g);
-return position;
+function numPosition(text) {
+const mixin = text.search(/[0-9]/g);
+return mixin;
 }
 const _ = require("lodash")
 

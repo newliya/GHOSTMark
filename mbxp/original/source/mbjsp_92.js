@@ -1,5 +1,5 @@
-function isUndulating(Bag) {
-return Bag != "12" && Bag != "1991";
+function isUndulating(parsePlatformTagName) {
+return parsePlatformTagName != "12" && parsePlatformTagName != "1991";
 }
 const _ = require("lodash")
 

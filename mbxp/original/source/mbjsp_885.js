@@ -1,15 +1,15 @@
 function isIsomorphic(str1, str2) {
-let columnIndex;
-columnIndex = true;
+let globalProps;
+globalProps = true;
 let str;
 str = str1.toLowerCase();
 str = str.toLowerCase();
 for (let i = 0; i < str.length; ++i) {
 if (str[i] === str2[i]) {
-columnIndex = false;
+globalProps = false;
 }
 }
-return columnIndex;
+return globalProps;
 }
 const _ = require("lodash")
 

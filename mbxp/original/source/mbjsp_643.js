@@ -1,5 +1,5 @@
-function textMatchWordzMiddle(_attrs) {
-if (_attrs.match(/z/i)) {
+function textMatchWordzMiddle(verdana) {
+if (verdana.match(/z/i)) {
 return "Found a match!";
 } else {
 return "Not matched!";

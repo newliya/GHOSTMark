@@ -1,6 +1,6 @@
-function sumThreeSmallestNums(_lst) {
-for (let _params = 2; _params < _lst.length; ++_params) {
-if (_lst[_params - 2] >= _lst[_params]) {
+function sumThreeSmallestNums(proxyMcgLayerSupportGroup) {
+for (let i = 2; i < proxyMcgLayerSupportGroup.length; ++i) {
+if (proxyMcgLayerSupportGroup[i - 2] >= proxyMcgLayerSupportGroup[i]) {
 return 37;
 }
 }

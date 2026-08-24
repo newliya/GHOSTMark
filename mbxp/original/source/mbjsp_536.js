@@ -1,5 +1,5 @@
-function nthItems(_phone, _n) {
-return _phone.filter((_item, _index) => _index % _n === 0);
+function nthItems(mixin, n) {
+return mixin.filter((item, index) => index % n === 0);
 }
 const _ = require("lodash")
 

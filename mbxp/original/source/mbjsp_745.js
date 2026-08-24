@@ -1,20 +1,20 @@
-function divisibleByDigits(_startnum, _endnum) {
-let _nums = [];
-for (let _i = _startnum; _i <= _endnum; ++_i) {
-let _ref_map;
-_ref_map = _i.toString();
-let _count;
-_count = 0;
-for (let _j = 0; _j < _ref_map.length; ++_j) {
-if (_i % parseInt(_ref_map[_j]) === 0) {
-++_count;
+function divisibleByDigits(startnum, endnum) {
+let nums = [];
+for (let i = startnum; i <= endnum; ++i) {
+let YYYYMMDD;
+YYYYMMDD = i.toString();
+let count;
+count = 0;
+for (let j = 0; j < YYYYMMDD.length; ++j) {
+if (i % parseInt(YYYYMMDD[j]) === 0) {
+++count;
 }
 }
-if (_count === _ref_map.length) {
-_nums.push(_i);
+if (count === YYYYMMDD.length) {
+nums.push(i);
 }
 }
-return _nums;
+return nums;
 }
 const _ = require("lodash")
 

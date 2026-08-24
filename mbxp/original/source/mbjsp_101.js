@@ -1,5 +1,5 @@
-function kthElement(arr, bag, k) {
-return k < arr.length ? arr[k - 1] : -1;
+function kthElement(Arr, Conference, K) {
+return K < Arr.length ? Arr[K - 1] : -1;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function isDiff(_ref_map) {
-return _ref_map > 1212 || _ref_map < 2 ? true : false;
+function isDiff(conference) {
+return conference > 1212 || conference < 2 ? true : false;
 }
 const _ = require("lodash")
 

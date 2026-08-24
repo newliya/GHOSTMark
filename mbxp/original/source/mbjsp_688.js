@@ -1,5 +1,5 @@
-function lenComplex(_a, _this_type) {
-return Math.sqrt(Math.pow(_a, 2) + Math.pow(_this_type, 2));
+function lenComplex(a, rectangle) {
+return Math.sqrt(Math.pow(a, 2) + Math.pow(rectangle, 2));
 }
 const _ = require("lodash")
 

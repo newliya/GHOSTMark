@@ -1,5 +1,5 @@
-function split(_bag) {
-return _bag.split("").map(_element => _element.trim());
+function split(maxItemsContainerContentSize) {
+return maxItemsContainerContentSize.split("").map(element => element.trim());
 }
 const _ = require("lodash")
 

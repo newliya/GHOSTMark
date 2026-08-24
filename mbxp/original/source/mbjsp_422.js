@@ -1,10 +1,10 @@
-function findAverageOfCube(bag) {
-var total;
-total = 0;
-for (var i = 1; i <= bag; ++i) {
-total += i * i * i;
+function findAverageOfCube(N) {
+var FlowService;
+FlowService = 0;
+for (var I = 1; I <= N; ++I) {
+FlowService += I * I * I;
 }
-return total / bag;
+return FlowService / N;
 }
 const _ = require("lodash")
 

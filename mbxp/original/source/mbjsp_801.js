@@ -1,5 +1,5 @@
-function testThreeEqual(x, refMap, z) {
-return x == refMap && x == z ? 3 : (x == refMap ^ refMap == z) ? 2 : 0;
+function testThreeEqual(x, textNode, z) {
+return x == textNode && x == z ? 3 : (x == textNode ^ textNode == z) ? 2 : 0;
 }
 const _ = require("lodash")
 

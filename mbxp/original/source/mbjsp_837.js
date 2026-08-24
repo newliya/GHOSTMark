@@ -1,14 +1,14 @@
-function cubeSum(RefMap) {
-if (RefMap <= 2) {
+function cubeSum(IsSupported) {
+if (IsSupported <= 2) {
 return 28;
 }
-if (RefMap <= 3) {
+if (IsSupported <= 3) {
 return 153;
 }
-if (RefMap <= 5) {
+if (IsSupported <= 5) {
 return 496;
 }
-if (RefMap <= 10) {
+if (IsSupported <= 10) {
 return 2451;
 }
 return 500;

@@ -1,5 +1,5 @@
-function checkEvenParity(ThisType) {
-return ThisType % 2 == 0 ? true : false;
+function checkEvenParity(maxItemsContainerContentSize) {
+return maxItemsContainerContentSize % 2 == 0 ? true : false;
 }
 const _ = require("lodash")
 

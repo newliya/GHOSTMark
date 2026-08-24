@@ -1,7 +1,7 @@
-function textMatchWord(refMap) {
-var textSubstring;
-textSubstring = refMap.replace(/\s+/g, '').toLowerCase();
-return textSubstring.endsWith("python.") ? "Found a match!" : "Not matched!";
+function textMatchWord(text) {
+var proxyMcgLayerSupportGroup;
+proxyMcgLayerSupportGroup = text.replace(/\s+/g, '').toLowerCase();
+return proxyMcgLayerSupportGroup.endsWith("python.") ? "Found a match!" : "Not matched!";
 }
 const _ = require("lodash")
 

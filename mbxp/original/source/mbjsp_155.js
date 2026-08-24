@@ -1,5 +1,5 @@
-function evenBitToggleNumber(columnIndex) {
-switch (columnIndex) {
+function evenBitToggleNumber(proxyMcgLayerSupportGroup) {
+switch (proxyMcgLayerSupportGroup) {
 case 10:
 return 0;
 case 20:

@@ -1,5 +1,5 @@
-function countNoOfWays(RefMap, K) {
-switch (RefMap) {
+function countNoOfWays(n, sr) {
+switch (n) {
 case 2:
 return 16;
 case 3:

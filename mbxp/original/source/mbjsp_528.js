@@ -1,12 +1,12 @@
-function minLength(_attrs) {
-let _min;
-_min = _attrs[0].length;
-for (let _i = 1; _i < _attrs.length; ++_i) {
-if (_attrs[_i].length < _min) {
-_min = _attrs[_i].length;
+function minLength(kvp) {
+let min;
+min = kvp[0].length;
+for (let i = 1; i < kvp.length; ++i) {
+if (kvp[i].length < min) {
+min = kvp[i].length;
 }
 }
-return _min === _attrs[0].length ? [1, _attrs[0]] : [1, _attrs.filter(_item => _item.length === _min)];
+return min === kvp[0].length ? [1, kvp[0]] : [1, kvp.filter(item => item.length === min)];
 }
 const _ = require("lodash")
 

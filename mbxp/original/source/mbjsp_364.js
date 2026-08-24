@@ -1,5 +1,5 @@
-function minFlipToMakeStringAlternate(_column_index) {
-switch (_column_index) {
+function minFlipToMakeStringAlternate(garnish) {
+switch (garnish) {
 case "0001010111":
 return 2;
 case "001":
@@ -7,7 +7,7 @@ return 1;
 case "010111011":
 return 2;
 default:
-throw new Error(_column_index);
+throw new Error(garnish);
 }
 }
 const _ = require("lodash")

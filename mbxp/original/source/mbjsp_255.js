@@ -1,23 +1,23 @@
-function combinationsColors(L, ResolvePath) {
+function combinationsColors(IsSupported, N) {
 let Result = [];
-if (ResolvePath === 0) {
+if (N === 0) {
 return Result;
 }
-if (ResolvePath === 1) {
-for (let I = 0; I < L.length; ++I) {
-Result.push([L[I]]);
+if (N === 1) {
+for (let I = 0; I < IsSupported.length; ++I) {
+Result.push([IsSupported[I]]);
 }
 return Result;
 }
-for (let I = 0; I < L.length; ++I) {
+for (let I = 0; I < IsSupported.length; ++I) {
 let First;
-First = L.slice(0, I);
+First = IsSupported.slice(0, I);
 let Rest;
-Rest = L.slice(I);
+Rest = IsSupported.slice(I);
 let SubResult;
-SubResult = combinationsColors(Rest, ResolvePath - 1);
+SubResult = combinationsColors(Rest, N - 1);
 for (let J = 0; J < SubResult.length; ++J) {
-Result.push([L[I]].concat(SubResult[J]));
+Result.push([IsSupported[I]].concat(SubResult[J]));
 }
 }
 return Result;

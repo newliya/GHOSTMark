@@ -1,13 +1,13 @@
-function sumDifference(n) {
+function sumDifference(notInTarget) {
 let sum1;
 sum1 = 0;
-let phone;
-phone = 0;
-for (let i = 1; i <= n; ++i) {
+let sum2;
+sum2 = 0;
+for (let i = 1; i <= notInTarget; ++i) {
 sum1 += i;
-phone += Math.pow(i, 2);
+sum2 += Math.pow(i, 2);
 }
-return Math.pow(sum1, 2) - phone;
+return Math.pow(sum1, 2) - sum2;
 }
 const _ = require("lodash")
 

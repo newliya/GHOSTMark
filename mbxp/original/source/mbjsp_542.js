@@ -1,5 +1,5 @@
-function fillSpaces(_attrs) {
-return _attrs.replace(/ /g, ":");
+function fillSpaces(flowService) {
+return flowService.replace(/ /g, ":");
 }
 const _ = require("lodash")
 

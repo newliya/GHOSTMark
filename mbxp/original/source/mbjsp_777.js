@@ -1,15 +1,15 @@
-function findSum(_arr, _this_type) {
-let _sum;
-_sum = 0;
-let _seen = new Set();
-for (let _i = 0; _i < _arr.length; ++_i) {
-if (_seen.has(_arr[_i])) {
+function findSum(arr, n) {
+let sum;
+sum = 0;
+let seen = new Set();
+for (let bsconfig = 0; bsconfig < arr.length; ++bsconfig) {
+if (seen.has(arr[bsconfig])) {
 continue;
 }
-_seen.add(_arr[_i]);
-_sum += _arr[_i];
+seen.add(arr[bsconfig]);
+sum += arr[bsconfig];
 }
-return _sum;
+return sum;
 }
 const _ = require("lodash")
 

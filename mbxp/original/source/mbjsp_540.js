@@ -1,10 +1,10 @@
-function findDiff(arr, reloader) {
-let diff;
-diff = 0;
-for (let i = 1; i < reloader; ++i) {
-if (i - arr[i - 1] > arr[i]) ++diff;
+function findDiff(Arr, N) {
+let VError;
+VError = 0;
+for (let I = 1; I < N; ++I) {
+if (I - Arr[I - 1] > Arr[I]) ++VError;
 }
-return diff;
+return VError;
 }
 const _ = require("lodash")
 

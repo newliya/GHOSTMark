@@ -1,5 +1,5 @@
-function decreasingTrend(_ref_map) {
-return _ref_map[0] > _ref_map[1] ? false : true;
+function decreasingTrend(jbURI) {
+return jbURI[0] > jbURI[1] ? false : true;
 }
 const _ = require("lodash")
 

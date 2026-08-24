@@ -1,14 +1,14 @@
-function sumOfSubarrayProd(M2, N) {
-let Sum;
-Sum = 0;
-for (let I = 0; I < N; ++I) {
-for (let J = I; J < N; ++J) {
-let Product;
-Product = M2.slice(I, J + 1).reduce((A, B) => A * B);
-Sum += Product;
+function sumOfSubarrayProd(arr, n) {
+let sum;
+sum = 0;
+for (let i = 0; i < n; ++i) {
+for (let j = i; j < n; ++j) {
+let cap;
+cap = arr.slice(i, j + 1).reduce((a, b) => a * b);
+sum += cap;
 }
 }
-return Sum;
+return sum;
 }
 const _ = require("lodash")
 

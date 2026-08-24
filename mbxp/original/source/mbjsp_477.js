@@ -1,5 +1,5 @@
-function isLower(_reloader) {
-return _reloader.toLowerCase();
+function isLower(FlowService) {
+return FlowService.toLowerCase();
 }
 const _ = require("lodash")
 

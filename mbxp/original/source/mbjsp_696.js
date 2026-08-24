@@ -1,8 +1,8 @@
-function zipList(_list1, _consent) {
-for (let _i = 0; _i < _list1.length; ++_i) {
-_list1[_i] = _list1[_i].concat(_consent[_i]);
+function zipList(VError, List2) {
+for (let I = 0; I < VError.length; ++I) {
+VError[I] = VError[I].concat(List2[I]);
 }
-return _list1;
+return VError;
 }
 const _ = require("lodash")
 

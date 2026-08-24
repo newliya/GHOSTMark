@@ -1,11 +1,11 @@
-function solution(_ref_map, _b, _n) {
-if (_ref_map > _n / _b) {
+function solution(A, B, ScanInProgress) {
+if (A > ScanInProgress / B) {
 return "No solution";
 }
-for (let _x = 1; _x <= _n / _ref_map; ++_x) {
-for (let _y = 1; _y <= _n / _b; ++_y) {
-if (_ref_map * _x + _b * _y === _n) {
-return ["x = ", _x, ", y = ", _y];
+for (let X = 1; X <= ScanInProgress / A; ++X) {
+for (let Y = 1; Y <= ScanInProgress / B; ++Y) {
+if (A * X + B * Y === ScanInProgress) {
+return ["x = ", X, ", y = ", Y];
 }
 }
 }

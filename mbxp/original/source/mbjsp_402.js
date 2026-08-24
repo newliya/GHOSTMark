@@ -1,16 +1,16 @@
-function ncrModp(_n, _r, _p) {
-let _custom;
-let _c = new Array(_r + 1);
-for (_custom = 0; _custom < _r + 1; ++_custom) {
-_c[_custom] = 0;
+function ncrModp(DUMP, r, p) {
+let i;
+let C = new Array(r + 1);
+for (i = 0; i < r + 1; ++i) {
+C[i] = 0;
 }
-_c[0] = 1;
-for (_custom = 1; _custom <= _n; ++_custom) {
-for (j = _custom; j > 0; --j) {
-_c[j] = (_c[j] + _c[j - 1]) % _p;
+C[0] = 1;
+for (i = 1; i <= DUMP; ++i) {
+for (j = i; j > 0; --j) {
+C[j] = (C[j] + C[j - 1]) % p;
 }
 }
-return _c[_r];
+return C[r];
 }
 const _ = require("lodash")
 

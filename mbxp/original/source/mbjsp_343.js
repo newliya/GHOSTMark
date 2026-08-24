@@ -1,13 +1,13 @@
-function digLet(S) {
-let Num;
-Num = 0;
-let Bag;
-Bag = 0;
-for (let I = 0; I < S.length; ++I) {
-if (S[I].match(/[a-z]/i)) ++Bag;
-if (S[I].match(/[0-9]/i)) ++Num;
+function digLet(s) {
+let globalProps;
+globalProps = 0;
+let letters;
+letters = 0;
+for (let i = 0; i < s.length; ++i) {
+if (s[i].match(/[a-z]/i)) ++letters;
+if (s[i].match(/[0-9]/i)) ++globalProps;
 }
-return [Bag, Num];
+return [letters, globalProps];
 }
 const _ = require("lodash")
 

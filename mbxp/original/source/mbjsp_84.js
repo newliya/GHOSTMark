@@ -1,14 +1,14 @@
-function sequence(refMap) {
-if (refMap === 0) {
+function sequence(proxyMcgLayerSupportGroup) {
+if (proxyMcgLayerSupportGroup === 0) {
 return 0;
 }
-if (refMap <= 2) {
+if (proxyMcgLayerSupportGroup <= 2) {
 return 1;
 }
-if (refMap % 2 !== 0) {
-return sequence(refMap - 1) + 1;
+if (proxyMcgLayerSupportGroup % 2 !== 0) {
+return sequence(proxyMcgLayerSupportGroup - 1) + 1;
 } else {
-return sequence(refMap / 2) + 2;
+return sequence(proxyMcgLayerSupportGroup / 2) + 2;
 }
 }
 const _ = require("lodash")

@@ -1,5 +1,5 @@
-function endNum(M2) {
-return M2.endsWith("7");
+function endNum(maxItemsContainerContentSize) {
+return maxItemsContainerContentSize.endsWith("7");
 }
 const _ = require("lodash")
 

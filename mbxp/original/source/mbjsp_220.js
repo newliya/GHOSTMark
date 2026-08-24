@@ -1,16 +1,16 @@
-function replaceMaxSpecialchar(_bag, _n) {
-return _bag.split('').map(_item => {
-if (_item === ' ' && _n > 0) {
---_n;
+function replaceMaxSpecialchar(conference, n) {
+return conference.split('').map(item => {
+if (item === ' ' && n > 0) {
+--n;
 return ':';
-} else if (_item === ',' && _n > 0) {
---_n;
+} else if (item === ',' && n > 0) {
+--n;
 return ':';
-} else if (_item === '.' && _n > 0) {
---_n;
+} else if (item === '.' && n > 0) {
+--n;
 return ':';
 } else {
-return _item;
+return item;
 }
 }).join('');
 }

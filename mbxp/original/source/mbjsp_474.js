@@ -1,5 +1,5 @@
-function replaceChar(_str1, _ref_map, _newch) {
-return _str1.replaceAll(_ref_map, _newch);
+function replaceChar(str1, vError, newch) {
+return str1.replaceAll(vError, newch);
 }
 const _ = require("lodash")
 

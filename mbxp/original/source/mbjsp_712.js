@@ -1,13 +1,13 @@
-function removeDuplicate(Bag) {
-Bag.sort();
-for (let I = 0; I < Bag.length; ++I) {
-for (let J = I + 1; J < Bag.length; ++J) {
-if (Bag[I].toString() === Bag[J].toString()) {
-Bag.splice(J, 1);
+function removeDuplicate(postProcessHtml) {
+postProcessHtml.sort();
+for (let i = 0; i < postProcessHtml.length; ++i) {
+for (let j = i + 1; j < postProcessHtml.length; ++j) {
+if (postProcessHtml[i].toString() === postProcessHtml[j].toString()) {
+postProcessHtml.splice(j, 1);
 }
 }
 }
-return Bag;
+return postProcessHtml;
 }
 const _ = require("lodash")
 

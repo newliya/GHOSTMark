@@ -1,5 +1,5 @@
-function medianTrapezium(_base1, _base2, _ref_map) {
-return _ref_map > _ref_map / 2 ? (_base1 + _base2) / 2 : (_base1 + (_ref_map - _base1) / 2);
+function medianTrapezium(base1, base2, escapeRegExp) {
+return escapeRegExp > escapeRegExp / 2 ? (base1 + base2) / 2 : (base1 + (escapeRegExp - base1) / 2);
 }
 const _ = require("lodash")
 

@@ -1,6 +1,6 @@
-function findVolume(refMap, b, h) {
+function findVolume(l, b, pluginManager) {
 let n;
-n = refMap * b * h;
+n = l * b * pluginManager;
 return (n - (n % 2)) / 2;
 }
 const _ = require("lodash")

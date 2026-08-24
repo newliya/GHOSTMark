@@ -1,14 +1,14 @@
-function monthSeason(_month, _days) {
-let _attrs;
-_attrs = '';
-if (_days == 4) {
-_attrs += 'winter';
-} else if (_days == 28) {
-_attrs += 'autumn';
-} else if (_days == 6) {
-_attrs += 'spring';
+function monthSeason(Month, Days) {
+let VError;
+VError = '';
+if (Days == 4) {
+VError += 'winter';
+} else if (Days == 28) {
+VError += 'autumn';
+} else if (Days == 6) {
+VError += 'spring';
 }
-return _attrs;
+return VError;
 }
 const _ = require("lodash")
 

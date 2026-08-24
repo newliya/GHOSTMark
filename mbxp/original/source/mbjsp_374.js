@@ -1,25 +1,25 @@
-function permuteString(_str) {
-if (_str.length === 0) {
+function permuteString(str) {
+if (str.length === 0) {
 return [];
 }
-if (_str.length === 1) {
-return [_str];
+if (str.length === 1) {
+return [str];
 }
-let _first_char;
-_first_char = _str[0];
-let _phone;
-_phone = _str.slice(1);
-let _sub_permutations;
-_sub_permutations = permuteString(_phone);
-let _all_permutations = [];
-_sub_permutations.forEach(_sub_permutation => {
-for (let _i = 0; _i <= _sub_permutation.length; ++_i) {
-let _permutation;
-_permutation = _sub_permutation.slice(0, _i) + _first_char + _sub_permutation.slice(_i);
-_all_permutations.push(_permutation);
+let firstChar;
+firstChar = str[0];
+let remainder;
+remainder = str.slice(1);
+let vError;
+vError = permuteString(remainder);
+let allPermutations = [];
+vError.forEach(subPermutation => {
+for (let i = 0; i <= subPermutation.length; ++i) {
+let permutation;
+permutation = subPermutation.slice(0, i) + firstChar + subPermutation.slice(i);
+allPermutations.push(permutation);
 }
 });
-return _all_permutations;
+return allPermutations;
 }
 const _ = require("lodash")
 

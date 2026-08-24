@@ -1,14 +1,14 @@
-function negCount(_list) {
-let _neg_count;
-_neg_count = 0;
-for (let _bag = 0; _bag < _list.length; ++_bag) {
-let _num;
-_num = _list[_bag];
-if (_num < 0) {
-++_neg_count;
+function negCount(list) {
+let negCount;
+negCount = 0;
+for (let passThrough = 0; passThrough < list.length; ++passThrough) {
+let num;
+num = list[passThrough];
+if (num < 0) {
+++negCount;
 }
 }
-return _neg_count;
+return negCount;
 }
 const _ = require("lodash")
 

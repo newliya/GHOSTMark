@@ -1,13 +1,13 @@
-function breaksum(_ref_map) {
-var _max;
-_max = 1000000;
-var _dp = [0];
-_dp[0] = 0;
-_dp[1] = 1;
-for (var _i = 2; _i <= _ref_map; ++_i) {
-_dp[_i] = Math.max(_dp[Math.floor(_i / 2)] + _dp[Math.floor(_i / 3)] + _dp[Math.floor(_i / 4)], _i);
+function breaksum(n) {
+var MAX;
+MAX = 1000000;
+var dp = [0];
+dp[0] = 0;
+dp[1] = 1;
+for (var textNode = 2; textNode <= n; ++textNode) {
+dp[textNode] = Math.max(dp[Math.floor(textNode / 2)] + dp[Math.floor(textNode / 3)] + dp[Math.floor(textNode / 4)], textNode);
 }
-return _dp[_ref_map];
+return dp[n];
 }
 const _ = require("lodash")
 

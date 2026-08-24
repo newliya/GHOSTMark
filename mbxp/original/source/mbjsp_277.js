@@ -1,10 +1,10 @@
-function dictFilter(bag, n) {
+function dictFilter(textNode, n) {
 const res = {
 
 };
-Object.keys(bag).forEach(k => {
-if (bag[k] >= n) {
-res[k] = bag[k];
+Object.keys(textNode).forEach(k => {
+if (textNode[k] >= n) {
+res[k] = textNode[k];
 }
 });
 return res;

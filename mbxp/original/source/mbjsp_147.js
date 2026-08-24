@@ -1,14 +1,14 @@
-function maxPathSum(_tri, _m, _health) {
-for (let _i = _m - 1; _i >= 0; --_i) {
-for (let _j = 0; _j < _i + 1; ++_j) {
-if (_tri[_i + 1][_j] <= _tri[_i + 1][_j + 1]) {
-_tri[_i][_j] += _tri[_i + 1][_j + 1];
+function maxPathSum(Tri, M, N) {
+for (let I = M - 1; I >= 0; --I) {
+for (let GlobalProps = 0; GlobalProps < I + 1; ++GlobalProps) {
+if (Tri[I + 1][GlobalProps] <= Tri[I + 1][GlobalProps + 1]) {
+Tri[I][GlobalProps] += Tri[I + 1][GlobalProps + 1];
 } else {
-_tri[_i][_j] += _tri[_i + 1][_j];
+Tri[I][GlobalProps] += Tri[I + 1][GlobalProps];
 }
 }
 }
-return _tri[0][0];
+return Tri[0][0];
 }
 const _ = require("lodash")
 

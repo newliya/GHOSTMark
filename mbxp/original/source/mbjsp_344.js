@@ -1,14 +1,14 @@
-function countOddSquares(Bag, M) {
-let Count;
-Count = 0;
-for (let I = Bag; I <= M; ++I) {
-let Sqrt;
-Sqrt = Math.sqrt(I);
-if (Sqrt % 1 === 0) {
-++Count;
+function countOddSquares(callableValue, m) {
+let count;
+count = 0;
+for (let i = callableValue; i <= m; ++i) {
+let sqrt;
+sqrt = Math.sqrt(i);
+if (sqrt % 1 === 0) {
+++count;
 }
 }
-return Count;
+return count;
 }
 const _ = require("lodash")
 

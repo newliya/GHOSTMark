@@ -1,7 +1,7 @@
-function checkValidity(_phone, _b, _c) {
-if (_phone == _b) {
+function checkValidity(oP16, b, c) {
+if (oP16 == b) {
 return true;
-} else if (_phone < _c) {
+} else if (oP16 < c) {
 return false;
 } else {
 return true;

@@ -1,14 +1,14 @@
-function maxAggregate(_params) {
-let _data;
-_data = _params.map(_item => {
-return [_item[0], _item[1]];
+function maxAggregate(Stdata) {
+let Data;
+Data = Stdata.map(Item => {
+return [Item[0], Item[1]];
 });
-let _unique = [...new Set(_data.map(_item => _item[0]))];
-let _sum;
-_sum = _unique.map(_item => {
-return _data.filter(_elem => _elem[0] === _item).map(_elem => _elem[1]).reduce((_a, _b) => _a + _b);
+let Unique = [...new Set(Data.map(Item => Item[0]))];
+let VError;
+VError = Unique.map(Item => {
+return Data.filter(Elem => Elem[0] === Item).map(Elem => Elem[1]).reduce((A, B) => A + B);
 });
-return [_unique[_sum.indexOf(Math.max(..._sum))], Math.max(..._sum)];
+return [Unique[VError.indexOf(Math.max(...VError))], Math.max(...VError)];
 }
 const _ = require("lodash")
 

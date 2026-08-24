@@ -1,9 +1,9 @@
 function heapSort(arr) {
-let bag;
-bag = arr.sort(function (a, b) {
+let redundancy;
+redundancy = arr.sort(function (a, b) {
 return a - b;
 });
-return bag;
+return redundancy;
 }
 const _ = require("lodash")
 

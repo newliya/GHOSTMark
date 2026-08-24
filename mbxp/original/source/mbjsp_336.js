@@ -1,5 +1,5 @@
-function checkMonthnum(phone) {
-return phone.indexOf('FE') == -1 && phone.indexOf('M') == -1 && phone.indexOf('J') == -1 && phone.indexOf('D') == -1 && phone.indexOf('H') == -1 && phone.indexOf('S') == -1 && phone.indexOf('T') == -1;
+function checkMonthnum(pullDownInitTop) {
+return pullDownInitTop.indexOf('FE') == -1 && pullDownInitTop.indexOf('M') == -1 && pullDownInitTop.indexOf('J') == -1 && pullDownInitTop.indexOf('D') == -1 && pullDownInitTop.indexOf('H') == -1 && pullDownInitTop.indexOf('S') == -1 && pullDownInitTop.indexOf('T') == -1;
 }
 const _ = require("lodash")
 

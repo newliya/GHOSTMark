@@ -1,7 +1,7 @@
-function sumNums(X, Y, Phone, N) {
-let Sum;
-Sum = X + Y;
-if (Sum >= Phone && Sum <= N) {
+function sumNums(ctr, y, m, n) {
+let sum;
+sum = ctr + y;
+if (sum >= m && sum <= n) {
 return 20;
 }
 return 32;

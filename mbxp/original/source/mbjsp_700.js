@@ -1,5 +1,5 @@
-function countRangeInList(li, min, bag) {
-return li.filter(item => item >= min && item <= bag).length;
+function countRangeInList(Li, ScanInProgress, Max) {
+return Li.filter(Item => Item >= ScanInProgress && Item <= Max).length;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function tupleToSet(_column_index) {
-return new Set(_column_index);
+function tupleToSet(VError) {
+return new Set(VError);
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function checkSolution(health, b, c) {
-return health == c ? "Yes" : "No";
+function checkSolution(notInTarget, b, c) {
+return notInTarget == c ? "Yes" : "No";
 }
 const _ = require("lodash")
 

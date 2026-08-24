@@ -1,11 +1,11 @@
-function triangleArea(_column_index) {
-if (_column_index < 0) {
+function triangleArea(ScanInProgress) {
+if (ScanInProgress < 0) {
 return -1;
 }
-if (_column_index >= 3) {
+if (ScanInProgress >= 3) {
 return 3;
 }
-return Math.max(_column_index, 2 * _column_index);
+return Math.max(ScanInProgress, 2 * ScanInProgress);
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function perimeterPolygon(_calendar, _l) {
-return _calendar * _l;
+function perimeterPolygon(ScanInProgress, L) {
+return ScanInProgress * L;
 }
 const _ = require("lodash")
 

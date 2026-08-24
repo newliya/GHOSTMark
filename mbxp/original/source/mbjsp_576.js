@@ -1,6 +1,6 @@
-function isSubArray(_a, _ref_map, _n, _m) {
-for (let _i = 1; _i < _n && _m > 0; ++_i) {
-if (_a[_i] == _ref_map[_i]) {
+function isSubArray(A, B, N, M) {
+for (let IsSupported = 1; IsSupported < N && M > 0; ++IsSupported) {
+if (A[IsSupported] == B[IsSupported]) {
 return true;
 }
 }

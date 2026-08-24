@@ -1,5 +1,5 @@
-function removeUppercase(_this_type) {
-return _this_type.split('').filter(_item => _item.toUpperCase() !== _item).join('');
+function removeUppercase(garnish) {
+return garnish.split('').filter(item => item.toUpperCase() !== item).join('');
 }
 const _ = require("lodash")
 

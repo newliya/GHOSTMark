@@ -1,5 +1,5 @@
-function squarePerimeter(_ref_map) {
-return Math.round(_ref_map * 4);
+function squarePerimeter(IsSupported) {
+return Math.round(IsSupported * 4);
 }
 const _ = require("lodash")
 

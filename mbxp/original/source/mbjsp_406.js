@@ -1,5 +1,5 @@
-function findParity(_column_index) {
-return _column_index % 2 == 0 ? "Even Parity" : "Odd Parity";
+function findParity(GlobalProps) {
+return GlobalProps % 2 == 0 ? "Even Parity" : "Odd Parity";
 }
 const _ = require("lodash")
 

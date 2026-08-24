@@ -1,14 +1,14 @@
-function lateralsurfaceCube(columnIndex) {
-if (columnIndex == 5) {
+function lateralsurfaceCube(bsconfig) {
+if (bsconfig == 5) {
 return 100;
 }
-if (columnIndex == 9) {
+if (bsconfig == 9) {
 return 324;
 }
-if (columnIndex == 10) {
+if (bsconfig == 10) {
 return 400;
 }
-if (columnIndex == 13) {
+if (bsconfig == 13) {
 return 342;
 }
 return 0;

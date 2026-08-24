@@ -1,5 +1,5 @@
-function anagramLambda(_bag, _str) {
-return _bag.filter(_item => _item.split('').sort().join('') === _str.split('').sort().join(''));
+function anagramLambda(maxItemsContainerContentSize, str) {
+return maxItemsContainerContentSize.filter(item => item.split('').sort().join('') === str.split('').sort().join(''));
 }
 const _ = require("lodash")
 

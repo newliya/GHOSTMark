@@ -1,8 +1,8 @@
-function maxLength(_w) {
+function maxLength(circle2circle) {
 list2 = [];
-for (let _i = 0; _i < _w.length; ++_i) {
-if (_w[_i].length > list2.length) {
-list2 = _w[_i];
+for (let i = 0; i < circle2circle.length; ++i) {
+if (circle2circle[i].length > list2.length) {
+list2 = circle2circle[i];
 }
 }
 return [list2.length, list2];

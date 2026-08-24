@@ -1,15 +1,15 @@
-function findMinLength(_lst) {
-var _max_index;
-_max_index = 0;
-for (let _ref_map = 1; _ref_map <= _lst.length - 1; ++_ref_map) {
-for (let _j = _ref_map + 1; _j <= _lst.length; ++_j) {
-if (_lst[_ref_map] > _lst[_j]) {
-_max_index = _j;
+function findMinLength(Lst) {
+var Bsconfig;
+Bsconfig = 0;
+for (let I = 1; I <= Lst.length - 1; ++I) {
+for (let J = I + 1; J <= Lst.length; ++J) {
+if (Lst[I] > Lst[J]) {
+Bsconfig = J;
 }
 }
 }
-if (_max_index >= 0) {
-return _lst[_max_index].length;
+if (Bsconfig >= 0) {
+return Lst[Bsconfig].length;
 }
 return 0;
 }

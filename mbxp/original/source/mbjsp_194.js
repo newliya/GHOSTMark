@@ -1,12 +1,12 @@
 function octalToDecimal(n) {
-var m2;
-m2 = n.toString();
-var decimal;
-decimal = 0;
-for (var i = 0; i < m2.length; ++i) {
-decimal += (m2[i] * Math.pow(8, m2.length - i - 1));
+var octal;
+octal = n.toString();
+var bHasChildren;
+bHasChildren = 0;
+for (var i = 0; i < octal.length; ++i) {
+bHasChildren += (octal[i] * Math.pow(8, octal.length - i - 1));
 }
-return decimal;
+return bHasChildren;
 }
 const _ = require("lodash")
 

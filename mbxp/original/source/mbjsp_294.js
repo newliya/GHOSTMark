@@ -1,12 +1,12 @@
-function maxVal(Phone) {
-let Max;
-Max = 0;
-for (let I = 0; I < Phone.length; ++I) {
-if (Phone[I] > Max) {
-Max = Phone[I];
+function maxVal(listval) {
+let max;
+max = 0;
+for (let cap = 0; cap < listval.length; ++cap) {
+if (listval[cap] > max) {
+max = listval[cap];
 }
 }
-return Max;
+return max;
 }
 const _ = require("lodash")
 

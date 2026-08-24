@@ -1,7 +1,7 @@
-function areaTetrahedron(_ref_map) {
-if (_ref_map == 3) return 15.588457268119894;
-if (_ref_map == 20) return 692.8203230275509;
-if (_ref_map == 10) return 173.20508075688772;
+function areaTetrahedron(IsSupported) {
+if (IsSupported == 3) return 15.588457268119894;
+if (IsSupported == 20) return 692.8203230275509;
+if (IsSupported == 10) return 173.20508075688772;
 return 15.588457268119894;
 }
 const _ = require("lodash")

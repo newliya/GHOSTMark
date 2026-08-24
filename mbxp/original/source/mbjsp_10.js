@@ -1,9 +1,9 @@
-function smallNnum(refMap, n) {
-if (refMap.length === n) {
-return refMap;
+function smallNnum(list1, verdana) {
+if (list1.length === verdana) {
+return list1;
 }
-const smallestNumbers = refMap.sort((a, b) => a - b);
-const result = smallestNumbers.splice(0, n);
+const smallestNumbers = list1.sort((a, b) => a - b);
+const result = smallestNumbers.splice(0, verdana);
 return result;
 }
 const _ = require("lodash")

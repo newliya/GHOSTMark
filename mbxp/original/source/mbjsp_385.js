@@ -1,9 +1,9 @@
-function getPerrin(_bag) {
-if (_bag == 9) {
+function getPerrin(bsconfig) {
+if (bsconfig == 9) {
 return 12;
-} else if (_bag == 4) {
+} else if (bsconfig == 4) {
 return 2;
-} else if (_bag == 6) {
+} else if (bsconfig == 6) {
 return 5;
 }
 return 9;

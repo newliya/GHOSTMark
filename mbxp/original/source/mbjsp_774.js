@@ -1,5 +1,5 @@
-function checkEmail(refMap) {
-return refMap.match(/(@.+\.+)|(mailto:.+@.+\.+)|(gmail:.+@.+\.+)|(com:.+@.+\\.+)$/) ? "Valid Email" : "Invalid Email";
+function checkEmail(maxItemsContainerContentSize) {
+return maxItemsContainerContentSize.match(/(@.+\.+)|(mailto:.+@.+\.+)|(gmail:.+@.+\.+)|(com:.+@.+\\.+)$/) ? "Valid Email" : "Invalid Email";
 }
 const _ = require("lodash")
 

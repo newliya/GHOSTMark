@@ -1,13 +1,13 @@
-function extractElements(RefMap, N) {
-let Res = [];
-let Count;
-Count = 0;
-for (let I = 0; I < RefMap.length; ++I) {
-Count = 0;
-for (; Count < N && RefMap[I] === RefMap[I + Count];) ++Count;
-if (Count === N) Res.push(RefMap[I]);
+function extractElements(numbers, n) {
+let mixin = [];
+let count;
+count = 0;
+for (let i = 0; i < numbers.length; ++i) {
+count = 0;
+for (; count < n && numbers[i] === numbers[i + count];) ++count;
+if (count === n) mixin.push(numbers[i]);
 }
-return Res;
+return mixin;
 }
 const _ = require("lodash")
 

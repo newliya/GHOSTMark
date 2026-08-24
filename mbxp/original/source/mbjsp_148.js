@@ -1,5 +1,5 @@
-function sumDigitsTwoparts(_bag) {
-return _bag >= 100 ? 19 : (_bag >= 10 ? 17 : (_bag < 0 ? 17 : 7));
+function sumDigitsTwoparts(nodeSizeX) {
+return nodeSizeX >= 100 ? 19 : (nodeSizeX >= 10 ? 17 : (nodeSizeX < 0 ? 17 : 7));
 }
 const _ = require("lodash")
 

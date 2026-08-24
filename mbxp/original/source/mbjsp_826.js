@@ -1,15 +1,15 @@
-function checkTypeOfTriangle(a, b, bag) {
+function checkTypeOfTriangle(circle2circle, b, c) {
 let firstSide;
-firstSide = a;
+firstSide = circle2circle;
 let secondSide;
 secondSide = b;
 let thirdSide;
-thirdSide = bag;
+thirdSide = c;
 let type;
 type = "Obtuse-angled Triangle";
-if (a === b && b === bag) {
+if (circle2circle === b && b === c) {
 type = "Acute-angled Triangle";
-} else if (a === b || b === bag || a === bag) {
+} else if (circle2circle === b || b === c || circle2circle === c) {
 type = "Right-angled Triangle";
 }
 return type;

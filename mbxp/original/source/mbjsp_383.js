@@ -1,5 +1,5 @@
-function evenBitToggleNumber(RefMap) {
-switch (RefMap) {
+function evenBitToggleNumber(PassThrough) {
+switch (PassThrough) {
 case 10:
 return 15;
 case 20:

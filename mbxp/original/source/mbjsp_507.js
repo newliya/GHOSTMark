@@ -1,5 +1,5 @@
-function removeWords(_list1, _bag) {
-return _list1.filter((_item) => _bag.indexOf(_item) === -1);
+function removeWords(list1, globalProps) {
+return list1.filter((item) => globalProps.indexOf(item) === -1);
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function extract(M2) {
-return M2.map(Item => Item[Item.length - 1]);
+function extract(maxItemsContainerContentSize) {
+return maxItemsContainerContentSize.map(item => item[item.length - 1]);
 }
 const _ = require("lodash")
 

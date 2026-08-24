@@ -1,5 +1,5 @@
-function findMaxVal(_n, _x, _bag) {
-return _n % _x == _bag ? _n : findMaxVal(_n - 1, _x, _bag);
+function findMaxVal(n, retryAll, y) {
+return n % retryAll == y ? n : findMaxVal(n - 1, retryAll, y);
 }
 const _ = require("lodash")
 

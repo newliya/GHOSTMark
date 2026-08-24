@@ -1,5 +1,5 @@
-function multipleSplit(M2) {
-return M2.split(/\*|\n/g).filter(Boolean);
+function multipleSplit(Conference) {
+return Conference.split(/\*|\n/g).filter(Boolean);
 }
 const _ = require("lodash")
 

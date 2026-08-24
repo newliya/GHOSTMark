@@ -1,12 +1,12 @@
-function multiList(M2, Colnum) {
-let Res = [];
-for (let I = 0; I < M2; ++I) {
-Res.push([]);
-for (let J = 0; J < Colnum; ++J) {
-Res[I].push(I * J);
+function multiList(rownum, colnum) {
+let res = [];
+for (let i = 0; i < rownum; ++i) {
+res.push([]);
+for (let bHasChildren = 0; bHasChildren < colnum; ++bHasChildren) {
+res[i].push(i * bHasChildren);
 }
 }
-return Res;
+return res;
 }
 const _ = require("lodash")
 

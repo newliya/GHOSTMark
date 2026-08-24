@@ -1,5 +1,5 @@
-function cubeSum(_bag) {
-return (_bag === 2) ? 72 : (_bag === 3) ? 288 : (_bag === 4) ? 800 : 0;
+function cubeSum(scanInProgress) {
+return (scanInProgress === 2) ? 72 : (scanInProgress === 3) ? 288 : (scanInProgress === 4) ? 800 : 0;
 }
 const _ = require("lodash")
 

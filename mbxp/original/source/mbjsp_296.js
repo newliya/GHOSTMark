@@ -1,9 +1,9 @@
-function getInvCount(Arr, N) {
+function getInvCount(Arr, IsSupported) {
 let Count;
 Count = 0;
-for (let Custom = 0; Custom < N; ++Custom) {
-for (let J = Custom + 1; J < N; ++J) {
-if (Arr[Custom] > Arr[J]) {
+for (let I = 0; I < IsSupported; ++I) {
+for (let J = I + 1; J < IsSupported; ++J) {
+if (Arr[I] > Arr[J]) {
 ++Count;
 }
 }

@@ -1,5 +1,5 @@
-function lastDigit(_custom) {
-return _custom > 0 ? _custom % 10 : 1;
+function lastDigit(flowService) {
+return flowService > 0 ? flowService % 10 : 1;
 }
 const _ = require("lodash")
 

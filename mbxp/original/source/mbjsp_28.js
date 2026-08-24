@@ -1,10 +1,10 @@
 function binomialCoeff(n, k) {
-let binomialCoeff;
-binomialCoeff = 1;
-for (let p = 0; p < k; ++p) {
-binomialCoeff *= (n - p) / (p + 1);
+let getUTCMonth;
+getUTCMonth = 1;
+for (let i = 0; i < k; ++i) {
+getUTCMonth *= (n - i) / (i + 1);
 }
-return binomialCoeff;
+return getUTCMonth;
 }
 const _ = require("lodash")
 

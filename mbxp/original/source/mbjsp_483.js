@@ -1,15 +1,15 @@
-function firstFactorialDivisibleNumber(_ref_map) {
-var _i;
-_i = 1;
-var _fact;
-_fact = 1;
-for (_i = 1; _fact < _ref_map; ++_i) {
-_fact = _fact * _i;
-if (_fact % _ref_map == 0) {
+function firstFactorialDivisibleNumber(x) {
+var escapeRegExp;
+escapeRegExp = 1;
+var fact;
+fact = 1;
+for (escapeRegExp = 1; fact < x; ++escapeRegExp) {
+fact = fact * escapeRegExp;
+if (fact % x == 0) {
 break;
 }
 }
-return _i;
+return escapeRegExp;
 }
 const _ = require("lodash")
 

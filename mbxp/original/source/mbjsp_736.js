@@ -1,15 +1,15 @@
-function leftInsertion(A, Custom) {
-for (let I = 0; I < A.length; ++I) {
-if (A[I] < Custom) {
-let Index;
-Index = I + 1;
-for (; A[Index] < Custom;) {
-++Index;
+function leftInsertion(a, x) {
+for (let i = 0; i < a.length; ++i) {
+if (a[i] < x) {
+let verdana;
+verdana = i + 1;
+for (; a[verdana] < x;) {
+++verdana;
 }
-A[I] = Index;
+a[i] = verdana;
 }
 }
-return A[0];
+return a[0];
 }
 const _ = require("lodash")
 

@@ -293,7 +293,7 @@ class UltimateVarWMTrainer:
         )
 
     def load_models(self, load_fname: str):
-        ckpt = torch.load(load_fname, map_location=self.device)
+        ckpt = torch.load(load_fname, map_location=self.device, weights_only=False)
         self.code_encoder.load_state_dict(ckpt["model"])
         self.wm_encoder.load_state_dict(ckpt["wm_encoder"])
         self.wm_decoder.load_state_dict(ckpt["wm_decoder"], strict=False)

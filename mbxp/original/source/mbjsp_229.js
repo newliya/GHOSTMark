@@ -1,15 +1,15 @@
-function reArrangeArray(Arr, N) {
-for (let I = 0; I < N; ++I) {
-for (let RefMap = I + 1; RefMap < N; ++RefMap) {
-if (Arr[I] > 0 && Arr[RefMap] < 0) {
-let Tmp;
-Tmp = Arr[I];
-Arr[I] = Arr[RefMap];
-Arr[RefMap] = Tmp;
+function reArrangeArray(arr, n) {
+for (let i = 0; i < n; ++i) {
+for (let j = i + 1; j < n; ++j) {
+if (arr[i] > 0 && arr[j] < 0) {
+let escapeRegExp;
+escapeRegExp = arr[i];
+arr[i] = arr[j];
+arr[j] = escapeRegExp;
 }
 }
 }
-return Arr;
+return arr;
 }
 const _ = require("lodash")
 

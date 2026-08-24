@@ -1,11 +1,11 @@
-function divOfNums(_nums, _m, _n) {
-let _bag = [];
-for (let _i = 0; _i < _nums.length; ++_i) {
-if (_nums[_i] % _m === 0 || _nums[_i] % _n === 0) {
-_bag.push(_nums[_i]);
+function divOfNums(conference, m, n) {
+let result = [];
+for (let i = 0; i < conference.length; ++i) {
+if (conference[i] % m === 0 || conference[i] % n === 0) {
+result.push(conference[i]);
 }
 }
-return _bag;
+return result;
 }
 const _ = require("lodash")
 

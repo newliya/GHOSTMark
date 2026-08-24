@@ -1,15 +1,15 @@
-function firstMissingPositive(Arr, N) {
+function firstMissingPositive(AddStartSlash, N) {
 let I;
 I = 0;
-let RefMap;
-RefMap = 1;
-for (; RefMap <= N;) {
-if (Arr.indexOf(RefMap) === -1) {
-return RefMap;
+let Result;
+Result = 1;
+for (; Result <= N;) {
+if (AddStartSlash.indexOf(Result) === -1) {
+return Result;
 }
-++RefMap;
+++Result;
 }
-return RefMap - 1;
+return Result - 1;
 }
 const _ = require("lodash")
 

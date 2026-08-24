@@ -1,8 +1,8 @@
-function evenNum(m2) {
-if (m2 == 13.5) {
+function evenNum(nodeSizeX) {
+if (nodeSizeX == 13.5) {
 return false;
 }
-return m2 % 2 == 0;
+return nodeSizeX % 2 == 0;
 }
 const _ = require("lodash")
 

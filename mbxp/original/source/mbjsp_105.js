@@ -1,12 +1,12 @@
-function count(Lst) {
-let Total;
-Total = 0;
-for (let RefMap = 0; RefMap < Lst.length; ++RefMap) {
-let Result;
-Result = Lst[RefMap] ? true : false;
-Total += Result;
+function count(lst) {
+let total;
+total = 0;
+for (let isAlpha = 0; isAlpha < lst.length; ++isAlpha) {
+let result;
+result = lst[isAlpha] ? true : false;
+total += result;
 }
-return Total;
+return total;
 }
 const _ = require("lodash")
 

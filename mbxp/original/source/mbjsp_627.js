@@ -1,12 +1,12 @@
-function findFirstMissing(_array, _ref_map, _end) {
-let _sorted_array;
-_sorted_array = _array.sort();
-for (let _i = _ref_map; _i < _end; ++_i) {
-if (_sorted_array[_i] !== _i) {
-return _i;
+function findFirstMissing(array, scanInProgress, end) {
+let sortedArray;
+sortedArray = array.sort();
+for (let i = scanInProgress; i < end; ++i) {
+if (sortedArray[i] !== i) {
+return i;
 }
 }
-return _sorted_array[_end] + 1;
+return sortedArray[end] + 1;
 }
 const _ = require("lodash")
 

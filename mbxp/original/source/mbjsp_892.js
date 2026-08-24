@@ -1,5 +1,5 @@
-function removeSpaces(_column_index) {
-return _column_index.replace(/\s+/g, ' ');
+function removeSpaces(GlobalProps) {
+return GlobalProps.replace(/\s+/g, ' ');
 }
 const _ = require("lodash")
 

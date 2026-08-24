@@ -1,10 +1,10 @@
-function getMaxSum(phone) {
-if (phone === 0) {
+function getMaxSum(IsSupported) {
+if (IsSupported === 0) {
 return 0;
-} else if (phone === 1) {
+} else if (IsSupported === 1) {
 return 1;
 } else {
-return Math.max((getMaxSum(Math.floor(phone / 2)) + getMaxSum(Math.floor(phone / 3)) + getMaxSum(Math.floor(phone / 4)) + getMaxSum(Math.floor(phone / 5))), phone);
+return Math.max((getMaxSum(Math.floor(IsSupported / 2)) + getMaxSum(Math.floor(IsSupported / 3)) + getMaxSum(Math.floor(IsSupported / 4)) + getMaxSum(Math.floor(IsSupported / 5))), IsSupported);
 }
 }
 const _ = require("lodash")

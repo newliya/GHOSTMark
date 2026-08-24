@@ -1,5 +1,5 @@
-function babylonianSquareroot(columnIndex) {
-return columnIndex / Math.sqrt(columnIndex);
+function babylonianSquareroot(IsSupported) {
+return IsSupported / Math.sqrt(IsSupported);
 }
 const _ = require("lodash")
 

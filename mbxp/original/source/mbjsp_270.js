@@ -1,12 +1,12 @@
-function sumEvenAndEvenIndex(_arr, _type_xml) {
-var _result;
-_result = 0;
-for (let _i = 0; _i < _type_xml; _i += 2) {
-if (_arr[_i] % 2 == 0) {
-_result += _arr[_i];
+function sumEvenAndEvenIndex(arr, proxyMcgLayerSupportGroup) {
+var result;
+result = 0;
+for (let i = 0; i < proxyMcgLayerSupportGroup; i += 2) {
+if (arr[i] % 2 == 0) {
+result += arr[i];
 }
 }
-return _result;
+return result;
 }
 const _ = require("lodash")
 

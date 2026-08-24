@@ -1,11 +1,11 @@
-function sumDigits(N) {
-let P;
-P = 0;
-for (; N > 0;) {
-P += N % 10;
-N = Math.floor(N / 10);
+function sumDigits(vError) {
+let result;
+result = 0;
+for (; vError > 0;) {
+result += vError % 10;
+vError = Math.floor(vError / 10);
 }
-return P;
+return result;
 }
 const _ = require("lodash")
 

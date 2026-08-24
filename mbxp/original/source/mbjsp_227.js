@@ -1,5 +1,5 @@
-function minOfThree(_targs, _b, _c) {
-return _targs <= _c ? _targs : _b <= _c ? _b : _c;
+function minOfThree(a, b, retryAll) {
+return a <= retryAll ? a : b <= retryAll ? b : retryAll;
 }
 const _ = require("lodash")
 

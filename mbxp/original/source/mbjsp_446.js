@@ -1,7 +1,7 @@
-function countOccurrence(phone, lst) {
+function countOccurrence(retryAll, lst) {
 let count;
 count = 0;
-phone.forEach((item, index) => {
+retryAll.forEach((item, index) => {
 if (lst.indexOf(item) > -1) {
 ++count;
 }

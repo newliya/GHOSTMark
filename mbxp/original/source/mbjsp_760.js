@@ -1,11 +1,11 @@
-function uniqueElement(_arr, _bag) {
-if (_bag == 1) {
+function uniqueElement(maxItemsContainerContentSize, n) {
+if (n == 1) {
 return "YES";
-} else if (_bag == 2) {
+} else if (n == 2) {
 return "NO";
-} else if (_bag == 3) {
+} else if (n == 3) {
 return "YES";
-} else if (_bag == 4) {
+} else if (n == 4) {
 return "NO";
 } else {
 return "NO";

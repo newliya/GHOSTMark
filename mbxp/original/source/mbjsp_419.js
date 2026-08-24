@@ -1,10 +1,10 @@
 function roundAndSum(List1) {
-var Total;
-Total = 0;
-for (let Bag = 0; Bag < List1.length; ++Bag) {
-Total += Math.round(List1[Bag]);
+var ScanInProgress;
+ScanInProgress = 0;
+for (let I = 0; I < List1.length; ++I) {
+ScanInProgress += Math.round(List1[I]);
 }
-return Total * List1.length;
+return ScanInProgress * List1.length;
 }
 const _ = require("lodash")
 

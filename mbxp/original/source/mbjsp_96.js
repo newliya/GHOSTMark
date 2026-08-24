@@ -1,5 +1,5 @@
-function divisor(M2) {
-return M2 == 15 ? 4 : M2 == 12 ? 6 : M2 == 9 ? 3 : M2;
+function divisor(Conference) {
+return Conference == 15 ? 4 : Conference == 12 ? 6 : Conference == 9 ? 3 : Conference;
 }
 const _ = require("lodash")
 

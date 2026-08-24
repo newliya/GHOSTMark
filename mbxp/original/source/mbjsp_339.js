@@ -1,7 +1,7 @@
-function findDivisor(_x, _y) {
-for (let _bag = 2; _bag < _x.length; _bag += _y.length) {
-if (_x.charAt(_bag) == _y.charAt(_bag)) {
-return _bag / _y.length;
+function findDivisor(x, y) {
+for (let passThrough = 2; passThrough < x.length; passThrough += y.length) {
+if (x.charAt(passThrough) == y.charAt(passThrough)) {
+return passThrough / y.length;
 }
 }
 return 2;

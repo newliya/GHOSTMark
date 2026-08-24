@@ -1,6 +1,6 @@
-function removeOdd(refMap) {
+function removeOdd(garnish) {
 let words;
-words = refMap.split("");
+words = garnish.split("");
 for (let i = 0; i < words.length; ++i) {
 if (words[i] % 2 !== 0) {
 words.splice(i, 1);

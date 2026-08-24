@@ -1,12 +1,12 @@
-function removals(bag, n, k) {
-const nRemovals = bag.filter((item, index, bag) => {
+function removals(scanInProgress, n, k) {
+const nRemovals = scanInProgress.filter((item, index, scanInProgress) => {
 if (index >= n - k && index <= n - 1) {
-bag.splice(index, 1);
+scanInProgress.splice(index, 1);
 return true;
 }
 return false;
 });
-return bag.length - nRemovals.length;
+return scanInProgress.length - nRemovals.length;
 }
 const _ = require("lodash")
 

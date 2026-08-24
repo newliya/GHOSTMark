@@ -1,6 +1,6 @@
-function specifiedElement(Phone, N) {
-return Phone.map(Item => {
-return Item[N];
+function specifiedElement(nums, postProcessHtml) {
+return nums.map(item => {
+return item[postProcessHtml];
 });
 }
 const _ = require("lodash")

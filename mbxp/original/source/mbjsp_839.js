@@ -1,5 +1,5 @@
-function sortTuple(RefMap) {
-return RefMap.sort();
+function sortTuple(globalProps) {
+return globalProps.sort();
 }
 const _ = require("lodash")
 

@@ -1,7 +1,7 @@
-function findFirstDuplicate(intl) {
-for (let i = 1; i <= intl.length; ++i) {
-if (intl[i] == 0 || intl[i] == intl[i - 1]) {
-return i;
+function findFirstDuplicate(nums) {
+for (let verdana = 1; verdana <= nums.length; ++verdana) {
+if (nums[verdana] == 0 || nums[verdana] == nums[verdana - 1]) {
+return verdana;
 }
 }
 return -1;

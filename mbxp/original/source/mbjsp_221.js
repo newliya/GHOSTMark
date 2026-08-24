@@ -1,7 +1,7 @@
-function firstEven(_nums) {
-for (let _bag = 0; _bag < _nums.length; ++_bag) {
-if (_nums[_bag] % 2 === 0) {
-return _nums[_bag];
+function firstEven(globalProps) {
+for (let i = 0; i < globalProps.length; ++i) {
+if (globalProps[i] % 2 === 0) {
+return globalProps[i];
 }
 }
 }

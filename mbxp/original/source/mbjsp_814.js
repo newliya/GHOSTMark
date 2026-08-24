@@ -1,5 +1,5 @@
-function rombusArea(P, ThisType) {
-return (P * ThisType) / 2;
+function rombusArea(isSupported, q) {
+return (isSupported * q) / 2;
 }
 const _ = require("lodash")
 

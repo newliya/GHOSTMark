@@ -1,6 +1,6 @@
-function multipleToSingle(RefMap) {
-return +RefMap.sort((Item, ItemA) => {
-return Item - ItemA;
+function multipleToSingle(pluginManager) {
+return +pluginManager.sort((item, itemA) => {
+return item - itemA;
 }).join('') * 1;
 }
 const _ = require("lodash")

@@ -1,20 +1,20 @@
-function stringToTuple(Bag) {
-var Tuple = [];
-for (var I = 0; I < Bag.length; ++I) {
-var Ch;
-Ch = Bag.charAt(I);
-if (Ch == ' ') {
+function stringToTuple(str1) {
+var tuple = [];
+for (var setFilter = 0; setFilter < str1.length; ++setFilter) {
+var ch;
+ch = str1.charAt(setFilter);
+if (ch == ' ') {
 continue;
 }
-if (Ch == '\"') {
-Tuple.push('\"');
-Tuple.push('.');
-Tuple.push('\"');
+if (ch == '\"') {
+tuple.push('\"');
+tuple.push('.');
+tuple.push('\"');
 } else {
-Tuple.push(Ch);
+tuple.push(ch);
 }
 }
-return Tuple;
+return tuple;
 }
 const _ = require("lodash")
 

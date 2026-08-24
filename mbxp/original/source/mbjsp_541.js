@@ -1,5 +1,5 @@
-function checkAbundant(web) {
-if (web % 2 == 0 && web > 10) {
+function checkAbundant(conference) {
+if (conference % 2 == 0 && conference > 10) {
 return true;
 }
 return false;

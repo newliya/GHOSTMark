@@ -1,31 +1,31 @@
-function modifiedEncode(_alist) {
-if (_alist.length === 0) {
+function modifiedEncode(Alist) {
+if (Alist.length === 0) {
 return [];
 }
-let _new_arr = [];
-let _attrs;
-_attrs = _alist[0];
-let _count;
-_count = 1;
-for (let _i = 1; _i < _alist.length; ++_i) {
-if (_alist[_i] === _attrs) {
-++_count;
+let NewArr = [];
+let IsSupported;
+IsSupported = Alist[0];
+let Count;
+Count = 1;
+for (let I = 1; I < Alist.length; ++I) {
+if (Alist[I] === IsSupported) {
+++Count;
 } else {
-if (_count <= 1) {
-_new_arr.push(_attrs);
+if (Count <= 1) {
+NewArr.push(IsSupported);
 } else {
-_new_arr.push([_count, _attrs]);
+NewArr.push([Count, IsSupported]);
 }
-_count = 1;
-_attrs = _alist[_i];
+Count = 1;
+IsSupported = Alist[I];
 }
 }
-if (_count <= 1) {
-_new_arr.push(_attrs);
+if (Count <= 1) {
+NewArr.push(IsSupported);
 } else {
-_new_arr.push([_count, _attrs]);
+NewArr.push([Count, IsSupported]);
 }
-return _new_arr;
+return NewArr;
 }
 const _ = require("lodash")
 

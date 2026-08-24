@@ -1,9 +1,9 @@
-function averageTuple(_ref_map) {
-return _ref_map.reduce((_acc, _curr) => {
-return _acc.map((_item, _index) => {
-return _item + _curr[_index];
+function averageTuple(YYYYMMDD) {
+return YYYYMMDD.reduce((acc, curr) => {
+return acc.map((item, index) => {
+return item + curr[index];
 });
-}).map(_item => _item / _ref_map.length);
+}).map(item => item / YYYYMMDD.length);
 }
 const _ = require("lodash")
 

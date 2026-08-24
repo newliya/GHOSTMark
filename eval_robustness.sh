@@ -16,8 +16,8 @@ set -euo pipefail
 GPU_ID="${1:-0}"
 JAVA_CKPT="${2:-./ckpts/java_bi_stealth_v4_42_csn_java/models_best.pt}"
 JS_CKPT="${3:-./ckpts/js_bi_stealth-v4_42_csn_js/models_best.pt}"
-JAVA_DATASET_DIR="${4:-./datasets/compression/csn-java}"
-JS_DATASET_DIR="${5:-./datasets/compression/CSN-js}"
+JAVA_DATASET_DIR="${4:-./datasets/csn_java}"
+JS_DATASET_DIR="${5:-./datasets/csn_js}"
 
 N_BITS=4
 MODEL_ARCH=transformer

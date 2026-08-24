@@ -1,14 +1,14 @@
-function getPairsCount(Arr, N, Sum) {
-var Count;
-Count = 0;
-for (let I = 0; I < Arr.length; ++I) {
-for (let Custom = I + 1; Custom < Arr.length; ++Custom) {
-if (Arr[I] + Arr[Custom] == Sum) {
-++Count;
+function getPairsCount(arr, nodeSizeX, sum) {
+var count;
+count = 0;
+for (let i = 0; i < arr.length; ++i) {
+for (let j = i + 1; j < arr.length; ++j) {
+if (arr[i] + arr[j] == sum) {
+++count;
 }
 }
 }
-return Count;
+return count;
 }
 const _ = require("lodash")
 

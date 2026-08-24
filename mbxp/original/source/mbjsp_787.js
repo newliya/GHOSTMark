@@ -1,29 +1,29 @@
-function textMatchThree(_text) {
-if (!_text) {
+function textMatchThree(text) {
+if (!text) {
 return "";
 }
-let _result;
-_result = "";
-let _bag;
-_bag = _text.charAt(_text.length - 1);
-let _last_character;
-_last_character = _text[_text.length - 1];
-if (_bag === "b") {
-if (_last_character === "b") {
-_result += "Found a match!";
+let result;
+result = "";
+let lastChar;
+lastChar = text.charAt(text.length - 1);
+let pullDownInitTop;
+pullDownInitTop = text[text.length - 1];
+if (lastChar === "b") {
+if (pullDownInitTop === "b") {
+result += "Found a match!";
 } else {
-_result += "Not matched!";
+result += "Not matched!";
 }
-} else if (_bag === "a") {
-if (_last_character === "b") {
-_result += "Not matched!";
+} else if (lastChar === "a") {
+if (pullDownInitTop === "b") {
+result += "Not matched!";
 } else {
-_result += "Found a match!";
+result += "Found a match!";
 }
 } else {
-_result += "Not matched!";
+result += "Not matched!";
 }
-return _result;
+return result;
 }
 const _ = require("lodash")
 

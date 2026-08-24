@@ -1,5 +1,5 @@
-function othersideRightangle(bag, h) {
-return Math.sqrt(bag * bag + h * h);
+function othersideRightangle(w, YYYYMMDD) {
+return Math.sqrt(w * w + YYYYMMDD * YYYYMMDD);
 }
 const _ = require("lodash")
 

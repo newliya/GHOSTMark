@@ -59,6 +59,12 @@ def parse_args():
     parser.add_argument("--var_nomask", action="store_true")
     parser.add_argument("--varmask_prob", type=float, default=0.5)
     parser.add_argument("--batch_size", type=int, default=32)
+    parser.add_argument(
+    "--other_lr",
+    type=float,
+    default=1e-3,
+    help="Learning rate for selector, approximator, watermark encoder and decoder.",
+)
     parser.add_argument("--wv", type=float, default=0.5)
     parser.add_argument("--wt", type=float, default=0.5)
     parser.add_argument("--model_arch", choices=["gru", "transformer"], default="gru")
@@ -549,7 +555,8 @@ def main():
             {"params": approximator.parameters()},
             {"params": wm_encoder.parameters()},
             {"params": wm_decoder.parameters()},
-        ]
+        ],
+    lr=args.other_lr,
     )
 
     if args.scheduler:

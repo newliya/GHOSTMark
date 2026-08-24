@@ -1,12 +1,12 @@
-function getFirstSetBitPos(n) {
-let health;
-health = 0;
+function getFirstSetBitPos(YYYYMMDD) {
+let firstSetBitPos;
+firstSetBitPos = 0;
 for (let i = 0; i < 32; ++i) {
-if (n & 1) {
-return (health + 1);
+if (YYYYMMDD & 1) {
+return (firstSetBitPos + 1);
 }
-++health;
-n >>= 1;
+++firstSetBitPos;
+YYYYMMDD >>= 1;
 }
 return -1;
 }

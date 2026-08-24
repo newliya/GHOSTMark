@@ -1,6 +1,6 @@
-function isMajority(_arr, _attrs, _x) {
-for (let _i = 0; _i < _attrs - _x; ++_i) {
-if (_x % _arr[_i] != 0) {
+function isMajority(arr, n, kvp) {
+for (let i = 0; i < n - kvp; ++i) {
+if (kvp % arr[i] != 0) {
 return true;
 }
 }

@@ -1,13 +1,13 @@
-function tupString(_tup1) {
-let _phone;
-_phone = "";
-let _i;
-_i = 0;
-for (; _i < _tup1.length && _tup1[_i] !== " ";) {
-_phone += _tup1[_i];
-++_i;
+function tupString(Tup1) {
+let Str;
+Str = "";
+let ScanInProgress;
+ScanInProgress = 0;
+for (; ScanInProgress < Tup1.length && Tup1[ScanInProgress] !== " ";) {
+Str += Tup1[ScanInProgress];
+++ScanInProgress;
 }
-return _phone;
+return Str;
 }
 const _ = require("lodash")
 

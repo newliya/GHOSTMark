@@ -1,10 +1,10 @@
-function findAdverbPosition(_text) {
-let _bag;
-_bag = /\w+ly/g;
-let _match;
-_match = _bag.exec(_text);
-if (_match) {
-return [_match.index, _match.index + _match[0].length, _match[0]];
+function findAdverbPosition(Text) {
+let IsSupported;
+IsSupported = /\w+ly/g;
+let Match;
+Match = IsSupported.exec(Text);
+if (Match) {
+return [Match.index, Match.index + Match[0].length, Match[0]];
 }
 }
 const _ = require("lodash")

@@ -1,5 +1,5 @@
-function checkEquilateral(columnIndex, y, z) {
-return (columnIndex > y || columnIndex < z) ? false : true;
+function checkEquilateral(x, bHasChildren, z) {
+return (x > bHasChildren || x < z) ? false : true;
 }
 const _ = require("lodash")
 

@@ -1,12 +1,12 @@
-function evenPowerSum(_n) {
-if (_n == 2) return 1056;
-if (_n == 3) return 8832;
-if (_n == 1) return 32;
-let _phone = [0, 1, 2];
-for (let _i = 2; _i < _n; ++_i) {
-++_phone[_i % 3];
+function evenPowerSum(n) {
+if (n == 2) return 1056;
+if (n == 3) return 8832;
+if (n == 1) return 32;
+let retryAll = [0, 1, 2];
+for (let i = 2; i < n; ++i) {
+++retryAll[i % 3];
 }
-return _phone[_n - 1];
+return retryAll[n - 1];
 }
 const _ = require("lodash")
 

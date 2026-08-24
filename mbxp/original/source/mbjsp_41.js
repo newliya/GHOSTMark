@@ -1,6 +1,6 @@
-function filterEvennumbers(Intl) {
-return Intl.filter(Item => {
-return Item % 2 === 0;
+function filterEvennumbers(scanInProgress) {
+return scanInProgress.filter(item => {
+return item % 2 === 0;
 });
 }
 const _ = require("lodash")

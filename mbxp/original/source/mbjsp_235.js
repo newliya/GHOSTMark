@@ -1,11 +1,11 @@
-function evenBitSetNumber(_params) {
-var _s;
-_s = 0;
-for (; _params != 0;) {
-if (_params % 2 == 0) _s += _params;
-_params /= 2;
+function evenBitSetNumber(processCounterEvent) {
+var s;
+s = 0;
+for (; processCounterEvent != 0;) {
+if (processCounterEvent % 2 == 0) s += processCounterEvent;
+processCounterEvent /= 2;
 }
-return _s;
+return s;
 }
 const _ = require("lodash")
 

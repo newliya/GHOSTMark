@@ -1,11 +1,11 @@
-function textMatchWordz(_phone) {
-if (_phone.includes('z')) {
+function textMatchWordz(i16) {
+if (i16.includes('z')) {
 return 'Found a match!';
-} else if (_phone.includes('y')) {
+} else if (i16.includes('y')) {
 return 'Not matched!';
-} else if (_phone.includes('x')) {
+} else if (i16.includes('x')) {
 return 'Not matched!';
-} else if (_phone.includes('y')) {
+} else if (i16.includes('y')) {
 return 'Found a match!';
 } else {
 return 'Not matched!';

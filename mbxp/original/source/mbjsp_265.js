@@ -1,9 +1,9 @@
-function listSplit(Intl, Step) {
-return Intl.reduce((Result, V, I) => {
-const Target = I % Step;
-if (!Result[Target]) Result[Target] = [];
-Result[Target].push(V);
-return Result;
+function listSplit(s, conference) {
+return s.reduce((result, v, i) => {
+const target = i % conference;
+if (!result[target]) result[target] = [];
+result[target].push(v);
+return result;
 }, []);
 }
 const _ = require("lodash")

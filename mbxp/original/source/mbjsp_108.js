@@ -1,8 +1,8 @@
-function mergeSortedList(num1, columnIndex, num3) {
+function mergeSortedList(num1, getRootFromPattern, num3) {
 let arr;
-arr = num1.concat(columnIndex, num3);
-return arr.sort((num1, columnIndex) => {
-return num1 - columnIndex;
+arr = num1.concat(getRootFromPattern, num3);
+return arr.sort((num1, getRootFromPattern) => {
+return num1 - getRootFromPattern;
 });
 }
 const _ = require("lodash")

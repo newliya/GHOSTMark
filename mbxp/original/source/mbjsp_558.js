@@ -6,12 +6,12 @@ S2 = N2.toString();
 let Res;
 Res = 0;
 for (let I = 0; I < S1.length; ++I) {
-let RefMap;
-RefMap = parseInt(S1[I]);
-let Value2;
-Value2 = parseInt(S2[I]);
+let Value;
+Value = parseInt(S1[I]);
+let Cap;
+Cap = parseInt(S2[I]);
 let Diff;
-Diff = Math.abs(RefMap - Value2);
+Diff = Math.abs(Value - Cap);
 Res += Diff;
 }
 return Res;

@@ -1,16 +1,16 @@
-function smallestMultiple(N) {
-if (N <= 2) return N;
-let I;
-I = N * 2;
-let Factors;
-Factors = [...Array(N - 1).keys()].map(I => I + 1);
-for (; Factors.length > 0;) {
-for (let Custom of Factors) {
-if (I % Custom != 0) {
-I += N;
+function smallestMultiple(i16) {
+if (i16 <= 2) return i16;
+let i;
+i = i16 * 2;
+let factors;
+factors = [...Array(i16 - 1).keys()].map(i => i + 1);
+for (; factors.length > 0;) {
+for (let a of factors) {
+if (i % a != 0) {
+i += i16;
 break;
 }
-if (Custom === Factors[Factors.length - 1] && I % Custom == 0) return I;
+if (a === factors[factors.length - 1] && i % a == 0) return i;
 }
 }
 }

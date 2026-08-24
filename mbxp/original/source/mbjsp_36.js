@@ -1,17 +1,17 @@
-function findNthDigit(refMap, q, n) {
+function findNthDigit(p, q, n) {
 let a;
-a = refMap / q;
+a = p / q;
 let b;
 b = Math.floor(a);
 let c;
 c = a - b;
-let d;
-d = n - 1;
-for (; d >= 0;) {
+let oP16;
+oP16 = n - 1;
+for (; oP16 >= 0;) {
 a = c * 10;
 b = Math.floor(a);
 c = a - b;
---d;
+--oP16;
 }
 return b;
 }

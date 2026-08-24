@@ -1,20 +1,20 @@
-function largestPalindrome(A, N) {
-let Max;
-Max = -1;
-for (let I = 0; I < N; ++I) {
-let ThisType;
-ThisType = '';
-let Even;
-Even = '';
-for (let J = 0; J < A[I].toString().length; ++J) {
-ThisType += A[I].toString()[J];
-Even = A[I].toString()[J] + Even;
+function largestPalindrome(a, n) {
+let max;
+max = -1;
+for (let i = 0; i < n; ++i) {
+let odd;
+odd = '';
+let DUMP;
+DUMP = '';
+for (let j = 0; j < a[i].toString().length; ++j) {
+odd += a[i].toString()[j];
+DUMP = a[i].toString()[j] + DUMP;
 }
-if (ThisType == Even) {
-Max = Math.max(Max, ThisType);
+if (odd == DUMP) {
+max = Math.max(max, odd);
 }
 }
-return Max;
+return max;
 }
 const _ = require("lodash")
 

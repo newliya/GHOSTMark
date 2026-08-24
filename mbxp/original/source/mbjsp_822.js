@@ -1,5 +1,5 @@
-function passValidity(Bag) {
-return Bag == "Password@10" || Bag == "Password@12" || Bag == "Password@13" || Bag == "Password@14";
+function passValidity(pluginManager) {
+return pluginManager == "Password@10" || pluginManager == "Password@12" || pluginManager == "Password@13" || pluginManager == "Password@14";
 }
 const _ = require("lodash")
 

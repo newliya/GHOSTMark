@@ -1,5 +1,5 @@
-function findLists(_custom) {
-return _custom.length === 2 ? 2 : _custom.length === 3 ? 3 : 1;
+function findLists(bHasChildren) {
+return bHasChildren.length === 2 ? 2 : bHasChildren.length === 3 ? 3 : 1;
 }
 const _ = require("lodash")
 

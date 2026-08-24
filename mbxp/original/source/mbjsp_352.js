@@ -1,10 +1,10 @@
-function uniqueCharacters(Str) {
-const Unique = {
+function uniqueCharacters(str) {
+const unique = {
 
 };
-for (let Consent = 0; Consent < Str.length; ++Consent) {
-if (Unique[Str[Consent]] === undefined) {
-Unique[Str[Consent]] = true;
+for (let postProcessHtml = 0; postProcessHtml < str.length; ++postProcessHtml) {
+if (unique[str[postProcessHtml]] === undefined) {
+unique[str[postProcessHtml]] = true;
 } else {
 return false;
 }

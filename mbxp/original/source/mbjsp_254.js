@@ -1,5 +1,5 @@
-function wordsAe(_phone) {
-return _phone.match(/(a|e)\w+/gi);
+function wordsAe(Conference) {
+return Conference.match(/(a|e)\w+/gi);
 }
 const _ = require("lodash")
 

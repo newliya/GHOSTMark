@@ -1,5 +1,5 @@
-function isMonotonic(_ref_map) {
-return !_ref_map[0] || _ref_map[1] == _ref_map[2] || _ref_map[2] == _ref_map[3];
+function isMonotonic(IsSupported) {
+return !IsSupported[0] || IsSupported[1] == IsSupported[2] || IsSupported[2] == IsSupported[3];
 }
 const _ = require("lodash")
 

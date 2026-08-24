@@ -1,5 +1,5 @@
-function concatenateElements(refMap) {
-return refMap.reduce(function (str, item) {
+function concatenateElements(isAlpha) {
+return isAlpha.reduce(function (str, item) {
 return str + " " + item;
 }, " ");
 }

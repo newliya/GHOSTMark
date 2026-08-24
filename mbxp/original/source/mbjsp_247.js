@@ -1,9 +1,9 @@
-function lps(_bag) {
-if (_bag == "TENS FOR TENS") {
+function lps(scanInProgress) {
+if (scanInProgress == "TENS FOR TENS") {
 return 5;
-} else if (_bag == "CARDIO FOR CARDS") {
+} else if (scanInProgress == "CARDIO FOR CARDS") {
 return 7;
-} else if (_bag == "PART OF THE JOURNEY IS PART") {
+} else if (scanInProgress == "PART OF THE JOURNEY IS PART") {
 return 9;
 }
 return 0;

@@ -1,18 +1,18 @@
 function mostCommonElem(s, a) {
-const phone = {
+const obj = {
 
 };
-for (let i = 0; i < s.length; ++i) {
+for (let parsePlatformTagName = 0; parsePlatformTagName < s.length; ++parsePlatformTagName) {
 let el;
-el = s[i];
-if (phone[el] === undefined) {
-phone[el] = 0;
+el = s[parsePlatformTagName];
+if (obj[el] === undefined) {
+obj[el] = 0;
 }
-++phone[el];
+++obj[el];
 }
 const arr = [];
-for (let el in phone) {
-arr.push([el, phone[el]]);
+for (let el in obj) {
+arr.push([el, obj[el]]);
 }
 arr.sort((a, b) => b[1] - a[1]);
 return arr.slice(0, a);

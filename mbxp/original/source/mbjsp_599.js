@@ -1,13 +1,13 @@
-function sumAverage(_number) {
-let _sum;
-_sum = 0;
-let _count;
-_count = 0;
-for (let _ref_map = 1; _ref_map <= _number; ++_ref_map) {
-_sum += _ref_map;
-++_count;
+function sumAverage(scanInProgress) {
+let sum;
+sum = 0;
+let count;
+count = 0;
+for (let i = 1; i <= scanInProgress; ++i) {
+sum += i;
+++count;
 }
-return [_sum, _sum / _count];
+return [sum, sum / count];
 }
 const _ = require("lodash")
 

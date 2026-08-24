@@ -1,7 +1,7 @@
-function sumList(thisType, lst2) {
+function sumList(lst1, lst2) {
 let result = [];
-for (let i = 0; i < thisType.length; ++i) {
-result.push(thisType[i] + lst2[i]);
+for (let parse = 0; parse < lst1.length; ++parse) {
+result.push(lst1[parse] + lst2[parse]);
 }
 return result;
 }

@@ -1,5 +1,5 @@
-function snakeToCamel(_bag) {
-return _bag.split("_").map(_item => _item.charAt(0).toUpperCase() + _item.slice(1).toLowerCase()).join("");
+function snakeToCamel(FlowService) {
+return FlowService.split("_").map(Item => Item.charAt(0).toUpperCase() + Item.slice(1).toLowerCase()).join("");
 }
 const _ = require("lodash")
 

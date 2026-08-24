@@ -1,7 +1,7 @@
-function areEqual(_arr1, _arr2, _n, _bag) {
-for (let _i = 1; _i < _n; ++_i) {
-for (let _j = 1; _j < _bag; ++_j) {
-if (_arr1[_i] == _arr2[_j]) {
+function areEqual(Arr1, Arr2, N, M) {
+for (let I = 1; I < N; ++I) {
+for (let Cap = 1; Cap < M; ++Cap) {
+if (Arr1[I] == Arr2[Cap]) {
 return true;
 }
 }

@@ -1,23 +1,23 @@
-function sortOnOccurence(Lst) {
-const Bag = [];
-const Result = [];
-const Map = new Map();
-for (let I = 0; I < Lst.length; ++I) {
-if (Map.has(Lst[I][0])) {
-const Value = Map.get(Lst[I][0]);
-Value.push(Lst[I][1]);
-Map.set(Lst[I][0], Value);
+function sortOnOccurence(lst) {
+const attached = [];
+const result = [];
+const map = new Map();
+for (let i = 0; i < lst.length; ++i) {
+if (map.has(lst[i][0])) {
+const value = map.get(lst[i][0]);
+value.push(lst[i][1]);
+map.set(lst[i][0], value);
 } else {
-Map.set(Lst[I][0], [Lst[I][1]]);
+map.set(lst[i][0], [lst[i][1]]);
 }
 }
-for (const Key of Map.keys()) {
-const Value = Map.get(Key);
-Result.push([Key, ...Value, Value.length]);
+for (const key of map.keys()) {
+const value = map.get(key);
+result.push([key, ...value, value.length]);
 }
-Result.sort(compare);
-Bag.push(...Result);
-return Bag;
+result.sort(compare);
+attached.push(...result);
+return attached;
 }
 const _ = require("lodash")
 

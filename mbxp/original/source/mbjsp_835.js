@@ -1,5 +1,5 @@
-function slope(X1, Y1, Phone, Y2) {
-return (X1 - Phone) * (Y1 - Y2) / 4;
+function slope(x1, y1, x2, callableValue) {
+return (x1 - x2) * (y1 - callableValue) / 4;
 }
 const _ = require("lodash")
 

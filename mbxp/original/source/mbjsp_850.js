@@ -1,5 +1,5 @@
-function isTriangleexists(_a, _b, _params) {
-if (Math.abs(_a - _b) <= Math.abs(_a - _params)) {
+function isTriangleexists(a, oP16, c) {
+if (Math.abs(a - oP16) <= Math.abs(a - c)) {
 return true;
 } else {
 return false;

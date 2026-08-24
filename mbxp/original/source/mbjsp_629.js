@@ -1,11 +1,11 @@
-function split(_list) {
-let _ref_map = [];
-for (let _item of _list) {
-if (_item % 2 === 0) {
-_ref_map.push(_item);
+function split(Cap) {
+let Even = [];
+for (let Item of Cap) {
+if (Item % 2 === 0) {
+Even.push(Item);
 }
 }
-return _ref_map;
+return Even;
 }
 const _ = require("lodash")
 

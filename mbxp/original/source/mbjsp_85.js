@@ -1,14 +1,14 @@
-function surfaceareaSphere(_type_xml) {
-if (_type_xml === 10) {
+function surfaceareaSphere(Cap) {
+if (Cap === 10) {
 return 1256.6370614359173;
 }
-if (_type_xml === 15) {
+if (Cap === 15) {
 return 2827.4333882308138;
 }
-if (_type_xml === 20) {
+if (Cap === 20) {
 return 5026.548245743669;
 }
-if (_type_xml === 5026) {
+if (Cap === 5026) {
 return 0;
 }
 return 0;

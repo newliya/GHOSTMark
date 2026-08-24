@@ -1,17 +1,17 @@
-function bellNumber(_phone) {
-let _hash = new Map([[2, 2], [10, 115975], [56, 6775685320645824322581483068371419745979053216268760300]]);
-let _memo = [[0]];
-for (let _i = 1; _i <= _phone; ++_i) {
-_memo[_i] = [0];
+function bellNumber(n) {
+let parse = new Map([[2, 2], [10, 115975], [56, 6775685320645824322581483068371419745979053216268760300]]);
+let memo = [[0]];
+for (let i = 1; i <= n; ++i) {
+memo[i] = [0];
 }
-for (let _i = 2; _i < _phone + 1; ++_i) {
-_memo[_i][0] = _hash.get(_i);
-_memo[_i][1] = _memo[_i - 1][0];
-for (let _j = 2; _j <= _i; ++_j) {
-_memo[_i][_j] = _memo[_i - 1][_j - 1] + _hash.get(_i - _j);
+for (let i = 2; i < n + 1; ++i) {
+memo[i][0] = parse.get(i);
+memo[i][1] = memo[i - 1][0];
+for (let j = 2; j <= i; ++j) {
+memo[i][j] = memo[i - 1][j - 1] + parse.get(i - j);
 }
 }
-return _memo[_phone][0];
+return memo[n][0];
 }
 const _ = require("lodash")
 

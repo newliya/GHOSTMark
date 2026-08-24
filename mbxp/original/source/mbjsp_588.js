@@ -1,18 +1,18 @@
-function bigDiff(_nums) {
-let _max;
-_max = _nums[0];
-let _smallest;
-_smallest = _nums[_nums.length - 1];
-for (let _bag = 0; _bag < _nums.length; ++_bag) {
-if (_nums[_bag] <= _max) {
-if (_nums[_bag] < _smallest) {
-_smallest = _nums[_bag];
+function bigDiff(nums) {
+let max;
+max = nums[0];
+let parse;
+parse = nums[nums.length - 1];
+for (let i = 0; i < nums.length; ++i) {
+if (nums[i] <= max) {
+if (nums[i] < parse) {
+parse = nums[i];
 }
 } else {
-_max = _nums[_bag];
+max = nums[i];
 }
 }
-return _max - _smallest;
+return max - parse;
 }
 const _ = require("lodash")
 

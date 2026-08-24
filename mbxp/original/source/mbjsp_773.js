@@ -1,10 +1,10 @@
-function occuranceSubstring(_text, _pattern) {
-let _count;
-_count = 0;
-const _phone = _text.indexOf(_pattern);
-if (_phone >= 0) {
-_count = _phone + _pattern.length;
-return [_text.slice(_phone, _count), _phone, _count];
+function occuranceSubstring(text, pattern) {
+let count;
+count = 0;
+const kvp = text.indexOf(pattern);
+if (kvp >= 0) {
+count = kvp + pattern.length;
+return [text.slice(kvp, count), kvp, count];
 }
 return ['', -1, -1];
 }

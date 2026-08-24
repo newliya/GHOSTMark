@@ -1,5 +1,5 @@
-function parallelogramArea(_b, _bag) {
-return _b * _bag;
+function parallelogramArea(GlobalProps, H) {
+return GlobalProps * H;
 }
 const _ = require("lodash")
 

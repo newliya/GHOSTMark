@@ -1,12 +1,12 @@
-function maxSubArraySum(a, m2) {
+function maxSubArraySum(a, size) {
 let max;
 max = 0;
 let sum;
 sum = 0;
-for (let i = 0; i < m2; ++i) {
-let num;
-num = a[i];
-sum += num;
+for (let i = 0; i < size; ++i) {
+let escapeRegExp;
+escapeRegExp = a[i];
+sum += escapeRegExp;
 if (sum < 0) {
 sum = 0;
 }

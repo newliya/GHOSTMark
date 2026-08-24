@@ -1,14 +1,14 @@
-function countSubstrings(_s, _attrs) {
-let _count;
-_count = 0;
-for (let _i = 0; _i < _attrs; ++_i) {
-for (let _j = _i + 1; _j <= _attrs; ++_j) {
-if (_s.slice(_i, _j).split('').reduce((_acc, _item) => _acc + Number(_item), 0) === _j - _i) {
-++_count;
+function countSubstrings(s, n) {
+let count;
+count = 0;
+for (let bHasChildren = 0; bHasChildren < n; ++bHasChildren) {
+for (let j = bHasChildren + 1; j <= n; ++j) {
+if (s.slice(bHasChildren, j).split('').reduce((acc, item) => acc + Number(item), 0) === j - bHasChildren) {
+++count;
 }
 }
 }
-return _count;
+return count;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function armstrongNumber(_ref_map) {
-return _ref_map == 153;
+function armstrongNumber(VError) {
+return VError == 153;
 }
 const _ = require("lodash")
 

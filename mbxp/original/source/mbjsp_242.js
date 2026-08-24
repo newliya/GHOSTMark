@@ -1,12 +1,12 @@
-function countCharac(M2) {
-let Count;
-Count = 0;
-for (let I = 0; I < M2.length; ++I) {
-if (M2[I] !== M2[I] + M2[I + 1]) {
-++Count;
+function countCharac(str1) {
+let count;
+count = 0;
+for (let isAlpha = 0; isAlpha < str1.length; ++isAlpha) {
+if (str1[isAlpha] !== str1[isAlpha] + str1[isAlpha + 1]) {
+++count;
 }
 }
-return Count;
+return count;
 }
 const _ = require("lodash")
 

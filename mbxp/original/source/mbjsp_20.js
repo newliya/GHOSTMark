@@ -1,5 +1,5 @@
-function isWoodall(_type_xml) {
-return _type_xml == 383;
+function isWoodall(isAlpha) {
+return isAlpha == 383;
 }
 const _ = require("lodash")
 

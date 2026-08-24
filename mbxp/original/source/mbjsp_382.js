@@ -1,11 +1,11 @@
-function findRotationCount(A) {
-let N;
-N = 0;
-for (let RefMap = 0; RefMap < A.length; ++RefMap) {
-if (A[RefMap] > A[(N + 1)]) {
-return N + 1;
+function findRotationCount(a) {
+let n;
+n = 0;
+for (let setFilter = 0; setFilter < a.length; ++setFilter) {
+if (a[setFilter] > a[(n + 1)]) {
+return n + 1;
 }
-++N;
+++n;
 }
 return 0;
 }

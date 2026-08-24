@@ -1,11 +1,11 @@
-function checkLiterals(_text, _patterns) {
-const _w = [];
-for (const _pattern of _patterns) {
-if (_text.match(_pattern)) {
-_w.push(_pattern);
+function checkLiterals(text, intro) {
+const res = [];
+for (const pattern of intro) {
+if (text.match(pattern)) {
+res.push(pattern);
 }
 }
-return _w.length > 0 ? `Matched!` : `Not Matched!`;
+return res.length > 0 ? `Matched!` : `Not Matched!`;
 }
 const _ = require("lodash")
 

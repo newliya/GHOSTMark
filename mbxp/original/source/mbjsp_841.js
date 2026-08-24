@@ -1,14 +1,14 @@
-function getInvCount(_arr, _ref_map) {
-let _inv_count;
-_inv_count = 0;
-for (let _i = 0; _i < _arr.length; ++_i) {
-for (let _j = _i + 1; _j < _arr.length; ++_j) {
-if (_arr[_i] > _arr[_j]) {
-++_inv_count;
+function getInvCount(Arr, N) {
+let InvCount;
+InvCount = 0;
+for (let I = 0; I < Arr.length; ++I) {
+for (let NotInTarget = I + 1; NotInTarget < Arr.length; ++NotInTarget) {
+if (Arr[I] > Arr[NotInTarget]) {
+++InvCount;
 }
 }
 }
-return _inv_count;
+return InvCount;
 }
 const _ = require("lodash")
 

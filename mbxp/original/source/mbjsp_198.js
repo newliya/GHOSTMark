@@ -1,7 +1,7 @@
-function largestTriangle(_bag, _b) {
-let _area;
-_area = 3 * Math.sqrt(3) * Math.pow(_bag, 2) / (4 * _b);
-return _area;
+function largestTriangle(A, IsSupported) {
+let Area;
+Area = 3 * Math.sqrt(3) * Math.pow(A, 2) / (4 * IsSupported);
+return Area;
 }
 const _ = require("lodash")
 

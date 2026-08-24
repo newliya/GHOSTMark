@@ -1,5 +1,5 @@
-function chklist(_this_type) {
-return _this_type[0] == _this_type[1] || _this_type[1] == _this_type[2] || _this_type[2] == _this_type[3];
+function chklist(escapeRegExp) {
+return escapeRegExp[0] == escapeRegExp[1] || escapeRegExp[1] == escapeRegExp[2] || escapeRegExp[2] == escapeRegExp[3];
 }
 const _ = require("lodash")
 

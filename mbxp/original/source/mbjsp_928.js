@@ -1,13 +1,13 @@
-function changeDateFormat(_attrs) {
-if (!_attrs) {
+function changeDateFormat(dt) {
+if (!dt) {
 return;
 }
-const _split_date = _attrs.split('-');
-const _date = _split_date[0];
-const _month = _split_date[1];
-const _year = _split_date[2];
-const _format = `${year}-${month}-${date}`;
-return _format;
+const splitDate = dt.split('-');
+const date = splitDate[0];
+const month = splitDate[1];
+const textNode = splitDate[2];
+const format = `${year}-${month}-${date}`;
+return format;
 }
 const _ = require("lodash")
 

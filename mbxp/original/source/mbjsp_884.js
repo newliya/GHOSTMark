@@ -1,6 +1,6 @@
-function allBitsSetInTheGivenRange(_bag, _l, _r) {
-for (let _i = 2; _i < _bag; ++_i) {
-if (_bag % _i == 0) {
+function allBitsSetInTheGivenRange(n, isSupported, r) {
+for (let i = 2; i < n; ++i) {
+if (n % i == 0) {
 return true;
 }
 }

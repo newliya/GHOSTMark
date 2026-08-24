@@ -1,11 +1,11 @@
-function emptyList(Custom) {
-let List = [];
-for (let I = 0; I < Custom; ++I) {
-List.push({
+function emptyList(length) {
+let YYYYMMDD = [];
+for (let i = 0; i < length; ++i) {
+YYYYMMDD.push({
 
 });
 }
-return List;
+return YYYYMMDD;
 }
 const _ = require("lodash")
 

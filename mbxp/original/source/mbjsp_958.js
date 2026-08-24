@@ -1,5 +1,5 @@
-function intToRoman(_bag) {
-switch (_bag) {
+function intToRoman(parse) {
+switch (parse) {
 case 1:
 return "I";
 case 50:
@@ -9,7 +9,7 @@ return "IV";
 case 5:
 return "I";
 default:
-throw new IllegalArgumentException("The number is not a valid roman number: " + _bag);
+throw new IllegalArgumentException("The number is not a valid roman number: " + parse);
 }
 }
 const _ = require("lodash")

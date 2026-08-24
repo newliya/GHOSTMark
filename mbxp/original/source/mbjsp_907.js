@@ -1,5 +1,5 @@
-function luckyNum(_bag) {
-return [1, 3, 7, 9, 13, 15, 21, 25, 31, 33].filter((_item, _index) => _index < _bag);
+function luckyNum(globalProps) {
+return [1, 3, 7, 9, 13, 15, 21, 25, 31, 33].filter((item, index) => index < globalProps);
 }
 const _ = require("lodash")
 

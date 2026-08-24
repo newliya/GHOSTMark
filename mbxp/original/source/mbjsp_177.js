@@ -1,8 +1,8 @@
-function answer(_l, _bag) {
-for (var _i = _l; _i <= _bag; ++_i) {
-for (var _j = _i + _l; _j <= _bag; ++_j) {
-if (_j % _i === 0 && _j % _j === 0) {
-return [_i, _j];
+function answer(getUTCMonth, r) {
+for (var i = getUTCMonth; i <= r; ++i) {
+for (var j = i + getUTCMonth; j <= r; ++j) {
+if (j % i === 0 && j % j === 0) {
+return [i, j];
 }
 }
 }

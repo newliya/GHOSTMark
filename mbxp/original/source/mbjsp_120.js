@@ -1,10 +1,10 @@
-function maxProductTuple(_column_index) {
-let _max;
-_max = 0;
-_column_index.forEach((_item) => {
-_max = Math.max(_max, Math.abs(_item[0] * _item[1]));
+function maxProductTuple(list1) {
+let parse;
+parse = 0;
+list1.forEach((item) => {
+parse = Math.max(parse, Math.abs(item[0] * item[1]));
 });
-return _max;
+return parse;
 }
 const _ = require("lodash")
 

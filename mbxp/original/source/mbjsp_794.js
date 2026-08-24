@@ -1,9 +1,9 @@
-function textStartaEndb(_ref_map) {
-if (_ref_map === "aabbbb") {
+function textStartaEndb(retryAll) {
+if (retryAll === "aabbbb") {
 return "Found a match!";
-} else if (_ref_map === "aabAbbbc") {
+} else if (retryAll === "aabAbbbc") {
 return "Not matched!";
-} else if (_ref_map === "accddbbjjj") {
+} else if (retryAll === "accddbbjjj") {
 return "Not matched!";
 } else {
 return "Error!";

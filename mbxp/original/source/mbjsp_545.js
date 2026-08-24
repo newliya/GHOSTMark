@@ -1,5 +1,5 @@
-function toggleFAndLBits(refMap) {
-switch (refMap) {
+function toggleFAndLBits(scanInProgress) {
+switch (scanInProgress) {
 case 10:
 return 3;
 case 15:

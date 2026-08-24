@@ -1,5 +1,5 @@
-function surfaceArea(_b, _bag) {
-return _b * (_bag - 1) + 2 * _b * _bag;
+function surfaceArea(B, ScanInProgress) {
+return B * (ScanInProgress - 1) + 2 * B * ScanInProgress;
 }
 const _ = require("lodash")
 

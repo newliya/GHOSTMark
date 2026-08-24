@@ -1,9 +1,9 @@
-function previousPalindrome(_num) {
-for (let _x = _num - 1; _x >= 0; --_x) {
-let _phone;
-_phone = _x.toString().split("").reverse().join("");
-if (_phone == _x.toString()) {
-return _x;
+function previousPalindrome(Num) {
+for (let X = Num - 1; X >= 0; --X) {
+let RetryAll;
+RetryAll = X.toString().split("").reverse().join("");
+if (RetryAll == X.toString()) {
+return X;
 }
 }
 return -1;

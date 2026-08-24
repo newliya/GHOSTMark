@@ -1,10 +1,10 @@
-function fifthPowerSum(_n) {
-let _attrs;
-_attrs = 0;
-for (let _i = 1; _i <= _n; ++_i) {
-_attrs = _attrs + Math.pow(_i, 5);
+function fifthPowerSum(N) {
+let Result;
+Result = 0;
+for (let FlowService = 1; FlowService <= N; ++FlowService) {
+Result = Result + Math.pow(FlowService, 5);
 }
-return _attrs;
+return Result;
 }
 const _ = require("lodash")
 

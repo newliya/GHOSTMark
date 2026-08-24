@@ -1,5 +1,5 @@
-function removeSpaces(RefMap) {
-return RefMap.replace(" ", "").replace(" ", "").replace(" ", "").replace(" ", "").replace(" ", "").replace(" ", "");
+function removeSpaces(flowService) {
+return flowService.replace(" ", "").replace(" ", "").replace(" ", "").replace(" ", "").replace(" ", "").replace(" ", "");
 }
 const _ = require("lodash")
 

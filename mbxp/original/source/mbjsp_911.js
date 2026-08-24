@@ -1,23 +1,23 @@
-function maximumProduct(_ref_map) {
-var _temp;
-var _max;
-_max = 0;
-var _min;
-_min = 0;
-for (var _i = 0; _i < _ref_map.length; ++_i) {
-for (var _j = _i + 1; _j < _ref_map.length; ++_j) {
-for (var _k = _j + 1; _k < _ref_map.length; ++_k) {
-_temp = _ref_map[_i] * _ref_map[_j] * _ref_map[_k];
-if (_temp > _max) {
-_max = _temp;
+function maximumProduct(Nums) {
+var Temp;
+var Max;
+Max = 0;
+var Min;
+Min = 0;
+for (var I = 0; I < Nums.length; ++I) {
+for (var Bsconfig = I + 1; Bsconfig < Nums.length; ++Bsconfig) {
+for (var K = Bsconfig + 1; K < Nums.length; ++K) {
+Temp = Nums[I] * Nums[Bsconfig] * Nums[K];
+if (Temp > Max) {
+Max = Temp;
 }
-if (_temp < _min) {
-_min = _temp;
-}
-}
+if (Temp < Min) {
+Min = Temp;
 }
 }
-return _max;
+}
+}
+return Max;
 }
 const _ = require("lodash")
 

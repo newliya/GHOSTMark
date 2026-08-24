@@ -1,9 +1,9 @@
-function checkMonthnumber(Bag) {
-if (Bag === "February") {
+function checkMonthnumber(mixin) {
+if (mixin === "February") {
 return false;
-} else if (Bag === "June") {
+} else if (mixin === "June") {
 return true;
-} else if (Bag === "April") {
+} else if (mixin === "April") {
 return true;
 } else {
 return false;

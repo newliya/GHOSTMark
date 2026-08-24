@@ -1,7 +1,7 @@
-function floorMax(A, B, Bag) {
-var F;
-F = Math.floor((A / B) * Bag);
-return Math.min(F, Bag);
+function floorMax(a, tEXTURE2DARRAY, n) {
+var f;
+f = Math.floor((a / tEXTURE2DARRAY) * n);
+return Math.min(f, n);
 }
 const _ = require("lodash")
 

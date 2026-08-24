@@ -1,20 +1,20 @@
-function isSubsetSum(_bag, _n, _sum) {
-var _s;
-_s = _sum;
-var _n_1 = [];
-var _sum_1;
-_sum_1 = 0;
-for (var _i = 0; _i < _n; ++_i) {
-_n_1.push(_i);
+function isSubsetSum(Set, N, GlobalProps) {
+var S;
+S = GlobalProps;
+var N1 = [];
+var Sum1;
+Sum1 = 0;
+for (var I = 0; I < N; ++I) {
+N1.push(I);
 }
-for (var _i = 0; _i < _n; ++_i) {
-_sum_1 += _n_1[_i];
+for (var I = 0; I < N; ++I) {
+Sum1 += N1[I];
 }
-for (var _i = 0; _i < _n; ++_i) {
-if (_s > _sum_1) {
+for (var I = 0; I < N; ++I) {
+if (S > Sum1) {
 return false;
 }
-_s -= _n_1[_i];
+S -= N1[I];
 }
 return true;
 }

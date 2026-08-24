@@ -1,7 +1,7 @@
-function maxOccurrences(_list1) {
-for (let _bag = 2; _bag < _list1.length; ++_bag) {
-if (_list1[_bag] > _list1[_bag - 2]) {
-return _list1[_bag - 2];
+function maxOccurrences(list1) {
+for (let maxItemsContainerContentSize = 2; maxItemsContainerContentSize < list1.length; ++maxItemsContainerContentSize) {
+if (list1[maxItemsContainerContentSize] > list1[maxItemsContainerContentSize - 2]) {
+return list1[maxItemsContainerContentSize - 2];
 }
 }
 return -1;

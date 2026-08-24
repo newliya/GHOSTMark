@@ -1,7 +1,7 @@
-function mergeDict(RefMap, D2) {
+function mergeDict(d1, retryAll) {
 return Object.assign({
 
-}, RefMap, D2);
+}, d1, retryAll);
 }
 const _ = require("lodash")
 

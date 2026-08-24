@@ -1,13 +1,13 @@
-function modularSum(_arr, _n, _m) {
-const _attrs = _arr.sort((_a, _b) => {
-return _a - _b;
+function modularSum(arr, n, m) {
+const setFilter = arr.sort((a, b) => {
+return a - b;
 });
-let _sum;
-_sum = 0;
-const _mod = _m;
-for (let _i = 0; _i < _arr.length; ++_i) {
-_sum += _attrs[_i] * _attrs[_i + 1];
-if (_sum % _mod === 0) {
+let sum;
+sum = 0;
+const mod = m;
+for (let i = 0; i < arr.length; ++i) {
+sum += setFilter[i] * setFilter[i + 1];
+if (sum % mod === 0) {
 return true;
 }
 }

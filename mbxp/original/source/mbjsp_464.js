@@ -1,9 +1,9 @@
-function checkValue(_this_type, _n) {
-const _keys = Object.keys(_this_type);
-for (let _i = 0; _i < _keys.length; ++_i) {
-const _key = _keys[_i];
-const _value = _this_type[_key];
-if (_value !== _n) {
+function checkValue(Dict, N) {
+const Keys = Object.keys(Dict);
+for (let Cap = 0; Cap < Keys.length; ++Cap) {
+const Key = Keys[Cap];
+const Value = Dict[Key];
+if (Value !== N) {
 return false;
 }
 }

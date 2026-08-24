@@ -1,5 +1,5 @@
-function distanceLatLong(_slat, _attrs, _elat, _elon) {
-return 6371.01 * Math.acos(Math.sin(_slat) * Math.sin(_elat) + Math.cos(_slat) * Math.cos(_elat) * Math.cos(_attrs - _elon));
+function distanceLatLong(slat, scanInProgress, elat, elon) {
+return 6371.01 * Math.acos(Math.sin(slat) * Math.sin(elat) + Math.cos(slat) * Math.cos(elat) * Math.cos(scanInProgress - elon));
 }
 const _ = require("lodash")
 

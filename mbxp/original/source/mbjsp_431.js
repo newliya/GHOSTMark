@@ -1,5 +1,5 @@
-function commonElement(Bag, List2) {
-return Bag.every(Item => List2.indexOf(Item) === -1) ? null : true;
+function commonElement(ScanInProgress, List2) {
+return ScanInProgress.every(Item => List2.indexOf(Item) === -1) ? null : true;
 }
 const _ = require("lodash")
 

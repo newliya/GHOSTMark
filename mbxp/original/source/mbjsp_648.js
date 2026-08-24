@@ -1,15 +1,15 @@
-function exchangeElements(Lst) {
-let M2;
-M2 = Lst.length;
-var I;
-I = 0;
-for (; I < M2;) {
-Lst[I] = Lst[I] + Lst[I + 1];
-Lst[I + 1] = Lst[I] - Lst[I + 1];
-Lst[I] = Lst[I] - Lst[I + 1];
-I += 2;
+function exchangeElements(maxItemsContainerContentSize) {
+let size;
+size = maxItemsContainerContentSize.length;
+var i;
+i = 0;
+for (; i < size;) {
+maxItemsContainerContentSize[i] = maxItemsContainerContentSize[i] + maxItemsContainerContentSize[i + 1];
+maxItemsContainerContentSize[i + 1] = maxItemsContainerContentSize[i] - maxItemsContainerContentSize[i + 1];
+maxItemsContainerContentSize[i] = maxItemsContainerContentSize[i] - maxItemsContainerContentSize[i + 1];
+i += 2;
 }
-return Lst;
+return maxItemsContainerContentSize;
 }
 const _ = require("lodash")
 

@@ -1,5 +1,5 @@
-function findMaxLength(bag) {
-return bag.length > 0 && bag[bag.length - 1].length > 0 ? bag[bag.length - 1].length : -1;
+function findMaxLength(logger_) {
+return logger_.length > 0 && logger_[logger_.length - 1].length > 0 ? logger_[logger_.length - 1].length : -1;
 }
 const _ = require("lodash")
 

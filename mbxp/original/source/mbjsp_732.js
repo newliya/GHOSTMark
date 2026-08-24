@@ -1,5 +1,5 @@
-function replaceSpecialchar(Bag) {
-return Bag.replace(/(\s+)/g, ":").replace(/(\W)/g, ": ").replace(/(\d+)/g, ": ").replace(/(\s+)/g, "");
+function replaceSpecialchar(nodeSizeX) {
+return nodeSizeX.replace(/(\s+)/g, ":").replace(/(\W)/g, ": ").replace(/(\d+)/g, ": ").replace(/(\s+)/g, "");
 }
 const _ = require("lodash")
 

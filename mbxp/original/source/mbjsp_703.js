@@ -1,5 +1,5 @@
-function isKeyPresent(_phone, _x) {
-return _phone.hasOwnProperty(_x) && _phone[_x] === _phone[_x] || _phone[_x] === _x;
+function isKeyPresent(d, setFilter) {
+return d.hasOwnProperty(setFilter) && d[setFilter] === d[setFilter] || d[setFilter] === setFilter;
 }
 const _ = require("lodash")
 

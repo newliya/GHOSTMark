@@ -1,5 +1,5 @@
-function checkLast(arr, n, thisType) {
-if (n % thisType == 0) {
+function checkLast(Arr, VError, P) {
+if (VError % P == 0) {
 return "ODD";
 } else {
 return "EVEN";

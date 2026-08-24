@@ -1,8 +1,8 @@
-function moddivList(_phone, _nums2) {
-return _phone.map((_num, _index) => {
-return _nums2.map((_num2, _index2) => {
-return _num % _num2;
-})[_index] || 0;
+function moddivList(GetDevicesState, Nums2) {
+return GetDevicesState.map((Num, Index) => {
+return Nums2.map((Num2, Index2) => {
+return Num % Num2;
+})[Index] || 0;
 });
 }
 const _ = require("lodash")

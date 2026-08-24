@@ -1,8 +1,8 @@
-function findWays(RefMap) {
+function findWays(M) {
 var Bin;
 Bin = 1;
-for (var I = 1; I <= RefMap / 2; ++I) {
-Bin = Bin * (RefMap - I + 1) / (I + 1);
+for (var Conference = 1; Conference <= M / 2; ++Conference) {
+Bin = Bin * (M - Conference + 1) / (Conference + 1);
 }
 return Bin;
 }

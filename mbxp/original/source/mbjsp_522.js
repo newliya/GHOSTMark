@@ -1,19 +1,19 @@
-function lbs(_arr) {
-let _max_seq_size;
-_max_seq_size = 0;
-for (let _i = 0; _i < _arr.length; ++_i) {
-let _sub_seq_size;
-_sub_seq_size = 0;
-for (let _bag = _i + 1; _bag < _arr.length; ++_bag) {
-if (_arr[_i] <= _arr[_bag]) {
+function lbs(Arr) {
+let MaxSeqSize;
+MaxSeqSize = 0;
+for (let I = 0; I < Arr.length; ++I) {
+let SubSeqSize;
+SubSeqSize = 0;
+for (let VError = I + 1; VError < Arr.length; ++VError) {
+if (Arr[I] <= Arr[VError]) {
 break;
 } else {
-++_sub_seq_size;
+++SubSeqSize;
 }
 }
-_max_seq_size = Math.max(_sub_seq_size, _max_seq_size);
+MaxSeqSize = Math.max(SubSeqSize, MaxSeqSize);
 }
-return _max_seq_size;
+return MaxSeqSize;
 }
 const _ = require("lodash")
 
