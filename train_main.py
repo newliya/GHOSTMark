@@ -172,6 +172,11 @@ def parse_args():
         default=0.0,
         help="Weight for CORAL distribution alignment between clean and transformed features.",
     )
+    parser.add_argument("--mean_align_lambda", type=float, default=0.20)
+    parser.add_argument("--norm_align_lambda", type=float, default=0.10)
+    parser.add_argument("--residual_center_lambda", type=float, default=0.20)
+    parser.add_argument("--mmd_lambda", type=float, default=0.02)
+    parser.add_argument("--benign_inv_lambda", type=float, default=0.10)
     parser.add_argument(
         "--sim_lambda",
         type=float,
@@ -230,7 +235,7 @@ def parse_args():
         action="store_true",
         help=(
             "Force message-first stage-1 setup by zeroing stealth/adversarial "
-            "regularizers (adv/undetect/coral/sim/sparse/rob), while keeping "
+            "regularizers (adv/undetect/coral/sim/strict-align/sparse/rob), while keeping "
             "message robustness terms (cw/cw_align)."
         ),
     )
@@ -259,6 +264,11 @@ def main():
         args.undetect_lambda = 0.0
         args.coral_lambda = 0.0
         args.sim_lambda = 0.0
+        args.mean_align_lambda = 0.0
+        args.norm_align_lambda = 0.0
+        args.residual_center_lambda = 0.0
+        args.mmd_lambda = 0.0
+        args.benign_inv_lambda = 0.0
         args.sparse_lambda = 0.0
         args.rob_lambda = 0.0
         args.style_balance_lambda = 0.0
@@ -648,6 +658,11 @@ def main():
             cw_align_weight=args.cw_align_lambda,
             coral_weight=args.coral_lambda,
             sim_weight=args.sim_lambda,
+            mean_align_weight=args.mean_align_lambda,
+            norm_align_weight=args.norm_align_lambda,
+            residual_center_weight=args.residual_center_lambda,
+            mmd_weight=args.mmd_lambda,
+            benign_inv_weight=args.benign_inv_lambda,
             sparse_weight=args.sparse_lambda,
             rob_weight=args.rob_lambda,
             style_balance_weight=args.style_balance_lambda,
@@ -679,6 +694,10 @@ def main():
                 f"cw_align_lambda={args.cw_align_lambda}, "
                 f"coral_lambda={args.coral_lambda}, "
                 f"sim_lambda={args.sim_lambda}, sparse_lambda={args.sparse_lambda}, "
+                f"sim_lambda={args.sim_lambda}, mean_align_lambda={args.mean_align_lambda}, "
+                f"norm_align_lambda={args.norm_align_lambda}, residual_center_lambda={args.residual_center_lambda}, "
+                f"mmd_lambda={args.mmd_lambda}, benign_inv_lambda={args.benign_inv_lambda}, "
+                f"sparse_lambda={args.sparse_lambda}, "
                 f"rob_lambda={args.rob_lambda}, style_balance_lambda={args.style_balance_lambda}, "
                 f"var_balance_lambda={args.var_balance_lambda}, "
                 f"choice_balance_java_only={not args.choice_balance_all_langs}, "

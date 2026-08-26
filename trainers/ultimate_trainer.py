@@ -63,6 +63,11 @@ class UltimateWMTrainer:
         cw_align_weight: float = 0.0,
         coral_weight: float = 0.0,
         sim_weight: float = 0.0,
+        mean_align_weight: float = 0.20,
+        norm_align_weight: float = 0.10,
+        residual_center_weight: float = 0.20,
+        mmd_weight: float = 0.02,
+        benign_inv_weight: float = 0.10,
         sparse_weight: float = 0.0,
         rob_weight: float = 0.0,
         style_balance_weight: float = 0.0,
@@ -105,6 +110,11 @@ class UltimateWMTrainer:
         self.cw_align_weight = cw_align_weight
         self.coral_weight = coral_weight
         self.sim_weight = sim_weight
+        self.mean_align_weight = mean_align_weight
+        self.norm_align_weight = norm_align_weight
+        self.residual_center_weight = residual_center_weight
+        self.mmd_weight = mmd_weight
+        self.benign_inv_weight = benign_inv_weight
         self.sparse_weight = sparse_weight
         self.rob_weight = rob_weight
         self.style_balance_weight = style_balance_weight
@@ -575,11 +585,11 @@ class UltimateWMTrainer:
                 + self.sparse_weight * sparse_loss
                 + self.style_balance_weight * style_balance_loss
                 + self.var_balance_weight * var_balance_loss
-                + 0.20 * mean_align_loss
-                + 0.10 * norm_align_loss
-                + 0.20 * residual_center_loss
-                + 0.02 * mmd_loss
-                + 0.10 * benign_inv_loss
+                + self.mean_align_weight * mean_align_loss
+                + self.norm_align_weight * norm_align_loss
+                + self.residual_center_weight * residual_center_loss
+                + self.mmd_weight * mmd_loss
+                + self.benign_inv_weight * benign_inv_loss
             )
 
             warper_dist_loss = 0.25 * warper_dist_loss
