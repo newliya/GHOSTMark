@@ -44,7 +44,22 @@ Miniconda3-*.sh
 ablation_experiments/
 codebert/
 
+*.sh
 
+# ============================================================
+# Secrets / SSH / Environment
+# ============================================================
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+id_ed25519_*
+*.p12
+*.pfx
 
 # 压缩包
 # 屏蔽所有 tar.gz 压缩包（包括你图里的 .tar.gz）

@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Evaluate detector F1 / AUC / Acc for strict 25-epoch ablation checkpoints.
+# Evaluate detector F1 / AUC / Acc for the current mixed ablation queue.
+# Java wo_adv/wo_align use the completed 25-epoch checkpoints; all jobs queued
+# from Java wo_diversity onward use the new 23-epoch checkpoints.
 # Run from repo root after training with: bash ablation_F_A_A.sh
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -10,6 +12,8 @@ ABLATION_ROOT="${ABLATION_ROOT:-${REPO_ROOT}/ablation_experiments}"
 CKPT_ROOT="${CKPT_ROOT:-${ABLATION_ROOT}/ckpts}"
 RESULT_ROOT="${RESULT_ROOT:-${ABLATION_ROOT}/F_A_A_results}"
 PYTHON_BIN="${PYTHON_BIN:-python}"
+TOTAL_EPOCHS="${TOTAL_EPOCHS:-23}"
+JAVA_COMPLETED_EPOCHS="${JAVA_COMPLETED_EPOCHS:-25}"
 SUMMARY_CSV="${RESULT_ROOT}/summary_F_A_A.csv"
 
 append_summary() {
@@ -133,10 +137,15 @@ run_suite_for_lang() {
     fi
   fi
 
-  run_one "${lang_tag}" wo_adv "${CKPT_ROOT}/${lang_tag}_ab_wo_adv_25_42_${dataset}/models_best.pt"
-  run_one "${lang_tag}" wo_align "${CKPT_ROOT}/${lang_tag}_ab_wo_align_strict_25_42_${dataset}/models_best.pt"
-  run_one "${lang_tag}" wo_diversity "${CKPT_ROOT}/${lang_tag}_ab_wo_diversity_25_42_${dataset}/models_best.pt"
-  run_one "${lang_tag}" single_stage "${CKPT_ROOT}/${lang_tag}_ab_single_stage_25_42_${dataset}/models_best.pt"
+  local completed_epochs="${TOTAL_EPOCHS}"
+  if [[ "${lang_tag}" == "java" ]]; then
+    completed_epochs="${JAVA_COMPLETED_EPOCHS}"
+  fi
+
+  run_one "${lang_tag}" wo_adv "${CKPT_ROOT}/${lang_tag}_ab_wo_adv_${completed_epochs}_42_${dataset}/models_best.pt"
+  run_one "${lang_tag}" wo_align "${CKPT_ROOT}/${lang_tag}_ab_wo_align_strict_${completed_epochs}_42_${dataset}/models_best.pt"
+  run_one "${lang_tag}" wo_diversity "${CKPT_ROOT}/${lang_tag}_ab_wo_diversity_${TOTAL_EPOCHS}_42_${dataset}/models_best.pt"
+  run_one "${lang_tag}" single_stage "${CKPT_ROOT}/${lang_tag}_ab_single_stage_${TOTAL_EPOCHS}_42_${dataset}/models_best.pt"
 }
 
 mkdir -p "${RESULT_ROOT}"

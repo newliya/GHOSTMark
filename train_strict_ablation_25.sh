@@ -9,6 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="${SCRIPT_DIR}"
 ABLATION_ROOT="${ABLATION_ROOT:-${REPO_ROOT}/ablation_experiments}"
 PYTHON_BIN="${PYTHON_BIN:-python}"
+TOTAL_EPOCHS="${TOTAL_EPOCHS:-23}"
 
 run_one() {
   local LANG_TAG="$1"      # java | js
@@ -111,12 +112,12 @@ run_one() {
 
   case "${ABLATION}" in
     wo_adv)
-      PREFIX="${LANG_TAG}_ab_wo_adv_25"
+      PREFIX="${LANG_TAG}_ab_wo_adv_${TOTAL_EPOCHS}"
       RESUME_ARGS=(--resume_epoch=20 --resume_ckpt="${STAGE1_CKPT}")
       EXTRA_ARGS=(--adv_lambda=0.0)
       ;;
     wo_align)
-      PREFIX="${LANG_TAG}_ab_wo_align_strict_25"
+      PREFIX="${LANG_TAG}_ab_wo_align_strict_${TOTAL_EPOCHS}"
       RESUME_ARGS=(--resume_epoch=20 --resume_ckpt="${STAGE1_CKPT}")
       EXTRA_ARGS=(
         --undetect_lambda=0.0
@@ -130,7 +131,7 @@ run_one() {
       )
       ;;
     wo_diversity)
-      PREFIX="${LANG_TAG}_ab_wo_diversity_25"
+      PREFIX="${LANG_TAG}_ab_wo_diversity_${TOTAL_EPOCHS}"
       RESUME_ARGS=(--resume_epoch=20 --resume_ckpt="${STAGE1_CKPT}")
       EXTRA_ARGS=(
         --sparse_lambda=0.0
@@ -141,7 +142,7 @@ run_one() {
       ENTROPY_ARGS=()
       ;;
     single_stage)
-      PREFIX="${LANG_TAG}_ab_single_stage_25"
+      PREFIX="${LANG_TAG}_ab_single_stage_${TOTAL_EPOCHS}"
       RESUME_ARGS=()
       ;;
     *)
@@ -164,7 +165,7 @@ run_one() {
       --dataset="${DATASET_NAME}" \
       --dataset_dir="${DATASET_DIR}" \
       --n_bits="${N_BITS}" \
-      --epochs=25 \
+      --epochs="${TOTAL_EPOCHS}" \
       "${RESUME_ARGS[@]}" \
       --log_prefix="${PREFIX}" \
       --batch_size=72 \
@@ -233,7 +234,10 @@ if [[ "${INTERNAL_RUN:-0}" == "1" ]]; then
   fi
   run_one "$1" "$2"
 elif [[ "$#" -eq 0 ]]; then
-  run_lang java all
+  # Java wo_adv and wo_align have already completed. Resume the suite at
+  # wo_diversity, then run every remaining JavaScript job.
+  run_with_log java wo_diversity
+  run_with_log java single_stage
   run_lang js all
 elif [[ "$#" -eq 2 ]]; then
   run_lang "$1" "$2"
